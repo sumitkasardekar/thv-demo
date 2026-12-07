@@ -7,7 +7,7 @@
 //   SEND_COPY       (text)    "yes" to email the visitor a copy of their request (default yes)
 //   ALLOWED_ORIGIN  (text)    optional, e.g. https://demo.theharsmitventures.com
 
-const LIMITS = { name: 80, business: 120, phone: 20, email: 120, city: 60, current: 60, domainOwned: 60, callTime: 60, notes: 1500, industry: 80, style: 40, level: 40, page: 300 };
+const LIMITS = { name: 80, business: 120, phone: 20, email: 120, city: 60, current: 60, domainOwned: 60, callTime: 60, notes: 1500, industry: 80, style: 40, level: 60, estimate: 400, page: 300 };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const siteOrigin = u => { try { const o = new URL(u).origin; return /^https:\/\/([a-z0-9-]+\.)*theharsmitventures\.com$/.test(o) ? o : 'https://demo.theharsmitventures.com'; } catch (e) { return 'https://demo.theharsmitventures.com'; } };
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
@@ -30,7 +30,7 @@ export async function onRequestPost({ request, env }) {
 
   const f = {};
   for (const [k, max] of Object.entries(LIMITS)) f[k] = String(d[k] ?? '').trim().slice(0, max);
-  const addons = (Array.isArray(d.addons) ? d.addons : []).slice(0, 20).map(a => String(a).trim().slice(0, 60)).filter(Boolean);
+  const addons = (Array.isArray(d.addons) ? d.addons : []).slice(0, 20).map(a => String(a).trim().slice(0, 90)).filter(Boolean);
 
   if (d.consent !== true) return json({ ok: false, error: 'Please tick the box to agree to how we use your details.' }, 400);
   const marketing = d.marketing === true;
@@ -44,7 +44,7 @@ export async function onRequestPost({ request, env }) {
 
   const rows = [
     ['Name', f.name], ['Business', f.business], ['Mobile', '+91 ' + digits], ['Email', f.email], ['City', f.city],
-    ['Industry', f.industry], ['Design style', f.style], ['Level', f.level], ['Add-ons', addons.join(', ') || 'None'],
+    ['Industry', f.industry], ['Design style', f.style], ['Plan', f.level],  ['Add-ons', addons.join('\n') || 'None'], ['Estimate shown', f.estimate || '-'],
     ['Current website', f.current], ['Domain', f.domainOwned], ['Best time to call', f.callTime], ['Notes', f.notes || '-'],
     ['Consent to be contacted', 'Yes, given ' + consentAt + (notice ? ' (Privacy Notice of ' + notice + ')' : '')],
     ['Offers and updates', marketing ? 'Yes, opted in' : 'No, do not send offers'],
@@ -63,7 +63,7 @@ export async function onRequestPost({ request, env }) {
     from: env.QUOTE_FROM,
     to: env.QUOTE_TO.split(',').map(s => s.trim()).filter(Boolean),
     reply_to: f.email,
-    subject: `Website quote request: ${f.business} (${f.industry || 'industry not chosen'}, ${f.level || 'level not chosen'})`,
+    subject: `Website quote request: ${f.business} (${f.industry || 'industry not chosen'}, ${f.level || 'plan not chosen'})`,
     html: shell('New website quote request', `Sent from ${esc(f.page || 'the sample websites page')}. Reply to this email to answer ${esc(f.name)} directly.`),
     text,
   });

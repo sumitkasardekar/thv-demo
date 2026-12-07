@@ -160,3 +160,61 @@ td:first-child{color:var(--mut)}
 .lg table{min-width:520px;font-size:14px;margin-bottom:1em}
 .lg td{vertical-align:top}
 @media (max-width:900px){.lg{grid-template-columns:1fr}.toc{position:static;background:var(--soft);padding:16px 18px;border-radius:12px}}
+/* prices */
+.lvb .pr{font-size:22px;font-weight:800;color:var(--n);margin:0 0 2px}
+.lvb .pr small{font-size:13px;color:var(--mut);font-weight:600}
+.mini{font-size:13px!important;color:var(--mut);background:var(--soft);border-radius:8px;padding:8px 10px;margin:-6px 0 14px}
+.pricing{padding:clamp(48px,6vw,84px) 0;background:var(--n);color:#fff}
+.pricing h2,.pricing h3{color:#fff}
+.pricing .lead{color:#c9d3e0;max-width:62ch}
+.pgrp{margin-top:36px}
+.pgh{display:flex;justify-content:space-between;align-items:baseline;gap:8px 24px;flex-wrap:wrap;margin-bottom:16px;border-bottom:1px solid rgba(255,255,255,.12);padding-bottom:12px}
+.pgh h3{font-size:20px;margin:0}
+.pgh p{color:#a9b6c8;margin:0;font-size:15px}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.plan{position:relative;background:#fff;color:var(--ink);border-radius:16px;padding:24px;display:flex;flex-direction:column}
+.plan h3{color:var(--n);font-size:22px;margin:0}
+.plan.hot{box-shadow:0 0 0 3px var(--g)}
+.ptag{position:absolute;top:-12px;left:24px;background:var(--g);color:var(--n);font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:999px;margin:0}
+.best{font-size:14px;color:var(--mut);min-height:2.9em;margin:6px 0 12px}
+.amt{font-size:38px;font-weight:800;color:var(--n);letter-spacing:-.02em;line-height:1;margin:0}
+.amt small{font-size:15px;font-weight:600;color:var(--mut);letter-spacing:0}
+.gst{font-size:13px;color:var(--mut);margin:6px 0 14px}
+.meta{list-style:none;padding:12px 0;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:6px 18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px;font-weight:700;color:var(--n)}
+.meta i{color:var(--g);margin-right:6px}
+.feat{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:7px;font-size:14px}
+.feat i{color:#1d8a52;margin-right:8px}
+.pbtn{margin-top:auto;display:grid;gap:8px}
+.howpay{margin-top:32px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px 24px}
+.howpay h3{font-size:17px;display:flex;gap:10px;align-items:center}
+.howpay h3 i{color:var(--g2)}
+.howpay ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 24px;color:#d6dee9;font-size:14.5px}
+.howpay li::before{content:"✓";color:var(--g2);font-weight:800;margin-right:8px}
+/* quote builder: plans and priced add-ons */
+.qgl{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:6px 0 8px}
+.qpl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:10px}
+.qplan label{position:relative;cursor:pointer}
+.qplan input{position:absolute;opacity:0;pointer-events:none}
+.qplan span{display:grid;gap:2px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;height:100%}
+.qplan small{color:var(--mut);font-size:13px}
+.qplan em{font-style:normal;font-weight:800;color:var(--n);font-size:15px}
+.qplan input:checked+span{border-color:var(--n);box-shadow:0 0 0 3px rgba(11,31,58,.1)}
+.qplan input:focus-visible+span{outline:3px solid var(--g);outline-offset:2px}
+.ap{font-style:normal;font-weight:800;color:var(--n);font-size:14px;margin-top:4px}
+.qty{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);margin-top:6px}
+.qty input{width:70px;min-height:36px;padding:4px 8px;border:1.5px solid var(--line);border-radius:8px;font:600 14px "Plus Jakarta Sans",sans-serif;color:var(--n)}
+.need{font-size:12px;color:#8a6516;font-weight:700;margin-top:4px}
+.ad.off{opacity:.55;cursor:not-allowed}
+.est{width:100%;min-width:0;border:0;border-collapse:collapse;font-size:14px;margin:12px 0 4px;border-radius:0}
+.est td{padding:7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.est td:last-child{text-align:right;font-weight:700;color:var(--n);white-space:nowrap;padding-left:12px}
+.est td:first-child{color:var(--ink)}
+.est small{color:var(--mut);font-size:12px}
+.est .sub td{border-top:2px solid var(--line)}
+.est .tot td{font-size:17px;font-weight:800;color:var(--n);border-bottom:0;padding-top:10px}
+.est .ren td{font-size:13px;color:var(--mut)!important;font-weight:600}
+@media (max-width:1000px){.pgrid{grid-template-columns:1fr 1fr}.howpay ul{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.pgrid,.qpl,.howpay ul{grid-template-columns:1fr}.best{min-height:0}}
+.ad .ap span{display:inline}
+.ad .qty{display:inline-flex;align-items:center;gap:8px}
+.ad .qty input{position:static;opacity:1;pointer-events:auto}
