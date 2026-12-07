@@ -1,0 +1,8 @@
+# THV Sample Websites
+
+Sample-website showroom for demo.theharsmitventures.com: 84 industries, 3 design styles, 3 levels, a quote form that emails through Resend, and Privacy, Terms and Disclaimer pages.
+
+- Build: `node src/build.js` (writes `dist/`)
+- Check content: `node src/validate.js`
+- Quote form email: `api/quote.js` (Vercel) and `functions/api/quote.js` (shared logic)
+- Deploying and settings: see [DEPLOY.md](DEPLOY.md)

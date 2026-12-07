@@ -1,0 +1,7 @@
+{
+  "name": "thv-demo",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node src/build.js" },
+  "engines": { "node": ">=18" }
+}

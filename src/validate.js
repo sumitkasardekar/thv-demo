@@ -1,0 +1,30 @@
+// node validate.js [slug...]  -> checks industry content files against the schema
+const fs=require('fs'),path=require('path');
+const icons=new Set(Object.keys(JSON.parse(fs.readFileSync('/tmp/claude-0/s/634776756075/scratchpad/demo/icons.json','utf8'))));
+const D=require('./data.js');const bad=[];
+const reserved=['index','about','services','contact','faq','blog','cases','locations'];
+const hex=/^#[0-9A-Fa-f]{6}$/;
+const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+const cr=(a,b)=>{const [x,y]=[lum(a),lum(b)].sort((m,n)=>n-m);return (x+.05)/(y+.05)};
+const want=process.argv.slice(2);
+for(const x of D.industries){ if(want.length&&!want.includes(x.slug))continue;
+ const f=path.join(__dirname,'industries',x.slug+'.js'); if(!fs.existsSync(f)){if(want.length)bad.push(x.slug+': missing file');continue}
+ let I;try{delete require.cache[f];I=require(f)}catch(e){bad.push(x.slug+': '+e.message);continue}
+ const e=m=>bad.push(x.slug+': '+m);
+ for(const k of ['brand','short','tagline','intro','cta','city','icon','font','segTitle','segPage','extraTitle','extraPage'])if(typeof I[k]!=='string'||!I[k].trim())e('missing '+k);
+ for(const k of ['p','s','a','ink'])if(!hex.test(I[k]||''))e('bad colour '+k);
+ if(hex.test(I.p||'')&&cr(I.p,'#FFFFFF')<4.5)e('p too light for white text '+cr(I.p,'#FFFFFF').toFixed(2));
+ if(hex.test(I.a||'')&&cr(I.a,'#FFFFFF')<3)e('a too light for white text '+cr(I.a,'#FFFFFF').toFixed(2));
+ if(hex.test(I.s||'')&&lum(I.s)<.75)e('s not a light tint');
+ if(hex.test(I.ink||'')&&cr(I.ink,'#FFFFFF')<10)e('ink too light');
+ if(I.icon&&!icons.has(I.icon.replace(/^bi-/,'')))e('unknown icon '+I.icon);
+ const arr=(k,n,w)=>{if(!Array.isArray(I[k])||I[k].length<n)return e(k+' needs '+n);I[k].forEach((r,i)=>{if(w===0){if(typeof r!=='string')e(k+'['+i+'] not string')}else if(!Array.isArray(r)||r.length!==w||r.some(v=>typeof v!=='string'||!v.trim()))e(k+'['+i+'] needs '+w+' strings')})};
+ arr('stats',4,2);arr('services',6,2);arr('segments',6,2);arr('steps',4,2);arr('reviews',3,2);arr('faqs',4,2);arr('jobs',4,3);arr('cases',3,3);arr('locations',2,2);arr('posts',3,2);arr('clients',6,0);
+ if(reserved.includes(I.segPage)||reserved.includes(I.extraPage))e('segPage/extraPage uses a reserved name');
+ if(I.segPage===I.extraPage)e('segPage equals extraPage');
+ if(!/^[a-z-]+$/.test(I.segPage||'')||!/^[a-z-]+$/.test(I.extraPage||''))e('page slug must be lowercase letters/hyphens');
+ const txt=JSON.stringify(I);
+ for(const w of ['AI','artificial intelligence','cutting-edge','state-of-the-art','seamless','revolutioni','unleash','elevate','world-class','synerg','leverage','empower','—'])if(new RegExp(w==='AI'?'\\bAI\\b':w,'i').test(txt))e('avoid word: '+w);
+ if(/Ahmedabad|Gujarat|Gandhinagar|Surat|Vadodara|Rajkot/.test(txt))e('mentions Gujarat (spread across India instead)');
+}
+console.log(bad.length?bad.join('\n'):'all good');process.exitCode=bad.length?1:0;
