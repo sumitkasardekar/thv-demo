@@ -210,3 +210,18 @@ html[data-style=bold] .cta{background:linear-gradient(120deg,var(--p),color-mix(
 }
 .legalnote{display:block;margin-top:6px;font-size:12.5px;opacity:.85}.legalnote a{color:inherit;text-decoration:underline}
 html.framed .thvbar,html.framed .wafloat{display:none}html.framed{scrollbar-width:none}
+/* comfortable on every screen */
+.logo span{flex:none}
+@media (max-width:600px){
+ .tb{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:6px 0;gap:8px}
+ .tb::-webkit-scrollbar{display:none}
+ .tb>*{flex:none}
+ .lvsw a,.stsw button{padding:4px 10px;min-height:32px}
+ .twant{padding:6px 12px;white-space:nowrap}
+ .tback{white-space:nowrap}
+ .wafloat{width:50px;height:50px;font-size:24px;right:12px;bottom:12px}
+ .foot{padding-bottom:70px}
+ .logo{font-size:19px}
+}
+@media (max-width:600px){.hd{gap:12px}}
+@media (max-width:380px){.logo{font-size:17px;gap:8px}.logo span{width:32px;height:32px;font-size:16px}}

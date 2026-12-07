@@ -302,3 +302,10 @@ html[data-style=bold] .arch-service .h-svc{background:radial-gradient(1000px 500
 .arch-estate .steps b{background:none;color:var(--p);border:2px solid var(--p)}
 .arch-shop .steps b{border-radius:12px;background:var(--a)}
 .arch-campus .steps li{border-top:4px solid var(--p);padding-top:66px}.arch-campus .steps b{top:18px}
+/* comfortable on every screen */
+.ptile a,.srow a{display:inline-flex;align-items:center;gap:6px;min-height:44px}
+@media (max-width:600px){
+ .astrip .wrap{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;white-space:nowrap;scrollbar-width:none;gap:22px}
+ .astrip .wrap::-webkit-scrollbar{display:none}
+ .astrip span{flex:none}
+}
