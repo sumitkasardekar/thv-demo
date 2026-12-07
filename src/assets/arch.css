@@ -309,3 +309,6 @@ html[data-style=bold] .arch-service .h-svc{background:radial-gradient(1000px 500
  .astrip .wrap::-webkit-scrollbar{display:none}
  .astrip span{flex:none}
 }
+@media (max-width:600px){.astrip span:not(:first-child){display:none}.astrip .wrap{justify-content:center}}
+h1,h2,h3{overflow-wrap:break-word;hyphens:auto}
+@media (max-width:420px){.h-ed h1,.h-menu h1,.h-studio h1{font-size:clamp(30px,9.5vw,42px)}h1{font-size:clamp(30px,9.5vw,40px)}}

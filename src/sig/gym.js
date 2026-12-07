@@ -1,5 +1,5 @@
 module.exports = {
- look: { motif: 'stripes', shape: 'sharp', divider: 'zigzag', family: 'industrial', v: 0 },
+ look: { motif: 'stripes', shape: 'sharp', divider: 'zigzag' },
  sig: {
   type: 'calc', kick: 'BMI and calorie check', title: 'Where am I starting from?',
   sub: 'Enter your height, weight, goal and how active you are. See your BMI, daily calories and protein target to start with.',

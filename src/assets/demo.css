@@ -225,3 +225,4 @@ html.framed .thvbar,html.framed .wafloat{display:none}html.framed{scrollbar-widt
 }
 @media (max-width:600px){.hd{gap:12px}}
 @media (max-width:380px){.logo{font-size:17px;gap:8px}.logo span{width:32px;height:32px;font-size:16px}}
+@media (max-width:420px){.top .logo{white-space:normal;line-height:1.1;font-size:16px}}

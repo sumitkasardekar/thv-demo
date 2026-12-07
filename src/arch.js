@@ -6,6 +6,9 @@ module.exports = ({ D, esc, waLink, scene, sec, head2, cards }) => {
   D.industries.forEach(x => { pos[x.group] = (pos[x.group] || 0); x._v = pos[x.group]++ % 2; });
   const meta = slug => D.industries.find(x => x.slug === slug) || { group: 'Services', _v: 0 };
   const famOf = I => (I.look && I.look.family) || FAM[meta(I.slug).group] || 'service';
+  const grp = I => meta(I.slug).group;
+  const native = (I, f) => FAM[grp(I)] === f;
+  const statStrip = I => `<div class="astrip"><div class="wrap">${I.stats.slice(0, 3).map(([n, l]) => `<span><b>${esc(n)}</b> ${esc(l.toLowerCase())}</span>`).join('')}</div></div>`;
   const varOf = I => (I.look && I.look.v !== undefined) ? I.look.v : meta(I.slug)._v;
 
   const MSG = `<p class="fmsg" role="status" hidden>Thank you. On a real website this goes straight to the owner's email and WhatsApp.</p>`;
@@ -30,6 +33,7 @@ module.exports = ({ D, esc, waLink, scene, sec, head2, cards }) => {
   // ---------- strip above the header ----------
   const strip = I => {
     const f = famOf(I);
+    if ((f === 'shop' || f === 'care' || f === 'industrial') && !native(I, f)) return statStrip(I);
     if (f === 'shop') return `<div class="astrip"><div class="wrap"><span><i class="bi bi-truck"></i> Home delivery across ${esc(I.city)}</span><span><i class="bi bi-shield-check"></i> Genuine products with bill</span><span><i class="bi bi-clock"></i> Open 7 days</span></div></div>`;
     if (f === 'care') return `<div class="astrip"><div class="wrap"><span><i class="bi bi-telephone"></i> Appointments: ${esc(D.thvPhone)}</span><span><i class="bi bi-clock"></i> Mon to Sat, 9 am to 8 pm</span></div></div>`;
     if (f === 'industrial') return `<div class="astrip"><div class="wrap"><span>ISO-style quality process</span><span>Pan-India dispatch</span><span>Datasheets on request</span></div></div>`;
@@ -66,11 +70,11 @@ ${lv !== 'basic' ? stats(I, 'stats line') : ''}</div></section>`;
 
   const editorialHero = (I, lv) => `<section class="hero h-ed"><div class="wrap edgrid ${varOf(I) ? 'flip' : ''}">
 <div class="htext"><p class="kick">${esc(I.tagline)}</p><h1>${esc(I.brand)}</h1><p class="lead">${esc(I.intro)}</p><div class="btns">${cta(I)}${wa(I)}</div></div>
-<form class="consult" data-form novalidate><p class="ctag">Free first consultation</p><label>Your name<input name="n" autocomplete="name"></label><label>Matter<select name="s">${opts(I)}</select></label><label>Phone<input name="p" type="tel" required autocomplete="tel"></label><button class="btn pri wide" type="submit">${esc(I.cta)}</button>${MSG}</form></div>
+<form class="consult" data-form novalidate><p class="ctag">${native(I, 'editorial') ? 'Free first consultation' : 'Quick enquiry'}</p><label>Your name<input name="n" autocomplete="name"></label><label>${native(I, 'editorial') ? 'Matter' : 'Looking for'}<select name="s">${opts(I)}</select></label><label>Phone<input name="p" type="tel" required autocomplete="tel"></label><button class="btn pri wide" type="submit">${esc(I.cta)}</button>${MSG}</form></div>
 ${lv !== 'basic' ? `<div class="wrap">${stats(I, 'stats rule')}</div>` : ''}</section>`;
 
   const campusHero = (I, lv) => `<section class="hero h-campus"><div class="wrap hgrid ${varOf(I) ? 'flip' : ''}">
-<div class="htext"><p class="kick"><span>Admissions open</span> ${esc(I.tagline)}</p><h1>${esc(I.brand)}</h1><p class="lead">${esc(I.intro)}</p><div class="btns">${cta(I)}${wa(I)}</div></div>
+<div class="htext"><p class="kick">${native(I, 'campus') ? '<span>Admissions open</span> ' : ''}${esc(I.tagline)}</p><h1>${esc(I.brand)}</h1><p class="lead">${esc(I.intro)}</p><div class="btns">${cta(I)}${wa(I)}</div></div>
 <form class="finder" data-form novalidate><h2>Find your ${esc(I.segTitle.toLowerCase().replace(/^shop by /, ''))}</h2><div class="opts">${I.segments.slice(0, 4).map(([t, d], i) => `<label class="opt"><input type="radio" name="s" value="${esc(t)}"${i ? '' : ' checked'}><span><b>${esc(t)}</b><small>${esc(d)}</small></span></label>`).join('')}</div>
 <label>Phone<input name="p" type="tel" required autocomplete="tel"></label><button class="btn pri wide" type="submit">${esc(I.cta)}</button>${MSG}</form></div>
 ${lv !== 'basic' ? `<div class="wrap">${stats(I, 'stats chips')}</div>` : ''}</section>`;
@@ -101,7 +105,7 @@ ${lv !== 'basic' ? stats(I) : ''}</div>${scene(I, lv)}</div></section>`;
       case 'care': return sec('', h + `<div class="clinlist">${svc.map(([t, d], i) => `<a class="crow ${rv(i)}" href="contact.html"><span class="cic"><i class="bi ${i % 2 ? 'bi-heart-pulse' : I.icon}"></i></span><span><b>${esc(t)}</b><small>${esc(d)}</small></span><i class="bi bi-chevron-right"></i></a>`).join('')}</div>`);
       case 'menu': return sec('', (bare ? '' : `<div class="sh rv center"><p class="kick">What we serve</p><h2>Our services</h2></div>`) + `<div class="menulist">${svc.map(([t, d], i) => `<div class="mi ${rv(i)}"><div class="mh"><b>${esc(t)}</b><i></i>${i < 2 ? '<span>Popular</span>' : ''}</div><p>${esc(d)}</p></div>`).join('')}</div>`);
       case 'estate': return sec('', h + `<div class="zig">${svc.map(([t, d], i) => `<div class="zrow ${rv(i)}"><span class="znum">${two(i)}</span><div><h3>${esc(t)}</h3><p>${esc(d)}</p></div><a class="btn sec sm" href="contact.html">Enquire</a></div>`).join('')}</div>`);
-      case 'editorial': return sec('', (bare ? '' : `<div class="edhead rv"><p class="kick">Practice areas</p><h2>How we help</h2></div>`) + `<ol class="numlist">${svc.map(([t, d], i) => `<li class="${rv(i)}"><span>${two(i)}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join('')}</ol>`);
+      case 'editorial': return sec('', (bare ? '' : `<div class="edhead rv"><p class="kick">${native(I, 'editorial') ? 'Practice areas' : 'What we offer'}</p><h2>${native(I, 'editorial') ? 'How we help' : 'Our services'}</h2></div>`) + `<ol class="numlist">${svc.map(([t, d], i) => `<li class="${rv(i)}"><span>${two(i)}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join('')}</ol>`);
       case 'campus': return sec('', h + `<div class="grid three">${svc.map(([t, d], i) => `<div class="card course ${rv(i)}"><span class="band-top"></span><i class="bi ${I.icon}"></i><h3>${esc(t)}</h3><p>${esc(d)}</p><span class="tag">New batch this month</span></div>`).join('')}</div>`);
       case 'studio': return sec('', h + `<div class="hscroll">${svc.map(([t, d], i) => `<div class="scard ${rv(i)}"><b>${two(i)}</b><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('')}</div>`);
       case 'industrial': return sec('', h + `<div class="spec">${svc.map(([t, d], i) => `<div class="srow ${rv(i)}"><code>${esc(I.short.slice(0, 2).toUpperCase())}-${two(i)}</code><div><h3>${esc(t)}</h3><p>${esc(d)}</p></div><a href="contact.html"><i class="bi bi-file-earmark-text"></i> Datasheet</a></div>`).join('')}</div>`);
@@ -135,7 +139,7 @@ ${lv !== 'basic' ? stats(I) : ''}</div>${scene(I, lv)}</div></section>`;
       return `<figure class="card quote ${rv(i)}"><blockquote>“${esc(q)}”</blockquote><figcaption>${esc(w)}</figcaption></figure>`;
     };
     const wrapCls = car ? 'carousel' : ({ menu: 'qstack', studio: 'qstack', editorial: 'qcols', estate: 'qcols', industrial: 'qcols' }[f] || 'grid');
-    const head = f === 'menu' || f === 'studio' ? `<div class="sh rv center"><h2>What guests say</h2></div>`.replace('guests', f === 'studio' ? 'members' : 'guests') : head2('What customers say');
+    const head = f === 'menu' || f === 'studio' ? `<div class="sh rv center"><h2>What guests say</h2></div>`.replace('guests', f === 'studio' ? (native(I, 'studio') ? 'members' : 'clients') : grp(I) !== 'Food & Hospitality' ? 'customers' : 'guests') : head2('What customers say');
     return sec(f === 'studio' ? 'dark' : '', head + `<div class="${wrapCls}" ${car ? 'data-car' : ''}>${I.reviews.map(item).join('')}</div>${car ? '<div class="carbtn"><button type="button" data-prev aria-label="Previous review"><i class="bi bi-arrow-left"></i></button><button type="button" data-next aria-label="Next review"><i class="bi bi-arrow-right"></i></button></div>' : ''}<p class="note">Sample reviews for this demo website.</p>`);
   };
 
