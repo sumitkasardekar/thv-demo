@@ -209,3 +209,4 @@ html[data-style=bold] .cta{background:linear-gradient(120deg,var(--p),color-mix(
  .lv-mid .top .hd{position:relative}
 }
 .legalnote{display:block;margin-top:6px;font-size:12.5px;opacity:.85}.legalnote a{color:inherit;text-decoration:underline}
+html.framed .thvbar,html.framed .wafloat{display:none}html.framed{scrollbar-width:none}

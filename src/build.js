@@ -32,6 +32,7 @@ const sec = (cls, inner) => `<section class="band ${cls}"><div class="wrap">${in
 const head2 = (t, p) => `<div class="sh rv"><h2>${esc(t)}</h2>${p ? `<p>${esc(p)}</p>` : ''}</div>`;
 const cards = (arr, ic, cls = '') => `<div class="grid ${cls}">${arr.map(([t, d], i) => `<div class="card rv" style="--d:${i * 60}ms">${ic ? `<i class="bi ${ic}"></i>` : ''}<h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('')}</div>`;
 
+const A = require('./arch.js')({ D, esc, waLink, scene, sec, head2, cards });
 function hero(I, lv) {
   const p = PAGES[lv];
   return `<section class="hero"><div class="wrap hgrid">
@@ -52,17 +53,17 @@ function body(I, lv, k) {
   const svc = lv === 'basic' ? I.services.slice(0, 4) : I.services;
   switch (k) {
     case 'home':
-      if (lv === 'basic') return hero(I, lv) + sec('', head2('Our services', I.tagline) + cards(svc, 'bi-check2-circle', svc.length > 4 ? 'three' : '')) + sec('alt', head2('Why choose us') + cards(I.stats.slice(0, 3).map(([n, l]) => [n, l]), null, 'three')) + ctaBand(I);
-      return hero(I, lv) + (lv === 'enterprise' ? marquee(I) : '') + sec('', head2('Our services', I.tagline) + cards(svc, 'bi-check2-circle', svc.length > 4 ? 'three' : '')) +
-        sec('alt', head2(I.segTitle) + cards(I.segments, 'bi-arrow-right-circle', 'three')) + steps(I) +
+      if (lv === 'basic') return A.hero(I, lv) + A.services(I, lv, svc) + sec('alt', head2('Why choose us') + cards(I.stats.slice(0, 3).map(([n, l]) => [n, l]), null, 'three')) + ctaBand(I);
+      return A.hero(I, lv) + (lv === 'enterprise' ? marquee(I) : '') + A.services(I, lv, svc) +
+        A.segments(I) + steps(I) +
         (lv === 'enterprise' ? sec('', head2('Case studies') + `<div class="grid three">${I.cases.map(([t, w, r], i) => `<div class="card case rv" style="--d:${i * 60}ms"><h3>${esc(t)}</h3><p>${esc(w)}</p><p class="res"><i class="bi bi-graph-up-arrow"></i> ${esc(r)}</p></div>`).join('')}</div><p class="note">Sample case studies for this demo website.</p>`) : '') +
-        reviews(I, lv) + sec('alt', head2('Common questions') + faq(I, 3)) + ctaBand(I);
+        A.reviews(I, lv) + sec('alt', head2('Common questions') + faq(I, 3)) + ctaBand(I);
     case 'about':
       return pageHead('About ' + I.short, I.intro) + sec('', `<div class="two"><div class="rv"><h2>Who we are</h2><p>${esc(I.brand)} started with one promise: ${esc(I.tagline.toLowerCase())}. Today our team serves homes and businesses across ${esc(I.city)} with honest prices, trained people and quick replies.</p><p>Every customer gets one point of contact, clear pricing and work that is checked before we leave.</p></div><div class="stats big rv">${I.stats.map(([n, l]) => `<div><b class="num">${esc(n)}</b><span>${esc(l)}</span></div>`).join('')}</div></div>`) + (lv === 'basic' ? '' : steps(I)) + ctaBand(I);
     case 'services':
-      return pageHead('Services', I.tagline) + sec('', cards(svc, 'bi-check2-circle')) + (lv === 'basic' ? '' : sec('alt', head2('Common questions') + faq(I, 4))) + ctaBand(I);
+      return pageHead('Services', I.tagline) + A.services(I, lv, svc, true) + (lv === 'basic' ? '' : sec('alt', head2('Common questions') + faq(I, 4))) + ctaBand(I);
     case 'segments':
-      return pageHead(I.segTitle) + sec('', cards(I.segments, 'bi-arrow-right-circle', 'three')) + ctaBand(I);
+      return pageHead(I.segTitle) + A.segments(I, true) + ctaBand(I);
     case 'extra':
       return pageHead(I.extraTitle) + sec('', `<div class="list">${I.jobs.map(([t, w, x], i) => `<div class="row rv" style="--d:${i * 50}ms"><div><h3>${esc(t)}</h3><p>${esc(w)}</p></div><span class="tag">${esc(x)}</span><a class="btn sm" href="${waLink(`Hi ${I.short}, I am interested in: ${t}`)}" target="_blank" rel="noopener">Ask on WhatsApp</a></div>`).join('')}</div>`) + ctaBand(I);
     case 'faq':
@@ -88,11 +89,11 @@ function demoPage(I, lv, k) {
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=${encodeURIComponent(I.font)}:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/demo.css">
+<link rel="stylesheet" href="../../assets/demo.css"><link rel="stylesheet" href="../../assets/arch.css">
 <style>:root{--p:${I.p};--s:${I.s};--a:${I.a};--ink:${I.ink};--hf:'${I.font}'}</style></head>
-<body class="lv-${lv}">
+<body class="lv-${lv} arch-${A.famOf(I)} v${A.varOf(I)}">
 <div class="thvbar"><div class="wrap tb"><a class="tback" href="../../index.html#${I.slug}"><i class="bi bi-arrow-left"></i> All samples</a><span class="tnote">Sample website by The Harsmit Ventures · ${esc(I.short)} is a fictional brand</span><nav class="lvsw" aria-label="Website level">${sw}</nav><div class="stsw" role="group" aria-label="Design style">${STY.map(([k, n]) => `<button type="button" data-style="${k}">${n}</button>`).join('')}</div><a class="twant" href="${want}" target="_blank" rel="noopener">I want this website</a></div></div>
-<header class="top"><div class="wrap hd"><a class="logo" href="index.html"><span><i class="bi ${I.icon}"></i></span>${esc(I.short)}</a><button class="burger" type="button" aria-label="Menu" aria-expanded="false" data-burger><i class="bi bi-list"></i></button><nav class="nav" data-nav>${nav}</nav><a class="btn pri sm hcta" href="contact.html">${esc(I.cta)}</a></div></header>
+${A.strip(I)}<header class="top"><div class="wrap hd"><a class="logo" href="index.html"><span><i class="bi ${I.icon}"></i></span>${esc(I.short)}</a><button class="burger" type="button" aria-label="Menu" aria-expanded="false" data-burger><i class="bi bi-list"></i></button><nav class="nav" data-nav>${nav}</nav><a class="btn pri sm hcta" href="contact.html">${esc(I.cta)}</a></div></header>
 <main>${body(I, lv, k)}</main>
 <footer class="foot"><div class="wrap fg"><div><a class="logo" href="index.html"><span><i class="bi ${I.icon}"></i></span>${esc(I.short)}</a><p>${esc(I.tagline)}</p></div><div><h3>Pages</h3>${nav}</div><div><h3>Contact</h3><p>${esc(D.thvPhone)}<br>${esc(D.thvEmail)}<br>${esc(I.locations[0][1])}</p></div></div><div class="wrap fb">© 2026 ${esc(I.brand)} (sample) · Website by The Harsmit Ventures<br><span class="legalnote">Fictional sample. Reviews, figures and names are examples, and forms on this page do not send or store anything. <a href="../../disclaimer.html">Disclaimer</a> · <a href="../../privacy.html">Privacy</a> · <a href="../../terms.html">Terms</a></span></div></footer>
 <a class="wafloat" href="${waLink(`Hi ${I.short}, I saw your website`)}" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
@@ -119,7 +120,7 @@ for (const I of Object.values(ready)) for (const lv of LV) for (const k of PAGES
 wr(path.join(OUT, 'index.html'), hub(ready));
 for (const k of ['privacy', 'terms', 'disclaimer']) wr(path.join(OUT, k + '.html'), LEGAL[k]);
 fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true });
-for (const a of ['demo.css', 'demo.js', 'hub.css']) fs.copyFileSync(path.join(__dirname, 'assets', a), path.join(OUT, 'assets', a));
+for (const a of ["demo.css", "arch.css", "demo.js", "hub.css"]) fs.copyFileSync(path.join(__dirname, 'assets', a), path.join(OUT, 'assets', a));
 fs.copyFileSync(path.join(__dirname, 'assets', 'thv-logo.webp'), path.join(OUT, 'assets', 'thv-logo.webp'));
 console.log(`built ${Object.keys(ready).length} industries, ${n} pages`);
 

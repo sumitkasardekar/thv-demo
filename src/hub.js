@@ -22,14 +22,14 @@ module.exports = function hubPage(ctx, ready) {
     const I = ready[x.slug];
     return `<section class="panel" id="${x.slug}" data-name="${esc(x.name)}" data-group="${esc(x.group)}"${x.slug === first ? '' : ' hidden'}>
 <div class="ph"><div><p class="eyb"><i class="bi ${I.icon}"></i>${esc(x.group)}</p><h2>${esc(x.name)}</h2><p>Sample brand: <b>${esc(I.brand)}</b>, ${esc(I.city)}. Open any level and click around like a real website.</p></div></div>
-<div class="lvgrid">${LV.map(l => { const L = D.levels[l], pl = P[planFor[l]]; return `<article class="lv" data-lv="${l}">${thumb(I, l)}<div class="lvb"><p class="tag">Your pick</p><h3>${L.name}</h3><p class="pr">${inr(pl.price)} <small>+ GST</small></p><p class="pg">${L.pages}</p><p>${L.blurb}</p><ul>${L.features.map(f => `<li><i class="bi bi-check2"></i>${f}</li>`).join('')}</ul>${l === 'basic' ? '<p class="mini"><i class="bi bi-info-circle"></i> Starter plans from ₹4,999 use this design with fewer pages.</p>' : ''}
+<div class="lvgrid">${LV.map(l => { const L = D.levels[l], pl = P[planFor[l]]; return `<article class="lv" data-lv="${l}"><div class="shot"><div class="tb3"><i></i><i></i><i></i><span>${esc(I.short.toLowerCase().replace(/[^a-z]/g, ''))}.in</span></div><div class="vp" data-w="1280" data-h="800" data-src="${x.slug}/${l}/index.html"></div></div><div class="lvb"><p class="tag">Your pick</p><h3>${L.name}</h3><p class="pr">${inr(pl.price)} <small>+ GST</small></p><p class="excl sm">Hosting, domain and add-ons extra</p><p class="pg">${L.pages}</p><p>${L.blurb}</p><ul>${L.features.map(f => `<li><i class="bi bi-check2"></i>${f}</li>`).join('')}</ul>${l === 'basic' ? '<p class="mini"><i class="bi bi-info-circle"></i> Starter plans from ₹4,999 use this design with fewer pages.</p>' : ''}
 <div class="lvbtn"><a class="hb pri" data-open="${l}" href="${x.slug}/${l}/index.html">Open live sample <i class="bi bi-box-arrow-up-right"></i></a><button type="button" class="hb ghost" data-plan="${planFor[l]}">Choose ${L.name}</button></div></div></article>`; }).join('')}</div></section>`;
   }).join('');
 
   const opts = groups.map(g => `<optgroup label="${esc(g)}">${list.filter(i => i.group === g).map(i => `<option value="${i.slug}"${i.slug === first ? ' selected' : ''}>${esc(i.name)}</option>`).join('')}</optgroup>`).join('');
 
   const planCard = p => `<article class="plan${p.tag ? ' hot' : ''}">${p.tag ? `<p class="ptag">${p.tag}</p>` : ''}<h3>${p.name}</h3><p class="best">${esc(p.best)}</p>
-<p class="amt">${inr(p.price)}<small> + GST</small></p><p class="gst">${inr(Math.round(p.price * 1.18))} with 18% GST</p>
+<p class="amt">${inr(p.price)}<small> + GST</small></p><p class="gst">${inr(Math.round(p.price * 1.18))} with 18% GST</p><p class="excl"><i class="bi bi-info-circle"></i> Does not include hosting, domain, business email or other add-ons.</p>
 <ul class="meta"><li><i class="bi bi-files"></i>${p.pages}</li><li><i class="bi bi-calendar3"></i>${p.days}</li></ul>
 <ul class="feat">${p.features.map(f => `<li><i class="bi bi-check2"></i>${esc(f)}</li>`).join('')}</ul>
 <div class="pbtn"><button type="button" class="hb ${p.tag ? 'gold' : 'pri'}" data-plan="${p.key}">Choose ${p.name}</button><a class="hb line" data-sample="${p.sample}" href="#samples">See the design</a></div></article>`;
@@ -58,10 +58,16 @@ module.exports = function hubPage(ctx, ready) {
 <label class="fd"><span>Design style</span><select data-sty>${STY.map(([k, n]) => `<option value="${k}">${n} (${styleNote[k]})</option>`).join('')}</select></label>
 <label class="fd"><span>Level</span><select data-lvl>${LV.map(l => `<option value="${l}"${l === 'mid' ? ' selected' : ''}>${D.levels[l].name} (${D.levels[l].pages.toLowerCase()})</option>`).join('')}</select></label>
 <div class="fbtn"><a class="hb gold" data-go href="#">Open live sample <i class="bi bi-arrow-right"></i></a><a class="hb line" href="#pricing">See prices</a></div>
-</form></div></section>
+</form></div>
+<div class="w stage" aria-hidden="true"><div class="laptop"><div class="lbar"><i></i><i></i><i></i><span data-url></span></div><div class="vp" data-w="1440" data-h="900" data-hero></div></div><div class="lbase"></div>
+<div class="phone"><div class="vp" data-w="390" data-h="844" data-hero></div></div>
+<p class="fl f1"><i class="bi bi-tag-fill"></i> Fixed price from ${inr(small[0].price)}</p><p class="fl f2"><i class="bi bi-lightning-charge-fill"></i> Starter plans live in 7 days</p><p class="fl f3"><i class="bi bi-phone-fill"></i> Works on every phone</p></div>
+<p class="w stagecap">Live preview of the sample you picked above. Change the industry, style or level and it updates.</p>
+</section>
+<div class="marq" aria-label="Industries with sample websites"><div>${[...list, ...list].map(x => `<span><i class="bi ${ready[x.slug].icon}"></i>${esc(x.name)}</span>`).join('')}</div></div>
 <div class="w" id="samples">${panels}</div>
 <section class="pricing" id="pricing"><div class="w">
-<div class="ptop"><div><h2>Simple, fixed prices</h2><p class="lead">The price you see is the price you pay. No hidden charges and no bargaining: every customer pays the same. Add-ons are optional.</p></div></div>
+<div class="ptop"><div><h2>Simple, fixed prices</h2><p class="lead">The price you see is the price you pay. No hidden charges and no bargaining: every customer pays the same. Add-ons are optional.</p></div><p class="exclbar"><i class="bi bi-exclamation-circle"></i><span><b>Plan prices cover design and build only.</b> Hosting, domain, business email, payment gateway and other add-ons are not included and are charged separately. See them below.</span></p></div>
 <div class="pgrp"><div class="pgh"><h3>Small business plans</h3><p>For cafés, restaurants, salons, shops and local services getting online, many for the first time.</p></div><div class="pgrid">${small.map(planCard).join('')}</div></div>
 <div class="pgrp"><div class="pgh"><h3>Business plans</h3><p>For established firms, factories, hospitals, schools and brands that need more pages and a custom design.</p></div><div class="pgrid">${big.map(planCard).join('')}</div></div>
 <div class="howpay"><h3><i class="bi bi-shield-check"></i> How payment works</h3><ul>${D.terms.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>
@@ -111,7 +117,12 @@ function setPlan(k){plan=k;$$('input[name=plan]').forEach(r=>r.checked=r.value==
  $$('[data-planprice]').forEach(s=>s.textContent=inr(PL[k][s.dataset.planprice]));
  $$('[data-ad][data-min]').forEach(l=>{const ok=PL[k].i>=PL[l.dataset.min].i,c=l.querySelector('input[type=checkbox]');c.disabled=!ok;if(!ok)c.checked=false;l.classList.toggle('off',!ok)});
  sync()}
-function sync(){const p=document.getElementById(cur),l=lvl.value;
+const ro=new ResizeObserver(es=>es.forEach(e=>fit(e.target)));
+function fit(b){b.style.setProperty('--k',b.clientWidth/+b.dataset.w)}
+function paint(f){try{const r=f.contentDocument.documentElement;r.dataset.style=sty.value;r.classList.add('framed')}catch(e){}}
+function frame(b,src){let f=b.querySelector('iframe');if(!f){f=document.createElement('iframe');f.tabIndex=-1;f.title='';f.setAttribute('aria-hidden','true');f.style.width=b.dataset.w+'px';f.style.height=b.dataset.h+'px';f.addEventListener('load',()=>paint(f));b.append(f);ro.observe(b)}if(f.dataset.src!==src){f.dataset.src=src;f.src=src}fit(b)}
+function frames(p,l){const src=cur+'/'+l+'/index.html';$$('[data-hero]').forEach(b=>frame(b,src));const u=$('[data-url]');if(u)u.textContent=p.querySelector('.shot span').textContent;p.querySelectorAll('.vp[data-src]').forEach(b=>frame(b,b.dataset.src))}
+function sync(){const p=document.getElementById(cur),l=lvl.value;frames(p,l);
  p.querySelectorAll('.lv').forEach(c=>c.classList.toggle('on',c.dataset.lv===l));
  go.href=p.querySelector('[data-open="'+l+'"]').getAttribute('href');
  $('[data-s-ind]').textContent=p.dataset.name;$('[data-s-sty]').textContent=sty.options[sty.selectedIndex].text.replace(/ \\(.*/,'');
@@ -126,7 +137,7 @@ function sync(){const p=document.getElementById(cur),l=lvl.value;
   (year?'<tr class="ren"><td>Renews each year from year 2</td><td>'+inr(year*1.18)+'</td></tr>':'');
  $('[data-estnote]').textContent=[from?'Domain shown at its starting price; the final cost depends on the name you choose.':'',setup?'Business email mailboxes are billed by the email provider at their rates.':'','Advance to start: '+inr((once+year)*1.18*0.7)+' (70%).'].filter(Boolean).join(' ');
 }
-function setSty(v){sty.value=v;try{localStorage.setItem('thvStyle',v)}catch(e){}$$('.thumbx').forEach(t=>t.dataset.style=v);sync()}
+function setSty(v){sty.value=v;try{localStorage.setItem('thvStyle',v)}catch(e){}$$('iframe').forEach(paint);sync()}
 cat.addEventListener('change',fill);
 ind.addEventListener('change',()=>{history.replaceState(null,'','#'+ind.value);show(ind.value)});
 sty.addEventListener('change',()=>setSty(sty.value));
