@@ -5,8 +5,8 @@ module.exports = ({ D, esc, waLink, scene, sec, head2, cards }) => {
   const pos = {};
   D.industries.forEach(x => { pos[x.group] = (pos[x.group] || 0); x._v = pos[x.group]++ % 2; });
   const meta = slug => D.industries.find(x => x.slug === slug) || { group: 'Services', _v: 0 };
-  const famOf = I => FAM[meta(I.slug).group] || 'service';
-  const varOf = I => meta(I.slug)._v;
+  const famOf = I => (I.look && I.look.family) || FAM[meta(I.slug).group] || 'service';
+  const varOf = I => (I.look && I.look.v !== undefined) ? I.look.v : meta(I.slug)._v;
 
   const MSG = `<p class="fmsg" role="status" hidden>Thank you. On a real website this goes straight to the owner's email and WhatsApp.</p>`;
   const opts = I => I.services.map(x => `<option>${esc(x[0])}</option>`).join('');

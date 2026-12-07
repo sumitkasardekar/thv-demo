@@ -6,7 +6,7 @@ module.exports = function legal(D, esc) {
   const L = D.legal;
   const updated = L.updated;
   const org = esc(L.entity);
-  const contactBlock = `<p><b>${org}</b>${L.entityType ? ` (${esc(L.entityType)})` : ''}<br>${L.address ? esc(L.address) + '<br>' : ''}${esc(L.city)}<br>Email: <a href="mailto:${esc(D.thvEmail)}">${esc(D.thvEmail)}</a><br>Phone: ${esc(D.thvPhone)}${L.gstin ? `<br>GSTIN: ${esc(L.gstin)}` : ''}</p>`;
+  const contactBlock = `<p><b>${org}</b>${L.entityType ? `<br>${esc(L.entityType)}` : ''}<br>${L.address ? esc(L.address) + '<br>' : ''}${esc(L.city)}<br>Email: <a href="mailto:${esc(D.thvEmail)}">${esc(D.thvEmail)}</a><br>Phone: ${esc(D.thvPhone)}${L.gstin ? `<br>GSTIN: ${esc(L.gstin)}` : ''}</p>`;
   const grievance = `<p><b>${L.grievanceName ? esc(L.grievanceName) + ', ' : ''}Grievance Officer</b><br>${org}<br>Email: <a href="mailto:${esc(L.grievanceEmail)}?subject=Personal%20data%20request">${esc(L.grievanceEmail)}</a><br>Phone: ${esc(D.thvPhone)} (Monday to Saturday, 10 am to 6 pm)</p>`;
 
   const shell = (key, title, intro, sections) => `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title} · The Harsmit Ventures</title>
@@ -57,7 +57,7 @@ ${footer()}
     ]);
 
   const terms = shell('terms', 'Terms of Use',
-    `<p>These terms apply to your use of this sample-websites site, run by ${org} ("THV", "we", "us"). By using the site you agree to them. If you do not agree, please do not use the site. This page is an electronic record under the Information Technology Act, 2000 and needs no signature.</p>`,
+    `<p>These terms apply to your use of this sample-websites site, run by ${org} ("THV", "we", "us"), a business carried on by a Hindu Undivided Family (HUF), based in ${esc(L.city)}. By using the site you agree to them. If you do not agree, please do not use the site. This page is an electronic record under the Information Technology Act, 2000 and needs no signature.</p>`,
     [
       ['about', 'What this site is', `<p>This site shows sample websites that THV has designed for different industries, in three design styles and three levels, so you can see the kind of website we can build for your business. It also lets you send us a quote request.</p>`],
       ['samples', 'Sample websites are illustrations', `<ul><li>Every brand, person, review, rating, figure, address, client name and case study in the samples is <b>fictional</b>. Read the <a href="disclaimer.html">Disclaimer</a> for details.</li><li>Forms, buttons and booking tools inside the samples are for demonstration only. They do not send, store or process anything, and no order, booking or payment is created.</li><li>Phone numbers and email addresses in the samples belong to THV, so that any contact reaches us.</li></ul>`],

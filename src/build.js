@@ -33,6 +33,7 @@ const head2 = (t, p) => `<div class="sh rv"><h2>${esc(t)}</h2>${p ? `<p>${esc(p)
 const cards = (arr, ic, cls = '') => `<div class="grid ${cls}">${arr.map(([t, d], i) => `<div class="card rv" style="--d:${i * 60}ms">${ic ? `<i class="bi ${ic}"></i>` : ''}<h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('')}</div>`;
 
 const A = require('./arch.js')({ D, esc, waLink, scene, sec, head2, cards });
+const SG = require('./sig.js')({ esc });
 function hero(I, lv) {
   const p = PAGES[lv];
   return `<section class="hero"><div class="wrap hgrid">
@@ -53,8 +54,8 @@ function body(I, lv, k) {
   const svc = lv === 'basic' ? I.services.slice(0, 4) : I.services;
   switch (k) {
     case 'home':
-      if (lv === 'basic') return A.hero(I, lv) + A.services(I, lv, svc) + sec('alt', head2('Why choose us') + cards(I.stats.slice(0, 3).map(([n, l]) => [n, l]), null, 'three')) + ctaBand(I);
-      return A.hero(I, lv) + (lv === 'enterprise' ? marquee(I) : '') + A.services(I, lv, svc) +
+      if (lv === 'basic') return SG.decorate(A.hero(I, lv), I) + SG.section(I) + A.services(I, lv, svc) + sec('alt', head2('Why choose us') + cards(I.stats.slice(0, 3).map(([n, l]) => [n, l]), null, 'three')) + ctaBand(I);
+      return SG.decorate(A.hero(I, lv), I) + (lv === 'enterprise' ? marquee(I) : '') + SG.section(I) + A.services(I, lv, svc) +
         A.segments(I) + steps(I) +
         (lv === 'enterprise' ? sec('', head2('Case studies') + `<div class="grid three">${I.cases.map(([t, w, r], i) => `<div class="card case rv" style="--d:${i * 60}ms"><h3>${esc(t)}</h3><p>${esc(w)}</p><p class="res"><i class="bi bi-graph-up-arrow"></i> ${esc(r)}</p></div>`).join('')}</div><p class="note">Sample case studies for this demo website.</p>`) : '') +
         A.reviews(I, lv) + sec('alt', head2('Common questions') + faq(I, 3)) + ctaBand(I);
@@ -89,9 +90,9 @@ function demoPage(I, lv, k) {
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=${encodeURIComponent(I.font)}:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/demo.css"><link rel="stylesheet" href="../../assets/arch.css">
+<link rel="stylesheet" href="../../assets/demo.css"><link rel="stylesheet" href="../../assets/arch.css"><link rel="stylesheet" href="../../assets/sig.css">
 <style>:root{--p:${I.p};--s:${I.s};--a:${I.a};--ink:${I.ink};--hf:'${I.font}'}</style></head>
-<body class="lv-${lv} arch-${A.famOf(I)} v${A.varOf(I)}">
+<body class="lv-${lv} arch-${A.famOf(I)} v${A.varOf(I)}${I.look && I.look.shape ? ' shape-' + I.look.shape : ''}">
 <div class="thvbar"><div class="wrap tb"><a class="tback" href="../../index.html#${I.slug}"><i class="bi bi-arrow-left"></i> All samples</a><span class="tnote">Sample website by The Harsmit Ventures · ${esc(I.short)} is a fictional brand</span><nav class="lvsw" aria-label="Website level">${sw}</nav><div class="stsw" role="group" aria-label="Design style">${STY.map(([k, n]) => `<button type="button" data-style="${k}">${n}</button>`).join('')}</div><a class="twant" href="${want}" target="_blank" rel="noopener">I want this website</a></div></div>
 ${A.strip(I)}<header class="top"><div class="wrap hd"><a class="logo" href="index.html"><span><i class="bi ${I.icon}"></i></span>${esc(I.short)}</a><button class="burger" type="button" aria-label="Menu" aria-expanded="false" data-burger><i class="bi bi-list"></i></button><nav class="nav" data-nav>${nav}</nav><a class="btn pri sm hcta" href="contact.html">${esc(I.cta)}</a></div></header>
 <main>${body(I, lv, k)}</main>
@@ -114,13 +115,15 @@ const ready = {};
 for (const x of D.industries) {
   const f = path.join(__dirname, 'industries', x.slug + '.js');
   if (fs.existsSync(f)) { delete require.cache[f]; ready[x.slug] = Object.assign({ slug: x.slug, name: x.name }, require(f)); }
+  const g = path.join(__dirname, 'sig', x.slug + '.js');
+  if (ready[x.slug] && fs.existsSync(g)) { delete require.cache[g]; const c = require(g); ready[x.slug].look = c.look || {}; ready[x.slug].sig = c.sig; }
 }
 let n = 0;
 for (const I of Object.values(ready)) for (const lv of LV) for (const k of PAGES[lv]) { wr(path.join(OUT, I.slug, lv, file(I, k)), demoPage(I, lv, k)); n++; }
 wr(path.join(OUT, 'index.html'), hub(ready));
 for (const k of ['privacy', 'terms', 'disclaimer']) wr(path.join(OUT, k + '.html'), LEGAL[k]);
 fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true });
-for (const a of ["demo.css", "arch.css", "demo.js", "hub.css"]) fs.copyFileSync(path.join(__dirname, 'assets', a), path.join(OUT, 'assets', a));
+for (const a of ["demo.css", "arch.css", "sig.css", "demo.js", "hub.css"]) fs.copyFileSync(path.join(__dirname, 'assets', a), path.join(OUT, 'assets', a));
 fs.copyFileSync(path.join(__dirname, 'assets', 'thv-logo.webp'), path.join(OUT, 'assets', 'thv-logo.webp'));
 console.log(`built ${Object.keys(ready).length} industries, ${n} pages`);
 
