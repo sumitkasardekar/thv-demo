@@ -118,3 +118,6 @@ html[data-style=bold] .qres h3{color:var(--a)}
 
 @media (max-width:900px){.sigsplit,.sig-calc{grid-template-columns:1fr}}
 @media (max-width:600px){.trk{grid-template-columns:1fr}.ggrid{grid-template-columns:1fr 1fr;grid-auto-rows:130px}.gtile.g1{grid-row:span 1}.mcard{flex-direction:column}.mright{grid-auto-flow:column;justify-content:space-between;align-items:center;justify-items:start}}
+.mcard>div:first-child{flex:1;min-width:0}
+.price{white-space:normal;text-align:right;max-width:150px;line-height:1.3}
+.sig-track{align-self:start}
