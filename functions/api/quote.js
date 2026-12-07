@@ -17,7 +17,8 @@ export async function onRequestPost({ request, env }) {
     const origin = request.headers.get('Origin') || '';
     if (origin !== env.ALLOWED_ORIGIN) return json({ ok: false, error: 'Not allowed.' }, 403);
   }
-  if (!env.RESEND_API_KEY || !env.QUOTE_TO || !env.QUOTE_FROM) return json({ ok: false }, 500);
+  const missing = ['RESEND_API_KEY', 'QUOTE_TO', 'QUOTE_FROM'].filter(k => !env[k]);
+  if (missing.length) { console.error('Quote form is not set up. Missing settings: ' + missing.join(', ')); return json({ ok: false }, 500); }
   if ((request.headers.get('Content-Type') || '').indexOf('application/json') !== 0) return json({ ok: false }, 415);
   const raw = await request.text();
   if (raw.length > 8000) return json({ ok: false }, 413);
@@ -66,7 +67,7 @@ export async function onRequestPost({ request, env }) {
     html: shell('New website quote request', `Sent from ${esc(f.page || 'the sample websites page')}. Reply to this email to answer ${esc(f.name)} directly.`),
     text,
   });
-  if (!r.ok) return json({ ok: false }, 502);
+  if (!r.ok) { console.error('Resend refused the email: ' + r.status + ' ' + (await r.text()).slice(0, 300)); return json({ ok: false }, 502); }
 
   if ((env.SEND_COPY || 'yes').toLowerCase() === 'yes') {
     // A failed copy should not fail the request: THV already has it.
