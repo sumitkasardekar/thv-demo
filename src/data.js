@@ -4,7 +4,7 @@ module.exports = {
   thvPhone: '+91 97121 88122',
   thvEmail: 'support@theharsmitventures.com',
   // Legal details shown on privacy.html, terms.html and disclaimer.html. Fill the empty ones before going live; empty fields are left out.
-  legal: { entity: 'The Harsmit Ventures', entityType: '', address: '', city: 'Ahmedabad, Gujarat, India', gstin: '', grievanceName: '', grievanceEmail: 'support@theharsmitventures.com', jurisdiction: 'Ahmedabad, Gujarat', updated: '7 December 2026' },
+  legal: { entity: 'The Harsmit Ventures', entityType: '', address: '', city: 'Ahmedabad, Gujarat, India', gstin: '24ABOHS0995R1Z1', grievanceName: 'Sumit Kasardekar', grievanceEmail: 'support@theharsmitventures.com', jurisdiction: 'Ahmedabad, Gujarat', updated: '7 December 2026' },
   levels: {
     basic: { name: 'Basic', pages: 'Up to 20 pages', blurb: 'A clean, fast website that gets you found and contacted.',
       features: ['Clean, simple design', 'Enquiry form and WhatsApp button', 'Tap-to-call and Google Maps', 'Google setup and analytics', 'Works on every phone'] },
