@@ -124,3 +124,82 @@
 (function(){const b=document.body,n=document.querySelector('.top .nav');if(!n)return;
 function fit(){b.classList.remove('navfit');if(getComputedStyle(n).display==='none')return;const hd=n.parentNode;if(n.scrollWidth>n.clientWidth+1||hd.scrollWidth>hd.clientWidth+1)b.classList.add('navfit')}
 fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);})();
+// ---------- "Your name on it": shows this sample with the visitor's own business details ----------
+// Kept only in this browser (localStorage). Nothing is sent anywhere.
+{
+  const root = document.documentElement, KEY = 'thvMe', ds = root.dataset;
+  if (ds.brand) {
+    const COLORS = [['', 'Original'], ['#0B5394', 'Blue'], ['#0F766E', 'Teal'], ['#15803D', 'Green'], ['#B91C1C', 'Red'], ['#9D174D', 'Rose'], ['#6D28D9', 'Purple'], ['#B45309', 'Amber'], ['#1F2937', 'Charcoal']];
+    const get = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || 'null'); return v && v.name ? v : null; } catch (e) { return null; } };
+    const rx = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const orig = new WeakMap(), origAttr = new WeakMap(), t0 = document.title;
+    const shortOf = n => n.length <= 22 ? n : n.split(/\s+/).slice(0, 2).join(' ');
+    const fmtPhone = p => { const d = String(p || '').replace(/\D/g, '').replace(/^(91|0)(?=\d{10}$)/, ''); return d.length === 10 ? '+91 ' + d.slice(0, 5) + ' ' + d.slice(5) : ''; };
+    const skip = el => el.closest('.thvbar,.mepanel,script,style,noscript');
+    function swap(text, me) {
+      if (!me) return text;
+      let t = text;
+      const pairs = [[ds.brand, me.name], [ds.short, shortOf(me.name)]];
+      if (me.city) pairs.push([ds.city, me.city]);
+      const ph = fmtPhone(me.phone); if (ph) pairs.push([ds.phone, ph]);
+      pairs.forEach(([a, b]) => { if (a && b && a !== b) t = t.replace(new RegExp('(^|[^\\w])' + rx(a) + '(?![\\w])', 'g'), (m, pre) => pre + b); });
+      return t;
+    }
+    function apply() {
+      const me = get();
+      const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      for (let n; (n = w.nextNode());) {
+        if (!n.parentElement || skip(n.parentElement)) continue;
+        if (!orig.has(n)) { if (!/\S/.test(n.nodeValue)) continue; orig.set(n, n.nodeValue); }
+        const v = swap(orig.get(n), me); if (n.nodeValue !== v) n.nodeValue = v;
+      }
+      document.querySelectorAll('[alt],[aria-label],[placeholder],a[href^="tel:"]').forEach(el => {
+        if (skip(el)) return;
+        let o = origAttr.get(el); if (!o) { o = {}; ['alt', 'aria-label', 'placeholder', 'href'].forEach(a => { if (el.hasAttribute(a)) o[a] = el.getAttribute(a); }); origAttr.set(el, o); }
+        for (const a in o) {
+          if (a === 'href') { const ph = me && fmtPhone(me.phone); el.setAttribute('href', ph ? 'tel:' + ph.replace(/\s/g, '') : o.href); }
+          else el.setAttribute(a, swap(o[a], me));
+        }
+      });
+      document.title = swap(t0, me);
+      if (me && me.color) { root.style.setProperty('--p', me.color); root.style.setProperty('--s', 'color-mix(in srgb, ' + me.color + ' 9%, #fff)'); }
+      else { root.style.removeProperty('--p'); root.style.removeProperty('--s'); }
+      const cd = document.getElementById('chatdata');
+      if (cd) { try { if (!cd.dataset.o) cd.dataset.o = cd.textContent; const j = JSON.parse(cd.dataset.o); if (me) { j.brand = me.name; j.short = shortOf(me.name); if (me.city) j.city = me.city; } cd.textContent = JSON.stringify(j).replace(/</g, '\\u003c'); } catch (e) {} }
+      const note = document.querySelector('.tnote');
+      if (note) { if (!note.dataset.o) note.dataset.o = note.textContent; note.textContent = me ? 'Preview with your details. Only you can see this.' : note.dataset.o; }
+      const want = document.querySelector('.twant');
+      if (want) { if (!want.dataset.o) want.dataset.o = want.href; const u = new URL(want.dataset.o); want.href = me ? u.origin + u.pathname + '?text=' + encodeURIComponent(u.searchParams.get('text') + ' My business: ' + me.name + (me.city ? ', ' + me.city : '') + '.') : want.dataset.o; }
+      root.classList.toggle('isme', !!me);
+    }
+    window.thvApplyMe = apply;
+    apply();
+    addEventListener('storage', e => { if (e.key === KEY) apply(); });
+
+    const btn = document.querySelector('[data-me]');
+    if (btn) {
+      const me0 = get() || {};
+      const pan = document.createElement('div');
+      pan.className = 'mepanel'; pan.hidden = true; pan.setAttribute('role', 'dialog'); pan.setAttribute('aria-label', 'See this sample with your business name');
+      const e2 = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+      pan.innerHTML = '<form class="mef"><p class="meh"><b>See it with your business name</b><span>Only you see this. Nothing is sent or saved anywhere except this browser.</span></p>' +
+        '<label>Business name<input name="name" maxlength="40" required autocomplete="organization" value="' + e2(me0.name) + '"></label>' +
+        '<label>City<input name="city" maxlength="30" autocomplete="address-level2" value="' + e2(me0.city) + '"></label>' +
+        '<label>Phone to show (optional)<input name="phone" type="tel" maxlength="16" autocomplete="tel" value="' + e2(me0.phone) + '"></label>' +
+        '<fieldset><legend>Main colour</legend><div class="mesw">' + COLORS.map(([c, n]) => '<label title="' + n + '"><input type="radio" name="color" value="' + c + '"' + ((me0.color || '') === c ? ' checked' : '') + '><span style="--c:' + (c || 'var(--p)') + '">' + (c ? '' : '<i class="bi bi-arrow-counterclockwise"></i>') + '</span><em class="vh">' + n + '</em></label>').join('') + '</div></fieldset>' +
+        '<div class="mebt"><button type="submit" class="meok">Show my website</button><button type="button" class="meno" data-meoff>Reset</button></div></form>';
+      btn.closest('.thvbar').after(pan);
+      const open = v => { pan.hidden = !v; btn.setAttribute('aria-expanded', String(v)); if (v) pan.querySelector('input').focus(); };
+      btn.addEventListener('click', () => open(pan.hidden));
+      pan.querySelector('form').addEventListener('submit', e => {
+        e.preventDefault(); const f = Object.fromEntries(new FormData(e.target)); for (const k in f) f[k] = String(f[k]).trim().slice(0, 40);
+        if (!f.name) return e.target.elements.name.focus();
+        try { localStorage.setItem(KEY, JSON.stringify(f)); } catch (x) {}
+        apply(); open(false); btn.focus();
+        window.va && window.va('event', { name: 'sample_personalised', data: { industry: ds.ind } });
+      });
+      pan.querySelector('[data-meoff]').addEventListener('click', () => { try { localStorage.removeItem(KEY); } catch (x) {} pan.querySelector('form').reset(); pan.querySelectorAll('input:not([type=radio])').forEach(i => { i.value = ''; }); apply(); open(false); btn.focus(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pan.hidden) { open(false); btn.focus(); } });
+    }
+  }
+}

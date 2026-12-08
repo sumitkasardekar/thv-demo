@@ -233,3 +233,25 @@ html.framed .thvbar,html.framed .wafloat{display:none}html.framed{scrollbar-widt
 .navfit .nav.open{display:flex}
 .navfit .top .hd{position:relative}
 .navfit .hcta{margin-left:0}
+/* "Your name on it" panel */
+.tme{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:5px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:none;color:#fff;font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
+.tme:hover,.tme[aria-expanded=true]{background:#fff;color:#0B1F3A}
+html.isme .tme{border-color:#C89930;color:#E2B85A}html.isme .tme:hover{color:#0B1F3A}
+.mepanel{position:relative;z-index:60;background:#0B1F3A;border-top:1px solid rgba(255,255,255,.1);color:#fff;font:500 14px/1.4 Inter,sans-serif}
+.mepanel[hidden]{display:none}
+.mef{width:min(1180px,100% - 32px);margin:auto;padding:16px 0 18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 16px;align-items:end}
+.meh{grid-column:1/-1;margin:0;display:grid;gap:2px}.meh b{font-size:16px}.meh span{color:#9fb0c4;font-size:13px}
+.mef label{display:grid;gap:5px;color:#cfd8e3;font-size:13px}
+.mef input:not([type=radio]){min-height:44px;padding:0 12px;border-radius:8px;border:1px solid #33475f;background:#132a4a;color:#fff;font:inherit;font-size:15px}
+.mef input:focus-visible,.mef button:focus-visible{outline:3px solid #E2B85A;outline-offset:2px}
+.mef fieldset{border:0;padding:0;margin:0;grid-column:1/3}.mef legend{color:#cfd8e3;font-size:13px;margin-bottom:6px;padding:0}
+.mesw{display:flex;flex-wrap:wrap;gap:8px}.mesw label{position:relative;display:block}
+.mesw input{position:absolute;opacity:0}
+.mesw span{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--c);border:2px solid #0B1F3A;box-shadow:0 0 0 1px #4a5d77;cursor:pointer;color:#fff}
+.mesw input:checked+span{box-shadow:0 0 0 3px #E2B85A}.mesw input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
+.mebt{display:flex;gap:10px;justify-content:flex-end}
+.meok,.meno{min-height:44px;padding:0 18px;border-radius:999px;font:inherit;font-weight:700;cursor:pointer;border:0}
+.meok{background:#C89930;color:#0B1F3A}.meno{background:none;color:#cfd8e3;border:1px solid #4a5d77}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:760px){.mef{grid-template-columns:1fr}.mef fieldset{grid-column:auto}.mebt{justify-content:stretch}.mebt button{flex:1}}
+@media (max-width:1360px){.tnote{display:none}}
