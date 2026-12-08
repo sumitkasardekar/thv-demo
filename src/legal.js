@@ -13,7 +13,7 @@ module.exports = function legal(D, esc) {
 <meta name="robots" content="index,follow">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/hub.css"><script defer src="/_vercel/insights/script.js"></script></head><body class="legal">
+<link rel="stylesheet" href="assets/hub.css"><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script><script defer src="/_vercel/insights/script.js"></script></head><body class="legal">
 <header class="hh"><div class="w hhr"><a href="index.html"><img src="assets/thv-logo.webp" alt="The Harsmit Ventures: One Hub, Finance. Tech. AI." width="115" height="60"></a><nav class="hnav" aria-label="Legal pages">${[['privacy', 'Privacy'], ['terms', 'Terms'], ['disclaimer', 'Disclaimer']].map(([k, n]) => `<a href="${k}.html"${k === key ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav><a class="hb ghost" href="index.html">Back to samples</a></div></header>
 <main class="w lg"><nav class="toc" aria-label="On this page"><p>On this page</p><ol>${sections.map(([id, h]) => `<li><a href="#${id}">${h}</a></li>`).join('')}</ol></nav>
 <article><p class="kick2">Last updated ${updated}</p><h1>${title}</h1><div class="lead2">${intro}</div>

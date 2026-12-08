@@ -4,7 +4,7 @@
 module.exports = function shell({ D, esc, waLink, LEGAL }) {
   const C = require('./chrome.js');
   const NAV = C.NAV;
-  const analytics = '<script defer src="/_vercel/insights/script.js"></script>';
+  const analytics = '<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script><script defer src="/_vercel/insights/script.js"></script>';
   function page({ title, desc = '', body, css = [], depth = 0, lang = 'en', dir = '', canonical = '', robots = 'index,follow', head = '', nav = NAV, script = '', talk = 'Talk to us', talkHref = waLink('Hi THV, I want to talk about my business website.'), active = '' }) {
     const up = '../'.repeat(depth);
     const navAbs = nav.map(([h, n]) => [/^https?:|^#|^\//.test(h) ? h : up + h, n]);

@@ -29,7 +29,7 @@ module.exports = function hubPages(ctx, ready) {
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-<link rel="stylesheet" href="/assets/hub.css">${extra}<script defer src="/_vercel/insights/script.js"></script></head>`;
+<link rel="stylesheet" href="/assets/hub.css">${extra}<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script><script defer src="/_vercel/insights/script.js"></script></head>`;
   const header = active => C.header({ active, talkHref: waLink('Hi THV, I want a website for my business.') });
 
   // ================= HOME =================
@@ -38,7 +38,7 @@ module.exports = function hubPages(ctx, ready) {
   const panels = list.map(x => {
     const I = ready[x.slug];
     return `<section class="panel" id="${x.slug}" data-name="${esc(x.name)}" data-group="${esc(x.group)}"${x.slug === first ? '' : ' hidden'}>
-<div class="ph"><div><p class="eyb"><i class="bi ${I.icon}"></i>${esc(x.group)}</p><h2>${esc(x.name)}</h2><p>Sample brand: <b>${esc(I.brand)}</b>, ${esc(I.city)}. Open any level and click around like a real website.</p></div></div>
+<div class="ph"><div><p class="eyb"><i class="bi ${I.icon}"></i>${esc(x.group)}</p><h2>${esc(x.name)}</h2><p>Sample brand: <b>${esc(I.brand)}</b>, ${esc(I.city)}. Open any level and click around like a real website.</p><p class="phl"><a href="/websites/${x.slug}">Pages, features and prices for a ${esc(x.name)} website <i class="bi bi-arrow-right" aria-hidden="true"></i></a><a href="/websites">All ${list.length} industries</a></p></div></div>
 <div class="lvgrid">${LV.map(l => { const L = D.levels[l], pl = P[planFor[l]]; return `<article class="lv" data-lv="${l}"><div class="shot"><div class="tb3"><i></i><i></i><i></i><span>${esc(I.short.toLowerCase().replace(/[^a-z]/g, ''))}.in</span></div><div class="vp" data-w="1280" data-h="800" data-src="/${x.slug}/${l}"></div></div><div class="lvb"><p class="tag">Your pick</p><h3>${L.name}</h3><p class="pr">${inr(pl.price)} <small>+ GST</small></p><p class="pg">${L.pages}</p><p>${L.blurb}</p><ul>${L.features.map(f => `<li><i class="bi bi-check2"></i>${f}</li>`).join('')}</ul>${l === 'basic' ? `<p class="mini"><i class="bi bi-info-circle"></i> Starter plans from ${inr(fromSmall)} use this design with fewer pages.</p>` : ''}
 <div class="lvbtn"><a class="hb pri" data-open="${l}" href="/${x.slug}/${l}">Open live sample <i class="bi bi-box-arrow-up-right"></i></a><a class="hb ghost" href="/pricing?plan=${planFor[l]}&amp;i=${x.slug}#quote">Choose ${L.name}</a></div></div></article>`; }).join('')}</div></section>`;
   }).join('');

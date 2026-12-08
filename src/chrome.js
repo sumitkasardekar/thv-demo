@@ -26,7 +26,7 @@ function langMenu(cur = 'en') {
   return `<details class="langm"><summary><i class="bi bi-translate" aria-hidden="true"></i><span lang="${c.code}">${c.name}</span><span class="vh">: change language</span><i class="bi bi-chevron-down" aria-hidden="true"></i></summary><div class="langl">${LANGS.map(l => `<a href="${langHref(l.code)}" lang="${l.code}" hreflang="${l.code}"${l.dir ? ` dir="${l.dir}"` : ''}${l.code === cur ? ' aria-current="page"' : ''}><b>${l.name}</b><small lang="en">${l.en}</small></a>`).join('')}</div></details>`;
 }
 // Closes the language menu on an outside click or Escape. Included once per page by header().
-const menuScript = `<script>(()=>{const c=()=>document.querySelectorAll('details.langm[open]');document.addEventListener('click',e=>c().forEach(d=>{if(!d.contains(e.target))d.open=false}));document.addEventListener('keydown',e=>{if(e.key==='Escape')c().forEach(d=>{d.open=false;d.querySelector('summary').focus()})})})()</script>`;
+const menuScript = `<script>(()=>{const c=()=>document.querySelectorAll('details.langm[open]');document.addEventListener('click',e=>{c().forEach(d=>{if(!d.contains(e.target))d.open=false});const l=e.target.closest('.langl a[hreflang]'),w=e.target.closest('a[href^="https://wa.me/"]');try{if(l&&window.va)va('event',{name:'language_chosen',data:{lang:l.getAttribute('hreflang')}});if(w&&window.va)va('event',{name:'whatsapp_click',data:{page:location.pathname}})}catch(x){}});document.addEventListener('keydown',e=>{if(e.key==='Escape')c().forEach(d=>{d.open=false;d.querySelector('summary').focus()})})})()</script>`;
 
 // active: the nav href to mark as the current page.
 function header({ cur = 'en', nav = NAV, active = '', talkHref, talk = 'Talk to us', navLabel = 'Main' }) {

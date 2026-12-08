@@ -1,6 +1,6 @@
 /* THV sample websites: one stylesheet, three design styles (classic, modern, bold) x three levels (basic, mid, enterprise).
    Industry colours arrive as --p (brand), --s (soft tint), --a (accent), --ink, --hf (heading font). */
-:root{--r:8px;--bg:#fff;--fg:var(--ink);--mut:#5a6472;--card:#fff;--line:#e3e7ec;--band:#f6f8fa;--on:#fff;--sh:0 1px 2px rgba(16,24,40,.06)}
+:root{--r:8px;--bg:#fff;--fg:var(--ink);--mut:#4c5563;--card:#fff;--line:#e3e7ec;--band:#f6f8fa;--on:#fff;--sh:0 1px 2px rgba(16,24,40,.06)}
 html[data-style=modern]{--r:16px;--band:var(--s);--line:#e6eaf0;--sh:0 10px 30px -12px rgba(16,24,40,.18)}
 html[data-style=bold]{--r:12px;--bg:#0c0f14;--fg:#eef1f5;--mut:#a3adbb;--card:#151a22;--line:#262d38;--band:#11161d;--sh:none}
 *{box-sizing:border-box;min-width:0}

@@ -38,5 +38,12 @@
       ]
     }
   ],
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/:slug(appliances|electronics|grocery|fashion|jewellery|furniture|optical|pharmacy|hardware|bakery|autodealer|buildmat|autoparts|gifts|clinic|dental|diagnostics|hospital|physio|petcare|ayurveda|ivf|eyehospital|skinclinic|homecare|restaurant|hotel|catering|cloudkitchen|resort|realestate|interiors|construction|architect|coworking|pg|ca|legal|insurance|itservices|marketing|consulting|loans|recruitment|coaching|school|skills|college|studyabroad|academy|driving|salon|gym|photography|yoga|manufacturing|textile|pharma|engineering|solar|packaging|plastics|steel|electrical|agro|exim|printing|pumps|lifts|furnituremfg|gems|security|logistics|packers|cleaning|pestcontrol|travel|auto|events|ngo|temple|laundry|cctv|courier)",
+      "destination": "/websites/:slug",
+      "permanent": false
+    }
+  ]
 }

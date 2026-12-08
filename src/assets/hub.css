@@ -550,3 +550,4 @@ td:first-child{color:var(--mut)}
 .intent .ck{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;align-items:flex-start}
 .intent .ck:has(input:checked){border-color:var(--n);background:var(--soft)}
 .intent .ck span{display:grid;gap:2px;font-weight:500;color:var(--mut)}.intent .ck b{color:var(--n);font-weight:700}
+.phl{display:flex;flex-wrap:wrap;gap:6px 20px;margin:8px 0 0}.phl a{font-weight:700;color:var(--n);text-underline-offset:3px;display:inline-flex;align-items:center;gap:6px;min-height:44px}

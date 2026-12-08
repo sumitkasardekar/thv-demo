@@ -312,3 +312,8 @@ html[data-style=bold] .arch-service .h-svc{background:radial-gradient(1000px 500
 @media (max-width:600px){.astrip span:not(:first-child){display:none}.astrip .wrap{justify-content:center}}
 h1,h2,h3{overflow-wrap:break-word;hyphens:auto}
 @media (max-width:420px){.h-ed h1,.h-menu h1,.h-studio h1{font-size:clamp(30px,9.5vw,42px)}h1{font-size:clamp(30px,9.5vw,40px)}}
+/* Readable text on dark heroes in every style */
+html[data-style=modern] .hero:is(.h-menu,.h-ind){background-color:color-mix(in srgb,var(--p) 30%,#0b1220)}
+html[data-style=modern] .h-menu{background-image:radial-gradient(900px 420px at 50% -10%,color-mix(in srgb,var(--p) 55%,transparent),transparent 70%)}
+:is(.h-menu,.h-ind) .kick,html[data-style=bold] .kick{color:color-mix(in srgb,var(--a) 45%,#fff)}
+html[data-style=bold] .h-care .kick,html[data-style=bold] .center .kick,html[data-style=bold] .edhead .kick{color:color-mix(in srgb,var(--a) 45%,#fff)}

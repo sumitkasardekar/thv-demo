@@ -115,7 +115,7 @@ ${D.plans.map(p => `<div class="s-pr${p.key === recKey ? ' s-rec' : ''}" role="r
 </div>
 <p class="s-fine">All prices are plus 18% GST. Plan prices do not include hosting, domain, business email or add-ons. ${esc(D.terms[0])}. The exact scope and price are in your written quotation.</p>`;
 
-  const cta = (I, msg) => `<section class="s-cta"><div class="w s-ctaw"><div><h2>Ready to talk about your ${esc(I ? I.name : 'business')} website?</h2><p>Tell us about your business and we send a fixed-price quotation. Call or WhatsApp ${esc(D.thvPhone)}.</p></div><div class="s-btns"><a class="hb gold" href="../index.html#quote"><i class="bi bi-calculator"></i> Get a quote</a><a class="hb s-wa" href="${waLink(msg)}" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> WhatsApp us</a></div></div></section>`;
+  const cta = (I, msg) => `<section class="s-cta"><div class="w s-ctaw"><div><h2>Ready to talk about your ${esc(I ? I.name : 'business')} website?</h2><p>Tell us about your business and we send a fixed-price quotation. Call or WhatsApp ${esc(D.thvPhone)}.</p></div><div class="s-btns"><a class="hb gold" href="${I ? `/pricing?i=${I.slug}#quote` : `/pricing#quote`}"><i class="bi bi-calculator"></i> Get a quote</a><a class="hb s-wa" href="${waLink(msg)}" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> WhatsApp us</a></div></div></section>`;
 
   const crumbs = items => `<nav class="s-bc" aria-label="Breadcrumb"><ol>${items.map(([n, h], i) => `<li>${h ? `<a href="${h}">${esc(n)}</a>` : `<span aria-current="page">${esc(n)}</span>`}</li>`).join('')}</ol></nav>`;
   const crumbLd = items => ({ '@type': 'BreadcrumbList', itemListElement: items.map(([n, u], i) => Object.assign({ '@type': 'ListItem', position: i + 1, name: n }, u ? { item: u } : {})) });
@@ -160,7 +160,7 @@ ${crumbs([['Home', '../index.html'], ['Websites by industry', 'index.html'], [I.
 <p class="kick">${esc(g)} websites · from ${inr(LOW)} plus GST</p>
 <h1>Website for ${esc(I.name)} in India</h1>
 <p class="s-lead">${esc(GROUP_LINE[g] || '')} See three live samples we made for ${esc(I.brand)}, a fictional business in ${esc(I.city)}.</p>
-<div class="s-btns"><a class="hb gold" href="../index.html#quote"><i class="bi bi-calculator"></i> Get a fixed quote</a><a class="hb s-wa" href="${waLink(`Hi THV, I want a website for my ${I.name} business.`)}" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> WhatsApp us</a></div>
+<div class="s-btns"><a class="hb gold" href="/pricing?plan=${rec.key}&i=${I.slug}#quote"><i class="bi bi-calculator"></i> Get a fixed quote</a><a class="hb s-wa" href="${waLink(`Hi THV, I want a website for my ${I.name} business.`)}" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> WhatsApp us</a></div>
 <p class="s-pricel">Plans from <b>${inr(LOW)}</b> plus 18% GST. Hosting, domain and add-ons are extra.</p>
 </div>
 <div class="s-prev" aria-label="Live sample websites"><p class="s-prevh"><i class="bi bi-window-stack"></i> Live preview: ${esc(I.brand)}</p>
@@ -189,10 +189,10 @@ ${sig.title ? `<div class="s-sig"><span class="s-sigi"><i class="bi bi-stars"></
 <div class="s-plan"><p class="s-tagx">${esc(rec.tag || 'Recommended')}</p><h3>${esc(rec.name)}</h3><p class="s-big">${inr(rec.price)} <small>plus 18% GST</small></p><p class="s-meta">${esc(rec.pages)} · ${esc(rec.days)} · ${rec.rounds} round${rec.rounds > 1 ? 's' : ''} of changes</p>
 <ul>${rec.features.map(f => `<li><i class="bi bi-check-lg"></i>${esc(f)}</li>`).join('')}</ul>
 <p class="s-meta">Want more? ${esc(alt.name)} is ${inr(alt.price)} plus GST, ${esc(lc(alt.pages))}, best for ${esc(lc(alt.best))}.</p>
-<a class="hb pri" href="../index.html#quote">Get a quote for ${esc(rec.name)}</a></div>
-${K ? `<div class="s-plan s-kit"><p class="s-tagx">Ready-made kit</p><h3><i class="bi ${esc(K.icon)}"></i> ${esc(K.name)}</h3><p class="s-big">${inr(K.price)} <small>plus 18% GST</small></p><p class="s-meta">${esc(K.best)}</p>
+<a class="hb pri" href="/pricing?plan=${rec.key}&i=${I.slug}#quote">Get a quote for ${esc(rec.name)}</a></div>
+${K ? `<div class="s-plan s-kit"><p class="s-tagx">Bundle</p><h3><i class="bi ${esc(K.icon)}"></i> ${esc(K.name)}</h3><p class="s-big">${inr(K.price)} <small>plus 18% GST</small></p><p class="s-meta">${esc(K.best)}</p>
 <ul><li><i class="bi bi-check-lg"></i>${esc(plan(K.plan).name)} website</li>${K.adds.map(k => `<li><i class="bi bi-check-lg"></i>${esc(addon(k).name)}</li>`).join('')}</ul>
-${kitWorth > K.price ? `<p class="s-meta">Bought separately: ${inr(kitWorth)} plus GST.</p>` : ''}<a class="hb line" href="../index.html#pricing">See all kits</a></div>` : ''}
+${kitWorth > K.price ? `<p class="s-meta">Bought separately: ${inr(kitWorth)} plus GST.</p>` : ''}<a class="hb pri" href="/pricing?kit=${K.key}&i=${I.slug}#quote">Choose this bundle</a> <a class="hb line" href="/pricing#bundles">See all bundles</a></div>` : ''}
 </div>
 <h3 class="s-h3">Add-ons for ${esc(I.name)}</h3>
 <div class="s-adds">${adds.map(a => { const minNote = a.o.min && planIdx(a.o.min) > planIdx(recKey) ? ` Available from ${plan(a.o.min).name}.` : ''; const free = a.o.free && planIdx(recKey) >= planIdx(a.o.free) ? ` Free with ${rec.name}.` : ''; return `<div class="s-add"><i class="bi ${esc(a.icon)}"></i><div><h4>${esc(a.name)}</h4><p>${esc((WHY[a.key] || (() => a.desc))(who) + minNote + free)}</p><p class="s-ap">${addPrice(a, rec)} plus GST${a.o.note ? `. ${esc(a.o.note)}` : ''}</p></div></div>`; }).join('')}</div>
