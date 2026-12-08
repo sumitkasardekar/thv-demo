@@ -41,4 +41,31 @@ const fontLink = codes => {
   return fams.length ? `<link href="https://fonts.googleapis.com/css2?${fams.map(f => `family=${f}:wght@400;600;700`).join('&')}&display=swap" rel="stylesheet">` : '';
 };
 
-module.exports = { ALL, LANGS, NAV, LOGO, langMenu, langHref, header, alternates, fontLink };
+// ---------- www.theharsmitventures.com/websites ----------
+// On the main website the pages get its main menu on top and the Websites menu below it, and a footer with the
+// main website's legal pages. Full www addresses here are turned into site paths by split.js.
+const WWW = 'https://www.theharsmitventures.com';
+const MAIN = [['/insurance', 'Insurance'], ['/loans', 'Loans'], ['/payments', 'Payments'], ['/software', 'Software'], ['/ai', 'AI'], ['/industries', 'Industries'], ['/resources', 'Resources'], ['/about', 'Company']];
+const MAIN_LEGAL = [['/privacy', 'Privacy policy'], ['/terms', 'Terms of service'], ['/refund', 'Refund and cancellation'], ['/disclaimer', 'Disclaimer'], ['/grievance-redressal-policy', 'Grievance'], ['/cookie-policy', 'Cookie policy']];
+const SITE_LINKS = [['/websites#samples', 'Sample websites'], ['/websites/pricing', 'Prices and quote'], ['/websites/compare', 'How we compare'], ['/websites/care', 'After go-live care'], ['/websites/guides', 'Free guides'], ['/websites/industries', 'Websites by industry'], ['/websites/crm-and-apps', 'CRM and apps']];
+const THV_LINKS = [['/insurance', 'Insurance'], ['/loans', 'Loans'], ['/payments', 'Payments'], ['/software', 'Software'], ['/ai', 'AI solutions'], ['/about', 'About us'], ['/contact', 'Contact us']];
+function wwwChrome(h) {
+  const a = ([p, n]) => `<a href="${WWW}${p}">${n}</a>`;
+  h = h.replace(/<header class="hh">([\s\S]*?)<\/header>/, (all, inner) => {
+    const pick = re => (inner.match(re) || [''])[0];
+    const nav = (inner.match(/<nav class="hnav[^"]*"[^>]*>([\s\S]*?)<\/nav>/) || [])[1] || '';
+    const logo = pick(/<img [^>]*>/), lang = pick(/<details class="langm">[\s\S]*?<\/details>/), talk = pick(/<a class="hb pri"[\s\S]*?<\/a>/), thm = pick(/<button type="button" class="thm"[\s\S]*?<\/button>/);
+    const main = MAIN.map(([p, n]) => `<a href="${WWW}${p}"${p === '/software' ? ' class="on"' : ''}>${n}</a>`).join('');
+    return `<header class="hh wh"><div class="w hhr"><a class="hlogo" href="${WWW}/" aria-label="The Harsmit Ventures home">${logo}</a><nav class="mnav" aria-label="Main">${main}</nav><div class="hact">${thm}${talk}<details class="mmenu"><summary><i class="bi bi-list" aria-hidden="true"></i><span>Menu</span></summary><nav aria-label="Main menu">${main}</nav></details></div></div>`
+      + `<div class="hsub"><div class="w hsubr"><a class="hsec" href="${WWW}/websites"><i class="bi bi-window-stack" aria-hidden="true"></i> Websites</a><nav class="hnav" aria-label="Websites">${nav}</nav>${lang}</div></div></header>`;
+  });
+  h = h.replace(/<footer class="hf">([\s\S]*?)<\/footer>/, (all, inner) => {
+    const who = ((inner.match(/<div class="w hfr"><div>([\s\S]*?)<br>/) || [])[1] || '').trim();
+    return `<footer class="hf wf"><div class="w"><div class="wfg"><div><p class="wfn">The Harsmit Ventures</p><p>${who}</p><p class="wfs">Sample websites are fictional businesses made by THV to show designs. Prices are fixed and shown with GST.</p></div>`
+      + `<nav aria-label="Websites"><h2>Websites</h2>${SITE_LINKS.map(a).join('')}</nav><nav aria-label="The Harsmit Ventures"><h2>The Harsmit Ventures</h2>${THV_LINKS.map(a).join('')}</nav></div>`
+      + `<nav class="wfl" aria-label="Legal">${MAIN_LEGAL.map(a).join('')}</nav></div></footer>`;
+  });
+  return h;
+}
+
+module.exports = { ALL, LANGS, NAV, LOGO, langMenu, langHref, header, alternates, fontLink, wwwChrome, WWW };

@@ -128,6 +128,31 @@ fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then
 // Kept only in this browser (localStorage). Nothing is sent anywhere.
 {
   const root = document.documentElement, KEY = 'thvMe', ds = root.dataset;
+  // The THV website (another domain) passes the visitor's choices in the link (?style=&me=) or, for the live preview,
+  // by postMessage. Only display text is accepted, with length limits; it is kept in this browser only.
+  const clean = v => {
+    if (!v || typeof v !== 'object') return null;
+    const t = (x, n) => String(x || '').replace(/[<>]/g, '').trim().slice(0, n);
+    const o = { name: t(v.name, 40), city: t(v.city, 30), phone: String(v.phone || '').replace(/[^\d+ ]/g, '').slice(0, 16), color: /^#[0-9a-f]{6}$/i.test(v.color || '') ? v.color : '' };
+    return o.name ? o : null;
+  };
+  const store = v => { try { const c = clean(v); if (c) localStorage.setItem(KEY, JSON.stringify(c)); else localStorage.removeItem(KEY); } catch (e) {} };
+  try {
+    const q = new URLSearchParams(location.search);
+    if (q.has('me') || q.has('style')) {
+      const m = q.get('me');
+      if (m !== null) store(m ? JSON.parse(decodeURIComponent(escape(atob(m.replace(/-/g, '+').replace(/_/g, '/'))))) : null);
+      q.delete('me'); q.delete('style');
+      history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash);
+    }
+  } catch (e) {}
+  const okOrigin = o => o === location.origin || /^https:\/\/(www\.)?theharsmitventures\.com$/.test(o) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(o);
+  addEventListener('message', e => {
+    const d = e.data;
+    if (!okOrigin(e.origin) || !d || d.thv !== 1) return;
+    if (/^(classic|modern|bold)$/.test(d.style || '')) { root.dataset.style = d.style; document.querySelectorAll('.stsw [data-style]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.style === d.style))); }
+    if ('me' in d) { store(d.me); if (window.thvApplyMe) window.thvApplyMe(); }
+  });
   if (ds.brand) {
     const COLORS = [['', 'Original'], ['#0B5394', 'Blue'], ['#0F766E', 'Teal'], ['#15803D', 'Green'], ['#B91C1C', 'Red'], ['#9D174D', 'Rose'], ['#6D28D9', 'Purple'], ['#B45309', 'Amber'], ['#1F2937', 'Charcoal']];
     const get = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || 'null'); return v && v.name ? v : null; } catch (e) { return null; } };

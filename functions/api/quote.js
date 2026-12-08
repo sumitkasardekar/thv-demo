@@ -14,8 +14,10 @@ const json = (body, status = 200) => new Response(JSON.stringify(body), { status
 
 export async function onRequestPost({ request, env }) {
   if (env.ALLOWED_ORIGIN) {
+    // The form now lives on www.theharsmitventures.com/websites (sent here through a rewrite) as well as the demo site.
     const origin = request.headers.get('Origin') || '';
-    if (origin !== env.ALLOWED_ORIGIN) return json({ ok: false, error: 'Not allowed.' }, 403);
+    const ok = env.ALLOWED_ORIGIN.split(',').map(s => s.trim()).includes(origin) || /^https:\/\/(www\.|demo\.)?theharsmitventures\.com$/.test(origin);
+    if (!ok) return json({ ok: false, error: 'Not allowed.' }, 403);
   }
   const missing = ['RESEND_API_KEY', 'QUOTE_TO', 'QUOTE_FROM'].filter(k => !env[k]);
   if (missing.length) { console.error('Quote form is not set up. Missing settings: ' + missing.join(', ')); return json({ ok: false }, 500); }

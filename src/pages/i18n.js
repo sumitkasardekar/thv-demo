@@ -104,7 +104,7 @@ function hubPage(ctx, L) {
 
   const script = `<script>{const $=s=>document.querySelector(s),cat=$('[data-cat]'),ind=$('[data-ind]'),lvl=$('[data-lvl]'),go=$('[data-go]');
 const all=[...ind.querySelectorAll('option')].map(o=>({v:o.value,t:o.textContent,g:o.parentNode.dataset.g,gl:o.parentNode.label}));
-function upd(){if(!ind.value)return;go.href='/'+ind.value+'/'+lvl.value;document.querySelectorAll('[data-lvopen]').forEach(a=>a.href='/'+ind.value+'/'+a.dataset.lvopen)}
+function upd(){if(!ind.value)return;go.href='__SAMPLES__/'+ind.value+'/'+lvl.value;document.querySelectorAll('[data-lvopen]').forEach(a=>a.href='__SAMPLES__/'+ind.value+'/'+a.dataset.lvopen)}
 function fill(){const g=cat.value,keep=ind.value;ind.innerHTML='';[...new Set(all.map(a=>a.g))].filter(x=>!g||x===g).forEach(x=>{const og=document.createElement('optgroup');og.label=all.find(a=>a.g===x).gl;og.dataset.g=x;all.filter(a=>a.g===x).forEach(a=>og.append(new Option(a.t,a.v)));ind.append(og)});if(all.some(a=>a.v===keep&&(!g||a.g===g)))ind.value=keep;upd()}
 cat.addEventListener('change',fill);ind.addEventListener('change',upd);lvl.addEventListener('change',upd);$('[data-ipick]').addEventListener('submit',e=>e.preventDefault());upd()}</script>`;
 

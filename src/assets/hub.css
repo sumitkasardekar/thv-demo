@@ -600,3 +600,39 @@ html[data-theme=dark] .hf a:not([class]){color:#fff}
 html[data-theme=dark] .intro .fl{color:#0B1F3A!important}
 
 .prom .promc{max-width:none;width:100%}
+/* ---------- www.theharsmitventures.com/websites: main menu on top, Websites menu below, main-site footer ---------- */
+.wh .hhr{min-height:76px}
+.wh .mnav{display:flex;gap:22px;flex-wrap:wrap;justify-content:center}
+.wh .mnav a{color:var(--tx);font-weight:600;font-size:15px;text-decoration:none;padding:6px 0}
+.wh .mnav a:hover{color:var(--g)}
+.wh .mnav a.on{color:#8a6516;box-shadow:inset 0 -2px 0 var(--g)}
+.wh .mmenu{display:none;position:relative}
+.wh .mmenu summary{list-style:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-weight:700;color:var(--tx);background:var(--card)}
+.wh .mmenu summary::-webkit-details-marker{display:none}
+.wh .mmenu summary i{font-size:22px}
+.wh .mmenu nav{position:absolute;right:0;top:calc(100% + 8px);z-index:60;display:grid;min-width:220px;padding:8px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 40px -18px rgba(11,31,58,.35)}
+.wh .mmenu nav a{padding:11px 12px;border-radius:8px;color:#0B1F3A;font-weight:600;text-decoration:none}
+.wh .mmenu nav a:hover,.wh .mmenu nav a.on{background:#f5f6f9;color:#8a6516}
+.wh .hsub{border-top:1px solid var(--line);background:var(--soft)}
+.wh .hsubr{display:flex;align-items:center;gap:8px 22px;min-height:52px;position:relative}
+.wh .hsec{display:inline-flex;align-items:center;gap:8px;font-weight:800;color:var(--tx);text-decoration:none;padding-right:18px;border-right:1px solid var(--line)}
+.wh .hsec i{color:var(--g)}
+.wh .hsub .hnav{display:flex;flex:1;gap:4px 22px;flex-wrap:wrap;order:0;width:auto;padding:0;overflow:visible}
+.wh .hsub .hnav a{min-height:44px;display:inline-flex;align-items:center}
+.wh .hsub .langm{margin-left:auto}
+@media (max-width:1180px){.wh .mnav{display:none}.wh .mmenu{display:block}}
+@media (max-width:1000px){.wh .hsubr{flex-wrap:wrap;padding:6px 0}.wh .hsec{border-right:0;padding-right:0}.wh .hsub .hnav{order:3;width:100%;flex:none;gap:0 18px}.wh .hhr{padding-top:0}}
+@media (max-width:560px){.wh .hhr{min-height:68px}.wh .mmenu summary span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.wh .hsub .langl{top:52px}.wh .hsub .hnav a{min-height:40px}}
+html[data-theme=dark] .wh .hsub{--card:#111c2f;--soft:#15233b;--line:#26385a;--tx:#f2f5f9;--ink:#d9e1ec;background:#0f1a2c}
+html[data-theme=dark] .wh .hsub a:not([class]),html[data-theme=dark] .wh .hsec{color:#f2f5f9}
+html[data-theme=dark] .wh .hsub .hnav a[aria-current=page]{color:var(--g2)}
+.wf{padding:44px 0 26px}
+.wfg{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}
+.wf .wfn{color:#fff;font-weight:800;font-size:17px;margin:0 0 6px}
+.wf p{margin:0 0 8px}
+.wf .wfs{color:#8fa0b6;font-size:13px}
+.wf nav{display:grid;gap:8px;align-content:start}
+.wf h2{color:var(--g2);font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 4px}
+.wf .wfl{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:26px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14)}
+@media (max-width:760px){.wfg{grid-template-columns:1fr 1fr}.wfg>div:first-child{grid-column:1/-1}}
+@media (max-width:420px){.wfg{grid-template-columns:1fr}}

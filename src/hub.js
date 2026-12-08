@@ -103,15 +103,21 @@ function fill(){const g=cat.value,keep=cur;ind.innerHTML='';[...new Set(all.map(
 function show(s,scroll){cur=s;ind.value=s;$$('.panel').forEach(p=>p.hidden=p.id!==s);sync();if(scroll)$('#samples').scrollIntoView({behavior:smooth()})}
 const ro=new ResizeObserver(es=>es.forEach(e=>fit(e.target)));
 function fit(b){b.style.setProperty('--k',b.clientWidth/+b.dataset.w)}
-function paint(f){try{const r=f.contentDocument.documentElement;r.dataset.style=sty.value;r.classList.add('framed')}catch(e){}}
+// Samples may live on another domain, so the preview is told the style and name by postMessage, and links carry them.
+const SB='__SAMPLES__';
+function getMe(){try{const m=JSON.parse(localStorage.getItem('thvMe')||'null');return m&&m.name?m:null}catch(e){return null}}
+function paint(f){try{f.contentWindow.postMessage({thv:1,style:sty.value,me:getMe()},new URL(f.src,location.href).origin)}catch(e){}}
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\\+/g,'-').replace(/\\//g,'_').replace(/=+$/,'');
+function tag(a){try{const u=new URL(a.href,location.href);if(!/^\\/[a-z0-9-]+\\/(basic|mid|enterprise)(\\/|$)/.test(u.pathname))return;u.searchParams.set('style',sty.value);const m=getMe();if(m)u.searchParams.set('me',enc(m));else u.searchParams.delete('me');a.href=u.href}catch(e){}}
+['click','auxclick','contextmenu'].forEach(t=>document.addEventListener(t,e=>{const a=e.target.closest&&e.target.closest('a[href]');if(a)tag(a)},true));
 function frame(b,src){let f=b.querySelector('iframe');if(!f){f=document.createElement('iframe');f.tabIndex=-1;f.title='';f.setAttribute('aria-hidden','true');f.style.width=b.dataset.w+'px';f.style.height=b.dataset.h+'px';f.addEventListener('load',()=>paint(f));b.append(f);ro.observe(b)}if(f.dataset.src!==src){f.dataset.src=src;f.src=src}fit(b)}
-function sync(){const p=document.getElementById(cur),l=lvl.value;$$('[data-hero]').forEach(b=>frame(b,'/'+cur+'/'+l));const u=$('[data-url]');if(u)u.textContent=p.querySelector('.shot span').textContent;p.querySelectorAll('.vp[data-src]').forEach(b=>frame(b,b.dataset.src));
+function sync(){const p=document.getElementById(cur),l=lvl.value;$$('[data-hero]').forEach(b=>frame(b,SB+'/'+cur+'/'+l));const u=$('[data-url]');if(u)u.textContent=p.querySelector('.shot span').textContent;p.querySelectorAll('.vp[data-src]').forEach(b=>frame(b,b.dataset.src));
  p.querySelectorAll('.lv').forEach(c=>c.classList.toggle('on',c.dataset.lv===l));go.href=p.querySelector('[data-open="'+l+'"]').getAttribute('href')}
 // Your business name in the live preview: stored only in this browser, read by the sample pages.
 (function(){const mn=$('[data-myname]');if(!mn)return;let me=null;try{me=JSON.parse(localStorage.getItem('thvMe')||'null')}catch(e){}if(me&&me.name)mn.value=me.name;let t;
  mn.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(()=>{let m={};try{m=JSON.parse(localStorage.getItem('thvMe')||'{}')||{}}catch(e){}const v=mn.value.trim().slice(0,40);
   try{if(v){m.name=v;localStorage.setItem('thvMe',JSON.stringify(m))}else localStorage.removeItem('thvMe')}catch(e){}
-  $$('iframe').forEach(f=>{try{f.contentWindow.thvApplyMe&&f.contentWindow.thvApplyMe()}catch(e){}})},350)})})();
+  $$('iframe').forEach(paint)},350)})})();
 function setSty(v){sty.value=v;try{localStorage.setItem('thvStyle',v)}catch(e){}$$('iframe').forEach(paint)}
 cat.addEventListener('change',fill);
 ind.addEventListener('change',()=>{history.replaceState(null,'','#'+ind.value);show(ind.value)});

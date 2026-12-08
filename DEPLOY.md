@@ -72,3 +72,9 @@ Then redeploy, either from Deployments → ⋯ → Redeploy or with `npx vercel 
 - Legal text is in `src/legal.js`.
 
 After any change, run `node src/validate.js` and redeploy.
+
+## Since December 2026: two outputs
+`node src/build.js` now writes two folders:
+- `dist`: this Vercel project (demo.theharsmitventures.com). Only the sample websites and the CRM, app, WhatsApp and dashboard demos. Old addresses of the selling pages answer 308 to www (see `vercel.json`).
+- `dist-www/websites`: copy it into the main website repo as `public/websites` (served at www.theharsmitventures.com/websites). See HANDOVER.md section 10 in that repo.
+The quote form on www sends to this project's `/api/quote`, which allows www.theharsmitventures.com by CORS.

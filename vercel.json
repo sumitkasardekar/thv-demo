@@ -15,16 +15,20 @@
           "value": "strict-origin-when-cross-origin"
         },
         {
-          "key": "X-Frame-Options",
-          "value": "SAMEORIGIN"
-        },
-        {
           "key": "Strict-Transport-Security",
           "value": "max-age=31536000"
         },
         {
           "key": "Permissions-Policy",
           "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "frame-ancestors 'self' https://www.theharsmitventures.com https://theharsmitventures.com"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
         }
       ]
     },
@@ -41,9 +45,69 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/",
+      "destination": "https://www.theharsmitventures.com/websites",
+      "permanent": true
+    },
+    {
+      "source": "/pricing",
+      "destination": "https://www.theharsmitventures.com/websites/pricing",
+      "permanent": true
+    },
+    {
+      "source": "/compare",
+      "destination": "https://www.theharsmitventures.com/websites/compare",
+      "permanent": true
+    },
+    {
+      "source": "/care",
+      "destination": "https://www.theharsmitventures.com/websites/care",
+      "permanent": true
+    },
+    {
+      "source": "/services",
+      "destination": "https://www.theharsmitventures.com/websites/crm-and-apps",
+      "permanent": true
+    },
+    {
+      "source": "/guides",
+      "destination": "https://www.theharsmitventures.com/websites/guides",
+      "permanent": true
+    },
+    {
+      "source": "/guides/:page",
+      "destination": "https://www.theharsmitventures.com/websites/guides/:page",
+      "permanent": true
+    },
+    {
+      "source": "/websites",
+      "destination": "https://www.theharsmitventures.com/websites/industries",
+      "permanent": true
+    },
+    {
+      "source": "/websites/:slug",
+      "destination": "https://www.theharsmitventures.com/websites/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(hi|bn|mr|te|ta|gu|ur|kn|or|ml)",
+      "destination": "https://www.theharsmitventures.com/websites/:lang",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(hi|bn|mr|te|ta|gu|ur|kn|or|ml)/guides",
+      "destination": "https://www.theharsmitventures.com/websites/:lang/guides",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(hi|bn|mr|te|ta|gu|ur|kn|or|ml)/guides/:page",
+      "destination": "https://www.theharsmitventures.com/websites/:lang/guides/:page",
+      "permanent": true
+    },
+    {
       "source": "/:slug(appliances|electronics|grocery|fashion|jewellery|furniture|optical|pharmacy|hardware|bakery|autodealer|buildmat|autoparts|gifts|clinic|dental|diagnostics|hospital|physio|petcare|ayurveda|ivf|eyehospital|skinclinic|homecare|restaurant|hotel|catering|cloudkitchen|resort|realestate|interiors|construction|architect|coworking|pg|ca|legal|insurance|itservices|marketing|consulting|loans|recruitment|coaching|school|skills|college|studyabroad|academy|driving|salon|gym|photography|yoga|manufacturing|textile|pharma|engineering|solar|packaging|plastics|steel|electrical|agro|exim|printing|pumps|lifts|furnituremfg|gems|security|logistics|packers|cleaning|pestcontrol|travel|auto|events|ngo|temple|laundry|cctv|courier)",
-      "destination": "/websites/:slug",
-      "permanent": false
+      "destination": "https://www.theharsmitventures.com/websites/:slug",
+      "permanent": true
     }
   ]
 }
