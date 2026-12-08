@@ -1,0 +1,64 @@
+/* 24x7 chat assistant demo on enterprise samples. Sits bottom-left so it never covers the WhatsApp float (bottom-right).
+   Uses the sample's own colours and the classic, modern and bold (dark) design styles from demo.css. */
+.tdash{display:inline-flex;align-items:center;gap:6px;color:#fff;border:1px solid rgba(255,255,255,.35);padding:6px 12px;border-radius:999px;white-space:nowrap;min-height:32px}
+.tdash:hover{background:rgba(255,255,255,.1)}
+.chatbub{position:fixed;left:18px;bottom:18px;z-index:31;width:56px;height:56px;border-radius:50%;border:0;background:var(--p);color:#fff;display:grid;place-items:center;font-size:25px;cursor:pointer;box-shadow:0 10px 30px -8px rgba(0,0,0,.45);transition:transform .2s}
+.chatbub:hover{transform:translateY(-2px)}
+html[data-style=bold] .chatbub{background:var(--a)}
+.chatbub .cdot{position:absolute;top:3px;right:3px;width:13px;height:13px;border-radius:50%;background:#22c55e;border:2px solid #fff}
+.chatbub[aria-expanded=true] .cdot{display:none}
+.chatbub .ctip{position:absolute;left:calc(100% + 10px);top:50%;transform:translateY(-50%);background:var(--card);color:var(--fg);border:1px solid var(--line);font:600 13px/1.2 Inter,sans-serif;padding:8px 12px;border-radius:999px;white-space:nowrap;box-shadow:0 10px 30px -14px rgba(0,0,0,.4);pointer-events:none;animation:ctipin .4s ease 1.2s both}
+.chatbub[aria-expanded=true] .ctip,.chatbub.seen .ctip{display:none}
+@keyframes ctipin{from{opacity:0;transform:translate(-6px,-50%)}}
+.chatpanel{position:fixed;left:18px;bottom:86px;z-index:32;width:min(380px,calc(100vw - 36px));height:min(560px,calc(100vh - 120px));height:min(560px,calc(100dvh - 120px));display:flex;flex-direction:column;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:18px;box-shadow:0 30px 80px -24px rgba(0,0,0,.45);overflow:hidden;font:15px/1.5 Inter,system-ui,sans-serif;transform-origin:bottom left;animation:cpop .22s ease both}
+.chatpanel[hidden]{display:none}
+@keyframes cpop{from{opacity:0;transform:translateY(10px) scale(.97)}}
+html[data-style=bold] .chatpanel{box-shadow:0 0 0 1px rgba(255,255,255,.05),0 30px 80px -24px #000}
+.chead{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 16px;background:var(--p);color:#fff}
+html[data-style=bold] .chead{background:linear-gradient(120deg,var(--p),color-mix(in srgb,var(--p) 60%,#000))}
+.chead .cav{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:19px;flex:none}
+.chead b{display:block;font-size:15px;line-height:1.25;overflow-wrap:anywhere}
+.chead small{display:flex;align-items:center;gap:6px;font-size:12.5px;opacity:.9}
+.chead small::before{content:"";width:8px;height:8px;border-radius:50%;background:#4ade80;flex:none}
+.chead div{flex:1}
+.cclose{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center;flex:none}
+.cclose:hover{background:rgba(255,255,255,.25)}
+.clog{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--band);overscroll-behavior:contain}
+.cmsg{max-width:86%;padding:10px 13px;border-radius:16px;overflow-wrap:anywhere;margin:0}
+.cmsg.bot{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:4px}
+.cmsg.me{align-self:flex-end;background:var(--p);color:#fff;border-bottom-right-radius:4px}
+html[data-style=bold] .cmsg.me{background:var(--a)}
+.cmsg a{color:inherit;font-weight:600}
+.cmsg .cq{display:block;font-size:12.5px;color:var(--mut);margin-bottom:3px}
+.ctyping{display:inline-flex;gap:5px;align-items:center;padding:14px 16px}
+.ctyping i{width:7px;height:7px;border-radius:50%;background:var(--mut);animation:cdots 1s infinite ease-in-out}
+.ctyping i:nth-child(2){animation-delay:.15s}.ctyping i:nth-child(3){animation-delay:.3s}
+@keyframes cdots{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-4px)}}
+.cchips{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 4px}
+.cchip{min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--p) 45%,var(--line));background:var(--card);color:var(--fg);font:500 14px/1.25 Inter,sans-serif;cursor:pointer;text-align:left;display:inline-flex;align-items:center;gap:6px;text-decoration:none;max-width:100%}
+.cchip:hover{border-color:var(--p)}
+html[data-style=bold] .cchip{border-color:color-mix(in srgb,var(--a) 55%,var(--line))}
+.cchip i{color:var(--p);flex:none}
+html[data-style=bold] .cchip i{color:var(--a)}
+.cchip.wa i{color:#1a9e52}
+.ccall{display:grid;gap:8px;align-self:stretch;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.ccall label{font-size:13.5px}
+.ccall input{min-height:44px}
+.ccall .crow{display:flex;gap:8px}
+.ccall .crow input{flex:1}
+.ccall button{min-height:44px;padding:0 16px;border:0;border-radius:10px;background:var(--p);color:#fff;font:600 14px Inter,sans-serif;cursor:pointer;flex:none}
+html[data-style=bold] .ccall button{background:var(--a)}
+.cform{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line);background:var(--card)}
+.cform input{flex:1;min-height:44px;border-radius:999px;padding:10px 16px}
+.csend{width:44px;height:44px;border-radius:50%;border:0;background:var(--p);color:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center;flex:none}
+html[data-style=bold] .csend{background:var(--a)}
+.cnote2{margin:0;padding:0 14px 10px;font-size:12px;color:var(--mut);background:var(--card);display:flex;gap:6px;align-items:flex-start}
+.csr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+html.framed .chatbub,html.framed .chatpanel{display:none!important}
+@media (max-width:600px){
+ .chatbub{width:50px;height:50px;font-size:22px;left:12px;bottom:12px}
+ .chatbub .ctip{display:none}
+ .chatpanel{left:8px;right:8px;bottom:72px;width:auto;height:calc(100vh - 90px);height:calc(100dvh - 90px);max-height:600px;border-radius:16px}
+}
+@media (max-height:520px){.chatpanel{height:calc(100vh - 84px);height:calc(100dvh - 84px);bottom:74px}}
+@media (prefers-reduced-motion:reduce){.chatbub,.chatpanel,.ctip,.ctyping i{animation:none!important;transition:none!important}}

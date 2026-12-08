@@ -120,3 +120,7 @@
     e.preventDefault(); const t = w.querySelector('.tline'); t.hidden = false; t.classList.remove('go'); void t.offsetWidth; t.classList.add('go');
   }));
 }
+// Collapse the menu into the burger when its links would not fit.
+(function(){const b=document.body,n=document.querySelector('.top .nav');if(!n)return;
+function fit(){b.classList.remove('navfit');if(getComputedStyle(n).display==='none')return;const hd=n.parentNode;if(n.scrollWidth>n.clientWidth+1||hd.scrollWidth>hd.clientWidth+1)b.classList.add('navfit')}
+fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);})();
