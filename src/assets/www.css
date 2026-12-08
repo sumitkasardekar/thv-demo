@@ -1,0 +1,88 @@
+/* www.theharsmitventures.com/websites only (linked by split.js): the look of the main website.
+   Same colours, type, buttons and light page tops as the main site's design system (src/styles/thv.css there):
+   navy #0B1F3A, gold #C89930 (text gold #86641A), grey #55607A, lines #E2E7EE, pale grey #F3F5F8.
+   Dark mode uses the main site's dark palette. */
+:root{--tx:#0B1F3A;--ink:#0B1F3A;--mut:#55607A;--line:#E2E7EE;--soft:#F3F5F8;--page:#FFFFFF;--card:#FFFFFF;--n:#0B1F3A;--g:#C89930;--g2:#E2B85A;--hl:#86641A;--btn:#0B1F3A;--btn-ink:#FFFFFF;--shadow:0 24px 50px -28px rgba(11,31,58,.40)}
+html[data-theme=dark]{--tx:#F3F5F8;--ink:#F3F5F8;--mut:#A9B6CA;--line:#1F3B63;--soft:#0E2546;--page:#0B1F3A;--card:#11294B;--hl:#E2B85A;--btn:#C89930;--btn-ink:#0B1F3A;--shadow:0 24px 50px -24px rgba(0,0,0,.6)}
+body{font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;background:var(--page)}
+h1,h2,h3{font-weight:800;letter-spacing:-.03em;line-height:1.08}
+h2{letter-spacing:-.025em}
+:is(h1,h2,h3) em{font-style:normal;color:var(--hl)}
+
+/* ---- page tops: light like the main site, not navy ---- */
+:is(.intro,.pph,.s-hero,.cm-hero,.gl-hero){background:var(--page);color:var(--tx);padding:clamp(48px,7vw,96px) 0 clamp(40px,5vw,64px)}
+.intro::before{display:none}
+:is(.intro,.pph,.s-hero,.cm-hero,.gl-hero) h1{color:var(--tx);font-size:clamp(36px,5.2vw,64px);line-height:1.04;letter-spacing:-.03em;margin-bottom:24px}
+.intro h1::after{display:none}
+:is(.intro,.pph,.s-hero,.cm-hero,.gl-hero) :is(p,.lead,.s-lead){color:var(--mut)}
+:is(.intro,.pph,.s-hero,.cm-hero,.gl-hero) :is(p:not(.kick),.lead,.s-lead){font-size:clamp(17px,1.6vw,20px)}
+:is(.intro,.pph,.s-hero,.cm-hero,.gl-hero) .kick{color:var(--tx)!important}
+/* eyebrow: the main site's label with the short gold line */
+.kick{display:flex;align-items:center;gap:12px;font-size:13px!important;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--tx)!important;margin-bottom:24px}
+.kick::before{content:"";width:24px;height:2px;background:var(--g);flex:none}
+.s-pricel{color:var(--mut)}
+.s-pricel b{color:var(--hl)}
+.s-bc li{color:var(--mut)}
+.s-bc li+li::before{color:var(--line)}
+.s-bc a{color:var(--tx)}
+.pppro li{background:var(--card);border:1px solid var(--line);color:var(--tx)}
+.pppro i{color:var(--g)}
+.ppcmp{color:var(--tx);text-decoration-color:var(--g)}
+.hb.sv-ghost{border-color:var(--line);color:var(--tx)}
+.hb.sv-ghost:hover{border-color:var(--tx)}
+.finder,.s-prev{border:1px solid var(--line);box-shadow:var(--shadow);border-radius:24px}
+.intro .hfl{box-shadow:var(--shadow);border:1px solid var(--line)}
+
+/* ---- buttons: the main site's round buttons ---- */
+.hb{height:auto;min-height:52px;padding:0 24px;border-radius:999px;font-size:15px;font-weight:700;transition:transform .2s}
+.hb:hover{transform:translateY(-2px)}
+.hb.pri,.hb.gold{background:var(--btn);color:var(--btn-ink);border-color:transparent}
+.hb.gold:hover{background:var(--btn)}
+.hb.ghost,.hb.line{background:transparent;color:var(--tx);border:0;box-shadow:inset 0 0 0 1.5px var(--line)}
+.hb.ghost:hover,.hb.line:hover{box-shadow:inset 0 0 0 1.5px var(--tx)}
+@media (prefers-reduced-motion:reduce){.hb,.hb:hover{transition:none;transform:none}}
+
+/* ---- Websites menu: under the main header, like the main site's section menus ---- */
+.wsub{position:sticky;top:calc(var(--banner-h,0px) + 76px);z-index:30;background:var(--page);border-bottom:1px solid var(--line)}
+.wsubr{display:flex;align-items:center;gap:8px 24px;height:56px;max-width:1720px;margin:0 auto;padding:0 clamp(16px,2vw,40px)}
+.wsub .hsec{display:inline-flex;align-items:center;gap:8px;flex:none;font-weight:800;font-size:15px;color:var(--tx);text-decoration:none;padding-right:20px;border-right:1px solid var(--line);height:28px}
+.wsub .hsec i{color:var(--g)}
+.wsub .wsubn{display:flex;flex:1;gap:24px;height:100%;overflow-x:auto;scrollbar-width:none;order:0;width:auto;padding:0}
+.wsub .wsubn::-webkit-scrollbar{display:none}
+.wsub .wsubn a{display:flex;align-items:center;height:100%;white-space:nowrap;font-size:14px;font-weight:700;color:var(--mut);text-decoration:none}
+.wsub .wsubn a:hover,.wsub .wsubn a[aria-current=page]{color:var(--tx);box-shadow:inset 0 -2px 0 var(--g)}
+.wsub .langm{flex:none;margin-left:auto}
+.wsub .langm summary{min-height:40px;border-radius:999px;border-width:1px;font-size:14px}
+html[data-www-chrome] .wsub{top:calc(var(--banner-h,0px) + 96px)}
+@media (max-width:1023px){html[data-www-chrome] .wsub{top:calc(var(--banner-h,0px) + 76px)}}
+@media (max-width:860px){.wsub{position:static}.wsubr{flex-wrap:wrap;height:auto;gap:0 16px;padding-top:6px}.wsub .hsec{border-right:0;padding-right:0;height:44px}.wsub .wsubn{order:3;flex:0 0 100%;height:44px;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:24px}.wsub .langm summary{min-height:36px}}
+@media (max-width:560px){.wsub .langl{top:48px}.wsub .hsec{font-size:14px}}
+html[data-theme=dark] .wsub{background:var(--page)}
+html[data-theme=dark] .wsub .wsubn a{color:var(--mut)}
+html[data-theme=dark] .wsub .wsubn a:hover,html[data-theme=dark] .wsub .wsubn a[aria-current=page]{color:var(--tx)}
+html[data-theme=dark] .wfnote nav a{color:var(--tx)}
+
+/* ---- note above the footer ---- */
+.wfnote{border-top:1px solid var(--line);background:var(--soft);padding:28px 0}
+.wfnote nav{display:flex;flex-wrap:wrap;gap:8px 24px;margin-bottom:10px}
+.wfnote nav a{font-weight:700;font-size:14px;color:var(--tx);text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+.wfnote nav a:hover{color:var(--hl)}
+.wfnote p{margin:0;color:var(--mut);font-size:14px}
+
+/* ---- dark mode: the main site's navy, not a different dark blue ---- */
+html[data-theme=dark] :is(.intro,.pph,.s-hero,.cm-hero,.gl-hero){background:var(--page)}
+html[data-theme=dark] .intro .hfl{color:#0B1F3A!important}
+html[data-theme=dark] .s-bc a{color:var(--tx)}
+/* links in dark mode: the main site's gold, and plain text colour in menus and breadcrumbs */
+html[data-theme=dark] a:not([class]):not(.thvc a){color:#E2B85A}
+html[data-theme=dark] :is(.wsub .wsubn,.s-bc,.wfnote nav) a:not([class]):not(.thvc a){color:var(--mut)}
+html[data-theme=dark] :is(.wsub .wsubn a[aria-current=page],.wsub .wsubn a:hover,.wfnote nav a,.s-bc a){color:var(--tx)!important}
+/* WhatsApp buttons: outlined with a green icon, as on the main site */
+.hb.s-wa,.hb.wa,.hb.wa2{background:transparent;color:var(--tx);box-shadow:inset 0 0 0 1.5px var(--line)}
+.hb.s-wa:hover,.hb.wa:hover,.hb.wa2:hover{background:transparent;box-shadow:inset 0 0 0 1.5px var(--tx)}
+.hb.s-wa i,.hb.wa i,.hb.wa2 i{color:#1FA855}
+
+/* Buttons on navy bands in light mode: white main button, white outline buttons, so none disappear into the band */
+html:not([data-theme=dark]) :is(.s-cta,.s-sig,.ictab,.sv-cta,.svclink,.apcta,.cm-sec.dark,.ptz,.gl-help,.jnote){--btn:#FFFFFF;--btn-ink:#0B1F3A}
+html:not([data-theme=dark]) :is(.s-cta,.s-sig,.ictab,.sv-cta,.svclink,.apcta,.cm-sec.dark,.ptz,.gl-help,.jnote) :is(.hb.line,.hb.ghost,.hb.sv-ghost,.hb.s-wa,.hb.wa,.hb.wa2){background:transparent;color:#FFFFFF;border-color:transparent;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45)}
+html:not([data-theme=dark]) :is(.s-cta,.s-sig,.ictab,.sv-cta,.svclink,.apcta,.cm-sec.dark,.ptz,.gl-help,.jnote) :is(.hb.line,.hb.ghost,.hb.sv-ghost,.hb.s-wa,.hb.wa,.hb.wa2):hover{box-shadow:inset 0 0 0 1.5px #FFFFFF}

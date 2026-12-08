@@ -67,7 +67,7 @@ ${node('n3', 'bi-kanban', '3. CRM', 'Lead saved, reminder set', '<span class="m-
   const body = `
 <section class="intro sv-hero"><div class="w ig">
 <div><p class="kick">CRM, apps and automation</p>
-<h1>Turn your website into a lead machine that follows up for you</h1>
+<h1>Turn your website into a lead machine <em>that follows up for you.</em></h1>
 <p>Your website brings the enquiries. These add-ons reply on WhatsApp, save every lead, remind you to follow up and show you the numbers on one screen.</p>
 <div class="sv-hbtn"><a class="hb gold" href="#addons"><i class="bi bi-grid" aria-hidden="true"></i> See the add-ons</a><a class="hb sv-ghost" href="crm.html"><i class="bi bi-play-circle" aria-hidden="true"></i> Try the CRM demo</a></div></div>
 <div>${flow}</div>
@@ -81,6 +81,18 @@ ${node('n3', 'bi-kanban', '3. CRM', 'Lead saved, reminder set', '<span class="m-
 <section class="sv-list" id="addons"><div class="w">
 ${groups.map(([g, keys]) => `<div class="sv-grp" aria-labelledby="g-${esc(g.replace(/\W+/g, '-'))}"><div class="sv-gh"><h2 id="g-${esc(g.replace(/\W+/g, '-'))}">${esc(g)}</h2><p>${esc(blurbs[g] || '')}</p></div><div class="sv-grid">${keys.map(card).join('')}</div></div>`).join('')}
 <div class="sv-fine" role="note"><i class="bi bi-receipt-cutoff" aria-hidden="true"></i><p><b>About these prices.</b> All prices are fixed, in Indian rupees, and plus 18% GST. Setup prices cover our work to set the tool up for you. Third-party fees are billed by those providers directly, not by THV: Meta for WhatsApp conversations, the CRM software subscription, Apple and Google developer accounts, chat assistant usage, and billing or payment tools.</p></div>
+</div></section>
+
+<section class="sv-big" id="custom" aria-labelledby="big-h"><div class="w">
+<p class="kick2">Bigger builds</p><h2 id="big-h">Need something bigger? We build that too</h2>
+<p class="sv-bigl">Online stores, customer portals and custom apps are designed around how your business works, so they are priced after a free scoping call. You get the cost, the timeline and what you will own in writing before any work starts.</p>
+<ul class="sv-bigg">${[
+  ['bi-bag-check', 'Online stores', 'Catalogue, cart, UPI and card payments, delivery charges and order emails, with consumer rules on returns and refunds built in.'],
+  ['bi-person-badge', 'Customer portals and web apps', 'Logins for your customers or staff, dashboards, approvals and reports, connected to the tools you already use.'],
+  ['bi-phone', 'Custom mobile apps', 'Android and iPhone apps built for your own workflow, beyond the ready app above, published under your developer account.'],
+  ['bi-diagram-3', 'Connecting your systems', 'Your website, CRM, accounting software and payment gateway talking to each other, so nobody types the same thing twice.'],
+].map(([i, t, d]) => `<li><span class="sv-sn" aria-hidden="true"><i class="bi ${i}"></i></span><b>${t}</b><span>${d}</span></li>`).join('')}</ul>
+<div class="sv-bigb"><a class="hb gold" href="${waLink('Hi THV, I want a free scoping call for an online store, portal or custom app.')}" target="_blank" rel="noopener"><i class="bi bi-whatsapp" aria-hidden="true"></i> Book a free scoping call</a><a class="hb line" href="https://www.theharsmitventures.com/contact">Contact us</a></div>
 </div></section>
 
 <section class="sv-cta"><div class="w sv-ctab">

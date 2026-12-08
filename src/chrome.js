@@ -51,19 +51,23 @@ const SITE_LINKS = [['/websites#samples', 'Sample websites'], ['/websites/pricin
 const THV_LINKS = [['/insurance', 'Insurance'], ['/loans', 'Loans'], ['/payments', 'Payments'], ['/software', 'Software'], ['/ai', 'AI solutions'], ['/about', 'About us'], ['/contact', 'Contact us']];
 function wwwChrome(h) {
   const a = ([p, n]) => `<a href="${WWW}${p}">${n}</a>`;
+  // The main website's build (scripts/websites-chrome.mjs in the theharsmitventures repo) swaps what sits between
+  // <!--thv:top--> and <!--/thv:top-->, and <!--thv:foot--> and <!--/thv:foot-->, for its own top bar, header and
+  // footer. What is written here is only the stand-in for a local preview.
   h = h.replace(/<header class="hh">([\s\S]*?)<\/header>/, (all, inner) => {
     const pick = re => (inner.match(re) || [''])[0];
     const nav = (inner.match(/<nav class="hnav[^"]*"[^>]*>([\s\S]*?)<\/nav>/) || [])[1] || '';
     const logo = pick(/<img [^>]*>/), lang = pick(/<details class="langm">[\s\S]*?<\/details>/), talk = pick(/<a class="hb pri"[\s\S]*?<\/a>/), thm = pick(/<button type="button" class="thm"[\s\S]*?<\/button>/);
     const main = MAIN.map(([p, n]) => `<a href="${WWW}${p}"${p === '/software' ? ' class="on"' : ''}>${n}</a>`).join('');
-    return `<header class="hh wh"><div class="w hhr"><a class="hlogo" href="${WWW}/" aria-label="The Harsmit Ventures home">${logo}</a><nav class="mnav" aria-label="Main">${main}</nav><div class="hact">${thm}${talk}<details class="mmenu"><summary><i class="bi bi-list" aria-hidden="true"></i><span>Menu</span></summary><nav aria-label="Main menu">${main}</nav></details></div></div>`
-      + `<div class="hsub"><div class="w hsubr"><a class="hsec" href="${WWW}/websites"><i class="bi bi-window-stack" aria-hidden="true"></i> Websites</a><nav class="hnav" aria-label="Websites">${nav}</nav>${lang}</div></div></header>`;
+    return `<div class="thvc thvc-top"><!--thv:top--><header class="hh wh"><div class="w hhr"><a class="hlogo" href="${WWW}/" aria-label="The Harsmit Ventures home">${logo}</a><nav class="wmn" aria-label="Main">${main}</nav><div class="hact">${thm}${talk}<details class="mmenu"><summary><i class="bi bi-list" aria-hidden="true"></i><span>Menu</span></summary><nav aria-label="Main menu">${main}</nav></details></div></div></header><!--/thv:top--></div>`
+      + `<div class="wsub"><div class="wsubr"><a class="hsec" href="${WWW}/websites"><i class="bi bi-window-stack" aria-hidden="true"></i> Websites</a><nav class="hnav wsubn" aria-label="Websites">${nav}</nav>${lang}</div></div>`;
   });
   h = h.replace(/<footer class="hf">([\s\S]*?)<\/footer>/, (all, inner) => {
     const who = ((inner.match(/<div class="w hfr"><div>([\s\S]*?)<br>/) || [])[1] || '').trim().replace(/^The Harsmit Ventures\s*·\s*/, '');
-    return `<footer class="hf wf"><div class="w"><div class="wfg"><div><p class="wfn">The Harsmit Ventures</p><p>${who}</p><p class="wfs">Sample websites are fictional businesses made by THV to show designs. Prices are fixed and shown with GST.</p></div>`
-      + `<nav aria-label="Websites"><h2>Websites</h2>${SITE_LINKS.map(a).join('')}</nav><nav aria-label="The Harsmit Ventures"><h2>The Harsmit Ventures</h2>${THV_LINKS.map(a).join('')}</nav></div>`
-      + `<nav class="wfl" aria-label="Legal">${MAIN_LEGAL.map(a).join('')}</nav></div></footer>`;
+    return `<aside class="wfnote" aria-label="Websites"><div class="w"><nav aria-label="Website plans">${SITE_LINKS.map(a).join('')}</nav><p>Sample websites are fictional businesses made by THV to show designs. Prices are fixed and shown with GST.</p></div></aside>`
+      + `<div class="thvc thvc-foot"><!--thv:foot--><footer class="hf wf"><div class="w"><div class="wfg"><div><p class="wfn">The Harsmit Ventures</p><p>${who}</p></div>`
+      + `<nav aria-label="The Harsmit Ventures"><h2>The Harsmit Ventures</h2>${THV_LINKS.map(a).join('')}</nav></div>`
+      + `<nav class="wfl" aria-label="Legal">${MAIN_LEGAL.map(a).join('')}</nav></div></footer><!--/thv:foot--></div>`;
   });
   return h;
 }

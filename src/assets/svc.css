@@ -266,3 +266,14 @@
   .lcard,.sw::before,.sw-k{transition:none!important}
 }
 .hnav a{flex:none}
+
+/* Bigger builds: online stores, portals, custom apps (priced after a scoping call) */
+.sv-big{padding:clamp(40px,5vw,64px) 0;border-top:1px solid var(--line)}
+.sv-bigl{max-width:66ch;color:var(--mut)}
+.sv-bigg{list-style:none;margin:20px 0 24px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.sv-bigg li{display:grid;gap:8px;align-content:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.sv-bigg b{color:var(--tx);font-size:16px}
+.sv-bigg li>span:last-child{color:var(--mut);font-size:14.5px;line-height:1.55}
+.sv-bigb{display:flex;flex-wrap:wrap;gap:12px}
+@media (max-width:1000px){.sv-bigg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.sv-bigg{grid-template-columns:1fr}.sv-bigb .hb{width:100%}}

@@ -110,7 +110,9 @@ function paint(f){try{f.contentWindow.postMessage({thv:1,style:sty.value,me:getM
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\\+/g,'-').replace(/\\//g,'_').replace(/=+$/,'');
 function tag(a){try{const u=new URL(a.href,location.href);if(!/^\\/[a-z0-9-]+\\/(basic|mid|enterprise)(\\/|$)/.test(u.pathname))return;u.searchParams.set('style',sty.value);const m=getMe();if(m)u.searchParams.set('me',enc(m));else u.searchParams.delete('me');a.href=u.href}catch(e){}}
 ['click','auxclick','contextmenu'].forEach(t=>document.addEventListener(t,e=>{const a=e.target.closest&&e.target.closest('a[href]');if(a)tag(a)},true));
-function frame(b,src){let f=b.querySelector('iframe');if(!f){f=document.createElement('iframe');f.tabIndex=-1;f.title='';f.setAttribute('aria-hidden','true');f.style.width=b.dataset.w+'px';f.style.height=b.dataset.h+'px';f.addEventListener('load',()=>paint(f));b.append(f);ro.observe(b)}if(f.dataset.src!==src){f.dataset.src=src;f.src=src}fit(b)}
+// Previews below the top are made only when scrolled near (each one is a whole website), and fade in once loaded.
+const near='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){near.unobserve(e.target);frame(e.target,e.target.dataset.want,1)}}),{rootMargin:'400px 0px'}):null;
+function frame(b,src,now){let f=b.querySelector('iframe');if(!f&&!now&&near&&!b.hasAttribute('data-hero')){b.dataset.want=src;near.observe(b);fit(b);return}if(!f){f=document.createElement('iframe');f.tabIndex=-1;f.title='';f.setAttribute('aria-hidden','true');f.setAttribute('loading','lazy');f.style.width=b.dataset.w+'px';f.style.height=b.dataset.h+'px';f.style.opacity='0';f.style.transition='opacity .35s';f.addEventListener('load',()=>{f.style.opacity='1';paint(f)});b.append(f);ro.observe(b)}if(f.dataset.src!==src){f.dataset.src=src;f.style.opacity='0';f.src=src}fit(b)}
 function sync(){const p=document.getElementById(cur),l=lvl.value;$$('[data-hero]').forEach(b=>frame(b,SB+'/'+cur+'/'+l));const u=$('[data-url]');if(u)u.textContent=p.querySelector('.shot span').textContent;p.querySelectorAll('.vp[data-src]').forEach(b=>frame(b,b.dataset.src));
  p.querySelectorAll('.lv').forEach(c=>c.classList.toggle('on',c.dataset.lv===l));go.href=p.querySelector('[data-open="'+l+'"]').getAttribute('href')}
 // Your business name in the live preview: stored only in this browser, read by the sample pages.
@@ -133,7 +135,7 @@ const h=location.hash.slice(1);if(h&&document.getElementById(h)&&document.getEle
   const home = head('Sample Websites and Prices · The Harsmit Ventures', `See working sample websites for ${list.length} industries, see why every business needs a website today, and get fixed website prices from ${inr(fromSmall)} plus GST.`, site + '/') + `<body>
 ${header('')}
 <main>
-<section class="intro"><div class="w ig"><div><p class="kick">${list.length} industries · 3 design styles · from ${inr(fromSmall)}</p><h1>See the website your business could have</h1><p>Choose your industry, a design style and a level. Open the sample and click around like a real website. Prices are fixed and shown upfront, from ${inr(fromSmall)} plus GST.</p></div>
+<section class="intro"><div class="w ig"><div><p class="kick">${list.length} industries · 3 design styles · from ${inr(fromSmall)}</p><h1>See the website <em>your business could have.</em></h1><p>Choose your industry, a design style and a level. Open the sample and click around like a real website. Prices are fixed and shown upfront, from ${inr(fromSmall)} plus GST.</p></div>
 <form class="finder" data-finder aria-label="Find a sample website">
 <label class="fd"><span>Category</span><select data-cat><option value="">All categories</option>${groups.map(g => `<option>${esc(g)}</option>`).join('')}</select></label>
 <label class="fd"><span>Industry</span><select data-ind>${opts(first)}</select></label>
@@ -144,7 +146,7 @@ ${header('')}
 </form></div>
 <div class="w stage" aria-hidden="true"><div class="laptop"><div class="lbar"><i></i><i></i><i></i><span data-url></span></div><div class="vp" data-w="1440" data-h="900" data-hero></div></div><div class="lbase"></div>
 <div class="phone"><div class="vp" data-w="390" data-h="844" data-hero></div></div>
-<p class="fl f1"><i class="bi bi-tag-fill"></i> Fixed price from ${inr(fromSmall)}</p><p class="fl f2"><i class="bi bi-lightning-charge-fill"></i> Starter plans live in 7 days</p><p class="fl f3"><i class="bi bi-phone-fill"></i> Works on every phone</p></div>
+<p class="hfl f1"><i class="bi bi-tag-fill"></i> Fixed price from ${inr(fromSmall)}</p><p class="hfl f2"><i class="bi bi-lightning-charge-fill"></i> Starter plans live in 7 days</p><p class="hfl f3"><i class="bi bi-phone-fill"></i> Works on every phone</p></div>
 <p class="w stagecap">Live preview of the sample you picked above. Change the industry, style or level and it updates. All samples use made-up businesses; your website is designed for you and can differ.</p>
 <section class="prom" aria-label="Our promise"><div class="w"><ul class="promu"><li><i class="bi bi-brush" aria-hidden="true"></i><b>Hand-crafted, no AI-template feel</b></li><li><i class="bi bi-shield-check" aria-hidden="true"></i><b>Secure by default</b></li><li><i class="bi bi-phone" aria-hidden="true"></i><b>Easy on every phone</b></li><li><i class="bi bi-tag" aria-hidden="true"></i><b>One fixed price, GST upfront</b></li><li><i class="bi bi-key" aria-hidden="true"></i><b>Your domain, in your name</b></li></ul>
 <p class="promc"><a href="/compare">Developer vs AI app builder vs THV: see how we compare <i class="bi bi-arrow-right" aria-hidden="true"></i></a><a href="/guides">Free guides: Google Maps, WhatsApp, reviews <i class="bi bi-arrow-right" aria-hidden="true"></i></a></p></div></section>
@@ -388,7 +390,7 @@ group(Q.get('group')==='business'||(PL[qp]&&PL[qp].g==='business')?'business':'s
 ${header('/pricing')}
 <main>
 <section class="pph"><div class="w">
-<p class="kick">Website prices</p><h1>Simple, fixed prices</h1><p class="lead">The price you see is the price you pay. Every customer pays the same, GST is shown upfront, and you get a full proposal the moment you choose.</p>
+<p class="kick">Website prices</p><h1>Simple, <em>fixed prices.</em></h1><p class="lead">The price you see is the price you pay. Every customer pays the same, GST is shown upfront, and you get a full proposal the moment you choose.</p>
 <ul class="pppro"><li><i class="bi bi-tag" aria-hidden="true"></i>Same price for everyone</li><li><i class="bi bi-receipt" aria-hidden="true"></i>GST shown on every price</li><li><i class="bi bi-file-earmark-text" aria-hidden="true"></i>Instant proposal PDF</li><li><i class="bi bi-calendar-check" aria-hidden="true"></i>Fixed delivery dates</li></ul>
 <a class="hb gold ppfind" href="#help"><i class="bi bi-signpost-split" aria-hidden="true"></i> Not sure what to choose? Answer 4 questions</a><a class="ppcmp" href="/compare"><i class="bi bi-bar-chart-line" aria-hidden="true"></i> How do these prices compare with a developer or an AI app builder?</a>
 </div></section>

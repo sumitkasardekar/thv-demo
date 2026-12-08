@@ -80,7 +80,7 @@ ${ROWS.map(([t, a, b, c, na, nb, nc], i) => `<tr style="--d:${i * 70}ms"><th sco
     ['HostAdvice: three popular AI app builders compared (2026)', 'https://hostadvice.com/ai-app-builders/lovable-vs-bolt-vs-replit/']
   ];
 
-  const body = `<script>document.documentElement.classList.add('cm-js')</script><section class="cm-hero"><div class="w"><p class="kick">How we compare</p><h1>Three ways to get a website. Here is the honest picture.</h1>
+  const body = `<script>document.documentElement.classList.add('cm-js')</script><section class="cm-hero"><div class="w"><p class="kick">How we compare</p><h1>Three ways to get a website. <em>Here is the honest picture.</em></h1>
 <p class="lead">A traditional developer, an AI app builder or THV. Each can be the right choice for someone. Here is what each usually costs, how long it takes and what you get, so you can choose with confidence.</p>
 <ul class="cm-st">${STATEMENTS.map(([ic, t, d], i) => `<li style="--d:${i * 90}ms"><i class="bi ${ic}" aria-hidden="true"></i><div><b>${esc(t)}</b><span>${esc(d)}</span></div></li>`).join('')}</ul></div></section>
 

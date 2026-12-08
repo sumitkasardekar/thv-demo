@@ -61,7 +61,9 @@ function rewrite(html, www) {
       .replace(/<script defer src="\/_vercel\/insights\/script\.js"><\/script>/g, '')
       // the main website's colour setting (key and default) so the choice carries across all pages
       .replace(/localStorage\.getItem\("thvTheme"\);document\.documentElement\.dataset\.theme=t\|\|\(matchMedia\("\(prefers-color-scheme: dark\)"\)\.matches\?"dark":"light"\)/g,
-        'localStorage.getItem("thv-theme-mode");document.documentElement.dataset.theme=t==="dark"||t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"')
+        'localStorage.getItem("thv-theme-mode");var d=t==="dark"||t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light",r=document.documentElement;r.dataset.theme=d;r.classList.toggle("dark",d==="dark");r.style.colorScheme=d')
+      // the main website's look (colours, buttons, light page tops); linked last so it wins
+      .replace('</head>', '<link rel="stylesheet" href="/websites/assets/www.css"></head>')
       .replace(/localStorage\.setItem\('thvTheme',n\)/g, "localStorage.setItem('thv-theme-mode',n)")
       .replace(/localStorage\.getItem\('thvTheme'\)/g, "localStorage.getItem('thv-theme-mode')");
     h = C.wwwChrome(h);
@@ -102,6 +104,15 @@ module.exports = function split(OUT, WOUT) {
   for (const d of ['guides', 'websites', ...LC.map(c => c + '/guides')]) { const x = path.join(OUT, d); if (fs.existsSync(x) && !walk(x).length) fs.rmSync(x, { recursive: true, force: true }); }
   // www gets the shared assets; the demo keeps its own copy for the samples
   fs.cpSync(path.join(OUT, 'assets'), path.join(WOUT, 'websites', 'assets'), { recursive: true });
+  fs.rmSync(path.join(OUT, 'assets', 'www.css'), { force: true });
+  // on www the shared stylesheets use the main website's exact colours (light and dark)
+  const MAIN_COLOURS = [['#0a1220', '#0B1F3A'], ['#111c2f', '#11294B'], ['#15233b', '#0E2546'], ['#0f1a2c', '#0E2546'], ['#26385a', '#1F3B63'], ['#d9e1ec', '#F3F5F8'], ['#a3b2c6', '#A9B6CA'], ['#f2f5f9', '#F3F5F8'], ['#f5f6f9', '#F3F5F8'], ['#e3e6ec', '#E2E7EE'], ['#5b6577', '#55607A'], ['#14213a', '#0B1F3A']];
+  for (const f of walk(path.join(WOUT, 'websites', 'assets'))) {
+    if (!f.endsWith('.css') || f.includes(path.sep + 'bi' + path.sep)) continue;
+    let css = fs.readFileSync(f, 'utf8');
+    for (const [a, b] of MAIN_COLOURS) css = css.split(a).join(b).split(a.toUpperCase()).join(b);
+    fs.writeFileSync(f, css);
+  }
   // sitemap for www; the demo site is not indexed (samples are made-up businesses)
   const today = new Date().toISOString().slice(0, 10);
   const pri = s => s === '/websites' ? '0.9' : /^\/websites\/(pricing|industries)$/.test(s) ? '0.9' : /guides/.test(s) ? '0.6' : '0.8';

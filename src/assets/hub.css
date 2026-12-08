@@ -248,8 +248,8 @@ td:first-child{color:var(--mut)}
 .phone{position:absolute;right:0;bottom:-30px;width:clamp(120px,19%,230px);background:#111;border-radius:34px;padding:9px;box-shadow:0 40px 80px -30px rgba(0,0,0,.85),0 0 0 2px #2b313c}
 .phone::before{content:"";position:absolute;top:15px;left:50%;transform:translateX(-50%);width:30%;height:14px;border-radius:10px;background:#111;z-index:2}
 .phone .vp{border-radius:26px}
-.fl{position:absolute;margin:0;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.96);color:var(--tx);font-weight:700;font-size:14px;padding:10px 16px;border-radius:999px;box-shadow:0 18px 40px -16px rgba(0,0,0,.6);animation:bob 6s ease-in-out infinite}
-.fl i{color:var(--g)}
+.hfl{position:absolute;margin:0;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.96);color:var(--tx);font-weight:700;font-size:14px;padding:10px 16px;border-radius:999px;box-shadow:0 18px 40px -16px rgba(0,0,0,.6);animation:bob 6s ease-in-out infinite}
+.hfl i{color:var(--g)}
 .f1{left:-10px;top:18%}.f2{left:6%;bottom:12%;animation-delay:-2s}.f3{right:2%;top:6%;animation-delay:-4s}
 @keyframes bob{50%{transform:translateY(-8px)}}
 .stagecap{position:relative;margin-top:52px!important;text-align:center;font-size:14px!important;color:#9fb0c4!important;max-width:none!important}
@@ -266,10 +266,10 @@ td:first-child{color:var(--mut)}
 .lv{transition:transform .25s,box-shadow .25s,border-color .2s}
 .lv:hover{transform:translateY(-4px);box-shadow:0 30px 60px -34px rgba(11,31,58,.45)}
 .lv .vp{transition:none}
-@media (max-width:900px){.fl{display:none}.stage{padding:0 14% 0 0}.phone{width:26%;bottom:-20px;border-radius:22px;padding:6px}.phone .vp{border-radius:17px}.phone::before{top:9px;height:8px}}
+@media (max-width:900px){.hfl{display:none}.stage{padding:0 14% 0 0}.phone{width:26%;bottom:-20px;border-radius:22px;padding:6px}.phone .vp{border-radius:17px}.phone::before{top:9px;height:8px}}
 @media (max-width:600px){.lbar span{font-size:10px}.stagecap{margin-top:36px!important}}
-@media (prefers-reduced-motion:reduce){.fl,.marq>div{animation:none}}
-.intro .fl{color:var(--tx)!important;font-size:14px!important;max-width:none}
+@media (prefers-reduced-motion:reduce){.hfl,.marq>div{animation:none}}
+.intro .hfl{color:var(--tx)!important;font-size:14px!important;max-width:none}
 .stage{max-width:1080px}
 /* comfortable on every screen */
 .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
@@ -573,7 +573,7 @@ html[data-theme=dark] .lcard.lost{background:var(--soft)}
 html[data-theme=dark] .qr-b:hover{background:var(--soft)}
 html[data-theme=dark] :is(input,select,textarea){background:var(--card);color:var(--ink);border-color:var(--line)}
 html[data-theme=dark] ::placeholder{color:#7f8ea3}
-html[data-theme=dark] a:not([class]){color:#9cc3ff}
+html[data-theme=dark] a:not([class]):not(.thvc a){color:#9cc3ff}
 }
 
 /* Mobile and tablet nav wraps instead of scrolling, so no link is ever cut off. */
@@ -597,7 +597,7 @@ html[data-theme=dark] a:not([class]){color:#9cc3ff}
 html[data-theme=dark] .hh a:not([class]){color:var(--tx)}
 html[data-theme=dark] .hh .hnav a[aria-current=page]{color:#8a6516}
 html[data-theme=dark] .hf a:not([class]){color:#fff}
-html[data-theme=dark] .intro .fl{color:#0B1F3A!important}
+html[data-theme=dark] .intro .hfl{color:#0B1F3A!important}
 
 .prom .promc{max-width:none;width:100%}
 /* ---------- www.theharsmitventures.com/websites: main menu on top, Websites menu below, main-site footer ---------- */

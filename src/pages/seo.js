@@ -158,7 +158,7 @@ ${D.plans.map(p => `<div class="s-pr${p.key === recKey ? ' s-rec' : ''}" role="r
 ${crumbs([['Home', '../index.html'], ['Websites by industry', 'index.html'], [I.name, '']])}
 <div class="s-hg"><div>
 <p class="kick">${esc(g)} websites · from ${inr(LOW)} plus GST</p>
-<h1>Website for ${esc(I.name)} in India</h1>
+<h1>Website for <em>${esc(I.name)}</em> in India</h1>
 <p class="s-lead">${esc(GROUP_LINE[g] || '')} See three live samples we made for ${esc(I.brand)}, a fictional business in ${esc(I.city)}.</p>
 <div class="s-btns"><a class="hb gold" href="/pricing?plan=${rec.key}&i=${I.slug}#quote"><i class="bi bi-calculator"></i> Get a fixed quote</a><a class="hb s-wa" href="${waLink(`Hi THV, I want a website for my ${I.name} business.`)}" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> WhatsApp us</a></div>
 <p class="s-pricel">Plans from <b>${inr(LOW)}</b> plus 18% GST. Hosting, domain and add-ons are extra.</p>

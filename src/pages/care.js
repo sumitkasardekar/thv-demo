@@ -19,7 +19,7 @@ module.exports = ctx => {
     ['bi-headset', 'A real person to talk to', 'Message us on WhatsApp or call during office hours.']
   ];
 
-  const body = `<section class="cm-hero"><div class="w"><p class="kick">After go-live</p><h1>We do not disappear after launch</h1>
+  const body = `<section class="cm-hero"><div class="w"><p class="kick">After go-live</p><h1>We do not disappear <em>after launch.</em></h1>
 <p class="lead">Your website needs small changes as your business grows. Here is what happens after it goes live, and what yearly care includes.</p></div></section>
 <section class="cm-sec"><div class="w"><h2>From launch onwards</h2><ol class="ca-tl">${STEPS.map(([ic, t, d]) => `<li><i class="bi ${ic}" aria-hidden="true"></i><div><h3>${esc(t)}</h3><p>${d}</p></div></li>`).join('')}</ol></div></section>
 <section class="cm-sec alt"><div class="w"><h2>What yearly care includes</h2><div class="ca-g">${INC.map(([ic, t, d]) => `<div class="cm-c"><i class="bi ${ic}" aria-hidden="true"></i><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('')}</div>
