@@ -1,7 +1,7 @@
 // THV sample-website engine: node build.js  ->  ../dist
 const fs = require('fs'), path = require('path');
 const D = require('./data.js');
-const OUT = path.join(__dirname, '..', 'dist');
+const OUT = process.env.THV_OUT || path.join(__dirname, '..', 'dist');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const wr = (f, s) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s); };
 const LEGAL = require('./legal.js')(D, s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])));
@@ -122,10 +122,16 @@ let n = 0;
 for (const I of Object.values(ready)) for (const lv of LV) for (const k of PAGES[lv]) { wr(path.join(OUT, I.slug, lv, file(I, k)), demoPage(I, lv, k)); n++; }
 wr(path.join(OUT, 'index.html'), hub(ready));
 for (const k of ['privacy', 'terms', 'disclaimer']) wr(path.join(OUT, k + '.html'), LEGAL[k]);
+// Standalone pages: every src/pages/*.js exports (ctx) => [{ path, html }]. Extra CSS/JS in src/assets is copied below.
+const SHELL = require('./shell.js')({ D, esc, waLink, LEGAL });
+const extra = [];
+for (const f of fs.readdirSync(path.join(__dirname, 'pages')).filter(f => f.endsWith('.js')).sort()) {
+  for (const o of require(path.join(__dirname, 'pages', f))({ D, esc, waLink, LEGAL, ready, shell: SHELL, A, SG, demoPage, body, PAGES, file, label })) { wr(path.join(OUT, o.path), o.html); extra.push(o); }
+}
 fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true });
-for (const a of ["demo.css", "arch.css", "sig.css", "demo.js", "hub.css"]) fs.copyFileSync(path.join(__dirname, 'assets', a), path.join(OUT, 'assets', a));
+for (const a of fs.readdirSync(path.join(__dirname, 'assets')).filter(a => /\.(css|js)$/.test(a))) fs.copyFileSync(path.join(__dirname, 'assets', a), path.join(OUT, 'assets', a));
 fs.copyFileSync(path.join(__dirname, 'assets', 'thv-logo.webp'), path.join(OUT, 'assets', 'thv-logo.webp'));
-console.log(`built ${Object.keys(ready).length} industries, ${n} pages`);
+console.log(`built ${Object.keys(ready).length} industries, ${n} pages, ${extra.length} extra pages`);
 
 // ---------- preview bundle: one file per industry and level, pages switched by #name ----------
 function spa(I, lv) {
@@ -139,7 +145,7 @@ function spa(I, lv) {
        .replace(/ aria-current="page"/g, '');
   return h;
 }
-const PRE = path.join(__dirname, '..', 'preview');
+const PRE = process.env.THV_PRE || path.join(__dirname, '..', 'preview');
 fs.rmSync(PRE, { recursive: true, force: true });
 for (const I of Object.values(ready)) for (const lv of LV) wr(path.join(PRE, I.slug, lv + '.html'), spa(I, lv));
 for (const k of ['privacy', 'terms', 'disclaimer']) wr(path.join(PRE, k + '.html'), LEGAL[k]);
