@@ -9,7 +9,7 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   // preview bundle (all pages in one file): point the dashboard link at the live site
-  if (document.querySelector('[data-page]')) document.querySelectorAll('[data-dash]').forEach(a => { a.href = C.site + '/dashboard.html?i=' + C.slug; a.target = '_blank'; a.rel = 'noopener'; });
+  if (document.querySelector('[data-page]')) document.querySelectorAll('[data-dash]').forEach(a => { a.href = C.site + '/dashboard?i=' + C.slug; a.target = '_blank'; a.rel = 'noopener'; });
 
   // ---------- knowledge: FAQs first, then services ----------
   const STOP = new Set('a an the i me my we our you your is are am do does did can could will would should to of in on at for from by with and or but if it its this that these those be been was were have has had what which who whom how when where why there here any some about please tell know want need get give much many more most there yes no not ok okay hi hello hey also just like than then so too very'.split(' '));

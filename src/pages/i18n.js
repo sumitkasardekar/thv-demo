@@ -1,7 +1,8 @@
-// Hindi and Gujarati pages: hi/index.html, gu/index.html (localised hub) and hi/grocery/index.html (a Hindi sample website).
-// Words live in src/i18n/*.js; every price comes from data.js so the three languages never disagree.
-const LANGS = [require('../i18n/hi.js'), require('../i18n/gu.js')];
-const NAMES = { en: 'English', hi: 'हिन्दी', gu: 'ગુજરાતી' };
+// Localised hubs for the top Indian languages: /hi, /bn, /mr, /te, /ta, /gu, /ur, /kn, /or, /ml, plus /hi/grocery (a Hindi sample website).
+// Words live in src/i18n/<code>.js; every price comes from data.js so the languages never disagree.
+// A language is built only when its file exists (see src/chrome.js); `node src/i18n/check.js <code>` checks a file against hi.js.
+const C = require('../chrome.js');
+const LANGS = C.LANGS.filter(l => l.code !== 'en').map(l => Object.assign({ dir: l.dir || '' }, require(`../i18n/${l.code}.js`)));
 
 module.exports = ctx => {
   const out = LANGS.map(L => ({ path: `${L.code}/index.html`, html: hubPage(ctx, L) }));
@@ -13,11 +14,6 @@ module.exports = ctx => {
 const inr = n => '₹' + Number(n).toLocaleString('en-IN');
 const warn = m => console.warn('[i18n] ' + m);
 
-// Language switcher shared by all three hubs. `up` is the path back to the site root.
-function langSwitch(cur, up, label) {
-  const href = { en: up + 'index.html', hi: up + 'hi/index.html', gu: up + 'gu/index.html' };
-  return `<div class="langbar"><div class="w"><nav class="langsw" aria-label="${label}"><i class="bi bi-translate" aria-hidden="true"></i>${['en', 'hi', 'gu'].map(c => `<a href="${href[c]}" lang="${c}" hreflang="${c}"${c === cur ? ' aria-current="page"' : ''}>${NAMES[c]}</a>`).join('')}</nav></div></div>`;
-}
 
 // ---------------- localised hub ----------------
 function hubPage(ctx, L) {
@@ -108,20 +104,17 @@ function hubPage(ctx, L) {
 
   const script = `<script>{const $=s=>document.querySelector(s),cat=$('[data-cat]'),ind=$('[data-ind]'),lvl=$('[data-lvl]'),go=$('[data-go]');
 const all=[...ind.querySelectorAll('option')].map(o=>({v:o.value,t:o.textContent,g:o.parentNode.dataset.g,gl:o.parentNode.label}));
-function upd(){if(!ind.value)return;go.href='../'+ind.value+'/'+lvl.value+'/index.html';document.querySelectorAll('[data-lvopen]').forEach(a=>a.href='../'+ind.value+'/'+a.dataset.lvopen+'/index.html')}
+function upd(){if(!ind.value)return;go.href='/'+ind.value+'/'+lvl.value;document.querySelectorAll('[data-lvopen]').forEach(a=>a.href='/'+ind.value+'/'+a.dataset.lvopen)}
 function fill(){const g=cat.value,keep=ind.value;ind.innerHTML='';[...new Set(all.map(a=>a.g))].filter(x=>!g||x===g).forEach(x=>{const og=document.createElement('optgroup');og.label=all.find(a=>a.g===x).gl;og.dataset.g=x;all.filter(a=>a.g===x).forEach(a=>og.append(new Option(a.t,a.v)));ind.append(og)});if(all.some(a=>a.v===keep&&(!g||a.g===g)))ind.value=keep;upd()}
 cat.addEventListener('change',fill);ind.addEventListener('change',upd);lvl.addEventListener('change',upd);$('[data-ipick]').addEventListener('submit',e=>e.preventDefault());upd()}</script>`;
 
   const site = D.site.replace(/\/$/, '');
-  const head = `<link rel="stylesheet" href="../assets/i18n.css"><link rel="alternate" hreflang="en" href="${site}/"><link rel="alternate" hreflang="hi" href="${site}/hi/"><link rel="alternate" hreflang="gu" href="${site}/gu/"><link rel="alternate" hreflang="x-default" href="${site}/">`;
-  let html = shell.page({
-    title: L.title, desc: L.desc(list.length), depth: 1, lang: L.code, nav: L.nav, canonical: `${site}/${L.code}/`, head,
-    body: langSwitch(L.code, '../', L.langLabel) + hero + sampleBox + levels + pricing + kits + addons + cta, script
+  const head = `<link rel="stylesheet" href="/assets/i18n.css">${C.alternates(site)}`;
+  const html = shell.page({
+    title: L.title, desc: L.desc(list.length), depth: 1, lang: L.code, dir: L.dir, nav: L.nav, canonical: `${site}/${L.code}`, head,
+    talk: L.talk, talkHref: waLink(L.waTalk),
+    body: hero + sampleBox + levels + pricing + kits + addons + cta, script
   });
-  // The shell's header button is in English; give it the page's language.
-  const enTalk = waLink('Hi THV, I want to talk about my business website.');
-  if (html.includes(enTalk)) html = html.replace(enTalk, waLink(L.waTalk)); else warn('header WhatsApp link not found');
-  if (html.includes('</i> Talk to us</a>')) html = html.replace('</i> Talk to us</a>', `</i> ${esc(L.talk)}</a>`); else warn('header "Talk to us" not found');
   return html;
 }
 

@@ -1,0 +1,167 @@
+// Kannada strings for kn/index.html. Prices always come from data.js; only words live here.
+// Keep it simple, everyday Kannada a shop owner uses. Brand and plan names stay in Latin script.
+module.exports = {
+  code: 'kn',
+  name: 'ಕನ್ನಡ',
+  title: 'Sample websites ಮತ್ತು ಬೆಲೆಗಳು · The Harsmit Ventures',
+  desc: n => `${n} ಬಗೆಯ ಬಿಸಿನೆಸ್‌ಗಳ sample websites ನೋಡಿ. ಫಿಕ್ಸ್ ಬೆಲೆ, ₹4,999 + GST ಇಂದ. Domain, hosting, payment gateway ಮುಂತಾದ add-ons ಬೆಲೆಗಳನ್ನೂ ಸ್ಪಷ್ಟವಾಗಿ ಬರೆದಿದ್ದೇವೆ.`,
+  langLabel: 'ಭಾಷೆ',
+  nav: [['#samples', 'Samples'], ['#prices', 'ಬೆಲೆ'], ['#addons', 'Add-ons'], ['#terms', 'ಪೇಮೆಂಟ್'], ['index.html#quote', 'Quote ಪಡೆಯಿರಿ']],
+  talk: 'ಮಾತನಾಡಿ',
+  waTalk: 'ನಮಸ್ಕಾರ THV, ನನ್ನ ಬಿಸಿನೆಸ್‌ನ website ಬಗ್ಗೆ ಮಾತನಾಡಬೇಕು.',
+  waMain: 'ನಮಸ್ಕಾರ THV, ನಿಮ್ಮ ಕನ್ನಡ ಪೇಜ್ ನೋಡಿದೆ. ನನ್ನ ಬಿಸಿನೆಸ್‌ಗೆ ಒಂದು website ಬೇಕು.',
+
+  hero: {
+    kick: (n, from) => `${n} ಬಗೆಯ ಬಿಸಿನೆಸ್ · 3 ಡಿಸೈನ್ ಸ್ಟೈಲ್ · ${from} ಇಂದ`,
+    h1: 'ನೋಡಿ, ನಿಮ್ಮ ಬಿಸಿನೆಸ್‌ನ website ಹೇಗೆ ಕಾಣಬಹುದು',
+    p: from => `ನಿಮ್ಮ ಬಿಸಿನೆಸ್ ಮತ್ತು ಲೆವೆಲ್ ಆರಿಸಿ, ನಂತರ sample website ತೆರೆದು ಅದನ್ನು ನಿಜವಾದ website ತರಹ ಬಳಸಿ ನೋಡಿ. ಬೆಲೆಗಳು ಫಿಕ್ಸ್, ಮೊದಲೇ ಸ್ಪಷ್ಟವಾಗಿ ಬರೆದಿವೆ, ${from} + GST ಇಂದ.`,
+    prices: 'ಬೆಲೆಗಳನ್ನು ನೋಡಿ'
+  },
+  pick: {
+    h: 'ನಿಮ್ಮ ಬಿಸಿನೆಸ್‌ನ sample ಆರಿಸಿ',
+    cat: 'ಕ್ಯಾಟಗರಿ', all: 'ಎಲ್ಲಾ ಕ್ಯಾಟಗರಿ', ind: 'ನಿಮ್ಮ ಬಿಸಿನೆಸ್', lvl: 'ಲೆವೆಲ್',
+    go: 'Sample website ತೆರೆಯಿರಿ',
+    note: 'Sample websites English ನಲ್ಲಿವೆ. ನಿಮ್ಮ ಸ್ವಂತ website ಅನ್ನು ಕನ್ನಡ, English ಅಥವಾ ಎರಡೂ ಭಾಷೆಗಳಲ್ಲಿ ಮಾಡಬಹುದು.'
+  },
+  groups: {
+    'Retail': 'ಅಂಗಡಿಗಳು ಮತ್ತು ಶೋರೂಮ್', 'Healthcare': 'ಹೆಲ್ತ್‌ಕೇರ್ ಮತ್ತು ಕ್ಲಿನಿಕ್', 'Food & Hospitality': 'ಊಟ, ಹೋಟೆಲ್ ಮತ್ತು ಕೆಫೆ',
+    'Property': 'ಪ್ರಾಪರ್ಟಿ ಮತ್ತು ಕನ್ಸ್ಟ್ರಕ್ಷನ್', 'Professional': 'ಪ್ರೊಫೆಷನಲ್ ಸರ್ವೀಸ್', 'Education': 'ಓದು ಮತ್ತು ಟ್ರೇನಿಂಗ್',
+    'Lifestyle': 'ಲೈಫ್‌ಸ್ಟೈಲ್ ಮತ್ತು ಫಿಟ್ನೆಸ್', 'Industry & B2B': 'ಫ್ಯಾಕ್ಟರಿ ಮತ್ತು B2B', 'Services': 'ಸರ್ವೀಸ್‌ಗಳು'
+  },
+  // Short everyday word shown after the English industry name, only where it helps.
+  gloss: {
+    appliances: 'AC, RO ಅಂಗಡಿ', electronics: 'ಮೊಬೈಲ್ ಅಂಗಡಿ', grocery: 'ದಿನಸಿ ಅಂಗಡಿ', fashion: 'ಬಟ್ಟೆ ಅಂಗಡಿ', jewellery: 'ಚಿನ್ನದ ಅಂಗಡಿ',
+    furniture: 'ಫರ್ನಿಚರ್', optical: 'ಕನ್ನಡಕದ ಅಂಗಡಿ', pharmacy: 'ಮೆಡಿಕಲ್ ಸ್ಟೋರ್', hardware: 'ಹಾರ್ಡ್‌ವೇರ್', bakery: 'ಸ್ವೀಟ್ಸ್ ಮತ್ತು ಬೇಕರಿ',
+    autodealer: 'ಕಾರ್, ಬೈಕ್ ಶೋರೂಮ್', buildmat: 'ಟೈಲ್ಸ್, ಪ್ಲೈವುಡ್', autoparts: 'ಆಟೋ ಪಾರ್ಟ್ಸ್, ಟೈರ್', gifts: 'ಆಟಿಕೆ, ಸ್ಟೇಷನರಿ',
+    clinic: 'ಡಾಕ್ಟರ್ ಕ್ಲಿನಿಕ್', dental: 'ಹಲ್ಲಿನ ಕ್ಲಿನಿಕ್', diagnostics: 'ಲ್ಯಾಬ್', hospital: 'ಆಸ್ಪತ್ರೆ', physio: 'ಫಿಸಿಯೋ',
+    petcare: 'ಪಶು ಕ್ಲಿನಿಕ್', ayurveda: 'ಆಯುರ್ವೇದ', ivf: 'IVF, ಹೆರಿಗೆ ಆಸ್ಪತ್ರೆ', eyehospital: 'ಕಣ್ಣಿನ ಆಸ್ಪತ್ರೆ', skinclinic: 'ಸ್ಕಿನ್, ಹೇರ್',
+    homecare: 'ಹೋಮ್ ನರ್ಸಿಂಗ್', restaurant: 'ಹೋಟೆಲ್, ರೆಸ್ಟೋರೆಂಟ್', hotel: 'ಲಾಡ್ಜ್, ಕಲ್ಯಾಣ ಮಂಟಪ', catering: 'ಕೇಟರಿಂಗ್', cloudkitchen: 'ಟಿಫಿನ್ ಸರ್ವೀಸ್',
+    resort: 'ರೆಸಾರ್ಟ್, ಹೋಮ್‌ಸ್ಟೇ', realestate: 'ಬಿಲ್ಡರ್', interiors: 'ಇಂಟೀರಿಯರ್', construction: 'ಕಾಂಟ್ರಾಕ್ಟರ್', architect: 'ಆರ್ಕಿಟೆಕ್ಟ್',
+    pg: 'ಹಾಸ್ಟೆಲ್, PG', ca: 'CA, ಟ್ಯಾಕ್ಸ್', legal: 'ವಕೀಲರು', insurance: 'ವಿಮೆ', loans: 'ಸಾಲ', recruitment: 'ಉದ್ಯೋಗ, HR',
+    coaching: 'ಕೋಚಿಂಗ್ ಕ್ಲಾಸ್', school: 'ಶಾಲೆ', college: 'ಕಾಲೇಜು', studyabroad: 'ವಿದೇಶದಲ್ಲಿ ಓದು', academy: 'ಸಂಗೀತ, ಡ್ಯಾನ್ಸ್', driving: 'ಡ್ರೈವಿಂಗ್ ಸ್ಕೂಲ್',
+    salon: 'ಸಲೂನ್, ಪಾರ್ಲರ್', gym: 'ಜಿಮ್', photography: 'ಫೋಟೋ ಸ್ಟುಡಿಯೋ', yoga: 'ಯೋಗ', textile: 'ಬಟ್ಟೆ ಉದ್ಯಮ', solar: 'ಸೋಲಾರ್',
+    gems: 'ವಜ್ರ', security: 'ಸೆಕ್ಯೂರಿಟಿ ಗಾರ್ಡ್', logistics: 'ಟ್ರಾನ್ಸ್‌ಪೋರ್ಟ್', packers: 'ಪ್ಯಾಕರ್ಸ್ ಮೂವರ್ಸ್', cleaning: 'ಕ್ಲೀನಿಂಗ್',
+    pestcontrol: 'ಪೆಸ್ಟ್ ಕಂಟ್ರೋಲ್', travel: 'ಟ್ರಾವೆಲ್ ಏಜೆನ್ಸಿ', auto: 'ಗ್ಯಾರೇಜ್', events: 'ಮದುವೆ, ಇವೆಂಟ್', ngo: 'NGO, ಟ್ರಸ್ಟ್', temple: 'ದೇವಸ್ಥಾನ ಟ್ರಸ್ಟ್',
+    laundry: 'ಲಾಂಡ್ರಿ, ಡ್ರೈ ಕ್ಲೀನ್', cctv: 'CCTV', courier: 'ಕೊರಿಯರ್', printing: 'ಪ್ರಿಂಟಿಂಗ್', pumps: 'ಪಂಪ್, ಬೋರ್‌ವೆಲ್', lifts: 'ಲಿಫ್ಟ್'
+  },
+  sampleBox: {
+    kick: 'ಹೊಸದು',
+    h: 'ಹಿಂದಿ sample website ನೋಡಿ',
+    p: 'DailyBasket Supermart, ಒಂದು ಕಾಲ್ಪನಿಕ ದಿನಸಿ ಅಂಗಡಿಯ sample website, ಪೂರ್ತಿ ಹಿಂದಿಯಲ್ಲಿ. ಗ್ರಾಹಕರಿಗೆ ಅವರ ಭಾಷೆಯಲ್ಲೇ website ಹೇಗೆ ಕಾಣುತ್ತದೆ ಎಂದು ನೋಡಿ. ಕನ್ನಡದಲ್ಲೂ ಇದೇ ತರಹದ website ಮಾಡಬಹುದು.',
+    btn: 'ಹಿಂದಿ sample website ನೋಡಿ'
+  },
+  levels: {
+    h: '3 ಲೆವೆಲ್, ನಿಮ್ಮ ಅಗತ್ಯಕ್ಕೆ ತಕ್ಕಂತೆ',
+    lead: 'ಪ್ರತಿ ಬಿಸಿನೆಸ್‌ಗೆ ಮೂರು sample websites ಇವೆ. ಬಿಸಿನೆಸ್ ದೊಡ್ಡದಾದಷ್ಟು ಹೆಚ್ಚು ಪೇಜ್ ಮತ್ತು ಫೀಚರ್‌ಗಳು.',
+    from: ' ಇಂದ',
+    starterNote: from => `Starter plans (${from} ಇಂದ) ನಲ್ಲಿ ಇದೇ ಡಿಸೈನ್ ಕಡಿಮೆ ಪೇಜ್‌ಗಳೊಂದಿಗೆ ಸಿಗುತ್ತದೆ.`,
+    open: 'ಈ ಲೆವೆಲ್ ತೆರೆಯಿರಿ',
+    items: {
+      basic: { pages: '20 ಪೇಜ್ ವರೆಗೆ', blurb: 'ಸರಳ, ವೇಗವಾದ website, ಗ್ರಾಹಕರು ನಿಮ್ಮನ್ನು ಹುಡುಕಿ ನೇರವಾಗಿ ಸಂಪರ್ಕಿಸಲು.',
+        features: ['ಸರಳ ಮತ್ತು ಸ್ವಚ್ಛ ಡಿಸೈನ್', 'Enquiry form ಮತ್ತು WhatsApp ಬಟನ್', 'ಒಂದೇ ಟ್ಯಾಪ್‌ನಲ್ಲಿ ಕಾಲ್ ಮತ್ತು Google Maps', 'Google setup ಮತ್ತು analytics', 'ಎಲ್ಲಾ ಫೋನ್‌ಗಳಲ್ಲೂ ಸರಿಯಾಗಿ ಕೆಲಸ ಮಾಡುತ್ತದೆ'] },
+      mid: { pages: '50 ಪೇಜ್ ವರೆಗೆ', blurb: 'ಹೆಚ್ಚು ಪೇಜ್, animation ಮತ್ತು ನಂಬಿಕೆ ಹೆಚ್ಚಿಸುವ ಸೆಕ್ಷನ್‌ಗಳಿರುವ ದೊಡ್ಡ website.',
+        features: ['Essential ನ ಎಲ್ಲವೂ', 'Scroll animation ಮತ್ತು ಚಿತ್ರಗಳಿರುವ ಸೆಕ್ಷನ್‌ಗಳು', 'Industry ಅಥವಾ product ಗೆ ಬೇರೆ ಪೇಜ್', 'FAQ, blog ಮತ್ತು reviews ಸೆಕ್ಷನ್', 'Careers ಅಥವಾ offers ಪೇಜ್'] },
+      enterprise: { pages: '80+ ಪೇಜ್', blurb: 'Premium website, ನಿಮ್ಮ ಬಿಸಿನೆಸ್ ಅನ್ನು ಮಾರುಕಟ್ಟೆಯ ದೊಡ್ಡ ಹೆಸರುಗಳ ತರಹ ತೋರಿಸುತ್ತದೆ.',
+        features: ['Growth ನ ಎಲ್ಲವೂ', 'Premium animated ಡಿಸೈನ್', 'Case studies ಮತ್ತು branch locations', 'Job openings ಜೊತೆ careers ಪೇಜ್', 'ಹಲವು ಏರಿಯಾಗಳ search ಗಮನದಲ್ಲಿಟ್ಟು ಮಾಡಲಾಗಿದೆ'] }
+    }
+  },
+  pricing: {
+    h: 'ನೇರ ಮತ್ತು ಫಿಕ್ಸ್ ಬೆಲೆಗಳು',
+    lead: 'ಕಾಣುವ ಬೆಲೆಯನ್ನೇ ಕೊಡಬೇಕು. ಯಾವುದೇ ಗುಪ್ತ ಚಾರ್ಜ್ ಇಲ್ಲ, ಚೌಕಾಸಿ ಇಲ್ಲ: ಎಲ್ಲಾ ಗ್ರಾಹಕರಿಗೂ ಒಂದೇ ಬೆಲೆ. Add-ons ತೆಗೆದುಕೊಳ್ಳುವುದು ನಿಮ್ಮ ಇಷ್ಟ.',
+    exclB: 'Plan ಬೆಲೆಯಲ್ಲಿ ಡಿಸೈನ್ ಮತ್ತು website ಮಾಡುವುದು ಮಾತ್ರ ಸೇರಿದೆ.',
+    excl: 'Hosting, domain, business email, payment gateway ಮತ್ತು ಬೇರೆ add-ons ಸೇರಿಲ್ಲ, ಅವುಗಳಿಗೆ ಬೇರೆ ಚಾರ್ಜ್ ಇದೆ. ಕೆಳಗೆ ನೋಡಿ.',
+    smallH: 'ಸಣ್ಣ ಬಿಸಿನೆಸ್ plans', smallP: 'ಕೆಫೆ, ಹೋಟೆಲ್, ಸಲೂನ್, ಅಂಗಡಿಗಳು ಮತ್ತು ಲೋಕಲ್ ಸರ್ವೀಸ್‌ಗಳಿಗೆ, ಹಲವರು ಮೊದಲ ಬಾರಿ online ಬರುತ್ತಿರುವವರು.',
+    bigH: 'Business plans', bigP: 'ನೆಲೆಯೂರಿದ ಬಿಸಿನೆಸ್, ಫ್ಯಾಕ್ಟರಿ, ಆಸ್ಪತ್ರೆ, ಶಾಲೆ ಮತ್ತು ಬ್ರ್ಯಾಂಡ್‌ಗಳಿಗೆ, ಹೆಚ್ಚು ಪೇಜ್ ಮತ್ತು ವಿಶೇಷ ಡಿಸೈನ್ ಬೇಕಾದವರಿಗೆ.',
+    withGst: amt => `18% GST ಸೇರಿ ${amt}`,
+    planExcl: 'ಇದರಲ್ಲಿ hosting, domain, business email ಅಥವಾ ಬೇರೆ add-ons ಸೇರಿಲ್ಲ.',
+    ask: 'WhatsApp ನಲ್ಲಿ ಕೇಳಿ',
+    waPlan: (n, amt) => `ನಮಸ್ಕಾರ THV, ${n} plan (${amt} + GST) ಬಗ್ಗೆ ತಿಳಿಯಬೇಕು.`
+  },
+  plans: {
+    starter: { best: 'ಕೆಫೆ, ಸಲೂನ್, ಟಿಫಿನ್ ಸರ್ವೀಸ್, ಟ್ಯೂಷನ್ ಮತ್ತು ಸಣ್ಣ ಅಂಗಡಿಗಳು', pages: '6 ಪೇಜ್ ವರೆಗೆ', days: '7 ಕೆಲಸದ ದಿನಗಳು',
+      features: ['ನಮ್ಮ sample library ಯ ಡಿಸೈನ್, ನಿಮ್ಮ ಬಣ್ಣಗಳಲ್ಲಿ', 'ಎಲ್ಲಾ ಫೋನ್‌ಗಳಲ್ಲೂ ಸರಿಯಾಗಿ ಕೆಲಸ ಮಾಡುತ್ತದೆ', 'WhatsApp, ಕಾಲ್ ಮತ್ತು enquiry ಬಟನ್', 'Google Maps ಮತ್ತು ಅಂಗಡಿ ತೆರೆಯುವ ಸಮಯ', 'ನೀವು text ಮತ್ತು ಫೋಟೋ ಕಳಿಸಿ, ನಾವು ಹಾಕುತ್ತೇವೆ', 'ಬದಲಾವಣೆಯ 1 ರೌಂಡ್'] },
+    starterplus: { tag: 'ಹೆಚ್ಚು ಜನ ಇಷ್ಟಪಡುವುದು', best: 'ಹೋಟೆಲ್, ಕ್ಲಿನಿಕ್, ಬೊಟಿಕ್ ಮತ್ತು ಲೋಕಲ್ ಸರ್ವೀಸ್‌ಗಳು', pages: '8 ಪೇಜ್ ವರೆಗೆ', days: '7 ಕೆಲಸದ ದಿನಗಳು',
+      features: ['Starter ನ ಎಲ್ಲವೂ', '3 ರಲ್ಲಿ ಯಾವುದೇ ಒಂದು ಡಿಸೈನ್ ಸ್ಟೈಲ್', 'ಮೆನು, ರೇಟ್ ಲಿಸ್ಟ್ ಅಥವಾ ಗ್ಯಾಲರಿ ಪೇಜ್', 'ಹೋಮ್ ಪೇಜ್ text ನಾವೇ ಬರೆಯುತ್ತೇವೆ', 'Google search ನ ಬೇಸಿಕ್ setup', 'ಬದಲಾವಣೆಯ 2 ರೌಂಡ್'] },
+    starterpro: { best: 'ಹೆಚ್ಚು ಸರ್ವೀಸ್ ಅಥವಾ 2 ಬ್ರಾಂಚ್ ಇರುವ ಸಣ್ಣ ಬಿಸಿನೆಸ್', pages: '12 ಪೇಜ್ ವರೆಗೆ', days: '10 ಕೆಲಸದ ದಿನಗಳು',
+      features: ['Starter Plus ನ ಎಲ್ಲವೂ', 'ಪ್ರತಿ ಪೇಜ್ text ನಾವೇ ಬರೆಯುತ್ತೇವೆ', 'Scroll animation', 'Offers, FAQ ಮತ್ತು reviews ಸೆಕ್ಷನ್', 'Google Analytics setup', 'ಬದಲಾವಣೆಯ 3 ರೌಂಡ್'] },
+    essential: { best: 'ನೆಲೆಯೂರಿದ ಬಿಸಿನೆಸ್ ಮತ್ತು ಸರ್ವೀಸ್ ಫರ್ಮ್‌ಗಳು', pages: '20 ಪೇಜ್ ವರೆಗೆ', days: '15 ಕೆಲಸದ ದಿನಗಳು',
+      features: ['Starter Pro ನ ಎಲ್ಲವೂ', 'ನಿಮ್ಮ ಬಿಸಿನೆಸ್‌ಗಾಗಿಯೇ ಮಾಡಿದ ಡಿಸೈನ್', 'ಪ್ರತಿ ಮುಖ್ಯ ಸರ್ವೀಸ್‌ಗೆ ಬೇರೆ ಪೇಜ್', 'Search ಗೆ ತಯಾರಾದ page titles ಮತ್ತು sitemap', 'ಬದಲಾವಣೆಯ 3 ರೌಂಡ್'] },
+    growth: { tag: 'ಹೆಚ್ಚು ಲಾಭದಾಯಕ', best: 'ಮ್ಯಾನುಫ್ಯಾಕ್ಚರರ್, ಆಸ್ಪತ್ರೆ, ಶಾಲೆ ಮತ್ತು ಹಲವು ಸರ್ವೀಸ್ ಇರುವ ಫರ್ಮ್‌ಗಳು', pages: '50 ಪೇಜ್ ವರೆಗೆ', days: '15 ಕೆಲಸದ ದಿನಗಳು',
+      features: ['Essential ನ ಎಲ್ಲವೂ', 'Industry ಅಥವಾ product ಗೆ ಬೇರೆ ಪೇಜ್', 'Blog, FAQ ಮತ್ತು reviews', 'Careers ಅಥವಾ offers ಪೇಜ್', 'ಚಿತ್ರಗಳಿರುವ ಸೆಕ್ಷನ್ ಮತ್ತು scroll animation'] },
+    enterprise: { best: 'ದೊಡ್ಡ ಬ್ರ್ಯಾಂಡ್, ಗ್ರೂಪ್ ಮತ್ತು ಹಲವು ಕಡೆ ಇರುವ ಬಿಸಿನೆಸ್', pages: '80+ ಪೇಜ್', days: 'Quotation ನಲ್ಲಿ ತೀರ್ಮಾನ',
+      features: ['Growth ನ ಎಲ್ಲವೂ', 'Premium animated ಡಿಸೈನ್', 'Case studies ಮತ್ತು branch locations', 'Job openings ಜೊತೆ careers ಪೇಜ್', 'ಹಲವು ಊರುಗಳ search ಗಮನದಲ್ಲಿಟ್ಟು ಮಾಡಲಾಗಿದೆ'] }
+  },
+  kits: {
+    h: 'ರೆಡಿ Kits',
+    lead: 'Plan ಮತ್ತು ಅಗತ್ಯವಾದ add-ons ಒಟ್ಟಿಗೆ, ಒಂದೇ ಫಿಕ್ಸ್ ಬೆಲೆಯಲ್ಲಿ.',
+    incl: 'ಇದರಲ್ಲಿ ಸೇರಿರುವುದು',
+    plan: n => `${n} plan`,
+    worth: amt => `ಬೇರೆ ಬೇರೆಯಾಗಿ ತೆಗೆದುಕೊಂಡರೆ ${amt}`,
+    note: 'Kit ನಲ್ಲೂ hosting, domain ಮತ್ತು business email ಸೇರಿಲ್ಲ. ಎಲ್ಲಾ ಬೆಲೆಗಳು + 18% GST.',
+    waKit: (n, amt) => `ನಮಸ್ಕಾರ THV, ${n} (${amt} + GST) ಬಗ್ಗೆ ತಿಳಿಯಬೇಕು.`,
+    items: {
+      godigital: 'ಮೊದಲ ಬಾರಿ online ಬರುತ್ತಿರುವ ಯಾವುದೇ ಅಂಗಡಿ ಅಥವಾ ಸರ್ವೀಸ್',
+      shoponline: 'Online ಆರ್ಡರ್ ಮತ್ತು ಪೇಮೆಂಟ್ ತೆಗೆದುಕೊಳ್ಳಲು ಬಯಸುವ ಅಂಗಡಿಗಳು',
+      clinickit: 'ಕ್ಲಿನಿಕ್, ಡೆಂಟಿಸ್ಟ್, ಫಿಸಿಯೋ ಮತ್ತು ಡಯಾಗ್ನೋಸ್ಟಿಕ್ ಸೆಂಟರ್',
+      restokit: 'ಹೋಟೆಲ್, ಕೆಫೆ, ಬೇಕರಿ ಮತ್ತು ಕ್ಲೌಡ್ ಕಿಚನ್',
+      schoolkit: 'ಶಾಲೆ, ಕೋಚಿಂಗ್ ಕ್ಲಾಸ್ ಮತ್ತು ಅಕಾಡೆಮಿ'
+    }
+  },
+  addons: {
+    h: 'Add-ons ಮತ್ತು ಅವುಗಳ ಬೆಲೆ',
+    lead: 'ಬೇಕಾದರೆ ಮಾತ್ರ ತೆಗೆದುಕೊಳ್ಳಿ. ಎಲ್ಲಾ ಬೆಲೆಗಳು + 18% GST.',
+    groups: { 'Get found': 'Google ನಲ್ಲಿ ಕಾಣಿಸಿಕೊಳ್ಳಿ', 'Sell and get paid': 'ಮಾರಾಟ ಮಾಡಿ, ಪೇಮೆಂಟ್ ಪಡೆಯಿರಿ', 'Grow and manage': 'ಬಿಸಿನೆಸ್ ಬೆಳೆಸಿ ಮತ್ತು ನೋಡಿಕೊಳ್ಳಿ', 'Mobile apps': 'Mobile apps', 'Content and care': 'Content ಮತ್ತು ನಿರ್ವಹಣೆ' },
+    units: { 'one-time': 'ಒಂದು ಬಾರಿ', 'per year': 'ಪ್ರತಿ ವರ್ಷ', 'per page': 'ಪ್ರತಿ ಪೇಜ್' },
+    setup: 'setup ಚಾರ್ಜ್',
+    from: amt => `${amt} ಇಂದ ಶುರು`,
+    planBased: (s, b, unit) => `Starter plans ಜೊತೆ ${s}, Business plans ಜೊತೆ ${b}, ${unit}`,
+    min: n => `${n} ಅಥವಾ ಅದಕ್ಕಿಂತ ಮೇಲಿನ plan ಜೊತೆ`,
+    items: {
+      pay: ['Payment gateway', 'ನಿಮ್ಮ website ನಲ್ಲಿ UPI, ಕಾರ್ಡ್ ಮತ್ತು ನೆಟ್ ಬ್ಯಾಂಕಿಂಗ್ ಮೂಲಕ ಪೇಮೆಂಟ್. Gateway ತನ್ನ ಫೀಸ್ ಬೇರೆಯಾಗಿ ತೆಗೆದುಕೊಳ್ಳುತ್ತದೆ, KYC ಬೇಕು.'],
+      domain: ['Domain ಹೆಸರು', 'ನಿಮ್ಮದೇ .com, .in ಅಥವಾ ಬೇರೆ ವಿಳಾಸ, ನಿಮ್ಮ ಹೆಸರಿನಲ್ಲೇ ಖರೀದಿಸಲಾಗುತ್ತದೆ. ಹೆಸರು ಖಾಲಿ ಸಿಗುವುದರ ಮೇಲೆ ಅವಲಂಬಿತ; premium ಹೆಸರುಗಳು ದುಬಾರಿ.'],
+      host: ['Hosting ಮತ್ತು SSL', 'ವೇಗವಾದ ಮತ್ತು ಸುರಕ್ಷಿತ hosting, ಬೀಗದ ಗುರುತು (https) ಜೊತೆ.'],
+      email: ['Business email', 'you@yourbrand.com ತರಹದ ವಿಳಾಸಗಳು. Setup ನಾವು ಮಾಡುತ್ತೇವೆ; mailbox ಚಾರ್ಜ್ ಅನ್ನು provider ತನ್ನ ರೇಟ್‌ನಲ್ಲಿ ತೆಗೆದುಕೊಳ್ಳುತ್ತದೆ.', 'Business email mailbox ಬಿಲ್ ಅನ್ನು email provider ತನ್ನ ರೇಟ್‌ನಲ್ಲಿ ಬೇರೆಯಾಗಿ ಕೊಡುತ್ತದೆ.'],
+      gbp: ['Google Business Profile', 'Google Search ಮತ್ತು Maps ನಲ್ಲಿ ನಿಮ್ಮ listing ಮಾಡುವುದು ಅಥವಾ ಸರಿಪಡಿಸುವುದು, ಫೋಟೋ, ಸಮಯ ಮತ್ತು ಕ್ಯಾಟಗರಿ ಜೊತೆ.'],
+      wa: ['WhatsApp catalogue', 'WhatsApp Business ನಲ್ಲಿ 25 ವರೆಗೆ products ಅಥವಾ services, ನಿಮ್ಮ website ಜೊತೆ ಜೋಡಿಸಲಾಗಿದೆ.'],
+      book: ['Online booking', 'Website ನಿಂದಲೇ appointment, ಟೇಬಲ್ ಅಥವಾ ಸರ್ವೀಸ್ slot ಬುಕ್ ಆಗುತ್ತದೆ, email ಮತ್ತು WhatsApp alert ಜೊತೆ.'],
+      shop: ['Online shop', '50 ವರೆಗೆ products, cart ಮತ್ತು checkout ಜೊತೆ. ಇದಕ್ಕೆ Payment gateway add-on ಬೇಕು.'],
+      write: ['Content ಬರೆಯುವುದು', 'ನೀವು text ಬರೆಯದ ಪೇಜ್‌ಗಳನ್ನು ನಾವು ಬರೆಯುತ್ತೇವೆ.'],
+      lang: ['ಇನ್ನೊಂದು ಭಾಷೆ', 'ನಿಮ್ಮ ಪೇಜ್‌ಗಳ ಕನ್ನಡ, ಹಿಂದಿ ಅಥವಾ ಬೇರೆ ಲೋಕಲ್ ಭಾಷೆಯ ವರ್ಷನ್.'],
+      pages: ['Extra ಪೇಜ್', 'Plan ನಲ್ಲಿ ಇರುವುದಕ್ಕಿಂತ ಹೆಚ್ಚು ಪೇಜ್‌ಗಳು.'],
+      seo: ['SEO setup', 'Google ಗಾಗಿ page titles, descriptions, sitemap, Search Console ಮತ್ತು ಬಿಸಿನೆಸ್ ಮಾಹಿತಿ.'],
+      crm: ['Leads ಅನ್ನು Sheet ಅಥವಾ CRM ಗೆ', 'ಪ್ರತಿ enquiry ತಾನಾಗಿಯೇ Google Sheets ಅಥವಾ ನಿಮ್ಮ CRM ನಲ್ಲಿ ಸೇವ್ ಆಗುತ್ತದೆ.'],
+      logo: ['Logo ಮತ್ತು brand kit', '2 ಡಿಸೈನ್ ಆಯ್ಕೆಗಳೊಂದಿಗೆ ಹೊಸ logo, ಜೊತೆಗೆ ನಿಮ್ಮ ಬಣ್ಣಗಳು ಮತ್ತು fonts.'],
+      amc: ['ವಾರ್ಷಿಕ maintenance', 'Updates, backup ಮತ್ತು ವರ್ಷಕ್ಕೆ 12 ವರೆಗೆ ಸಣ್ಣ ಬದಲಾವಣೆಗಳು.'],
+      reviews: ['Reviews booster', 'ಖುಷಿಯಾದ ಗ್ರಾಹಕರಿಂದ Google review ಕೇಳುವ ಒಂದು QR ಕಾರ್ಡ್ ಮತ್ತು WhatsApp ಮೆಸೇಜ್, ಜೊತೆಗೆ website ನಲ್ಲಿ reviews ಸೆಕ್ಷನ್.'],
+      bill: ['GST invoice ಮತ್ತು payment links', 'ನಿಮ್ಮ ಫೋನ್‌ನಿಂದಲೇ GST invoice ಮತ್ತು UPI payment link ಕಳಿಸಿ. Billing tool ತನ್ನ ಫೀಸ್ ತೆಗೆದುಕೊಳ್ಳಬಹುದು.', 'Billing ಮತ್ತು payment tools ತಮ್ಮ ಫೀಸ್ ಬೇರೆಯಾಗಿ ತೆಗೆದುಕೊಳ್ಳುತ್ತವೆ.'],
+      crmlite: ['CRM Lite', 'ಪ್ರತಿ enquiry ಒಂದು pipeline ನಲ್ಲಿ, stages, follow-up reminder ಮತ್ತು ಒಂದೇ ಟ್ಯಾಪ್‌ನಲ್ಲಿ WhatsApp ಜೊತೆ. Free ಅಥವಾ ಕಡಿಮೆ ಖರ್ಚಿನ CRM ನಲ್ಲಿ setup.'],
+      crmpro: ['CRM Pro', 'Sales ಮತ್ತು service pipelines, ಟೀಮ್ roles, ತಾನಾಗಿಯೇ follow-up, reports ಮತ್ತು ನಿಮ್ಮ ಹಳೆಯ data import. CRM software ಬಿಲ್ ಅನ್ನು ಅದರ provider ಕೊಡುತ್ತದೆ.', 'CRM software subscription ಬಿಲ್ ಅನ್ನು CRM provider ಬೇರೆಯಾಗಿ ಕೊಡುತ್ತದೆ.'],
+      waauto: ['WhatsApp automation', 'Official WhatsApp Business API ಮೇಲೆ auto-reply, order ಮತ್ತು booking updates, ಮತ್ತು broadcast lists.', 'Meta ಪ್ರತಿ WhatsApp conversation ಗೆ ಬೇರೆಯಾಗಿ ಚಾರ್ಜ್ ಮಾಡುತ್ತದೆ.'],
+      bot: ['24x7 chat assistant', 'ನಿಮ್ಮ website ನಲ್ಲಿ chat assistant, ನಿಮ್ಮದೇ ಮಾಹಿತಿಯಿಂದ ಸಾಮಾನ್ಯ ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರ ಕೊಡುತ್ತದೆ ಮತ್ತು ಹಗಲು ರಾತ್ರಿ leads ಸಂಗ್ರಹಿಸುತ್ತದೆ.', 'Chat assistant ಗೆ ಪ್ರತಿ ತಿಂಗಳು chats ಲೆಕ್ಕದಲ್ಲಿ usage ಚಾರ್ಜ್ ಇರುತ್ತದೆ.'],
+      dash: ['Owner dashboard', 'ಒಂದೇ ಸ್ಕ್ರೀನ್‌ನಲ್ಲಿ visitors, enquiries, calls, WhatsApp clicks ಮತ್ತು top pages. Growth ಮತ್ತು Enterprise ಜೊತೆ free.'],
+      app: ['Website ಇಂದ Android app', 'ನಿಮ್ಮ website, Play Store ನಲ್ಲಿ Android app ಆಗಿ, ನಿಮ್ಮ icon ಮತ್ತು push notifications ಜೊತೆ.', 'Google Play ನ one-time USD 25 developer fee ಬೇರೆಯಾಗಿ ಇರುತ್ತದೆ.'],
+      appboth: ['Android ಮತ್ತು iOS app', 'ನಿಮ್ಮ website, Play Store ಮತ್ತು App Store ನಲ್ಲಿ app ಆಗಿ, push notifications ಜೊತೆ.', 'Apple ಪ್ರತಿ ವರ್ಷ USD 99 ಮತ್ತು Google Play one-time USD 25 developer fee ತೆಗೆದುಕೊಳ್ಳುತ್ತವೆ, ಇವು ಬೇರೆಯಾಗಿ ಇರುತ್ತವೆ.'],
+      appcustom: ['Custom app', 'Login, orders ಅಥವಾ bookings ಮತ್ತು admin panel ಇರುವ custom Android ಮತ್ತು iOS app. Scope ಮತ್ತು ಬೆಲೆ quotation ನಲ್ಲಿ ತೀರ್ಮಾನ.', amt => `Custom app ${amt} ಇಂದ ಶುರು; ಪಕ್ಕಾ ಬೆಲೆ ನಿಮ್ಮ quotation ನಲ್ಲಿ ಇರುತ್ತದೆ.`]
+    }
+  },
+  terms: {
+    h: 'ಪೇಮೆಂಟ್ ಹೇಗೆ',
+    items: {
+      '70% advance to start, 30% before go-live': 'ಕೆಲಸ ಶುರು ಮಾಡಲು 70% advance, website live ಆಗುವ ಮೊದಲು ಉಳಿದ 30%',
+      'The website goes live after full payment': 'ಪೂರ್ತಿ ಪೇಮೆಂಟ್ ಆದ ನಂತರ website live ಆಗುತ್ತದೆ',
+      'Prices are fixed and include no hidden charges': 'ಬೆಲೆಗಳು ಫಿಕ್ಸ್, ಯಾವುದೇ ಗುಪ್ತ ಚಾರ್ಜ್ ಇಲ್ಲ',
+      'All prices are plus 18% GST': 'ಎಲ್ಲಾ ಬೆಲೆಗಳ ಮೇಲೆ 18% GST ಬೇರೆ',
+      'Plan prices do not include hosting, domain, business email or any add-on': 'Plan ಬೆಲೆಯಲ್ಲಿ hosting, domain, business email ಅಥವಾ ಯಾವುದೇ add-on ಸೇರಿಲ್ಲ',
+      'Work starts when we have your text and photos': 'ನಿಮ್ಮ text ಮತ್ತು ಫೋಟೋ ಸಿಕ್ಕ ನಂತರ ಕೆಲಸ ಶುರು ಆಗುತ್ತದೆ',
+      'Changes after go-live are charged separately': 'Website live ಆದ ನಂತರದ ಬದಲಾವಣೆಗಳಿಗೆ ಬೇರೆ ಚಾರ್ಜ್'
+    }
+  },
+  cta: {
+    h: 'ನಿಮ್ಮ website ಬಗ್ಗೆ ಮಾತನಾಡಿ',
+    p: 'WhatsApp ನಲ್ಲಿ ಮೆಸೇಜ್ ಮಾಡಿ, ನಮ್ಮ ಟೀಮ್ English, ಹಿಂದಿ ಅಥವಾ ಗುಜರಾತಿಯಲ್ಲಿ ಉತ್ತರಿಸುತ್ತದೆ. ಪೂರ್ತಿ ಲೆಕ್ಕ ಬೇಕಿದ್ದರೆ detailed quote form ತುಂಬಿ, ಅದರಲ್ಲಿ plan ಮತ್ತು add-ons ಆರಿಸಿದರೆ GST ಸೇರಿ total ಕಾಣುತ್ತದೆ.',
+    wa: 'WhatsApp ನಲ್ಲಿ ಮಾತನಾಡಿ',
+    quote: 'Detailed quote ಪಡೆಯಿರಿ',
+    quoteNote: 'Quote form English ನಲ್ಲಿದೆ.'
+  },
+  foot: 'Privacy, Terms ಮತ್ತು Disclaimer ಪೇಜ್‌ಗಳು English ನಲ್ಲಿವೆ.'
+};

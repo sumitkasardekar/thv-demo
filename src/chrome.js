@@ -1,0 +1,44 @@
+// Shared site chrome: the language list, the header (logo links home on every page) and the language menu.
+// A language appears only when its strings file exists in src/i18n, so a half-finished language never ships.
+const fs = require('fs'), path = require('path');
+
+const ALL = [
+  { code: 'en', name: 'English', en: 'English' },
+  { code: 'hi', name: 'हिन्दी', en: 'Hindi', font: 'Noto+Sans+Devanagari' },
+  { code: 'bn', name: 'বাংলা', en: 'Bengali', font: 'Noto+Sans+Bengali' },
+  { code: 'mr', name: 'मराठी', en: 'Marathi', font: 'Noto+Sans+Devanagari' },
+  { code: 'te', name: 'తెలుగు', en: 'Telugu', font: 'Noto+Sans+Telugu' },
+  { code: 'ta', name: 'தமிழ்', en: 'Tamil', font: 'Noto+Sans+Tamil' },
+  { code: 'gu', name: 'ગુજરાતી', en: 'Gujarati', font: 'Noto+Sans+Gujarati' },
+  { code: 'ur', name: 'اردو', en: 'Urdu', font: 'Noto+Naskh+Arabic', dir: 'rtl' },
+  { code: 'kn', name: 'ಕನ್ನಡ', en: 'Kannada', font: 'Noto+Sans+Kannada' },
+  { code: 'or', name: 'ଓଡ଼ିଆ', en: 'Odia', font: 'Noto+Sans+Oriya' },
+  { code: 'ml', name: 'മലയാളം', en: 'Malayalam', font: 'Noto+Sans+Malayalam' }
+];
+const LANGS = ALL.filter(l => l.code === 'en' || fs.existsSync(path.join(__dirname, 'i18n', l.code + '.js')));
+const langHref = c => c === 'en' ? '/' : '/' + c;
+
+const NAV = [['/#samples', 'Samples'], ['/#why', 'Why a website'], ['/pricing', 'Prices'], ['/services', 'CRM and apps'], ['/pricing#quote', 'Get a quote']];
+const LOGO = '<img src="/assets/thv-logo.webp" alt="The Harsmit Ventures: One Hub, Finance. Tech. AI." width="115" height="60">';
+
+function langMenu(cur = 'en') {
+  const c = LANGS.find(l => l.code === cur) || LANGS[0];
+  return `<details class="langm"><summary><i class="bi bi-translate" aria-hidden="true"></i><span lang="${c.code}">${c.name}</span><span class="vh">: change language</span><i class="bi bi-chevron-down" aria-hidden="true"></i></summary><div class="langl">${LANGS.map(l => `<a href="${langHref(l.code)}" lang="${l.code}" hreflang="${l.code}"${l.dir ? ` dir="${l.dir}"` : ''}${l.code === cur ? ' aria-current="page"' : ''}><b>${l.name}</b><small lang="en">${l.en}</small></a>`).join('')}</div></details>`;
+}
+// Closes the language menu on an outside click or Escape. Included once per page by header().
+const menuScript = `<script>(()=>{const c=()=>document.querySelectorAll('details.langm[open]');document.addEventListener('click',e=>c().forEach(d=>{if(!d.contains(e.target))d.open=false}));document.addEventListener('keydown',e=>{if(e.key==='Escape')c().forEach(d=>{d.open=false;d.querySelector('summary').focus()})})})()</script>`;
+
+// active: the nav href to mark as the current page.
+function header({ cur = 'en', nav = NAV, active = '', talkHref, talk = 'Talk to us', navLabel = 'Main' }) {
+  const links = nav.map(([h, n]) => `<a href="${h}"${h === active ? ' aria-current="page"' : ''}>${n}</a>`).join('');
+  return `<header class="hh"><div class="w hhr"><a class="hlogo" href="/">${LOGO}</a><nav class="hnav hscroll" aria-label="${navLabel}">${links}</nav><div class="hact">${langMenu(cur)}<a class="hb pri" href="${talkHref}" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> <span class="htalk">${talk}</span></a></div></div></header>${menuScript}`;
+}
+
+// hreflang links for the hub in every language.
+const alternates = site => LANGS.map(l => `<link rel="alternate" hreflang="${l.code}" href="${site}${l.code === 'en' ? '/' : '/' + l.code}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${site}/">`;
+const fontLink = codes => {
+  const fams = [...new Set(codes.map(c => (ALL.find(l => l.code === c) || {}).font).filter(Boolean))];
+  return fams.length ? `<link href="https://fonts.googleapis.com/css2?${fams.map(f => `family=${f}:wght@400;600;700`).join('&')}&display=swap" rel="stylesheet">` : '';
+};
+
+module.exports = { ALL, LANGS, NAV, LOGO, langMenu, langHref, header, alternates, fontLink };

@@ -110,6 +110,37 @@ function thumb(I, lv) {
   return `<div class="thumbx ${lv}" style="--p:${I.p};--s:${I.s};--a:${I.a}"><div class="tb3"><i></i><i></i><i></i></div><div class="tv"><div class="th ${dark ? 'd' : ''}"><b></b><b></b>${lv !== 'basic' ? '<em></em>' : ''}<span class="tbi"><i class="bi ${I.icon}"></i></span></div><div class="tg">${Array.from({ length: lv === 'basic' ? 3 : 6 }, () => '<u></u>').join('')}</div></div></div>`;
 }
 const hub = ready => require('./hub.js')({ D, esc, waLink, LV, STY, LEGAL, thumb }, ready);
+// ---------- clean URLs ----------
+// Every link in the built site is rewritten to a root-absolute, extension-free path: contact.html -> /clinic/basic/contact,
+// ../basic/index.html -> /clinic/basic, ../../index.html#quote -> /pricing#quote. vercel.json serves these with cleanUrls.
+const SITE = D.site.replace(/\/$/, '');
+const MOVED = { '#quote': '/pricing#quote', '#pricing': '/pricing', '#kits': '/pricing#bundles', '#details': '/pricing#details', '#roi': '/#why' };
+const cleanPath = p => { p = p.replace(/\/index\.html$/, '/').replace(/\.html$/, ''); return p.length > 1 ? p.replace(/\/$/, '') : p; };
+function cleanUrl(u, fileRel) {
+  if (u.startsWith(SITE + '/') || u === SITE) { const r = cleanUrl(u.slice(SITE.length) || '/', ''); return SITE + (r === '/' ? '/' : r); }
+  if (!u || /^(?:[a-z][a-z0-9+.-]*:|\/\/|#|\?)/i.test(u)) return u;
+  const m = u.match(/^([^?#]*)(\?[^#]*)?(#.*)?$/);
+  const abs = cleanPath(path.posix.resolve('/' + path.posix.dirname(fileRel), m[1]) + (m[1].endsWith('/') ? '/' : ''));
+  const q = m[2] || '', h = m[3] || '';
+  if (abs === '/' && !q && MOVED[h]) return MOVED[h];
+  return abs + q + h;
+}
+function cleanSite(dir) {
+  const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
+  let n = 0;
+  for (const f of walk(dir)) {
+    const rel = path.relative(dir, f).split(path.sep).join('/');
+    if (f.endsWith('.html')) {
+      const s = fs.readFileSync(f, 'utf8');
+      const t = s.replace(/\b(href|src|action|data-src|poster)="([^"]*)"/g, (all, a, u) => `${a}="${cleanUrl(u.replace(/&amp;/g, '&'), rel).replace(/&/g, '&amp;')}"`)
+        .replace(/(<meta property="og:url" content=")([^"]*)"/g, (all, a, u) => a + cleanUrl(u, rel) + '"');
+      if (t !== s) { fs.writeFileSync(f, t); n++; }
+    } else if (rel === 'sitemap.xml') {
+      fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace(/<loc>([^<]+)<\/loc>/g, (all, u) => `<loc>${cleanUrl(u.replace(/&amp;/g, '&'), '').replace(/&/g, '&amp;')}</loc>`));
+    }
+  }
+  return n;
+}
 
 // ---------- build ----------
 fs.rmSync(OUT, { recursive: true, force: true });
@@ -122,7 +153,9 @@ for (const x of D.industries) {
 }
 let n = 0;
 for (const I of Object.values(ready)) for (const lv of LV) for (const k of PAGES[lv]) { wr(path.join(OUT, I.slug, lv, file(I, k)), demoPage(I, lv, k)); n++; }
-wr(path.join(OUT, 'index.html'), hub(ready));
+const HP = hub(ready);
+wr(path.join(OUT, 'index.html'), HP.home);
+wr(path.join(OUT, 'pricing.html'), HP.pricing);
 for (const k of ['privacy', 'terms', 'disclaimer']) wr(path.join(OUT, k + '.html'), LEGAL[k]);
 // Standalone pages: every src/pages/*.js exports (ctx) => [{ path, html }]. Extra CSS/JS in src/assets is copied below.
 const SHELL = require('./shell.js')({ D, esc, waLink, LEGAL });
@@ -134,23 +167,4 @@ fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true });
 for (const a of fs.readdirSync(path.join(__dirname, 'assets')).filter(a => /\.(css|js)$/.test(a))) fs.copyFileSync(path.join(__dirname, 'assets', a), path.join(OUT, 'assets', a));
 fs.copyFileSync(path.join(__dirname, 'assets', 'thv-logo.webp'), path.join(OUT, 'assets', 'thv-logo.webp'));
 console.log(`built ${Object.keys(ready).length} industries, ${n} pages, ${extra.length} extra pages`);
-
-// ---------- preview bundle: one file per industry and level, pages switched by #name ----------
-function spa(I, lv) {
-  const pages = PAGES[lv], key = {};
-  pages.forEach(p => { key[file(I, p).replace('.html', '')] = p; });
-  const mains = pages.map(p => `<div data-page="${p}" data-title="${esc(p === 'home' ? I.brand + ' · ' + I.tagline : label(I, p) + ' · ' + I.brand)}"${p === 'home' ? '' : ' hidden'}>${body(I, lv, p)}</div>`).join('');
-  let h = demoPage(I, lv, 'home').replace(/<main>[\s\S]*<\/main>/, () => `<main>${mains}</main>`);
-  h = h.replace(/href="\.\.\/(basic|mid|enterprise)\/[a-z-]+\.html"/g, (m, l) => `href="${l}.html" data-lvl`)
-       .replace(/href="\.\.\/\.\.\/index\.html#/g, 'href="../index.html#').replace(/href="\.\.\/\.\.\/(privacy|terms|disclaimer)\.html"/g, 'href="../$1.html"').replace(/\.\.\/\.\.\/assets\//g, '../assets/')
-       .replace(/href="([a-z-]+)\.html"/g, (m, f) => key[f] ? `href="#${key[f]}"` : m)
-       .replace(/ aria-current="page"/g, '');
-  return h;
-}
-const PRE = process.env.THV_PRE || path.join(__dirname, '..', 'preview');
-fs.rmSync(PRE, { recursive: true, force: true });
-for (const I of Object.values(ready)) for (const lv of LV) wr(path.join(PRE, I.slug, lv + '.html'), spa(I, lv));
-for (const k of ['privacy', 'terms', 'disclaimer']) wr(path.join(PRE, k + '.html'), LEGAL[k]);
-wr(path.join(PRE, 'index.html'), hub(ready).replace(/href="([a-z]+)\/(basic|mid|enterprise)\/index\.html"/g, 'href="$1/$2.html"'));
-fs.cpSync(path.join(OUT, 'assets'), path.join(PRE, 'assets'), { recursive: true });
-console.log('preview bundle ready');
+console.log(`clean URLs: rewrote links in ${cleanSite(OUT)} pages`);

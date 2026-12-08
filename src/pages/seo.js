@@ -252,7 +252,8 @@ ${cta(null, 'Hi THV, I want to talk about my business website.')}`;
   const urls = [
     [SITE + '/', '1.0'], [SITE + '/websites/', '0.9'],
     ...all.map(I => [`${SITE}/websites/${I.slug}.html`, '0.8']),
-    ...['services.html', 'crm.html', 'apps.html', 'whatsapp.html', 'dashboard.html', 'hi/index.html', 'gu/index.html'].map(p => [`${SITE}/${p}`, '0.7']),
+    [SITE + '/pricing', '0.9'],
+    ...['services.html', 'crm.html', 'apps.html', 'whatsapp.html', 'dashboard.html', ...require('../chrome.js').LANGS.filter(l => l.code !== 'en').map(l => l.code + '/index.html')].map(p => [`${SITE}/${p}`, '0.7']),
     ...['privacy.html', 'terms.html', 'disclaimer.html'].map(p => [`${SITE}/${p}`, '0.3'])
   ];
   const xe = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');

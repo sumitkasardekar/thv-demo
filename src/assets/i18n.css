@@ -11,21 +11,36 @@
 @media (max-width:380px){.langsw{justify-content:center}.langsw>i{display:none}.langsw a{padding:0 11px}}
 
 /* ---------- Hindi and Gujarati hubs: fonts and spacing ---------- */
+/* ---------- Other Indian languages: fonts ---------- */
+.lang-bn,.lang-bn :is(.hb,select,input,textarea,button,option,optgroup){font-family:"Plus Jakarta Sans","Noto Sans Bengali",system-ui,sans-serif}
+.lang-mr,.lang-mr :is(.hb,select,input,textarea,button,option,optgroup){font-family:"Plus Jakarta Sans","Noto Sans Devanagari",system-ui,sans-serif}
+.lang-te,.lang-te :is(.hb,select,input,textarea,button,option,optgroup){font-family:"Plus Jakarta Sans","Noto Sans Telugu",system-ui,sans-serif}
+.lang-ta,.lang-ta :is(.hb,select,input,textarea,button,option,optgroup){font-family:"Plus Jakarta Sans","Noto Sans Tamil",system-ui,sans-serif}
+.lang-kn,.lang-kn :is(.hb,select,input,textarea,button,option,optgroup){font-family:"Plus Jakarta Sans","Noto Sans Kannada",system-ui,sans-serif}
+.lang-or,.lang-or :is(.hb,select,input,textarea,button,option,optgroup){font-family:"Plus Jakarta Sans","Noto Sans Oriya",system-ui,sans-serif}
+.lang-ml,.lang-ml :is(.hb,select,input,textarea,button,option,optgroup){font-family:"Plus Jakarta Sans","Noto Sans Malayalam",system-ui,sans-serif}
+.lang-ur,.lang-ur :is(.hb,select,input,textarea,button,option,optgroup){font-family:"Plus Jakarta Sans","Noto Naskh Arabic",system-ui,sans-serif}
+.lang-ur{line-height:1.9}
+.lang-ur :is(h1,h2,h3,h4){line-height:1.6}
+[dir=rtl] .langl{left:0;right:auto}
+[dir=rtl] .hscroll{direction:rtl}
+[dir=rtl] :is(.pc ul,.bd ul,.why ul){padding-right:0}
+
 .lang-hi{font-family:"Plus Jakarta Sans","Noto Sans Devanagari",system-ui,sans-serif;line-height:1.7}
 .lang-gu{font-family:"Plus Jakarta Sans","Noto Sans Gujarati",system-ui,sans-serif;line-height:1.7}
 .lang-hi :is(.hb,select,input,textarea,button,option,optgroup){font-family:"Plus Jakarta Sans","Noto Sans Devanagari",system-ui,sans-serif}
 .lang-gu :is(.hb,select,input,textarea,button,option,optgroup){font-family:"Plus Jakarta Sans","Noto Sans Gujarati",system-ui,sans-serif}
-:is(.lang-hi,.lang-gu) *{letter-spacing:0!important}
-:is(.lang-hi,.lang-gu) :is(h1,h2,h3,h4){line-height:1.4}
-:is(.lang-hi,.lang-gu) .intro h1{font-size:clamp(28px,4.2vw,50px);line-height:1.35}
-:is(.lang-hi,.lang-gu) .kick{text-transform:none;font-size:14px!important}
-:is(.lang-hi,.lang-gu) .hb{white-space:normal;text-align:center;line-height:1.35;padding-block:8px}
-:is(.lang-hi,.lang-gu) .hnav{gap:22px}
-:is(.lang-hi,.lang-gu) .hnav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}
-:is(.lang-hi,.lang-gu) .lead{line-height:1.7}
-:is(.lang-hi,.lang-gu) .ptag{text-transform:none;line-height:1.5}
-:is(.lang-hi,.lang-gu) .amt{line-height:1.15}
-:is(.lang-hi,.lang-gu) .hf nav a{display:inline-flex;align-items:center;min-height:44px}
+:is(.lang-hi,.lang-bn,.lang-mr,.lang-te,.lang-ta,.lang-gu,.lang-ur,.lang-kn,.lang-or,.lang-ml) *{letter-spacing:0!important}
+:is(.lang-hi,.lang-bn,.lang-mr,.lang-te,.lang-ta,.lang-gu,.lang-ur,.lang-kn,.lang-or,.lang-ml) :is(h1,h2,h3,h4){line-height:1.4}
+:is(.lang-hi,.lang-bn,.lang-mr,.lang-te,.lang-ta,.lang-gu,.lang-ur,.lang-kn,.lang-or,.lang-ml) .intro h1{font-size:clamp(28px,4.2vw,50px);line-height:1.35}
+:is(.lang-hi,.lang-bn,.lang-mr,.lang-te,.lang-ta,.lang-gu,.lang-ur,.lang-kn,.lang-or,.lang-ml) .kick{text-transform:none;font-size:14px!important}
+:is(.lang-hi,.lang-bn,.lang-mr,.lang-te,.lang-ta,.lang-gu,.lang-ur,.lang-kn,.lang-or,.lang-ml) .hb{white-space:normal;text-align:center;line-height:1.35;padding-block:8px}
+:is(.lang-hi,.lang-bn,.lang-mr,.lang-te,.lang-ta,.lang-gu,.lang-ur,.lang-kn,.lang-or,.lang-ml) .hnav{gap:22px}
+:is(.lang-hi,.lang-bn,.lang-mr,.lang-te,.lang-ta,.lang-gu,.lang-ur,.lang-kn,.lang-or,.lang-ml) .hnav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}
+:is(.lang-hi,.lang-bn,.lang-mr,.lang-te,.lang-ta,.lang-gu,.lang-ur,.lang-kn,.lang-or,.lang-ml) .lead{line-height:1.7}
+:is(.lang-hi,.lang-bn,.lang-mr,.lang-te,.lang-ta,.lang-gu,.lang-ur,.lang-kn,.lang-or,.lang-ml) .ptag{text-transform:none;line-height:1.5}
+:is(.lang-hi,.lang-bn,.lang-mr,.lang-te,.lang-ta,.lang-gu,.lang-ur,.lang-kn,.lang-or,.lang-ml) .amt{line-height:1.15}
+:is(.lang-hi,.lang-bn,.lang-mr,.lang-te,.lang-ta,.lang-gu,.lang-ur,.lang-kn,.lang-or,.lang-ml) .hf nav a{display:inline-flex;align-items:center;min-height:44px}
 .hb.wa2{background:#1a7f4b;color:#fff}
 .hb.wa2:hover{background:#156b3f}
 .ibtns{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}

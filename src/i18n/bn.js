@@ -1,0 +1,167 @@
+// Bengali strings for bn/index.html. Prices always come from data.js; only words live here.
+// Keep it simple, everyday Bengali a shop owner uses. Brand and plan names stay in Latin script.
+module.exports = {
+  code: 'bn',
+  name: 'বাংলা',
+  title: 'Sample websites আর দাম · The Harsmit Ventures',
+  desc: n => `${n} রকমের ব্যবসার sample websites দেখুন। ফিক্সড দাম, ₹4,999 + GST থেকে। Domain, hosting, payment gateway এর মতো add-ons এর দামও পরিষ্কার লেখা আছে।`,
+  langLabel: 'ভাষা',
+  nav: [['#samples', 'Samples'], ['#prices', 'দাম'], ['#addons', 'Add-ons'], ['#terms', 'পেমেন্ট'], ['index.html#quote', 'Quote নিন']],
+  talk: 'কথা বলুন',
+  waTalk: 'নমস্কার THV, আমার ব্যবসার website নিয়ে কথা বলতে চাই।',
+  waMain: 'নমস্কার THV, আমি আপনাদের বাংলা পেজ দেখলাম। আমার ব্যবসার জন্য একটা website চাই।',
+
+  hero: {
+    kick: (n, from) => `${n} রকমের ব্যবসা · 3টি ডিজাইন স্টাইল · ${from} থেকে`,
+    h1: 'দেখুন, আপনার ব্যবসার website কেমন দেখতে হতে পারে',
+    p: from => `আপনার ব্যবসা আর লেভেল বেছে নিন, তারপর sample website খুলে আসল website এর মতো চালিয়ে দেখুন। দাম ফিক্সড এবং আগে থেকেই পরিষ্কার লেখা আছে, ${from} + GST থেকে।`,
+    prices: 'দাম দেখুন'
+  },
+  pick: {
+    h: 'আপনার ব্যবসার sample বেছে নিন',
+    cat: 'ক্যাটাগরি', all: 'সব ক্যাটাগরি', ind: 'আপনার ব্যবসা', lvl: 'লেভেল',
+    go: 'Sample website খুলুন',
+    note: 'Sample websites English এ আছে। আপনার নিজের website বাংলা, English বা দুই ভাষাতেই বানানো যায়।'
+  },
+  groups: {
+    'Retail': 'দোকান আর শোরুম', 'Healthcare': 'চিকিৎসা আর ক্লিনিক', 'Food & Hospitality': 'খাবার, হোটেল আর ক্যাফে',
+    'Property': 'প্রপার্টি আর কনস্ট্রাকশন', 'Professional': 'প্রফেশনাল সার্ভিস', 'Education': 'পড়াশোনা আর ট্রেনিং',
+    'Lifestyle': 'লাইফস্টাইল আর ফিটনেস', 'Industry & B2B': 'কারখানা আর B2B', 'Services': 'সার্ভিস'
+  },
+  // Short everyday word shown after the English industry name, only where it helps.
+  gloss: {
+    appliances: 'AC, RO এর দোকান', electronics: 'মোবাইলের দোকান', grocery: 'মুদির দোকান', fashion: 'জামাকাপড়', jewellery: 'গয়নার দোকান, স্যাকরা',
+    furniture: 'ফার্নিচার', optical: 'চশমার দোকান', pharmacy: 'ওষুধের দোকান', hardware: 'হার্ডওয়্যার', bakery: 'মিষ্টির দোকান আর বেকারি',
+    autodealer: 'গাড়ি, বাইকের শোরুম', buildmat: 'টাইলস, প্লাই', autoparts: 'গাড়ির পার্টস, টায়ার', gifts: 'খেলনা, স্টেশনারি',
+    clinic: 'ডাক্তারখানা', dental: 'দাঁতের ডাক্তার', diagnostics: 'ল্যাব, প্যাথলজি', hospital: 'হাসপাতাল, নার্সিংহোম', physio: 'ফিজিওথেরাপি',
+    petcare: 'পশু চিকিৎসা', ayurveda: 'আয়ুর্বেদ', ivf: 'IVF, প্রসূতি', eyehospital: 'চোখের হাসপাতাল', skinclinic: 'স্কিন, চুল',
+    homecare: 'বাড়িতে নার্সিং', restaurant: 'রেস্টুরেন্ট', hotel: 'হোটেল, অনুষ্ঠান বাড়ি', catering: 'ক্যাটারিং', cloudkitchen: 'টিফিন সার্ভিস',
+    resort: 'রিসর্ট, হোমস্টে', realestate: 'প্রোমোটার', interiors: 'ইন্টেরিয়র', construction: 'ঠিকাদার', architect: 'আর্কিটেক্ট',
+    pg: 'মেস, PG', ca: 'CA, ট্যাক্স', legal: 'উকিল', insurance: 'বিমা', loans: 'লোন', recruitment: 'চাকরি, HR',
+    coaching: 'কোচিং, টিউশন', school: 'স্কুল', college: 'কলেজ', studyabroad: 'বিদেশে পড়াশোনা', academy: 'গান, নাচের স্কুল', driving: 'ড্রাইভিং স্কুল',
+    salon: 'সেলুন, পার্লার', gym: 'জিম', photography: 'ফটো স্টুডিও', yoga: 'যোগ ব্যায়াম', textile: 'কাপড়ের ব্যবসা', solar: 'সোলার',
+    gems: 'হিরে, রত্ন', security: 'সিকিউরিটি গার্ড', logistics: 'ট্রান্সপোর্ট', packers: 'প্যাকার্স মুভার্স', cleaning: 'সাফাই',
+    pestcontrol: 'পোকামাকড় দমন', travel: 'ট্রাভেল এজেন্সি', auto: 'গাড়ির গ্যারেজ', events: 'বিয়ে, অনুষ্ঠান', ngo: 'NGO, ট্রাস্ট', temple: 'মন্দির ট্রাস্ট',
+    laundry: 'লন্ড্রি, ড্রাই ক্লিন', cctv: 'CCTV', courier: 'কুরিয়ার', printing: 'ছাপাখানা', pumps: 'পাম্প, টিউবওয়েল', lifts: 'লিফট'
+  },
+  sampleBox: {
+    kick: 'নতুন',
+    h: 'হিন্দি sample website দেখুন',
+    p: 'DailyBasket Supermart, একটি কাল্পনিক মুদির দোকানের sample website, পুরোটা হিন্দিতে। দেখুন, নিজের ভাষায় website আপনার খদ্দেরদের কেমন লাগবে। বাংলাতেও এরকম website বানানো যায়।',
+    btn: 'হিন্দি sample website দেখুন'
+  },
+  levels: {
+    h: '3টি লেভেল, আপনার দরকার অনুযায়ী',
+    lead: 'প্রতিটি ব্যবসার জন্য তিনটি sample website আছে। ব্যবসা যত বড়, পেজ আর ফিচার তত বেশি।',
+    from: ' থেকে',
+    starterNote: from => `Starter plans (${from} থেকে) এ এই একই ডিজাইন কম পেজ নিয়ে পাওয়া যায়।`,
+    open: 'এই লেভেল খুলুন',
+    items: {
+      basic: { pages: '20 পেজ পর্যন্ত', blurb: 'পরিষ্কার, দ্রুত website, যাতে খদ্দেররা আপনাকে খুঁজে পান আর সরাসরি যোগাযোগ করতে পারেন।',
+        features: ['সহজ আর পরিষ্কার ডিজাইন', 'Enquiry form আর WhatsApp বোতাম', 'এক টাচে ফোন আর Google Maps', 'Google setup আর analytics', 'সব ফোনে ঠিকঠাক চলে'] },
+      mid: { pages: '50 পেজ পর্যন্ত', blurb: 'বেশি পেজ, animation আর ভরসা বাড়ানোর সেকশন সহ বড় website।',
+        features: ['Essential এর সবকিছু', 'Scroll animation আর ছবি দেওয়া সেকশন', 'Industry বা product এর আলাদা পেজ', 'FAQ, blog আর reviews সেকশন', 'Careers বা offers পেজ'] },
+      enterprise: { pages: '80+ পেজ', blurb: 'Premium website, যা আপনার ব্যবসাকে বাজারের বড় নামের মতো দেখায়।',
+        features: ['Growth এর সবকিছু', 'Premium animated ডিজাইন', 'Case studies আর branch locations', 'Job openings সহ careers পেজ', 'অনেক এলাকার search মাথায় রেখে বানানো'] }
+    }
+  },
+  pricing: {
+    h: 'সোজা আর ফিক্সড দাম',
+    lead: 'যে দাম দেখছেন, সেটাই দিতে হবে। কোনো লুকোনো চার্জ নেই, কোনো দরদাম নেই, সব খদ্দেরের জন্য একই দাম। Add-ons নেবেন কি না, সেটা আপনার ইচ্ছে।',
+    exclB: 'Plan এর দামে শুধু ডিজাইন আর website বানানো ধরা আছে।',
+    excl: 'Hosting, domain, business email, payment gateway আর বাকি add-ons এতে ধরা নেই, এগুলোর চার্জ আলাদা। নিচে দেখুন।',
+    smallH: 'ছোট ব্যবসার plans', smallP: 'ক্যাফে, রেস্টুরেন্ট, সেলুন, দোকান আর লোকাল সার্ভিসের জন্য, যারা অনেক সময় প্রথমবার online আসছেন।',
+    bigH: 'Business plans', bigP: 'জমে যাওয়া ব্যবসা, কারখানা, হাসপাতাল, স্কুল আর ব্র্যান্ডের জন্য, যাদের বেশি পেজ আর বিশেষ ডিজাইন দরকার।',
+    withGst: amt => `18% GST সহ ${amt}`,
+    planExcl: 'এতে hosting, domain, business email বা অন্য add-ons ধরা নেই।',
+    ask: 'WhatsApp এ জিজ্ঞেস করুন',
+    waPlan: (n, amt) => `নমস্কার THV, আমি ${n} plan (${amt} + GST) নিয়ে জানতে চাই।`
+  },
+  plans: {
+    starter: { best: 'ক্যাফে, সেলুন, টিফিন সার্ভিস, টিউশন আর ছোট দোকান', pages: '6 পেজ পর্যন্ত', days: '7 কাজের দিন',
+      features: ['আমাদের sample library থেকে ডিজাইন, আপনার রঙে', 'সব ফোনে ঠিকঠাক চলে', 'WhatsApp, ফোন আর enquiry বোতাম', 'Google Maps আর দোকান খোলার সময়', 'আপনি text আর ছবি পাঠান, আমরা বসিয়ে দেব', 'বদলের 1 রাউন্ড'] },
+    starterplus: { tag: 'সবচেয়ে বেশি পছন্দের', best: 'রেস্টুরেন্ট, ক্লিনিক, বুটিক আর লোকাল সার্ভিস', pages: '8 পেজ পর্যন্ত', days: '7 কাজের দিন',
+      features: ['Starter এর সবকিছু', '3টি ডিজাইন স্টাইলের যেকোনো একটি', 'মেনু, রেট লিস্ট বা গ্যালারি পেজ', 'হোম পেজের text আমরা লিখে দেব', 'Google search এর বেসিক setup', 'বদলের 2 রাউন্ড'] },
+    starterpro: { best: 'বেশি সার্ভিস বা 2টি ব্রাঞ্চ আছে এমন ছোট ব্যবসা', pages: '12 পেজ পর্যন্ত', days: '10 কাজের দিন',
+      features: ['Starter Plus এর সবকিছু', 'প্রতিটি পেজের text আমরা লিখে দেব', 'Scroll animation', 'Offers, FAQ আর reviews সেকশন', 'Google Analytics setup', 'বদলের 3 রাউন্ড'] },
+    essential: { best: 'জমে যাওয়া ব্যবসা আর সার্ভিস ফার্ম', pages: '20 পেজ পর্যন্ত', days: '15 কাজের দিন',
+      features: ['Starter Pro এর সবকিছু', 'আপনার ব্যবসার জন্য বানানো ডিজাইন', 'প্রতিটি মূল সার্ভিসের আলাদা পেজ', 'Search এর জন্য তৈরি page titles আর sitemap', 'বদলের 3 রাউন্ড'] },
+    growth: { tag: 'সবচেয়ে লাভজনক', best: 'ম্যানুফ্যাকচারার, হাসপাতাল, স্কুল আর অনেক সার্ভিসের ফার্ম', pages: '50 পেজ পর্যন্ত', days: '15 কাজের দিন',
+      features: ['Essential এর সবকিছু', 'Industry বা product এর আলাদা পেজ', 'Blog, FAQ আর reviews', 'Careers বা offers পেজ', 'ছবি দেওয়া সেকশন আর scroll animation'] },
+    enterprise: { best: 'বড় ব্র্যান্ড, গ্রুপ আর অনেক জায়গায় ছড়ানো ব্যবসা', pages: '80+ পেজ', days: 'Quotation এ ঠিক হবে',
+      features: ['Growth এর সবকিছু', 'Premium animated ডিজাইন', 'Case studies আর branch locations', 'Job openings সহ careers পেজ', 'অনেক শহরের search মাথায় রেখে বানানো'] }
+  },
+  kits: {
+    h: 'তৈরি Kits',
+    lead: 'Plan আর দরকারি add-ons একসাথে, একটা ফিক্সড দামে।',
+    incl: 'এতে আছে',
+    plan: n => `${n} plan`,
+    worth: amt => `আলাদা আলাদা নিলে ${amt}`,
+    note: 'Kit এও hosting, domain আর business email ধরা নেই। সব দাম + 18% GST।',
+    waKit: (n, amt) => `নমস্কার THV, আমি ${n} (${amt} + GST) নিয়ে জানতে চাই।`,
+    items: {
+      godigital: 'প্রথমবার online আসা যেকোনো দোকান বা সার্ভিস',
+      shoponline: 'যে দোকানগুলো online অর্ডার আর পেমেন্ট নিতে চায়',
+      clinickit: 'ক্লিনিক, দাঁতের ডাক্তার, ফিজিও আর ডায়াগনস্টিক সেন্টার',
+      restokit: 'রেস্টুরেন্ট, ক্যাফে, বেকারি আর ক্লাউড কিচেন',
+      schoolkit: 'স্কুল, কোচিং আর অ্যাকাডেমি'
+    }
+  },
+  addons: {
+    h: 'Add-ons আর তাদের দাম',
+    lead: 'দরকার হলে তবেই নিন। সব দাম + 18% GST।',
+    groups: { 'Get found': 'Google এ দেখা যান', 'Sell and get paid': 'বিক্রি করুন আর পেমেন্ট নিন', 'Grow and manage': 'ব্যবসা বাড়ান আর সামলান', 'Mobile apps': 'Mobile apps', 'Content and care': 'Content আর দেখাশোনা' },
+    units: { 'one-time': 'একবার', 'per year': 'প্রতি বছর', 'per page': 'প্রতি পেজ' },
+    setup: 'setup চার্জ',
+    from: amt => `${amt} থেকে শুরু`,
+    planBased: (s, b, unit) => `Starter plans এর সাথে ${s}, Business plans এর সাথে ${b}, ${unit}`,
+    min: n => `${n} বা তার উপরের plan এর সাথে`,
+    items: {
+      pay: ['Payment gateway', 'আপনার website এ UPI, কার্ড আর নেট ব্যাংকিং দিয়ে পেমেন্ট। Gateway নিজের ফি আলাদা নেয় আর KYC লাগে।'],
+      domain: ['Domain নাম', 'আপনার নিজের .com, .in বা অন্য ঠিকানা, আপনার নামে কেনা হবে। নামটা খালি পাওয়া গেলে তবেই; premium নামের দাম বেশি।'],
+      host: ['Hosting আর SSL', 'দ্রুত আর সুরক্ষিত hosting, তালার চিহ্ন (https) সহ।'],
+      email: ['Business email', 'you@yourbrand.com এর মতো ঠিকানা। Setup আমরা করব; mailbox এর চার্জ provider নিজের রেটে নেয়।', 'Business email এর mailbox এর বিল email provider নিজের রেটে আলাদা করে দেয়।'],
+      gbp: ['Google Business Profile', 'Google Search আর Maps এ আপনার listing বানানো বা ঠিক করা, ছবি, খোলার সময় আর ক্যাটাগরি সহ।'],
+      wa: ['WhatsApp catalogue', 'WhatsApp Business এ 25টি পর্যন্ত products বা services, আপনার website এর সাথে যুক্ত।'],
+      book: ['Online booking', 'Website থেকে appointment, টেবিল বা সার্ভিস slot বুক করা যাবে, email আর WhatsApp alert সহ।'],
+      shop: ['Online shop', '50টি পর্যন্ত products, cart আর checkout সহ। এর জন্য Payment gateway add-on লাগবে।'],
+      write: ['Content লেখা', 'যে পেজগুলোর text আপনি লেখেননি, সেগুলো আমরা লিখে দেব।'],
+      lang: ['দ্বিতীয় ভাষা', 'আপনার পেজের হিন্দি বা কোনো আঞ্চলিক ভাষার ভার্সন।'],
+      pages: ['Extra পেজ', 'Plan এ যত পেজ আছে, তার চেয়ে বেশি পেজ।'],
+      seo: ['SEO setup', 'Google এর জন্য page titles, descriptions, sitemap, Search Console আর ব্যবসার তথ্য।'],
+      crm: ['Leads যাবে Sheet বা CRM এ', 'প্রতিটি enquiry নিজে থেকেই Google Sheets বা আপনার CRM এ সেভ হবে।'],
+      logo: ['Logo আর brand kit', '2টি ডিজাইন সহ নতুন logo, সাথে আপনার রঙ আর fonts।'],
+      amc: ['বাৎসরিক maintenance', 'Updates, backup আর বছরে 12টি পর্যন্ত ছোট বদল।'],
+      reviews: ['Reviews booster', 'একটা QR কার্ড আর WhatsApp মেসেজ, যা খুশি খদ্দেরদের কাছে Google review চায়, সাথে website এ reviews সেকশন।'],
+      bill: ['GST invoice আর payment links', 'নিজের ফোন থেকে GST invoice আর UPI payment link পাঠান। Billing tool নিজের ফি নিতে পারে।', 'Billing আর payment tools নিজেদের ফি আলাদা নেয়।'],
+      crmlite: ['CRM Lite', 'প্রতিটি enquiry একটা pipeline এ, stages, follow-up reminder আর এক টাচে WhatsApp সহ। Free বা কম খরচের CRM এ setup।'],
+      crmpro: ['CRM Pro', 'Sales আর service এর pipeline, টিমের roles, নিজে থেকে follow-up, reports আর আপনার পুরোনো data import। CRM software এর বিল তার provider দেয়।', 'CRM software এর subscription এর বিল CRM provider আলাদা করে দেয়।'],
+      waauto: ['WhatsApp automation', 'Official WhatsApp Business API তে auto-reply, order আর booking updates, আর broadcast lists।', 'Meta প্রতিটি WhatsApp conversation এর চার্জ আলাদা নেয়।'],
+      bot: ['24x7 chat assistant', 'আপনার website এ chat assistant, যা আপনার নিজের তথ্য থেকে সাধারণ প্রশ্নের উত্তর দেয় আর দিনরাত leads জোগাড় করে।', 'Chat assistant এর প্রতি মাসে chats অনুযায়ী usage চার্জ লাগে।'],
+      dash: ['Owner dashboard', 'একটাই স্ক্রিনে visitors, enquiries, calls, WhatsApp clicks আর top pages। Growth আর Enterprise এর সাথে free।'],
+      app: ['Website থেকে Android app', 'আপনার website, Play Store এ Android app হিসেবে, আপনার icon আর push notifications সহ।', 'Google Play এর one-time USD 25 developer fee আলাদা লাগে।'],
+      appboth: ['Android আর iOS app', 'আপনার website, Play Store আর App Store এ app হিসেবে, push notifications সহ।', 'Apple প্রতি বছর USD 99 আর Google Play one-time USD 25 developer fee নেয়, এগুলো আলাদা লাগে।'],
+      appcustom: ['Custom app', 'Login, orders বা bookings আর admin panel সহ custom Android আর iOS app। Scope আর দাম quotation এ ঠিক হবে।', amt => `Custom app ${amt} থেকে শুরু; পাকা দাম আপনার quotation এ থাকবে।`]
+    }
+  },
+  terms: {
+    h: 'পেমেন্ট কীভাবে হয়',
+    items: {
+      '70% advance to start, 30% before go-live': 'কাজ শুরু করতে 70% advance, website live হওয়ার আগে বাকি 30%',
+      'The website goes live after full payment': 'পুরো পেমেন্ট হওয়ার পর website live হয়',
+      'Prices are fixed and include no hidden charges': 'দাম ফিক্সড, কোনো লুকোনো চার্জ নেই',
+      'All prices are plus 18% GST': 'সব দামের উপর 18% GST আলাদা',
+      'Plan prices do not include hosting, domain, business email or any add-on': 'Plan এর দামে hosting, domain, business email বা কোনো add-on ধরা নেই',
+      'Work starts when we have your text and photos': 'আপনার text আর ছবি পেলে তবেই কাজ শুরু হয়',
+      'Changes after go-live are charged separately': 'Website live হওয়ার পরের বদলের চার্জ আলাদা'
+    }
+  },
+  cta: {
+    h: 'আপনার website নিয়ে কথা বলুন',
+    p: 'WhatsApp এ English, হিন্দি বা গুজরাটিতে মেসেজ করুন, আমাদের টিম এই ভাষাগুলোতেই উত্তর দেয়। পুরো হিসেব চাইলে detailed quote form ভরুন, সেখানে plan আর add-ons বেছে নিলে GST সহ total দেখা যায়।',
+    wa: 'WhatsApp এ কথা বলুন',
+    quote: 'Detailed quote নিন',
+    quoteNote: 'Quote form English এ আছে।'
+  },
+  foot: 'Privacy, Terms আর Disclaimer পেজ English এ আছে।'
+};
