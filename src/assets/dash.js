@@ -15,12 +15,12 @@
 
   const make = slug => {
     const X = DATA[slug], r = rngOf(hash(slug));
-    const base = X.v / 30, wk = [0.82, 1.06, 1.04, 1, 1.02, 0.96, 0.88], shift = Math.floor(r() * 7);
+    const base = X.v * 3 / 30, wk = [0.82, 1.06, 1.04, 1, 1.02, 0.96, 0.88], shift = Math.floor(r() * 7);
     const vis = [], enq = [];
     for (let d = 0; d < DAYS; d++) {
       const trend = 0.78 + 0.34 * (d / (DAYS - 1)) + 0.06 * Math.sin(d / 9 + r());
       const v = Math.max(3, Math.round(base * trend * wk[(dayAt(d).getDay() + shift) % 7] * (0.78 + 0.44 * r())));
-      vis.push(v); enq.push(Math.max(0, Math.round(v * X.e / 100 * (0.55 + 0.9 * r()))));
+      vis.push(v); enq.push(Math.max(0, Math.round(v * X.e * 1.4 / 100 * (0.6 + 0.8 * r()))));
     }
     const callR = 0.24 + 0.12 * r(), waR = 0.34 + 0.14 * r();
     const srcW = [['Google search', 'bi-google', 30 + 20 * r()], ['Google Maps', 'bi-geo-alt', 14 + 14 * r()], ['WhatsApp', 'bi-whatsapp', 10 + 12 * r()], ['Instagram', 'bi-instagram', 6 + 12 * r()], ['Direct visits', 'bi-link-45deg', 8 + 10 * r()], ['Facebook', 'bi-facebook', 3 + 7 * r()]];
@@ -80,9 +80,9 @@
   const el = (n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
   const chart = () => {
     const S = cur, N = range, from = DAYS - N;
-    const W = Math.max(260, box.clientWidth), H = W < 520 ? 220 : 280, L = 40, R = 12, T = 14, B = 28;
+    const W = Math.max(260, box.clientWidth), H = W < 520 ? 220 : 280, L = 44, R = 20, T = 14, B = 28;
     const v = S.vis.slice(from), e = S.enq.slice(from);
-    const vmax = Math.ceil(Math.max(...v) * 1.1 / 10) * 10 || 10, emax = Math.max(...e, 1) * 2.6;
+    const raw = Math.max(...v, 4) / 4, mag = Math.pow(10, Math.floor(Math.log10(raw))), stp = [1, 2, 2.5, 5, 10].map(m => m * mag).find(m => m >= raw), vmax = stp * 4, emax = Math.max(...e, 1) * 2.6;
     const x = i => L + (W - L - R) * (N === 1 ? 0 : i / (N - 1)), y = val => T + (H - T - B) * (1 - val / vmax), ye = val => T + (H - T - B) * (1 - val / emax);
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('width', W); svg.setAttribute('height', H);
     [...svg.childNodes].forEach(n => { if (n.nodeName !== 'title') n.remove(); });
@@ -91,7 +91,7 @@
       svg.append(el('line', { x1: L, x2: W - R, y1: yy, y2: yy, class: 'gl' }));
       const t = el('text', { x: L - 8, y: yy + 4, class: 'ax', 'text-anchor': 'end' }); t.textContent = num(val); svg.append(t);
     }
-    const bw = Math.max(1.5, (W - L - R) / N * 0.55);
+    const bw = Math.min(14, Math.max(1.5, (W - L - R) / N * 0.55));
     e.forEach((val, i) => { if (val) svg.append(el('rect', { x: x(i) - bw / 2, y: ye(val), width: bw, height: H - B - ye(val), rx: Math.min(2, bw / 2), class: 'eb' })); });
     const line = v.map((val, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(val).toFixed(1)}`).join('');
     svg.append(el('path', { d: `${line}L${x(N - 1).toFixed(1)},${H - B}L${L},${H - B}Z`, class: 'ar' }));

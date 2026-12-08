@@ -76,7 +76,8 @@
 .dpg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:clamp(24px,5vw,64px);align-items:center}
 .dlist{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 .dlist i{color:#1d8a52;margin-right:8px}
-.dplan{border:1px solid var(--line);margin-top:12px}
+.dplan{border:1px solid var(--line);margin-top:12px;padding-top:30px}
+.dplan .ptag{right:16px;line-height:1.3}
 .dplan h3{display:flex;gap:10px;align-items:center}
 .dplan .amt small{display:inline-block}
 @media (max-width:1100px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}

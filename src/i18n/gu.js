@@ -119,7 +119,7 @@ module.exports = {
       pay: ['Payment gateway', 'તમારી website પર UPI, કાર્ડ અને નેટ બેન્કિંગથી પેમેન્ટ. Gateway પોતાની ફી અલગથી લે છે અને KYC જરૂરી છે.'],
       domain: ['Domain નામ', 'તમારું પોતાનું .com, .in કે બીજું સરનામું, તમારા નામે ખરીદાશે. નામ ખાલી મળે તેના પર આધાર; premium નામ મોંઘાં હોય છે.'],
       host: ['Hosting અને SSL', 'ઝડપી અને સુરક્ષિત hosting, તાળાના નિશાન (https) સાથે.'],
-      email: ['Business email', 'you@yourbrand.com જેવાં સરનામાં. Setup અમે કરીશું; mailboxનો ચાર્જ provider પોતાના ભાવે લે છે.'],
+      email: ['Business email', 'you@yourbrand.com જેવાં સરનામાં. Setup અમે કરીશું; mailboxનો ચાર્જ provider પોતાના ભાવે લે છે.', 'Business emailના mailboxનું બિલ email provider પોતાના ભાવે અલગથી આપે છે.'],
       gbp: ['Google Business Profile', 'Google Search અને Maps પર તમારું listing બનાવવું કે સુધારવું, ફોટા, સમય અને કૅટેગરી સાથે.'],
       wa: ['WhatsApp catalogue', 'WhatsApp Business પર 25 સુધી products કે services, તમારી website સાથે જોડાયેલાં.'],
       book: ['Online booking', 'Website પરથી appointment, ટેબલ કે સર્વિસ slot બુક થાય, email અને WhatsApp alert સાથે.'],

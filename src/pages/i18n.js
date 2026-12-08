@@ -93,6 +93,7 @@ function hubPage(ctx, L) {
   const addonRow = a => {
     const [k, ic, n, d, price, , o = {}] = a;
     const T = L.addons.items[k] || [n, d];
+    if (o.note && T[2] === undefined) warn(`${L.code}: note for add-on ${k} not translated`);
     let note = T[2] !== undefined ? T[2] : o.note;
     if (typeof note === 'function') note = note(inr(price));
     return `<li class="iad"><span class="iaic" aria-hidden="true"><i class="bi ${ic}"></i></span><div><h4>${esc(T[0])}</h4><p>${esc(T[1])}</p>${note ? `<p class="inote"><i class="bi bi-info-circle"></i> ${esc(note)}</p>` : ''}${o.min && P[o.min] ? `<p class="ineed">${esc(L.addons.min(P[o.min].name))}</p>` : ''}</div><p class="iap">${esc(addonPrice(a))}</p></li>`;
@@ -186,7 +187,7 @@ function groceryHi(ctx) {
     let r;
     if (/^Hi THV, I saw the /.test(s)) r = 'नमस्ते THV, मैंने DailyBasket की हिन्दी sample website देखी। मुझे अपने बिज़नेस के लिए ऐसी website चाहिए।';
     else if (/^Hi DailyBasket, I saw your website$/.test(s)) r = 'नमस्ते DailyBasket, मैंने आपकी website देखी।';
-    else if ((r = s.match(/^Hi DailyBasket, please share the price for (.+)$/))) r = `नमस्ते DailyBasket, कृपया ${r[1]} का भाव बताइए।`;
+    else if ((r = s.match(/^Hi DailyBasket, please share the price for (.+)$/))) r = `नमस्ते DailyBasket, कृपया ${r[1]} के दाम बताइए।`;
     else if (/^Hi /.test(s)) { warn('hi/grocery: English WhatsApp text left: ' + s); return m; }
     else return m;
     return waLink(r);
