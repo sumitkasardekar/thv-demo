@@ -20,7 +20,7 @@
     for (let d = 0; d < DAYS; d++) {
       const trend = 0.78 + 0.34 * (d / (DAYS - 1)) + 0.06 * Math.sin(d / 9 + r());
       const v = Math.max(3, Math.round(base * trend * wk[(dayAt(d).getDay() + shift) % 7] * (0.78 + 0.44 * r())));
-      vis.push(v); enq.push(Math.max(0, Math.round(v * X.e * 1.4 / 100 * (0.6 + 0.8 * r()))));
+      vis.push(v); enq.push(Math.max(0, Math.round(v * X.e * 1.4 / 100 * (0.88 + 0.24 * d / (DAYS - 1)) * (0.6 + 0.8 * r()))));
     }
     const callR = 0.24 + 0.12 * r(), waR = 0.34 + 0.14 * r();
     const srcW = [['Google search', 'bi-google', 30 + 20 * r()], ['Google Maps', 'bi-geo-alt', 14 + 14 * r()], ['WhatsApp', 'bi-whatsapp', 10 + 12 * r()], ['Instagram', 'bi-instagram', 6 + 12 * r()], ['Direct visits', 'bi-link-45deg', 8 + 10 * r()], ['Facebook', 'bi-facebook', 3 + 7 * r()]];

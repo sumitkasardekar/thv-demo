@@ -226,3 +226,10 @@ html.framed .thvbar,html.framed .wafloat{display:none}html.framed{scrollbar-widt
 @media (max-width:600px){.hd{gap:12px}}
 @media (max-width:380px){.logo{font-size:17px;gap:8px}.logo span{width:32px;height:32px;font-size:16px}}
 @media (max-width:420px){.top .logo{white-space:normal;line-height:1.1;font-size:16px}}
+/* Menu falls back to the burger whenever its links do not fit on one line (set by demo.js). */
+.nav a{flex:none}
+.navfit .burger{display:block}
+.navfit .nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;padding:10px 20px 16px}
+.navfit .nav.open{display:flex}
+.navfit .top .hd{position:relative}
+.navfit .hcta{margin-left:0}
