@@ -60,7 +60,7 @@ function wwwChrome(h) {
       + `<div class="hsub"><div class="w hsubr"><a class="hsec" href="${WWW}/websites"><i class="bi bi-window-stack" aria-hidden="true"></i> Websites</a><nav class="hnav" aria-label="Websites">${nav}</nav>${lang}</div></div></header>`;
   });
   h = h.replace(/<footer class="hf">([\s\S]*?)<\/footer>/, (all, inner) => {
-    const who = ((inner.match(/<div class="w hfr"><div>([\s\S]*?)<br>/) || [])[1] || '').trim();
+    const who = ((inner.match(/<div class="w hfr"><div>([\s\S]*?)<br>/) || [])[1] || '').trim().replace(/^The Harsmit Ventures\s*·\s*/, '');
     return `<footer class="hf wf"><div class="w"><div class="wfg"><div><p class="wfn">The Harsmit Ventures</p><p>${who}</p><p class="wfs">Sample websites are fictional businesses made by THV to show designs. Prices are fixed and shown with GST.</p></div>`
       + `<nav aria-label="Websites"><h2>Websites</h2>${SITE_LINKS.map(a).join('')}</nav><nav aria-label="The Harsmit Ventures"><h2>The Harsmit Ventures</h2>${THV_LINKS.map(a).join('')}</nav></div>`
       + `<nav class="wfl" aria-label="Legal">${MAIN_LEGAL.map(a).join('')}</nav></div></footer>`;
