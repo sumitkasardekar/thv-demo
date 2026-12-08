@@ -95,12 +95,32 @@ function demoPage(I, lv, k) {
 <link rel="stylesheet" href="../../assets/demo.css"><link rel="stylesheet" href="../../assets/arch.css"><link rel="stylesheet" href="../../assets/sig.css">${ent ? '<link rel="stylesheet" href="../../assets/chat.css">' : ''}
 <style>:root{--p:${I.p};--s:${I.s};--a:${I.a};--ink:${I.ink};--hf:'${I.font}'}</style><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script><script defer src="/_vercel/insights/script.js"></script></head>
 <body class="lv-${lv} arch-${A.famOf(I)} v${A.varOf(I)}${I.look && I.look.shape ? ' shape-' + I.look.shape : ''}">
-<div class="thvbar"><div class="wrap tb"><a class="tback" href="../../index.html#${I.slug}"><i class="bi bi-arrow-left"></i> All samples</a><span class="tnote">Sample website by The Harsmit Ventures · ${esc(I.short)} is a fictional brand</span><nav class="lvsw" aria-label="Website level">${sw}</nav><div class="stsw" role="group" aria-label="Design style">${STY.map(([k, n]) => `<button type="button" data-style="${k}">${n}</button>`).join('')}</div>${ent ? `<a class="tdash" data-dash href="../../dashboard.html?i=${I.slug}"><i class="bi bi-speedometer2"></i> Owner dashboard</a>` : ''}<button type="button" class="tme" data-me aria-expanded="false"><i class="bi bi-pencil-square"></i> Your name on it</button><a class="twant" href="${want}" target="_blank" rel="noopener">I want this website</a></div></div>
+<div class="thvbar"><div class="wrap tb"><a class="tback" href="../../index.html#${I.slug}"><i class="bi bi-arrow-left"></i> All samples</a><span class="tnote">Sample website by The Harsmit Ventures · ${esc(I.short)} is a fictional brand</span><nav class="lvsw" aria-label="Website level">${sw}</nav><button type="button" class="tcmp" data-cmp aria-expanded="false" aria-controls="cmp"><i class="bi bi-layout-three-columns"></i> Compare levels</button><div class="stsw" role="group" aria-label="Design style">${STY.map(([k, n]) => `<button type="button" data-style="${k}">${n}</button>`).join('')}</div>${ent ? `<a class="tdash" data-dash href="../../dashboard.html?i=${I.slug}"><i class="bi bi-speedometer2"></i> Owner dashboard</a>` : ''}<button type="button" class="tme" data-me aria-expanded="false"><i class="bi bi-pencil-square"></i> Your name on it</button><a class="twant" href="${want}" target="_blank" rel="noopener">I want this website</a></div></div>
+${levelPanel(I, lv, k)}<div class="tdisc" data-disc><div class="wrap"><i class="bi bi-info-circle" aria-hidden="true"></i><p><b>This is a sample.</b> <span class="dl">${esc(I.brand)} is a made-up business. Your website is designed for your business, so its pages, text, photos and features can differ from this sample.</span><span class="ds">Made-up business. Your website can differ.</span> <a href="../../disclaimer.html">Disclaimer</a></p><button type="button" data-discx aria-label="Hide this note"><i class="bi bi-x-lg"></i></button></div></div>
 ${A.strip(I)}<header class="top"><div class="wrap hd"><a class="logo" href="index.html"><span><i class="bi ${I.icon}"></i></span>${esc(I.short)}</a><button class="burger" type="button" aria-label="Menu" aria-expanded="false" data-burger><i class="bi bi-list"></i></button><nav class="nav" data-nav>${nav}</nav><a class="btn pri sm hcta" href="contact.html">${esc(I.cta)}</a></div></header>
 <main>${body(I, lv, k)}</main>
 <footer class="foot"><div class="wrap fg"><div><a class="logo" href="index.html"><span><i class="bi ${I.icon}"></i></span>${esc(I.short)}</a><p>${esc(I.tagline)}</p></div><div><h3>Pages</h3>${nav}</div><div><h3>Contact</h3><p>${esc(D.thvPhone)}<br>${esc(D.thvEmail)}<br>${esc(I.locations[0][1])}</p></div></div><div class="wrap fb">© 2026 ${esc(I.brand)} (sample) · Website by The Harsmit Ventures<br><span class="legalnote">Fictional sample. Reviews, figures and names are examples, and forms on this page do not send or store anything. <a href="../../disclaimer.html">Disclaimer</a> · <a href="../../privacy.html">Privacy</a> · <a href="../../terms.html">Terms</a></span></div></footer>
 <a class="wafloat" href="${waLink(`Hi ${I.short}, I saw your website`)}" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
 <script src="../../assets/demo.js"></script>${chat}</body></html>`;
+}
+
+// ---------- level comparison panel (THV chrome, not part of the sample) ----------
+const LVPLAN = { basic: 'essential', mid: 'growth', enterprise: 'enterprise' };
+const LVEXTRA = {
+  basic: ['Home, About, Services and Contact pages in this sample', 'Your industry tool, such as a menu or booking form', 'No scroll animation: fast and simple'],
+  mid: ['8 pages in this sample, with FAQ, blog and reviews', 'Scroll animation and count-up numbers', 'How it works steps and trust sections'],
+  enterprise: ['10 pages in this sample, with case studies and locations', 'Client logo strip and review carousel', '24x7 chat assistant and owner dashboard demos']
+};
+function levelPanel(I, lv, k) {
+  const inr = n => '₹' + Number(n).toLocaleString('en-IN');
+  const col = l => {
+    const L = D.levels[l], P = D.plans.find(p => p.key === LVPLAN[l]), cur = l === lv;
+    const target = PAGES[l].includes(k) ? file(I, k) : 'index.html';
+    return `<div class="cmpc${cur ? ' cur' : ''}">${cur ? '<span class="cmpnow">You are viewing</span>' : ''}<h3>${L.name}</h3><p class="cmpp"><b>${inr(P.price)}</b> + GST</p><p class="cmpb">${esc(L.blurb)}</p><p class="cmpg">${esc(L.pages)} · ${esc(P.days)}</p>
+<ul>${L.features.map(f => `<li><i class="bi bi-check2"></i>${esc(f)}</li>`).join('')}</ul><p class="cmpx">In this sample</p><ul class="cmpi">${LVEXTRA[l].map(f => `<li><i class="bi bi-dot"></i>${esc(f)}</li>`).join('')}</ul>
+${cur ? `<a class="cmpbtn pri" href="../../pricing.html?plan=${P.key}&i=${I.slug}#quote">Get a quote for ${L.name}</a>` : `<a class="cmpbtn" href="../${l}/${target}">Open the ${L.name} sample</a>`}</div>`;
+  };
+  return `<div class="cmppanel" id="cmp" data-cmppanel hidden><div class="wrap"><div class="cmph"><p><b>What each level gives you</b> Prices are fixed and plus 18% GST. Starter plans from ${inr(Math.min(...D.plans.map(p => p.price)))} use the Essential design with fewer pages.</p><button type="button" data-cmpx aria-label="Close comparison"><i class="bi bi-x-lg"></i></button></div><div class="cmpg3">${LV.map(col).join('')}</div></div></div>`;
 }
 
 // ---------- hub ----------

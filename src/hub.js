@@ -10,7 +10,7 @@ module.exports = function hubPages(ctx, ready) {
   const groups = [...new Set(D.industries.map(i => i.group))];
   const list = D.industries.filter(x => ready[x.slug]);
   const first = ready.appliances ? 'appliances' : list[0].slug;
-  const styleNote = { classic: 'Light and simple', modern: 'Clean with colour bands', bold: 'Dark and premium' };
+  const styleNote = { classic: 'Light and simple', modern: 'Colourful and rounded', bold: 'Dark and premium' };
   const planFor = { basic: 'essential', mid: 'growth', enterprise: 'enterprise' };
   const P = Object.fromEntries(D.plans.map(p => [p.key, p]));
   const small = D.plans.filter(p => p.group === 'small'), big = D.plans.filter(p => p.group === 'business');
@@ -29,7 +29,7 @@ module.exports = function hubPages(ctx, ready) {
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-<link rel="stylesheet" href="/assets/hub.css">${extra}<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script><script defer src="/_vercel/insights/script.js"></script></head>`;
+<link rel="stylesheet" href="/assets/hub.css">${extra}<script>(function(){try{var t=localStorage.getItem("thvTheme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}})()</script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script><script defer src="/_vercel/insights/script.js"></script></head>`;
   const header = active => C.header({ active, talkHref: waLink('Hi THV, I want a website for my business.') });
 
   // ================= HOME =================
@@ -139,7 +139,7 @@ ${header('')}
 <div class="w stage" aria-hidden="true"><div class="laptop"><div class="lbar"><i></i><i></i><i></i><span data-url></span></div><div class="vp" data-w="1440" data-h="900" data-hero></div></div><div class="lbase"></div>
 <div class="phone"><div class="vp" data-w="390" data-h="844" data-hero></div></div>
 <p class="fl f1"><i class="bi bi-tag-fill"></i> Fixed price from ${inr(fromSmall)}</p><p class="fl f2"><i class="bi bi-lightning-charge-fill"></i> Starter plans live in 7 days</p><p class="fl f3"><i class="bi bi-phone-fill"></i> Works on every phone</p></div>
-<p class="w stagecap">Live preview of the sample you picked above. Change the industry, style or level and it updates.</p>
+<p class="w stagecap">Live preview of the sample you picked above. Change the industry, style or level and it updates. All samples use made-up businesses; your website is designed for you and can differ.</p>
 </section>
 <div class="marq" aria-label="Industries with sample websites"><div>${[...list, ...list].map(x => `<span><i class="bi ${ready[x.slug].icon}"></i>${esc(x.name)}</span>`).join('')}</div></div>
 <div class="w" id="samples">${panels}</div>
@@ -299,7 +299,7 @@ function proposal(){
  '<h2><span>4</span>What is included</h2><ul class="pqinc">'+inc.join('')+'</ul>'+
  '<h2><span>5</span>From yes to live</h2><ol class="pqtl">'+t.map(([d,s])=>'<li><b>'+d+'</b><span>'+s+'</span></li>').join('')+'</ol><p class="pqs">The clock starts when we have your advance, text and photos.'+(P.g==='small'?'':' Enterprise timelines are agreed in writing.')+'</p>'+
  '<h2><span>6</span>Terms</h2><ul class="pqterms">'+TERMS.concat(EST.notes).concat(EST.from?['Items marked "from" are starting prices. Any difference is confirmed in writing before work starts.']:[]).map(x=>'<li>'+E(x)+'</li>').join('')+'</ul>'+
- '<div class="pqsign"><div><p>Accepted by the client</p><span>Name and signature</span><span>Date</span></div><div><p>For The Harsmit Ventures</p><span>Name and signature</span><span>Date</span></div></div>'+
+ '<div class="pqnote"><b>Please note</b><p>The sample websites on our site use made-up businesses to show designs. Your website is designed for your business, so its pages, text, photos and features can differ from any sample. What we deliver is what this proposal and your written quotation describe. Results such as enquiries or rankings are not promised, because they depend on your market and how you use the website.</p></div>'+'<div class="pqsign"><div><p>Accepted by the client</p><span>Name and signature</span><span>Date</span></div><div><p>For The Harsmit Ventures</p><span>Name and signature</span><span>Date</span></div></div>'+
  '<p class="pqf">Prices are from the published price list of The Harsmit Ventures and are the same for every customer. This proposal is not a tax invoice; a GST invoice is issued for each payment.<br>'+E(CO)+'</p>';
  const t0=document.title;document.title='THV proposal '+REF+(f.business?' '+f.business:'');window.print();setTimeout(()=>document.title=t0,1000)}
 ind.addEventListener('change',sync);

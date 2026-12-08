@@ -203,3 +203,22 @@ fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then
     }
   }
 }
+// ---------- level comparison, sample note and style hint (THV chrome) ----------
+{
+  const b = document.querySelector('[data-cmp]'), pan = document.querySelector('[data-cmppanel]');
+  if (b && pan) {
+    const open = v => { pan.hidden = !v; b.setAttribute('aria-expanded', String(v)); if (v) { const m = document.querySelector('.mepanel'); if (m) m.hidden = true; pan.querySelector('.cmpc.cur a, a').focus({ preventScroll: true }); window.va && window.va('event', { name: 'levels_compared' }); } };
+    b.addEventListener('click', () => open(pan.hidden));
+    pan.querySelector('[data-cmpx]').addEventListener('click', () => { open(false); b.focus(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pan.hidden) { open(false); b.focus(); } });
+  }
+  const d = document.querySelector('[data-disc]');
+  if (d) {
+    try { if (sessionStorage.getItem('thvDisc') === 'x') d.hidden = true; } catch (e) {}
+    d.querySelector('[data-discx]').addEventListener('click', () => { d.hidden = true; try { sessionStorage.setItem('thvDisc', 'x'); } catch (e) {} });
+  }
+  const NOTE = { classic: 'Classic: light pages, simple lines and square corners.', modern: 'Modern: rounded shapes, soft shadows and colour bands.', bold: 'Bold: dark background, large type and glowing buttons.' };
+  const tip = document.createElement('div'); tip.className = 'stip'; tip.setAttribute('role', 'status'); tip.hidden = true; document.body.append(tip);
+  let tt;
+  document.querySelectorAll('.stsw [data-style]').forEach(x => x.addEventListener('click', () => { tip.textContent = NOTE[x.dataset.style] || ''; tip.hidden = false; clearTimeout(tt); tt = setTimeout(() => { tip.hidden = true; }, 3200); }));
+}
