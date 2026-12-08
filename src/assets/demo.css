@@ -254,7 +254,7 @@ html.isme .tme{border-color:#C89930;color:#E2B85A}html.isme .tme:hover{color:#0B
 .meok{background:#C89930;color:#0B1F3A}.meno{background:none;color:#cfd8e3;border:1px solid #4a5d77}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (max-width:760px){.mef{grid-template-columns:1fr}.mef fieldset{grid-column:auto}.mebt{justify-content:stretch}.mebt button{flex:1}}
-@media (max-width:1360px){.tnote{display:none}}
+
 /* Level comparison panel and sample note (THV chrome) */
 .tcmp{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:5px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:none;color:#fff;font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
 .tcmp:hover,.tcmp[aria-expanded=true]{background:#fff;color:#0B1F3A}
@@ -303,5 +303,5 @@ html[data-style=modern] .phead{background:linear-gradient(135deg,var(--s),color-
 html[data-style=modern] .phead h1{color:color-mix(in srgb,var(--p) 80%,#000)}
 html[data-style=modern] .qpanel,html[data-style=modern] .card{border-radius:24px}
 html[data-style=modern] .nav a[aria-current]{background:color-mix(in srgb,var(--p) 10%,#fff);border-radius:999px}
-.tdisc .ds{display:none}
+.tdisc .ds,.tdisc .dme{display:none}html.isme .tdisc .dme{display:inline;font-weight:700}
 @media (max-width:640px){.tdisc .dl{display:none}.tdisc .ds{display:inline}.tdisc .wrap{padding:2px 0}}

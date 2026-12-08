@@ -140,6 +140,8 @@ ${header('')}
 <div class="phone"><div class="vp" data-w="390" data-h="844" data-hero></div></div>
 <p class="fl f1"><i class="bi bi-tag-fill"></i> Fixed price from ${inr(fromSmall)}</p><p class="fl f2"><i class="bi bi-lightning-charge-fill"></i> Starter plans live in 7 days</p><p class="fl f3"><i class="bi bi-phone-fill"></i> Works on every phone</p></div>
 <p class="w stagecap">Live preview of the sample you picked above. Change the industry, style or level and it updates. All samples use made-up businesses; your website is designed for you and can differ.</p>
+<section class="prom" aria-label="Our promise"><div class="w"><ul class="promu"><li><i class="bi bi-brush" aria-hidden="true"></i><b>Hand-crafted, no AI-template feel</b></li><li><i class="bi bi-shield-check" aria-hidden="true"></i><b>Secure by default</b></li><li><i class="bi bi-phone" aria-hidden="true"></i><b>Easy on every phone</b></li><li><i class="bi bi-tag" aria-hidden="true"></i><b>One fixed price, GST upfront</b></li><li><i class="bi bi-key" aria-hidden="true"></i><b>Your domain, in your name</b></li></ul>
+<p class="promc"><a href="/compare">Developer vs AI app builder vs THV: see how we compare <i class="bi bi-arrow-right" aria-hidden="true"></i></a><a href="/guides">Free guides: Google Maps, WhatsApp, reviews <i class="bi bi-arrow-right" aria-hidden="true"></i></a></p></div></section>
 </section>
 <div class="marq" aria-label="Industries with sample websites"><div>${[...list, ...list].map(x => `<span><i class="bi ${ready[x.slug].icon}"></i>${esc(x.name)}</span>`).join('')}</div></div>
 <div class="w" id="samples">${panels}</div>
@@ -382,7 +384,7 @@ ${header('/pricing')}
 <section class="pph"><div class="w">
 <p class="kick">Website prices</p><h1>Simple, fixed prices</h1><p class="lead">The price you see is the price you pay. Every customer pays the same, GST is shown upfront, and you get a full proposal the moment you choose.</p>
 <ul class="pppro"><li><i class="bi bi-tag" aria-hidden="true"></i>Same price for everyone</li><li><i class="bi bi-receipt" aria-hidden="true"></i>GST shown on every price</li><li><i class="bi bi-file-earmark-text" aria-hidden="true"></i>Instant proposal PDF</li><li><i class="bi bi-calendar-check" aria-hidden="true"></i>Fixed delivery dates</li></ul>
-<a class="hb gold ppfind" href="#help"><i class="bi bi-signpost-split" aria-hidden="true"></i> Not sure what to choose? Answer 4 questions</a>
+<a class="hb gold ppfind" href="#help"><i class="bi bi-signpost-split" aria-hidden="true"></i> Not sure what to choose? Answer 4 questions</a><a class="ppcmp" href="/compare"><i class="bi bi-bar-chart-line" aria-hidden="true"></i> How do these prices compare with a developer or an AI app builder?</a>
 </div></section>
 ${finderHtml}
 

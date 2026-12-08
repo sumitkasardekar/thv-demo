@@ -142,7 +142,7 @@ function groceryHi(ctx) {
   swap(/<body class="/, '<body class="i18n-demo ');
   // THV bar
   swap('href="../../index.html#grocery"><i class="bi bi-arrow-left"></i> All samples', 'href="../index.html#samples"><i class="bi bi-arrow-left"></i> सभी samples');
-  swap(/<span class="tnote">[^<]*<\/span>/, '<span class="tnote">The Harsmit Ventures की sample website · DailyBasket एक काल्पनिक ब्रांड है</span>');
+  swap(/href="\.\.\/(basic|mid|enterprise)\//g, 'href="../../grocery/$1/', true);
   swap(/<nav class="lvsw"[\s\S]*?<\/nav>/, `<nav class="lvsw" aria-label="भाषा"><a href="${EN}index.html" lang="en" hreflang="en">English</a><a href="index.html" aria-current="true">हिन्दी</a></nav>`);
   swap('aria-label="Design style"', 'aria-label="डिज़ाइन स्टाइल"');
   swap('data-style="classic">Classic<', 'data-style="classic">सादा<');

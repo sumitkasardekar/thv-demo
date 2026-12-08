@@ -253,6 +253,8 @@ ${cta(null, 'Hi THV, I want to talk about my business website.')}`;
     [SITE + '/', '1.0'], [SITE + '/websites/', '0.9'],
     ...all.map(I => [`${SITE}/websites/${I.slug}.html`, '0.8']),
     [SITE + '/pricing', '0.9'],
+    [SITE + '/compare', '0.8'], [SITE + '/care', '0.6'],
+    ...['', 'hi/', 'gu/'].flatMap(l => ['', '/google-maps', '/whatsapp-catalogue', '/google-reviews'].map(g => [`${SITE}/${l}guides${g}`, '0.6'])),
     ...['services.html', 'crm.html', 'apps.html', 'whatsapp.html', 'dashboard.html', ...require('../chrome.js').LANGS.filter(l => l.code !== 'en').map(l => l.code + '/index.html')].map(p => [`${SITE}/${p}`, '0.7']),
     ...['privacy.html', 'terms.html', 'disclaimer.html'].map(p => [`${SITE}/${p}`, '0.3'])
   ];

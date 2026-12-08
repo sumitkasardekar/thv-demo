@@ -18,7 +18,7 @@ const ALL = [
 const LANGS = ALL.filter(l => l.code === 'en' || fs.existsSync(path.join(__dirname, 'i18n', l.code + '.js')));
 const langHref = c => c === 'en' ? '/' : '/' + c;
 
-const NAV = [['/#samples', 'Samples'], ['/#why', 'Why a website'], ['/pricing', 'Prices'], ['/services', 'CRM and apps'], ['/pricing#quote', 'Get a quote']];
+const NAV = [['/#samples', 'Samples'], ['/#why', 'Why a website'], ['/pricing', 'Prices'], ['/compare', 'Compare'], ['/services', 'CRM and apps'], ['/pricing#quote', 'Get a quote']];
 const LOGO = '<img src="/assets/thv-logo.webp" alt="The Harsmit Ventures: One Hub, Finance. Tech. AI." width="115" height="60">';
 
 function langMenu(cur = 'en') {

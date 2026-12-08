@@ -135,7 +135,7 @@ fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then
     const orig = new WeakMap(), origAttr = new WeakMap(), t0 = document.title;
     const shortOf = n => n.length <= 22 ? n : n.split(/\s+/).slice(0, 2).join(' ');
     const fmtPhone = p => { const d = String(p || '').replace(/\D/g, '').replace(/^(91|0)(?=\d{10}$)/, ''); return d.length === 10 ? '+91 ' + d.slice(0, 5) + ' ' + d.slice(5) : ''; };
-    const skip = el => el.closest('.thvbar,.mepanel,script,style,noscript');
+    const skip = el => el.closest('.thvbar,.mepanel,.tdisc,.cmppanel,script,style,noscript');
     function swap(text, me) {
       if (!me) return text;
       let t = text;
@@ -166,8 +166,6 @@ fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then
       else { root.style.removeProperty('--p'); root.style.removeProperty('--s'); }
       const cd = document.getElementById('chatdata');
       if (cd) { try { if (!cd.dataset.o) cd.dataset.o = cd.textContent; const j = JSON.parse(cd.dataset.o); if (me) { j.brand = me.name; j.short = shortOf(me.name); if (me.city) j.city = me.city; } cd.textContent = JSON.stringify(j).replace(/</g, '\\u003c'); } catch (e) {} }
-      const note = document.querySelector('.tnote');
-      if (note) { if (!note.dataset.o) note.dataset.o = note.textContent; note.textContent = me ? 'Preview with your details. Only you can see this.' : note.dataset.o; }
       const want = document.querySelector('.twant');
       if (want) { if (!want.dataset.o) want.dataset.o = want.href; const u = new URL(want.dataset.o); want.href = me ? u.origin + u.pathname + '?text=' + encodeURIComponent(u.searchParams.get('text') + ' My business: ' + me.name + (me.city ? ', ' + me.city : '') + '.') : want.dataset.o; }
       root.classList.toggle('isme', !!me);
