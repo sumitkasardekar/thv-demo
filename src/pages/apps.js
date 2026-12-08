@@ -59,3 +59,117 @@ module.exports = ctx => {
 <script type="application/json" id="appdata">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
   return [{ path: 'apps.html', html: shell.page({ title: 'Mobile app demo · The Harsmit Ventures', desc: 'Try sample Android and iPhone apps for 84 industries, see a store listing, and check fixed app prices from The Harsmit Ventures.', body, css: ['apps.css'], script: `<script>(${client.toString()})()</script>` }) }];
 };
+
+// Runs in the browser (inlined into apps.html). Keep it self-contained.
+function client() {
+  const DATA = JSON.parse(document.getElementById('appdata').textContent);
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const stage = $('[data-stage]'), sel = $('[data-ind]'), listing = $('[data-listing]');
+  const ICONS = ['bi-stars', 'bi-lightning-charge', 'bi-gem', 'bi-award', 'bi-bookmark-heart', 'bi-patch-check'];
+  const days = (() => { const out = [], d = new Date(); for (let k = 0; k < 4; k++) { const x = new Date(d.getTime() + k * 864e5); out.push(k === 0 ? 'Today' : k === 1 ? 'Tomorrow' : x.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric' })); } return out; })();
+  let X = null;
+  const tabsOf = X => [['home', 'Home', 'bi-house'], ['cat', X.cat, 'bi-grid'], ['go', X.m === 'order' ? 'Order' : X.m === 'book' ? 'Book' : 'Enquire', X.m === 'order' ? 'bi-bag' : X.m === 'book' ? 'bi-calendar-check' : 'bi-send'], ['off', 'Offers', 'bi-tag']];
+  const chipRow = (name, list) => `<div class="pa-chips" role="radiogroup" aria-label="${esc(name)}">${list.map((t, k) => `<button type="button" role="radio" aria-checked="${k === 0}" class="pa-chip">${esc(t)}</button>`).join('')}</div>`;
+  const screens = (X, os) => {
+    const svc = X.sv.map((s, k) => ({ n: s[0], d: s[1], i: k === 0 ? X.i : ICONS[k % ICONS.length] }));
+    const offer = X.of[0];
+    const goLbl = X.m === 'order' ? 'Place order' : X.m === 'book' ? 'Confirm booking' : 'Send enquiry';
+    const opts = svc.map(s => `<option>${esc(s.n)}</option>`).join('');
+    const form = X.m === 'order'
+      ? `<label class="pa-lb">Item<select data-svc>${opts}</select></label><div class="pa-lb">Quantity<div class="pa-qty"><button type="button" data-q="-1" aria-label="One less">-</button><output data-qv>1</output><button type="button" data-q="1" aria-label="One more">+</button></div></div><div class="pa-lb">Get it by${chipRow('Get it by', ['Home delivery', 'Store pickup'])}</div>`
+      : X.m === 'book'
+        ? `<label class="pa-lb">Service<select data-svc>${opts}</select></label><div class="pa-lb">Day${chipRow('Day', days)}</div><div class="pa-lb">Time${chipRow('Time', ['10:00 am', '12:30 pm', '4:00 pm', '6:30 pm'])}</div>`
+        : `<label class="pa-lb">About<select data-svc>${opts}</select></label><label class="pa-lb">Message<textarea rows="2" placeholder="A line about what you need"></textarea></label><div class="pa-lb">Reply by${chipRow('Reply by', ['WhatsApp', 'Call'])}</div>`;
+    return {
+      home: `<div class="pa-bar"><span class="pa-logo"><i class="bi ${X.i}" aria-hidden="true"></i></span><b>${esc(X.sh)}</b><i class="bi bi-bell pa-bell" aria-hidden="true"></i></div>
+<div class="pa-body"><p class="pa-hi">Welcome back</p><div class="pa-hero"><p>${esc(X.t)}</p><button type="button" class="pa-btn light" data-go="go">${esc(X.cta)}</button></div>
+<h4 class="pa-h">Popular</h4><div class="pa-grid">${svc.slice(0, 4).map(s => `<button type="button" class="pa-tile" data-go="cat"><i class="bi ${s.i}" aria-hidden="true"></i><span>${esc(s.n)}</span></button>`).join('')}</div>
+${offer ? `<button type="button" class="pa-offer" data-go="off"><i class="bi bi-tag-fill" aria-hidden="true"></i><span><b>${esc(offer[0])}</b><small>${esc(offer[2] || '')}</small></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>` : ''}</div>`,
+      cat: `<div class="pa-bar"><b>${esc(X.cat)}</b><i class="bi bi-search pa-bell" aria-hidden="true"></i></div><div class="pa-body"><ul class="pa-list">${svc.map((s, k) => `<li><span class="pa-li"><i class="bi ${s.i}" aria-hidden="true"></i></span><span class="pa-lt"><b>${esc(s.n)}</b><small>${esc(s.d)}</small></span><button type="button" class="pa-mini" data-go="go" data-pick="${k}" aria-label="${esc((X.m === 'order' ? 'Order ' : X.m === 'book' ? 'Book ' : 'Ask about ') + s.n)}">${X.m === 'order' ? 'Add' : X.m === 'book' ? 'Book' : 'Ask'}</button></li>`).join('')}</ul></div>`,
+      go: `<div class="pa-bar"><b>${esc(X.cta)}</b></div><div class="pa-body"><form class="pa-form" data-form>${form}<button type="submit" class="pa-btn">${goLbl}</button></form><div class="pa-done" data-done hidden><i class="bi bi-check-circle-fill" aria-hidden="true"></i><b>${X.m === 'order' ? 'Order placed' : X.m === 'book' ? 'Booking confirmed' : 'Enquiry sent'}</b><p>This is a sample app, so nothing was actually sent.</p><button type="button" class="pa-btn ghost" data-again>Start again</button></div></div>`,
+      off: `<div class="pa-bar"><b>Offers</b></div><div class="pa-body"><div class="pa-me"><i class="bi bi-person-circle" aria-hidden="true"></i><span><b>Guest</b><small>Sample account</small></span></div><h4 class="pa-h">${esc(X.ot)}</h4>${X.of.length ? X.of.map(o => `<div class="pa-card"><b>${esc(o[0])}</b><small>${esc(o[1])}</small>${o[2] ? `<span class="pa-price">${esc(o[2])}</span>` : ''}</div>`).join('') : '<p class="pa-empty">New offers appear here.</p>'}</div>`
+    };
+  };
+  const show = (ph, key) => {
+    $$('[data-scr]', ph).forEach(s => { s.hidden = s.dataset.scr !== key; });
+    $$('[role=tab]', ph).forEach(t => { const on = t.dataset.tab === key; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; });
+    $('[data-app]', ph).scrollTop = 0;
+  };
+  const build = ph => {
+    const os = ph.dataset.phone, S = screens(X, os), id = os + '-';
+    $('[data-app]', ph).innerHTML = Object.entries(S).map(([k, h]) => `<section class="pa-scr" data-scr="${k}" id="${id}${k}" role="tabpanel" aria-label="${k}"${k === 'home' ? '' : ' hidden'}>${h}</section>`).join('');
+    $('[data-tabs]', ph).innerHTML = tabsOf(X).map(([k, n, i]) => `<button type="button" role="tab" data-tab="${k}" aria-controls="${id}${k}"><i class="bi ${i}" aria-hidden="true"></i><span>${esc(n)}</span></button>`).join('');
+    show(ph, 'home');
+  };
+  $$('[data-phone]').forEach(ph => {
+    ph.addEventListener('click', e => {
+      const t = e.target.closest('[data-tab],[data-go],[data-q],[data-again],.pa-chip,[data-toast]');
+      if (!t) return;
+      if (t.dataset.tab) return show(ph, t.dataset.tab);
+      if (t.matches('[data-toast]')) { hideToast(ph); return show(ph, 'off'); }
+      if (t.dataset.go) { show(ph, t.dataset.go); if (t.dataset.pick) $('[data-svc]', ph).selectedIndex = +t.dataset.pick; return; }
+      if (t.dataset.q) { const o = $('[data-qv]', ph); o.textContent = Math.max(1, Math.min(20, +o.textContent + +t.dataset.q)); return; }
+      if (t.matches('[data-again]')) { $('[data-form]', ph).hidden = false; $('[data-done]', ph).hidden = true; return; }
+      if (t.matches('.pa-chip')) $$('.pa-chip', t.parentElement).forEach(c => c.setAttribute('aria-checked', String(c === t)));
+    });
+    ph.addEventListener('keydown', e => {
+      const t = e.target.closest('[role=tab]'); if (!t || !/Arrow(Left|Right)/.test(e.key)) return;
+      const tabs = $$('[role=tab]', ph), k = (tabs.indexOf(t) + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
+      show(ph, tabs[k].dataset.tab); tabs[k].focus();
+    });
+    ph.addEventListener('submit', e => {
+      e.preventDefault(); const f = e.target; f.hidden = true; $('[data-done]', ph).hidden = false;
+      const svc = $('[data-svc]', f).value;
+      toast(ph, X.m === 'order' ? ['Order update', `Your ${svc} order is confirmed. Sample only.`] : X.m === 'book' ? ['Booking confirmed', `${svc}: see you soon. Sample only.`] : ['Enquiry received', `We will reply about ${svc} shortly. Sample only.`]);
+    });
+  });
+  const timers = new WeakMap();
+  const hideToast = ph => { const t = $('[data-toast]', ph); t.classList.remove('in'); clearTimeout(timers.get(ph)); timers.set(ph, setTimeout(() => { t.hidden = true; }, reduce ? 0 : 300)); };
+  const toast = (ph, [h, p]) => {
+    const t = $('[data-toast]', ph); clearTimeout(timers.get(ph));
+    t.innerHTML = `<button type="button" class="pt"><span class="pt-ic"><i class="bi ${X.i}" aria-hidden="true"></i></span><span class="pt-tx"><small>${esc(X.sh)} · now</small><b>${esc(h)}</b><span>${esc(p)}</span></span></button>`;
+    t.hidden = false;
+    requestAnimationFrame(() => requestAnimationFrame(() => t.classList.add('in')));
+    timers.set(ph, setTimeout(() => hideToast(ph), 5500));
+  };
+  const pushAll = () => {
+    const o = X.of[0];
+    const msgs = [o ? ['New offer', `${o[0]}${o[2] ? ', ' + o[2] : ''}. Tap to see it.`] : ['Hello from ' + X.sh, 'See what is new this week.'],
+      X.m === 'order' ? ['Order update', 'Your order is out for delivery.'] : X.m === 'book' ? ['Reminder', `Your ${X.sv[0][0]} visit is tomorrow at 10:00 am.`] : ['New reply', 'We have answered your enquiry.']];
+    $$('[data-phone]').forEach((ph, k) => toast(ph, msgs[k % 2]));
+  };
+
+  const store = () => {
+    $('[data-sicon] i').className = 'bi ' + X.i;
+    $('[data-sname]').textContent = X.b;
+    $('[data-sdev]').textContent = X.b + ' (sample developer)';
+    $('[data-scat]').textContent = X.g;
+    $('[data-sabout]').textContent = `${X.t}. Browse ${X.cat.toLowerCase()}, ${X.m === 'order' ? 'order' : X.m === 'book' ? 'book' : 'send an enquiry'} in a few taps and get offers as notifications. ${X.b} is a fictional business made for this sample.`;
+    const caps = [['Home', X.t, X.i], [X.cat, X.sv.slice(0, 3).map(s => s[0]).join(', '), 'bi-grid'], [X.cta, 'In a few taps', 'bi-calendar-check'], ['Offers', X.of[0] ? X.of[0][0] : 'Offers and alerts', 'bi-tag'], ['Alerts', 'Push notifications', 'bi-bell']];
+    $('[data-shots]').innerHTML = caps.map(([h, p, i]) => `<figure class="shot2"><div class="sh2"><i class="bi ${i}" aria-hidden="true"></i><b>${esc(h)}</b><span>${esc(p)}</span><u></u><u></u><u></u></div></figure>`).join('');
+    $('[data-smsg]').hidden = true;
+  };
+  $('[data-sget]').addEventListener('click', () => { $('[data-smsg]').hidden = false; });
+  $$('[data-store]').forEach(b => b.addEventListener('click', () => {
+    $$('[data-store]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    listing.classList.toggle('play', b.dataset.store === 'play'); listing.classList.toggle('apple', b.dataset.store === 'apple');
+    $('[data-sget]').textContent = b.dataset.store === 'play' ? 'Install' : 'Get';
+  }));
+
+  const load = slug => {
+    if (!DATA[slug]) slug = DATA.clinic ? 'clinic' : Object.keys(DATA)[0];
+    X = DATA[slug]; sel.value = slug;
+    [stage, listing].forEach(el => { el.style.setProperty('--p', X.p); el.style.setProperty('--s', X.s); el.style.setProperty('--a', X.a); });
+    $$('[data-phone]').forEach(ph => { build(ph); clearTimeout(timers.get(ph)); const t = $('[data-toast]', ph); t.classList.remove('in'); t.hidden = true; }); store();
+  };
+  sel.addEventListener('change', () => {
+    load(sel.value);
+    const u = new URL(location.href); u.searchParams.set('i', sel.value); history.replaceState(null, '', u);
+    setTimeout(pushAll, reduce ? 0 : 600);
+  });
+  $('[data-push]').addEventListener('click', pushAll);
+  load(new URLSearchParams(location.search).get('i') || 'clinic');
+  setTimeout(pushAll, 1400);
+}

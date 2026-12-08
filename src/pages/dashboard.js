@@ -4,15 +4,15 @@ module.exports = ctx => {
   const inr = n => '₹' + Number(n).toLocaleString('en-IN');
   const groups = {};
   D.industries.forEach(x => { if (ready[x.slug]) (groups[x.group] = groups[x.group] || []).push(x); });
-  const areaOf = s => { const parts = String(s).split(',').map(x => x.trim()).filter(Boolean); return parts.length > 1 ? parts[parts.length - 2] : ''; };
+  const lastPart = (s, city, keepSingle) => { const parts = String(s).split(',').map(x => x.trim()).filter(x => x && x.toLowerCase() !== city.toLowerCase()); return parts.length > 1 || (keepSingle && parts.length) ? parts[parts.length - 1] : ''; };
   const data = {};
   for (const x of D.industries) {
     const I = ready[x.slug]; if (!I) continue;
     const areas = [...new Set([
-      ...(I.locations || []).map(l => areaOf(l[1])),
-      ...(I.reviews || []).map(r => areaOf('x, ' + r[1])),
-      ...(I.cases || []).map(c => areaOf('x, ' + c[0]))
-    ].filter(a => a && a.length < 28 && a.toLowerCase() !== I.city.toLowerCase()))].slice(0, 5);
+      ...(I.locations || []).map(l => lastPart(l[1], I.city, true)),
+      ...(I.reviews || []).map(r => lastPart(r[1], I.city)),
+      ...(I.cases || []).map(c => lastPart(c[0], I.city))
+    ].filter(a => a && a.length < 28 && /^[A-Z]/.test(a) && !/\d{3}| in |firm|people|company|^(Primary|Europe)$/i.test(a)))].slice(0, 5);
     const lbl = k => label ? label(I, k) : k;
     const pages = (PAGES ? PAGES.enterprise : ['home', 'services', 'contact']).map(lbl);
     data[x.slug] = { n: x.name, g: x.group, b: I.brand, sh: I.short, c: I.city, i: I.icon, p: I.p, s: I.s, a: I.a, ar: areas, pg: pages, v: (D.roi[x.group] || { visits: 900 }).visits, e: (D.roi[x.group] || { enq: 3 }).enq };

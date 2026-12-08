@@ -53,7 +53,7 @@ module.exports = {
   levels: {
     h: '3 लेवल, आपकी ज़रूरत के हिसाब से',
     lead: 'हर बिज़नेस के लिए तीन sample websites हैं। जितना बड़ा बिज़नेस, उतने ज़्यादा पेज और फ़ीचर।',
-    from: 'से',
+    from: ' से',
     starterNote: from => `Starter plans (${from} से) में यही डिज़ाइन कम पेज के साथ मिलता है।`,
     open: 'यह लेवल खोलें',
     items: {

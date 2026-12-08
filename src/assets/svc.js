@@ -152,7 +152,7 @@
     }
 
     function cardEl(l) {
-      var c = el('article', 'lc' + (l.stage === 4 ? ' won' : l.stage === 5 ? ' lost' : ''));
+      var c = el('article', 'lcard' + (l.stage === 4 ? ' won' : l.stage === 5 ? ' lost' : ''));
       c.setAttribute('data-id', l.id); c.draggable = true;
       var o = el('button', 'lc-open'); o.type = 'button';
       o.setAttribute('aria-label', 'Open details for ' + l.name + ', ' + l.need);

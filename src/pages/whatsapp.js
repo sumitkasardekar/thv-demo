@@ -21,14 +21,14 @@ module.exports = ctx => {
 <p>Tap the buttons in the phone to chat like a customer. The auto-replies, bookings and order updates below are what we set up for you on the official WhatsApp Business API. This is a demo with sample text: no message leaves this page.</p>
 </div></section>
 
-<section class="wa" id="wa-app" aria-labelledby="wa-h"><div class="w">
+<section class="wa-sec" id="wa-app" aria-labelledby="wa-h"><div class="w">
 <h2 id="wa-h" class="vh">WhatsApp automation demo</h2>
 <div class="wa-ind" role="group" aria-label="Choose a type of business">
 ${inds.map(([v, n, i, b], k) => `<button type="button" class="chip" data-ind="${v}" data-brand="${esc(b)}" aria-pressed="${k === 0}"><i class="bi ${i}" aria-hidden="true"></i> ${esc(n)}</button>`).join('')}
 </div>
 <div class="wa-g">
 <div class="phone-col">
-<div class="phone">
+<div class="waphone">
 <div class="ph-top"><span class="ph-av" aria-hidden="true"><i class="bi bi-shop" id="wa-av"></i></span><span class="ph-who"><b id="wa-brand">Business</b><small id="wa-status">Business account · Demo</small></span><span class="sample-pill">Demo</span></div>
 <div class="ph-chat" id="wa-chat" role="log" aria-live="polite" aria-label="Demo chat" tabindex="0"></div>
 <div class="ph-qr" id="wa-qr" role="group" aria-label="Quick replies"></div>
@@ -53,7 +53,7 @@ ${inds.map(([v, n, i, b], k) => `<button type="button" class="chip" data-ind="${
 <p class="bc-out" id="bc-out" aria-live="polite"></p></div>
 <p class="ow-sub">Broadcasts go only to people who agreed to get messages from you, using templates approved by Meta.</p></div>
 
-<div class="ow-card meta"><h3><i class="bi bi-currency-rupee" aria-hidden="true"></i> What it costs</h3>
+<div class="ow-card wa-cost"><h3><i class="bi bi-currency-rupee" aria-hidden="true"></i> What it costs</h3>
 <p class="sv-price"><b>${esc(price)}</b><span>One-time</span></p>
 <p class="sv-note"><i class="bi bi-info-circle" aria-hidden="true"></i> ${esc(o.note || 'Meta charges per WhatsApp conversation, billed separately.')} Meta's rates depend on the type of message and are paid to Meta, not to THV.</p></div>
 </div>

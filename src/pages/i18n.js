@@ -1,0 +1,196 @@
+// Hindi and Gujarati pages: hi/index.html, gu/index.html (localised hub) and hi/grocery/index.html (a Hindi sample website).
+// Words live in src/i18n/*.js; every price comes from data.js so the three languages never disagree.
+const LANGS = [require('../i18n/hi.js'), require('../i18n/gu.js')];
+const NAMES = { en: 'English', hi: 'हिन्दी', gu: 'ગુજરાતી' };
+
+module.exports = ctx => {
+  const out = LANGS.map(L => ({ path: `${L.code}/index.html`, html: hubPage(ctx, L) }));
+  const g = groceryHi(ctx);
+  if (g) out.push({ path: 'hi/grocery/index.html', html: g });
+  return out;
+};
+
+const inr = n => '₹' + Number(n).toLocaleString('en-IN');
+const warn = m => console.warn('[i18n] ' + m);
+
+// Language switcher shared by all three hubs. `up` is the path back to the site root.
+function langSwitch(cur, up, label) {
+  const href = { en: up + 'index.html', hi: up + 'hi/index.html', gu: up + 'gu/index.html' };
+  return `<div class="langbar"><div class="w"><nav class="langsw" aria-label="${label}"><i class="bi bi-translate" aria-hidden="true"></i>${['en', 'hi', 'gu'].map(c => `<a href="${href[c]}" lang="${c}" hreflang="${c}"${c === cur ? ' aria-current="page"' : ''}>${NAMES[c]}</a>`).join('')}</nav></div></div>`;
+}
+
+// ---------------- localised hub ----------------
+function hubPage(ctx, L) {
+  const { D, esc, waLink, ready, shell } = ctx;
+  const t = (obj, k, fb) => { if (obj && obj[k] !== undefined) return obj[k]; warn(`${L.code}: missing "${k}"`); return fb; };
+  const P = Object.fromEntries(D.plans.map(p => [p.key, p]));
+  const small = D.plans.filter(p => p.group === 'small'), big = D.plans.filter(p => p.group === 'business');
+  const from = inr(Math.min(...D.plans.map(p => p.price)));
+  const list = D.industries.filter(x => ready[x.slug]);
+  const groups = [...new Set(list.map(x => x.group))];
+  const first = ready.grocery ? 'grocery' : list[0].slug;
+  const planFor = { basic: 'essential', mid: 'growth', enterprise: 'enterprise' };
+  const extA = 'target="_blank" rel="noopener"';
+  const indName = x => esc(x.name) + (L.gloss[x.slug] ? ` (${esc(L.gloss[x.slug])})` : '');
+  const sampleHref = L.code === 'hi' ? 'grocery/index.html' : '../hi/grocery/index.html';
+
+  // Hero with the industry picker.
+  const opts = groups.map(g => `<optgroup label="${esc(t(L.groups, g, g))}" data-g="${esc(g)}">${list.filter(x => x.group === g).map(x => `<option value="${x.slug}"${x.slug === first ? ' selected' : ''}>${indName(x)}</option>`).join('')}</optgroup>`).join('');
+  const lvName = l => `${D.levels[l].name} (${esc(L.levels.items[l].pages)})`;
+  const hero = `<section class="intro i-hero" id="samples"><div class="w ig">
+<div><p class="kick">${esc(L.hero.kick(list.length, from))}</p><h1>${esc(L.hero.h1)}</h1><p>${esc(L.hero.p(from))}</p>
+<div class="ibtns"><a class="hb wa2" href="${waLink(L.waMain)}" ${extA}><i class="bi bi-whatsapp"></i> ${esc(L.cta.wa)}</a><a class="hb line" href="#prices">${esc(L.hero.prices)}</a></div></div>
+<form class="finder ipick" data-ipick aria-label="${esc(L.pick.h)}"><p class="ipick-h">${esc(L.pick.h)}</p>
+<label class="fd"><span>${esc(L.pick.cat)}</span><select data-cat><option value="">${esc(L.pick.all)}</option>${groups.map(g => `<option value="${esc(g)}">${esc(t(L.groups, g, g))}</option>`).join('')}</select></label>
+<label class="fd"><span>${esc(L.pick.ind)}</span><select data-ind>${opts}</select></label>
+<label class="fd"><span>${esc(L.pick.lvl)}</span><select data-lvl>${Object.keys(D.levels).map(l => `<option value="${l}">${lvName(l)}</option>`).join('')}</select></label>
+<a class="hb gold" data-go href="../${first}/basic/index.html">${esc(L.pick.go)} <i class="bi bi-box-arrow-up-right"></i></a>
+<p class="ipnote"><i class="bi bi-info-circle"></i> ${esc(L.pick.note)}</p>
+</form></div></section>`;
+
+  const sampleBox = `<section class="isample"><div class="w"><div class="isbox"><span class="isicon" aria-hidden="true"><i class="bi bi-basket"></i></span><div><p class="iskick">${esc(L.sampleBox.kick)}</p><h2>${esc(L.sampleBox.h)}</h2><p>${esc(L.sampleBox.p)}</p></div><a class="hb pri" href="${sampleHref}" lang="hi">${esc(L.sampleBox.btn)} <i class="bi bi-arrow-right"></i></a></div></div></section>`;
+
+  const levels = `<section class="ilevels" id="levels"><div class="w"><h2>${esc(L.levels.h)}</h2><p class="lead">${esc(L.levels.lead)}</p><div class="lvgrid">${Object.keys(D.levels).map(l => {
+    const T = L.levels.items[l], pl = P[planFor[l]];
+    return `<article class="lv"><div class="lvb"><h3>${esc(D.levels[l].name)}</h3><p class="pr">${inr(pl.price)} <small>+ GST${esc(L.levels.from)}</small></p><p class="pg">${esc(T.pages)}</p><p>${esc(T.blurb)}</p><ul>${T.features.map(f => `<li><i class="bi bi-check2"></i>${esc(f)}</li>`).join('')}</ul>${l === 'basic' ? `<p class="mini"><i class="bi bi-info-circle"></i> ${esc(L.levels.starterNote(from))}</p>` : ''}<div class="lvbtn"><a class="hb ghost" data-lvopen="${l}" href="../${first}/${l}/index.html">${esc(L.levels.open)} <i class="bi bi-box-arrow-up-right"></i></a></div></div></article>`;
+  }).join('')}</div></div></section>`;
+
+  const planCard = p => {
+    const T = L.plans[p.key] || {};
+    if (!L.plans[p.key]) warn(`${L.code}: plan ${p.key} not translated`);
+    const tag = p.tag ? (T.tag || p.tag) : '';
+    return `<article class="plan${tag ? ' hot' : ''}">${tag ? `<p class="ptag">${esc(tag)}</p>` : ''}<h3>${esc(p.name)}</h3><p class="best">${esc(T.best || p.best)}</p>
+<p class="amt">${inr(p.price)}<small> + GST</small></p><p class="gst">${esc(L.pricing.withGst(inr(Math.round(p.price * 1.18))))}</p><p class="excl"><i class="bi bi-info-circle"></i> ${esc(L.pricing.planExcl)}</p>
+<ul class="meta"><li><i class="bi bi-files"></i>${esc(T.pages || p.pages)}</li><li><i class="bi bi-calendar3"></i>${esc(T.days || p.days)}</li></ul>
+<ul class="feat">${(T.features || p.features).map(f => `<li><i class="bi bi-check2"></i>${esc(f)}</li>`).join('')}</ul>
+<div class="pbtn"><a class="hb ${tag ? 'gold' : 'pri'}" href="${waLink(L.pricing.waPlan(p.name, inr(p.price)))}" ${extA}><i class="bi bi-whatsapp"></i> ${esc(L.pricing.ask)}</a></div></article>`;
+  };
+  const terms = D.terms.map(x => t(L.terms.items, x, x));
+  const pricing = `<section class="pricing" id="prices"><div class="w">
+<div class="ptop"><div><h2>${esc(L.pricing.h)}</h2><p class="lead">${esc(L.pricing.lead)}</p></div><p class="exclbar"><i class="bi bi-exclamation-circle"></i><span><b>${esc(L.pricing.exclB)}</b> ${esc(L.pricing.excl)}</span></p></div>
+<div class="pgrp"><div class="pgh"><h3>${esc(L.pricing.smallH)}</h3><p>${esc(L.pricing.smallP)}</p></div><div class="pgrid">${small.map(planCard).join('')}</div></div>
+<div class="pgrp"><div class="pgh"><h3>${esc(L.pricing.bigH)}</h3><p>${esc(L.pricing.bigP)}</p></div><div class="pgrid">${big.map(planCard).join('')}</div></div>
+<div class="howpay" id="terms"><h3><i class="bi bi-shield-check"></i> ${esc(L.terms.h)}</h3><ul>${terms.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+</div></section>`;
+
+  // Kits: fixed bundle price, and what the same things cost one by one.
+  const AD = Object.fromEntries(D.addons.map(a => [a[0], a]));
+  const adName = k => { const T = L.addons.items[k]; if (!T) warn(`${L.code}: add-on ${k} not translated`); return T ? T[0] : (AD[k] ? AD[k][2] : k); };
+  const kits = `<section class="ikits" id="kits"><div class="w"><h2>${esc(L.kits.h)}</h2><p class="lead">${esc(L.kits.lead)}</p><div class="kgrid">${D.kits.map(k => {
+    const pl = P[k.plan], worth = pl.price + k.adds.reduce((s, a) => s + (AD[a] && typeof AD[a][4] === 'number' ? AD[a][4] : 0), 0);
+    return `<article class="kit"><span class="kic" aria-hidden="true"><i class="bi ${k.icon}"></i></span><h3>${esc(k.name)}</h3><p class="kbest">${esc(t(L.kits.items, k.key, k.best))}</p><p class="amt">${inr(k.price)}<small> + GST</small></p>${worth > k.price ? `<p class="kworth">${esc(L.kits.worth(inr(worth)))}</p>` : ''}<p class="kincl">${esc(L.kits.incl)}</p><ul class="feat">${[L.kits.plan(pl.name), ...k.adds.map(adName)].map(x => `<li><i class="bi bi-check2"></i>${esc(x)}</li>`).join('')}</ul><a class="hb line" href="${waLink(L.kits.waKit(k.name, inr(k.price)))}" ${extA}><i class="bi bi-whatsapp"></i> ${esc(L.pricing.ask)}</a></article>`;
+  }).join('')}</div><p class="small">${esc(L.kits.note)}</p></div></section>`;
+
+  // Add-on price list, grouped like the English quote builder.
+  const U = L.addons.units;
+  const addonPrice = a => {
+    const [k, , , , price, unit, o = {}] = a;
+    const u = U[unit] || unit;
+    if (price === 'plan') return L.addons.planBased(inr(small[0][k]), inr(big[0][k]), u);
+    const amt = o.from ? L.addons.from(inr(price)) : inr(price);
+    return `${amt}, ${o.setup ? L.addons.setup : u}`;
+  };
+  const addonRow = a => {
+    const [k, ic, n, d, price, , o = {}] = a;
+    const T = L.addons.items[k] || [n, d];
+    let note = T[2] !== undefined ? T[2] : o.note;
+    if (typeof note === 'function') note = note(inr(price));
+    return `<li class="iad"><span class="iaic" aria-hidden="true"><i class="bi ${ic}"></i></span><div><h4>${esc(T[0])}</h4><p>${esc(T[1])}</p>${note ? `<p class="inote"><i class="bi bi-info-circle"></i> ${esc(note)}</p>` : ''}${o.min && P[o.min] ? `<p class="ineed">${esc(L.addons.min(P[o.min].name))}</p>` : ''}</div><p class="iap">${esc(addonPrice(a))}</p></li>`;
+  };
+  const seen = new Set();
+  const grouped = D.addonGroups.map(([g, keys]) => { keys.forEach(k => seen.add(k)); return [t(L.addons.groups, g, g), keys.filter(k => AD[k]).map(k => AD[k])]; });
+  const rest = D.addons.filter(a => !seen.has(a[0]));
+  if (rest.length) grouped.push(['+', rest]);
+  const addons = `<section class="iadds" id="addons"><div class="w"><h2>${esc(L.addons.h)}</h2><p class="lead">${esc(L.addons.lead)}</p><div class="iagrid">${grouped.map(([g, arr]) => `<div class="iag"><h3>${esc(g)}</h3><ul>${arr.map(addonRow).join('')}</ul></div>`).join('')}</div></div></section>`;
+
+  const cta = `<section class="icta"><div class="w"><div class="ictab"><div><h2>${esc(L.cta.h)}</h2><p>${esc(L.cta.p)}</p></div><div class="ibtns"><a class="hb wa2" href="${waLink(L.waMain)}" ${extA}><i class="bi bi-whatsapp"></i> ${esc(L.cta.wa)}</a><a class="hb gold" href="../index.html#quote" hreflang="en">${esc(L.cta.quote)} <i class="bi bi-arrow-right"></i></a></div><p class="small">${esc(L.cta.quoteNote)} ${esc(L.foot)}</p></div></div></section>`;
+
+  const script = `<script>{const $=s=>document.querySelector(s),cat=$('[data-cat]'),ind=$('[data-ind]'),lvl=$('[data-lvl]'),go=$('[data-go]');
+const all=[...ind.querySelectorAll('option')].map(o=>({v:o.value,t:o.textContent,g:o.parentNode.dataset.g,gl:o.parentNode.label}));
+function upd(){if(!ind.value)return;go.href='../'+ind.value+'/'+lvl.value+'/index.html';document.querySelectorAll('[data-lvopen]').forEach(a=>a.href='../'+ind.value+'/'+a.dataset.lvopen+'/index.html')}
+function fill(){const g=cat.value,keep=ind.value;ind.innerHTML='';[...new Set(all.map(a=>a.g))].filter(x=>!g||x===g).forEach(x=>{const og=document.createElement('optgroup');og.label=all.find(a=>a.g===x).gl;og.dataset.g=x;all.filter(a=>a.g===x).forEach(a=>og.append(new Option(a.t,a.v)));ind.append(og)});if(all.some(a=>a.v===keep&&(!g||a.g===g)))ind.value=keep;upd()}
+cat.addEventListener('change',fill);ind.addEventListener('change',upd);lvl.addEventListener('change',upd);$('[data-ipick]').addEventListener('submit',e=>e.preventDefault());upd()}</script>`;
+
+  const site = D.site.replace(/\/$/, '');
+  const head = `<link rel="stylesheet" href="../assets/i18n.css"><link rel="alternate" hreflang="en" href="${site}/"><link rel="alternate" hreflang="hi" href="${site}/hi/"><link rel="alternate" hreflang="gu" href="${site}/gu/"><link rel="alternate" hreflang="x-default" href="${site}/">`;
+  let html = shell.page({
+    title: L.title, desc: L.desc(list.length), depth: 1, lang: L.code, nav: L.nav, canonical: `${site}/${L.code}/`, head,
+    body: langSwitch(L.code, '../', L.langLabel) + hero + sampleBox + levels + pricing + kits + addons + cta, script
+  });
+  // The shell's header button is in English; give it the page's language.
+  const enTalk = waLink('Hi THV, I want to talk about my business website.');
+  if (html.includes(enTalk)) html = html.replace(enTalk, waLink(L.waTalk)); else warn('header WhatsApp link not found');
+  if (html.includes('</i> Talk to us</a>')) html = html.replace('</i> Talk to us</a>', `</i> ${esc(L.talk)}</a>`); else warn('header "Talk to us" not found');
+  return html;
+}
+
+// ---------------- Hindi sample website: DailyBasket Supermart (fictional) ----------------
+function groceryHi(ctx) {
+  const { ready, demoPage, waLink, esc } = ctx;
+  const base = ready.grocery;
+  if (!base) { warn('grocery industry missing, hi/grocery skipped'); return null; }
+  const G = require('../i18n/grocery-hi.js');
+  const I = Object.assign({ slug: 'grocery', name: base.name }, G, { look: G.look || base.look, sig: G.sig || base.sig });
+  let h = demoPage(I, 'basic', 'home');
+  const EN = '../../grocery/basic/';
+  const order = waLink('नमस्ते DailyBasket, मुझे सामान ऑर्डर करना है।');
+  const navHi = `<a href="index.html" aria-current="page">होम</a><a href="${EN}about.html" hreflang="en">हमारे बारे में</a><a href="${EN}services.html" hreflang="en">सेवाएँ</a><a href="${EN}contact.html" hreflang="en">संपर्क</a>`;
+
+  // [what, replacement]: strings must match the English output once; a miss is reported, never fatal.
+  const swap = (from, to, all) => {
+    const hit = typeof from === 'string' ? h.includes(from) : from.test(h);
+    if (!hit) { warn(`hi/grocery: not found: ${from}`); return; }
+    if (typeof from === 'string') h = all ? h.split(from).join(to) : h.replace(from, to);
+    else h = h.replace(from, to);
+  };
+  swap('<html lang="en"', '<html lang="hi"');
+  swap('</head>', '<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../assets/i18n.css"><link rel="alternate" hreflang="en" href="../../grocery/basic/index.html"></head>');
+  swap(/<body class="/, '<body class="i18n-demo ');
+  // THV bar
+  swap('href="../../index.html#grocery"><i class="bi bi-arrow-left"></i> All samples', 'href="../index.html#samples"><i class="bi bi-arrow-left"></i> सभी samples');
+  swap(/<span class="tnote">[^<]*<\/span>/, '<span class="tnote">The Harsmit Ventures की sample website · DailyBasket एक काल्पनिक ब्रांड है</span>');
+  swap(/<nav class="lvsw"[\s\S]*?<\/nav>/, `<nav class="lvsw" aria-label="भाषा"><a href="${EN}index.html" lang="en" hreflang="en">English</a><a href="index.html" aria-current="true">हिन्दी</a></nav>`);
+  swap('aria-label="Design style"', 'aria-label="डिज़ाइन स्टाइल"');
+  swap('data-style="classic">Classic<', 'data-style="classic">सादा<');
+  swap('data-style="modern">Modern<', 'data-style="modern">मॉडर्न<');
+  swap('data-style="bold">Bold<', 'data-style="bold">डार्क<');
+  swap('>I want this website<', '>मुझे ऐसी website चाहिए<');
+  swap(/(<div class="thvbar">[\s\S]*?<\/a><\/div><\/div>)/, '$1<p class="i18n-fict"><i class="bi bi-info-circle"></i> यह एक काल्पनिक sample website है। DailyBasket Supermart असली दुकान नहीं है, दाम और reviews सिर्फ़ उदाहरण हैं।</p>');
+  // strip, header and nav
+  swap('Home delivery across बेंगलुरु', 'पूरे बेंगलुरु में होम डिलीवरी');
+  swap('Genuine products with bill', 'असली सामान, पक्के बिल के साथ');
+  swap('Open 7 days', 'हफ़्ते के सातों दिन खुला');
+  swap('aria-label="Menu"', 'aria-label="मेन्यू"');
+  swap(/(<nav class="nav" data-nav>)[\s\S]*?(<\/nav>)/, `$1${navHi}$2`);
+  swap(/(<h3>Pages<\/h3>)[\s\S]*?(<\/div>)/, `<h3>पेज</h3>${navHi.replace(' aria-current="page"', '')}$2`);
+  swap('<h3>Contact</h3>', '<h3>संपर्क</h3>');
+  // body chrome
+  swap('</i> WhatsApp us</a>', '</i> WhatsApp कीजिए</a>', true);
+  swap('<h2>Our services</h2>', '<h2>हमारी सेवाएँ</h2>');
+  swap('>Ask price <i', '>भाव पूछें <i', true);
+  swap('<h2>Why choose us</h2>', '<h2>हमें क्यों चुनें</h2>');
+  swap('aria-selected="true">All<', 'aria-selected="true">सभी<');
+  swap('<b data-count>0</b> selected', '<b data-count>0</b> चुने गए');
+  swap(/aria-label="Add ([^"]+)"/g, 'aria-label="$1 जोड़ें"');
+  swap(`<h2>${esc(I.cta)} today</h2>`, `<h2>आज ही ${esc(I.cta)}</h2>`);
+  swap(/<p>Call or WhatsApp ([^<]+) and we reply within working hours\.<\/p>/, '<p>कॉल या WhatsApp कीजिए: $1। दुकान के समय में हम जवाब देते हैं।</p>');
+  // footer
+  swap(/© 2026 ([^<]+?) \(sample\) · Website by The Harsmit Ventures/, '© 2026 $1 (sample) · Website: The Harsmit Ventures');
+  swap('Fictional sample. Reviews, figures and names are examples, and forms on this page do not send or store anything.', 'काल्पनिक sample। Reviews, आँकड़े और नाम सिर्फ़ उदाहरण हैं, और इस पेज के form कुछ भी भेजते या सेव नहीं करते।');
+  swap('>Disclaimer</a>', '>Disclaimer (English)</a>');
+  // Buttons and tiles that pointed at contact.html now open WhatsApp with a Hindi order message.
+  swap('href="contact.html"', `href="${order}" target="_blank" rel="noopener"`, true);
+  // WhatsApp messages built in English by the shared engine.
+  h = h.replace(/https:\/\/wa\.me\/\d+\?text=([^"]*)/g, (m, q) => {
+    const s = decodeURIComponent(q);
+    let r;
+    if (/^Hi THV, I saw the /.test(s)) r = 'नमस्ते THV, मैंने DailyBasket की हिन्दी sample website देखी। मुझे अपने बिज़नेस के लिए ऐसी website चाहिए।';
+    else if (/^Hi DailyBasket, I saw your website$/.test(s)) r = 'नमस्ते DailyBasket, मैंने आपकी website देखी।';
+    else if ((r = s.match(/^Hi DailyBasket, please share the price for (.+)$/))) r = `नमस्ते DailyBasket, कृपया ${r[1]} का भाव बताइए।`;
+    else if (/^Hi /.test(s)) { warn('hi/grocery: English WhatsApp text left: ' + s); return m; }
+    else return m;
+    return waLink(r);
+  });
+  if (/[–—]/.test(h)) warn('hi/grocery: dash character in output');
+  return h;
+}

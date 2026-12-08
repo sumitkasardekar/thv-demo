@@ -286,7 +286,7 @@ td:first-child{color:var(--mut)}
 /* ---------- Grow suite: nav, ROI, kits, add-on groups, slots, print ---------- */
 .lsw{display:inline-flex;gap:14px;padding-left:18px;border-left:1px solid var(--line)}
 .lsw a{font-family:"Noto Sans Devanagari","Noto Sans Gujarati","Plus Jakarta Sans",sans-serif}
-@media (max-width:1000px){.hhr{flex-wrap:wrap;row-gap:0}.hnav{display:flex;order:3;width:100%;overflow-x:auto;gap:22px;padding:0 0 12px;scrollbar-width:none;white-space:nowrap}.hnav::-webkit-scrollbar{display:none}.hnav a{min-height:44px;display:inline-flex;align-items:center}.lsw{padding-left:16px}}
+@media (max-width:1000px){.hhr{flex-wrap:wrap;row-gap:0}.hnav{display:flex;order:3;width:100%;overflow-x:auto;gap:22px;padding:0 0 12px;scrollbar-width:none;white-space:nowrap}.hnav::-webkit-scrollbar{display:none}.hnav a{min-height:44px;display:inline-flex;align-items:center;flex:none}.hnav .lsw{flex:none}.lsw{padding-left:16px}}
 .kick2{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#8a6516;margin-bottom:10px}
 .roi{background:linear-gradient(180deg,#f5f6f9,#fff 40%);padding:clamp(48px,6vw,84px) 0;border-top:1px solid var(--line)}
 .rhead{max-width:760px;margin-bottom:28px}
