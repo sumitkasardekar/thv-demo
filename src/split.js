@@ -66,6 +66,11 @@ function rewrite(html, www) {
       .replace('</head>', '<link rel="stylesheet" href="/websites/assets/www.css"></head>')
       .replace(/localStorage\.setItem\('thvTheme',n\)/g, "localStorage.setItem('thv-theme-mode',n)")
       .replace(/localStorage\.getItem\('thvTheme'\)/g, "localStorage.getItem('thv-theme-mode')");
+    // every link from www to the demo (live samples, CRM and app demos) opens in a new tab, so www stays open behind it
+    h = h.replace(/<a\b([^>]*?)\bhref="(https:\/\/demo\.theharsmitventures\.com\/[^"]*)"([^>]*)>/g, (all, a, u, b) => {
+      const rest = a + b;
+      return `<a${a}href="${u}"${b}${/\btarget=/.test(rest) ? '' : ' target="_blank"'}${/\brel=/.test(rest) ? '' : ' rel="noopener"'}>`;
+    });
     h = C.wwwChrome(h);
     h = h.split(WWW + '/').join('/').split('"' + WWW + '"').join('"/"');
     // canonical, og:url, hreflang and JSON-LD keep full addresses
