@@ -223,7 +223,7 @@ ${cta(I, `Hi THV, I want a website for my ${I.name} business.`)}`;
 
     const title = `Website for ${I.name} in India from ${inr(LOW)} + GST · The Harsmit Ventures`;
     const desc = `${I.name} website with ${svc.slice(0, 3).map(s => s[0]).join(', ')}${sig.kick ? ', a ' + sig.kick + ' tool' : ''} and WhatsApp enquiries. See 3 live samples. Plans from ${inr(LOW)} plus 18% GST.`;
-    return { path: `websites/${I.slug}.html`, html: shell.page({ title, desc, body, css: ['seo.css'], depth: 1, canonical: url, head: json(ld) }) };
+    return { path: `websites/${I.slug}.html`, html: shell.page({ title, desc, body, css: ['seo.css'], depth: 1, canonical: url, head: json(ld), image: require('../og.js').industryCard(I.slug), imageAlt: `Website for ${I.name}: a live sample by The Harsmit Ventures` }) };
   }
 
   function directory() {

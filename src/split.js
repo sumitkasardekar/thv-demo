@@ -69,7 +69,7 @@ function rewrite(html, www) {
     h = C.wwwChrome(h);
     h = h.split(WWW + '/').join('/').split('"' + WWW + '"').join('"/"');
     // canonical, og:url, hreflang and JSON-LD keep full addresses
-    h = h.replace(/(<link rel="(?:canonical|alternate)"[^>]*href=")\//g, '$1' + WWW + '/').replace(/(<meta property="og:url" content=")\//g, '$1' + WWW + '/');
+    h = h.replace(/(<link rel="(?:canonical|alternate)"[^>]*href=")\//g, '$1' + WWW + '/').replace(/(<meta (?:property|name)="(?:og:url|og:image|og:image:secure_url|twitter:image)" content=")\//g, '$1' + WWW + '/');
     h = h.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g, (all, j) => '<script type="application/ld+json">' + j.replace(/"(\/websites[^"]*)"/g, '"' + WWW + '$1"').replace(/"\/"/g, '"' + WWW + '/"') + '</script>');
   } else {
     h = h.replace(/'__SAMPLES__/g, "'");

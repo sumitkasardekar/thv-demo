@@ -1,6 +1,7 @@
 // THV sample-website engine: node build.js  ->  ../dist
 const fs = require('fs'), path = require('path');
 const D = require('./data.js');
+const OG = require('./og.js');
 const OUT = process.env.THV_OUT || path.join(__dirname, '..', 'dist');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const wr = (f, s) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s); };
@@ -91,7 +92,7 @@ function demoPage(I, lv, k) {
   const want = waLink(`Hi THV, I saw the ${I.name} ${L.name} sample website and want a website like this for my business.`);
   const ent = lv === 'enterprise';
   const chat = ent ? `<script type="application/json" id="chatdata">${JSON.stringify({ brand: I.brand, short: I.short, city: I.city, icon: I.icon, phone: D.thvPhone, site: D.site, slug: I.slug, wa: waLink(`Hi ${I.short}, I have a question from your website chat`), faqs: I.faqs, services: I.services.slice(0, 6) }).replace(/</g, '\\u003c')}</script><script src="../../assets/chat.js" defer></script>` : '';
-  return `<!DOCTYPE html><html lang="en" data-style="classic" data-brand="${esc(I.brand)}" data-short="${esc(I.short)}" data-city="${esc(I.city)}" data-phone="${esc(D.thvPhone)}" data-ind="${esc(I.name)}"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title><script>try{const r=document.documentElement,q=new URLSearchParams(location.search).get("style");if(/^(classic|modern|bold)$/.test(q||""))localStorage.setItem("thvStyle",q);const v=localStorage.getItem("thvStyle");if(v)r.dataset.style=v;if(self!==top)r.classList.add("framed")}catch(e){}</script>
+  return `<!DOCTYPE html><html lang="en" data-style="classic" data-brand="${esc(I.brand)}" data-short="${esc(I.short)}" data-city="${esc(I.city)}" data-phone="${esc(D.thvPhone)}" data-ind="${esc(I.name)}"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title>${OG.ogTags(esc, { title: `Sample website for ${I.name} · The Harsmit Ventures`, desc: `A working ${L.name} sample website by The Harsmit Ventures. Click around like a real site, then get yours designed for your business.`, url: `${SITE}/${I.slug}/${lv}/${file(I, k)}`, image: OG.industryCard(I.slug), alt: `Website for ${I.name}: a live sample by The Harsmit Ventures` })}<script>try{const r=document.documentElement,q=new URLSearchParams(location.search).get("style");if(/^(classic|modern|bold)$/.test(q||""))localStorage.setItem("thvStyle",q);const v=localStorage.getItem("thvStyle");if(v)r.dataset.style=v;if(self!==top)r.classList.add("framed")}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=${encodeURIComponent(I.font)}:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
@@ -189,6 +190,8 @@ for (const f of fs.readdirSync(path.join(__dirname, 'pages')).filter(f => f.ends
 fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true });
 for (const a of fs.readdirSync(path.join(__dirname, 'assets')).filter(a => /\.(css|js)$/.test(a))) fs.copyFileSync(path.join(__dirname, 'assets', a), path.join(OUT, 'assets', a));
 fs.copyFileSync(path.join(__dirname, 'assets', 'thv-logo.webp'), path.join(OUT, 'assets', 'thv-logo.webp'));
+// link preview cards, one per industry (scripts/og-cards.cjs); kept outside assets so they are not copied to www
+fs.cpSync(path.join(__dirname, 'assets', 'og'), path.join(OUT, 'og'), { recursive: true });
 fs.cpSync(path.join(__dirname, 'assets', 'bi'), path.join(OUT, 'assets', 'bi'), { recursive: true });
 console.log(`built ${Object.keys(ready).length} industries, ${n} pages, ${extra.length} extra pages`);
 console.log(`clean URLs: rewrote links in ${cleanSite(OUT)} pages`);

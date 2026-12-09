@@ -10,7 +10,7 @@ module.exports = function legal(D, esc) {
   const grievance = `<p><b>${L.grievanceName ? esc(L.grievanceName) + ', ' : ''}Grievance Officer</b><br>${org}<br>Email: <a href="mailto:${esc(L.grievanceEmail)}?subject=Personal%20data%20request">${esc(L.grievanceEmail)}</a><br>Phone: ${esc(D.thvPhone)} (Monday to Saturday, 10 am to 6 pm)</p>`;
 
   const shell = (key, title, intro, sections) => `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title} · The Harsmit Ventures</title>
-<meta name="robots" content="index,follow">
+<meta name="robots" content="index,follow">${require('./og.js').ogTags(esc, { title: title + ' · The Harsmit Ventures', desc: String(intro).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim().split(/(?<=\.)\s/)[0], url: D.site + '/' + key })}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"><link rel="stylesheet" href="assets/hub.css"><script>(function(){try{var t=localStorage.getItem("thvTheme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}})()</script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script><script defer src="/_vercel/insights/script.js"></script></head><body class="legal">
