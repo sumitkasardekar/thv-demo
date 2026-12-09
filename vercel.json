@@ -108,6 +108,26 @@
       "source": "/:slug(appliances|electronics|grocery|fashion|jewellery|furniture|optical|pharmacy|hardware|bakery|autodealer|buildmat|autoparts|gifts|clinic|dental|diagnostics|hospital|physio|petcare|ayurveda|ivf|eyehospital|skinclinic|homecare|restaurant|hotel|catering|cloudkitchen|resort|realestate|interiors|construction|architect|coworking|pg|ca|legal|insurance|itservices|marketing|consulting|loans|recruitment|coaching|school|skills|college|studyabroad|academy|driving|salon|gym|photography|yoga|manufacturing|textile|pharma|engineering|solar|packaging|plastics|steel|electrical|agro|exim|printing|pumps|lifts|furnituremfg|gems|security|logistics|packers|cleaning|pestcontrol|travel|auto|events|ngo|temple|laundry|cctv|courier)",
       "destination": "https://www.theharsmitventures.com/websites/:slug",
       "permanent": true
+    },
+    {
+      "source": "/:ind/basic",
+      "destination": "/:ind/essential",
+      "permanent": true
+    },
+    {
+      "source": "/:ind/basic/:page",
+      "destination": "/:ind/essential/:page",
+      "permanent": true
+    },
+    {
+      "source": "/:ind/mid",
+      "destination": "/:ind/growth",
+      "permanent": true
+    },
+    {
+      "source": "/:ind/mid/:page",
+      "destination": "/:ind/growth/:page",
+      "permanent": true
     }
   ]
 }

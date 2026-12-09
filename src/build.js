@@ -8,6 +8,9 @@ const LEGAL = require('./legal.js')(D, s => String(s).replace(/[&<>"']/g, c => (
 const waLink = t => `https://wa.me/${D.wa}?text=${encodeURIComponent(t)}`;
 
 const LV = ['basic', 'mid', 'enterprise'];
+// Sample addresses use the plan names customers see: /clinic/essential, /clinic/growth, /clinic/enterprise.
+// The keys above stay as they are inside the code. Old /clinic/basic and /clinic/mid links 308 to the new ones (vercel.json).
+const LVURL = { basic: 'essential', mid: 'growth', enterprise: 'enterprise' };
 const STY = [['classic', 'Classic'], ['modern', 'Modern'], ['bold', 'Bold']];
 const PAGES = {
   basic: ['home', 'about', 'services', 'contact'],
@@ -143,7 +146,7 @@ function cleanUrl(u, fileRel) {
   const abs = cleanPath(path.posix.resolve('/' + path.posix.dirname(fileRel), m[1]) + (m[1].endsWith('/') ? '/' : ''));
   const q = m[2] || '', h = m[3] || '';
   if (abs === '/' && !q && MOVED[h]) return MOVED[h];
-  return abs + q + h;
+  return abs.replace(/^(\/[a-z0-9-]+\/)(basic|mid)(?=\/|$)/, (x, a, l) => a + LVURL[l]) + q + h;
 }
 function cleanSite(dir) {
   const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
@@ -172,7 +175,7 @@ for (const x of D.industries) {
   if (ready[x.slug] && fs.existsSync(g)) { delete require.cache[g]; const c = require(g); ready[x.slug].look = c.look || {}; ready[x.slug].sig = c.sig; }
 }
 let n = 0;
-for (const I of Object.values(ready)) for (const lv of LV) for (const k of PAGES[lv]) { wr(path.join(OUT, I.slug, lv, file(I, k)), demoPage(I, lv, k)); n++; }
+for (const I of Object.values(ready)) for (const lv of LV) for (const k of PAGES[lv]) { wr(path.join(OUT, I.slug, LVURL[lv], file(I, k)), demoPage(I, lv, k)); n++; }
 const HP = hub(ready);
 wr(path.join(OUT, 'index.html'), HP.home);
 wr(path.join(OUT, 'pricing.html'), HP.pricing);

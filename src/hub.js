@@ -95,7 +95,7 @@ module.exports = function hubPages(ctx, ready) {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 // Old links to sections that moved to /pricing still land in the right place.
 const MOVED={'#quote':'#quote','#pricing':'','#kits':'#bundles','#details':'#details'};if(location.hash in MOVED)location.replace('/pricing'+MOVED[location.hash]);if(location.hash==='#roi')history.replaceState(null,'','#why');
-const cat=$('[data-cat]'),ind=$('[data-ind]'),sty=$('[data-sty]'),lvl=$('[data-lvl]'),go=$('[data-go]');
+const cat=$('[data-cat]'),ind=$('[data-ind]'),sty=$('[data-sty]'),lvl=$('[data-lvl]'),go=$('[data-go]'),LU={basic:'essential',mid:'growth',enterprise:'enterprise'};
 const all=$$('[data-ind] option').map(o=>({v:o.value,t:o.textContent,g:o.parentNode.label}));
 let cur=ind.value;
 const smooth=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
@@ -108,12 +108,12 @@ const SB='__SAMPLES__';
 function getMe(){try{const m=JSON.parse(localStorage.getItem('thvMe')||'null');return m&&m.name?m:null}catch(e){return null}}
 function paint(f){try{f.contentWindow.postMessage({thv:1,style:sty.value,me:getMe()},new URL(f.src,location.href).origin)}catch(e){}}
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\\+/g,'-').replace(/\\//g,'_').replace(/=+$/,'');
-function tag(a){try{const u=new URL(a.href,location.href);if(!/^\\/[a-z0-9-]+\\/(basic|mid|enterprise)(\\/|$)/.test(u.pathname))return;u.searchParams.set('style',sty.value);const m=getMe();if(m)u.searchParams.set('me',enc(m));else u.searchParams.delete('me');a.href=u.href}catch(e){}}
+function tag(a){try{const u=new URL(a.href,location.href);if(!/^\\/[a-z0-9-]+\\/(essential|growth|enterprise)(\\/|$)/.test(u.pathname))return;u.searchParams.set('style',sty.value);const m=getMe();if(m)u.searchParams.set('me',enc(m));else u.searchParams.delete('me');a.href=u.href}catch(e){}}
 ['click','auxclick','contextmenu'].forEach(t=>document.addEventListener(t,e=>{const a=e.target.closest&&e.target.closest('a[href]');if(a)tag(a)},true));
 // Previews below the top are made only when scrolled near (each one is a whole website), and fade in once loaded.
 const near='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){near.unobserve(e.target);frame(e.target,e.target.dataset.want,1)}}),{rootMargin:'400px 0px'}):null;
 function frame(b,src,now){let f=b.querySelector('iframe');if(!f&&!now&&near&&!b.hasAttribute('data-hero')){b.dataset.want=src;near.observe(b);fit(b);return}if(!f){f=document.createElement('iframe');f.tabIndex=-1;f.title='';f.setAttribute('aria-hidden','true');f.setAttribute('loading','lazy');f.style.width=b.dataset.w+'px';f.style.height=b.dataset.h+'px';f.style.opacity='0';f.style.transition='opacity .35s';f.addEventListener('load',()=>{f.style.opacity='1';paint(f)});b.append(f);ro.observe(b)}if(f.dataset.src!==src){f.dataset.src=src;f.style.opacity='0';f.src=src}fit(b)}
-function sync(){const p=document.getElementById(cur),l=lvl.value;$$('[data-hero]').forEach(b=>frame(b,SB+'/'+cur+'/'+l));const u=$('[data-url]');if(u)u.textContent=p.querySelector('.shot span').textContent;p.querySelectorAll('.vp[data-src]').forEach(b=>frame(b,b.dataset.src));
+function sync(){const p=document.getElementById(cur),l=lvl.value;$$('[data-hero]').forEach(b=>frame(b,SB+'/'+cur+'/'+LU[l]));const u=$('[data-url]');if(u)u.textContent=p.querySelector('.shot span').textContent;p.querySelectorAll('.vp[data-src]').forEach(b=>frame(b,b.dataset.src));
  p.querySelectorAll('.lv').forEach(c=>c.classList.toggle('on',c.dataset.lv===l));go.href=p.querySelector('[data-open="'+l+'"]').getAttribute('href')}
 // Your business name in the live preview: stored only in this browser, read by the sample pages.
 (function(){const mn=$('[data-myname]');if(!mn)return;let me=null;try{me=JSON.parse(localStorage.getItem('thvMe')||'null')}catch(e){}if(me&&me.name)mn.value=me.name;let t;
@@ -127,7 +127,7 @@ sty.addEventListener('change',()=>setSty(sty.value));
 lvl.addEventListener('change',sync);
 $('[data-finder]').addEventListener('submit',e=>e.preventDefault());
 let st='classic';try{st=localStorage.getItem('thvStyle')||'classic'}catch(e){}
-const lv=new URLSearchParams(location.search).get('level');if(['basic','mid','enterprise'].includes(lv))lvl.value=lv;
+const lv=new URLSearchParams(location.search).get('level'),LK={essential:'basic',growth:'mid'};if(['basic','mid','enterprise','essential','growth'].includes(lv))lvl.value=LK[lv]||lv;
 setSty(['classic','modern','bold'].includes(st)?st:'classic');
 const h=location.hash.slice(1);if(h&&document.getElementById(h)&&document.getElementById(h).classList.contains('panel'))show(h,true);else sync();
 }</script>`;
@@ -163,7 +163,7 @@ ${homeScript}</body></html>`;
 <p class="pcamt"><b>${inr(p.price)}</b><span>+ GST</span></p><p class="pcgst">${inr(Math.round(p.price * 1.18))} including 18% GST · one-time</p>
 <ul class="pcmeta"><li><i class="bi bi-files" aria-hidden="true"></i>${p.pages}</li><li><i class="bi bi-calendar-check" aria-hidden="true"></i>${p.days}</li></ul>
 <ul class="pcfeat">${p.features.map(f => `<li><i class="bi bi-check2" aria-hidden="true"></i>${esc(f)}</li>`).join('')}</ul>
-<div class="pcbtn"><button type="button" class="hb ${p.tag ? 'gold' : 'pri'}" data-plan="${p.key}">Choose ${p.name}</button><a class="pclink" href="/?level=${p.sample}#samples">See a sample design <i class="bi bi-arrow-right"></i></a></div></article>`;
+<div class="pcbtn"><button type="button" class="hb ${p.tag ? 'gold' : 'pri'}" data-plan="${p.key}">Choose ${p.name}</button><a class="pclink" href="/?level=${{ basic: 'essential', mid: 'growth' }[p.sample] || p.sample}#samples">See a sample design <i class="bi bi-arrow-right"></i></a></div></article>`;
 
   const bundle = k => {
     const w = kitWorth(k), pl = P[k.plan];
