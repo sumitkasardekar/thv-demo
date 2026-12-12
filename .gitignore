@@ -5,3 +5,4 @@ preview/
 .vercel/
 *.zip
 .DS_Store
+.shots/
