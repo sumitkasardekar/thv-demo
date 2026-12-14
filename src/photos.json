@@ -1,4 +1,62 @@
 {
+ "ca": [
+  {
+   "alt": "Business Meeting",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Direct Media",
+   "page": "https://stocksnap.io/photo/business-meeting-SSKSJIBMMP"
+  },
+  {
+   "alt": "Business Meeting",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Christina Morillo",
+   "page": "https://stocksnap.io/photo/business-meeting-SKBXLJOILI"
+  },
+  {
+   "alt": "Accounting Finance",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Wilfred Iven",
+   "page": "https://stocksnap.io/photo/accounting-finance-JONMP7TPGK"
+  },
+  {
+   "alt": "Calculator Calendar",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Tevarak",
+   "page": "https://stocksnap.io/photo/calculator-calendar-RFVHCUGML3"
+  },
+  {
+   "alt": "Writing Papers",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Helloquence",
+   "page": "https://stocksnap.io/photo/writing-papers-Y01VDYAX63"
+  },
+  {
+   "alt": "Office Startup",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Startup Stock Photos",
+   "page": "https://stocksnap.io/photo/office-startup-FF93I0N2C1"
+  },
+  {
+   "alt": "Business Meeting",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Direct Media",
+   "page": "https://stocksnap.io/photo/business-meeting-Z1ZIMB54UM"
+  },
+  {
+   "alt": "Bank Finance",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Artsy Crafty",
+   "page": "https://stocksnap.io/photo/bank-finance-OLL4BSGLBE"
+  }
+ ],
  "clinic": [
   {
    "alt": "Doctor Patient",
@@ -113,6 +171,64 @@
    "license": "cc0",
    "creator": "Chelsea Francis",
    "page": "https://stocksnap.io/photo/fashion-clothes-0369993BB5"
+  }
+ ],
+ "restaurant": [
+  {
+   "alt": "Restaurant in Place D'Youville, Quebec City",
+   "source": "wikimedia",
+   "license": "cc0",
+   "creator": "Wilfredo Rodríguez (Wilfredor)",
+   "page": "https://commons.wikimedia.org/wiki/File:Restaurant_in_Place_D%27Youville,_Quebec_City.jpg"
+  },
+  {
+   "alt": "Restaurant at Rococco Ashwem Goa India 2012",
+   "source": "wikimedia",
+   "license": "CC BY-SA 2.0",
+   "creator": "Ankur P",
+   "page": "https://commons.wikimedia.org/wiki/File:Restaurant_at_Rococco_Ashwem_Goa_India_2012.jpg"
+  },
+  {
+   "alt": "Waldorf's (Chinese restaurant), Kolkata, India (2791383495)",
+   "source": "wikimedia",
+   "license": "CC BY-SA 2.0",
+   "creator": "Tilemahos Efthimiadis",
+   "page": "https://commons.wikimedia.org/wiki/File:Waldorf%27s_(Chinese_restaurant),_Kolkata,_India_(2791383495).jpg"
+  },
+  {
+   "alt": "Bridge-restaurant-kurnool",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Amit Srivstava",
+   "page": "https://commons.wikimedia.org/wiki/File:Bridge-restaurant-kurnool.jpg"
+  },
+  {
+   "alt": "Restaurant room of Amantaka luxury Resort & Hotel in Luang Prabang Laos",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Basile Morin",
+   "page": "https://commons.wikimedia.org/wiki/File:Restaurant_room_of_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg"
+  },
+  {
+   "alt": "Waldorf's (Chinese restaurant), Kolkata, India (2791385367)",
+   "source": "wikimedia",
+   "license": "CC BY-SA 2.0",
+   "creator": "Tilemahos Efthimiadis",
+   "page": "https://commons.wikimedia.org/wiki/File:Waldorf%27s_(Chinese_restaurant),_Kolkata,_India_(2791385367).jpg"
+  },
+  {
+   "alt": "At a village restaurant in Goa, India. Sharada at Bambolim village. 6",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Fredericknoronha",
+   "page": "https://commons.wikimedia.org/wiki/File:At_a_village_restaurant_in_Goa,_India._Sharada_at_Bambolim_village._6.jpg"
+  },
+  {
+   "alt": "\"A\" Lodi Garden restaurant, New Delhi India 2012",
+   "source": "wikimedia",
+   "license": "CC BY-SA 2.0",
+   "creator": "Laura Blankenship",
+   "page": "https://commons.wikimedia.org/wiki/File:%22A%22_Lodi_Garden_restaurant,_New_Delhi_India_2012.jpg"
   }
  ]
 }
