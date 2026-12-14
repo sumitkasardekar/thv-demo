@@ -39,7 +39,7 @@ html[data-style=bold] .banner{background:linear-gradient(135deg,color-mix(in srg
 .tile.t3{background:var(--ink)}
 html[data-style=bold] .tile.t3{background:#232a35}
 .v1 .tile.t0{border-radius:20px 60px 20px 20px}.v1 .tile.t3{border-radius:20px 20px 60px 20px}
-.ptiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.ptiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:18px}
 .ptile{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
 .ptile:hover{transform:translateY(-4px);box-shadow:0 20px 40px -24px rgba(0,0,0,.35)}
 .pimg{aspect-ratio:4/3;display:grid;place-items:center;font-size:46px;color:var(--p);background:radial-gradient(circle at 30% 30%,#fff,var(--s) 70%)}
@@ -141,7 +141,7 @@ html[data-style=modern] .h-estate .htext,html[data-style=modern] .h-estate.flip 
 .znum{font:800 56px/1 var(--hf),sans-serif;color:transparent;-webkit-text-stroke:1.5px var(--p)}
 .zrow:nth-child(even) .znum{-webkit-text-stroke-color:var(--a)}
 .zrow h3{font-size:22px}.zrow p{margin:0;color:var(--mut)}
-.ptiles.big{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.ptiles.big{grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr))}
 .etile{aspect-ratio:4/3;display:flex;align-items:flex-end;padding:22px;color:#fff;background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.7)),linear-gradient(135deg,var(--p),color-mix(in srgb,var(--p) 55%,#000));position:relative;overflow:hidden}
 .etile::before{content:"";position:absolute;inset:16% 22% auto auto;width:40%;height:60%;border:2px solid rgba(255,255,255,.35);border-bottom:0}
 .etile.e1{background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.7)),linear-gradient(135deg,var(--a),color-mix(in srgb,var(--a) 50%,#000))}

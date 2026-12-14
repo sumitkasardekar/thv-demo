@@ -38,6 +38,7 @@ const cards = (arr, ic, cls = '') => `<div class="grid ${cls}">${arr.map(([t, d]
 
 const A = require('./arch.js')({ D, esc, waLink, scene, sec, head2, cards });
 const SG = require('./sig.js')({ esc });
+const PR = require('./premium.js')({ esc, waLink, sec, head2 });
 function hero(I, lv) {
   const p = PAGES[lv];
   return `<section class="hero"><div class="wrap hgrid">
@@ -58,11 +59,11 @@ function body(I, lv, k) {
   const svc = lv === 'basic' ? I.services.slice(0, 4) : I.services;
   switch (k) {
     case 'home':
-      if (lv === 'basic') return SG.decorate(A.hero(I, lv), I) + SG.section(I) + A.services(I, lv, svc) + sec('alt', head2('Why choose us') + cards(I.stats.slice(0, 3).map(([n, l]) => [n, l]), null, 'three')) + ctaBand(I);
-      return SG.decorate(A.hero(I, lv), I) + (lv === 'enterprise' ? marquee(I) : '') + SG.section(I) + A.services(I, lv, svc) +
-        A.segments(I) + steps(I) +
+      if (lv === 'basic') return PR.hero(SG.decorate(A.hero(I, lv), I), I, lv) + SG.section(I) + A.services(I, lv, svc) + (PR.has(I) ? PR.about(I, lv) : sec('alt', head2('Why choose us') + cards(I.stats.slice(0, 3).map(([n, l]) => [n, l]), null, 'three'))) + ctaBand(I);
+      return PR.hero(SG.decorate(A.hero(I, lv), I), I, lv) + (lv === 'enterprise' ? marquee(I) : '') + SG.section(I) + PR.featured(I, lv) + A.services(I, lv, svc) +
+        PR.about(I, lv) + PR.gallery(I, lv) + A.segments(I) + steps(I) +
         (lv === 'enterprise' ? sec('', head2('Case studies') + `<div class="grid three">${I.cases.map(([t, w, r], i) => `<div class="card case rv" style="--d:${i * 60}ms"><h3>${esc(t)}</h3><p>${esc(w)}</p><p class="res"><i class="bi bi-graph-up-arrow"></i> ${esc(r)}</p></div>`).join('')}</div><p class="note">Sample case studies for this demo website.</p>`) : '') +
-        A.reviews(I, lv) + sec('alt', head2('Common questions') + faq(I, 3)) + ctaBand(I);
+        PR.statement(I, lv) + A.reviews(I, lv) + sec('alt', head2('Common questions') + faq(I, 3)) + ctaBand(I);
     case 'about':
       return pageHead('About ' + I.short, I.intro) + sec('', `<div class="two"><div class="rv"><h2>Who we are</h2><p>${esc(I.brand)} started with one promise: ${esc(I.tagline.toLowerCase())}. Today our team serves homes and businesses across ${esc(I.city)} with honest prices, trained people and quick replies.</p><p>Every customer gets one point of contact, clear pricing and work that is checked before we leave.</p></div><div class="stats big rv">${I.stats.map(([n, l]) => `<div><b class="num">${esc(n)}</b><span>${esc(l)}</span></div>`).join('')}</div></div>`) + (lv === 'basic' ? '' : steps(I)) + ctaBand(I);
     case 'services':
@@ -94,26 +95,27 @@ function demoPage(I, lv, k) {
   const chat = ent ? `<script type="application/json" id="chatdata">${JSON.stringify({ brand: I.brand, short: I.short, city: I.city, icon: I.icon, phone: D.thvPhone, site: D.site, slug: I.slug, wa: waLink(`Hi ${I.short}, I have a question from your website chat`), faqs: I.faqs, services: I.services.slice(0, 6) }).replace(/</g, '\\u003c')}</script><script src="../../assets/chat.js" defer></script>` : '';
   return `<!DOCTYPE html><html lang="en" data-style="classic" data-brand="${esc(I.brand)}" data-short="${esc(I.short)}" data-city="${esc(I.city)}" data-phone="${esc(D.thvPhone)}" data-ind="${esc(I.name)}"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title>${OG.ogTags(esc, { title: `Sample website for ${I.name} · The Harsmit Ventures`, desc: `A working ${L.name} sample website by The Harsmit Ventures. Click around like a real site, then get yours designed for your business.`, url: `${SITE}/${I.slug}/${lv}/${file(I, k)}`, image: OG.industryCard(I.slug), alt: `Website for ${I.name}: a live sample by The Harsmit Ventures` })}<script>try{const r=document.documentElement,q=new URLSearchParams(location.search).get("style");if(/^(classic|modern|bold)$/.test(q||""))localStorage.setItem("thvStyle",q);const v=localStorage.getItem("thvStyle");if(v)r.dataset.style=v;if(self!==top)r.classList.add("framed")}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=${encodeURIComponent(I.font)}:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=${encodeURIComponent(I.font)}:wght@500;700;800&family=Inter:wght@400;500;600&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Archivo:wght@700;800;900&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/demo.css"><link rel="stylesheet" href="../../assets/arch.css"><link rel="stylesheet" href="../../assets/sig.css">${ent ? '<link rel="stylesheet" href="../../assets/chat.css">' : ''}
+<link rel="stylesheet" href="../../assets/demo.css"><link rel="stylesheet" href="../../assets/arch.css"><link rel="stylesheet" href="../../assets/sig.css"><link rel="stylesheet" href="../../assets/prem.css">${ent ? '<link rel="stylesheet" href="../../assets/chat.css">' : ''}
 <style>:root{--p:${I.p};--s:${I.s};--a:${I.a};--ink:${I.ink};--hf:'${I.font}'}</style><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script><script defer src="/_vercel/insights/script.js"></script></head>
-<body class="lv-${lv} arch-${A.famOf(I)} v${A.varOf(I)}${I.look && I.look.shape ? ' shape-' + I.look.shape : ''}">
+<body class="lv-${lv} pg-${k}${PR.has(I) ? ' has-ph' : ''} arch-${A.famOf(I)} v${A.varOf(I)}${I.look && I.look.shape ? ' shape-' + I.look.shape : ''}">
 <div class="thvbar"><div class="wrap tb"><a class="tback" href="../../index.html#${I.slug}"><i class="bi bi-arrow-left"></i> All samples</a><nav class="lvsw" aria-label="Website level">${sw}</nav><button type="button" class="tcmp" data-cmp aria-expanded="false" aria-controls="cmp"><i class="bi bi-layout-three-columns"></i> Compare levels</button><div class="stsw" role="group" aria-label="Design style">${STY.map(([k, n]) => `<button type="button" data-style="${k}">${n}</button>`).join('')}</div>${ent ? `<a class="tdash" data-dash href="../../dashboard.html?i=${I.slug}"><i class="bi bi-speedometer2"></i> Owner dashboard</a>` : ''}<button type="button" class="tme" data-me aria-expanded="false"><i class="bi bi-pencil-square"></i> Your name on it</button><a class="twant" href="${want}" target="_blank" rel="noopener">I want this website</a></div></div>
+<dialog class="tpop" data-pop aria-labelledby="tpoph"><div class="tpopb"><span class="tpopi"><i class="bi bi-info-circle" aria-hidden="true"></i></span><h2 id="tpoph">This is a demo website</h2><p>${esc(I.brand)} is a made-up business, shown only to give you ideas. Your own website will be designed for your business, so its look, pages, text, photos and features can be different from this demo.</p><p class="tpops">Reviews, numbers and names here are examples. Forms on this demo do not send or store anything.</p><div class="tpopa"><button type="button" class="tpopok" data-popok>Got it, show me the demo</button><a href="../../disclaimer.html">Read the disclaimer</a></div></div></dialog>
 ${levelPanel(I, lv, k)}<div class="tdisc" data-disc><div class="wrap"><i class="bi bi-info-circle" aria-hidden="true"></i><p><b>This is a sample.</b> <span class="dme">Preview with your details, only you can see it. </span><span class="dl">${esc(I.brand)} is a made-up business. Your website is designed for your business, so its pages, text, photos and features can differ from this sample.</span><span class="ds">Made-up business. Your website can differ.</span> <a href="../../disclaimer.html">Disclaimer</a></p><button type="button" data-discx aria-label="Hide this note"><i class="bi bi-x-lg"></i></button></div></div>
 ${A.strip(I)}<header class="top"><div class="wrap hd"><a class="logo" href="index.html"><span><i class="bi ${I.icon}"></i></span>${esc(I.short)}</a><button class="burger" type="button" aria-label="Menu" aria-expanded="false" data-burger><i class="bi bi-list"></i></button><nav class="nav" data-nav>${nav}</nav><a class="btn pri sm hcta" href="contact.html">${esc(I.cta)}</a></div></header>
-<main>${body(I, lv, k)}</main>
-<footer class="foot"><div class="wrap fg"><div><a class="logo" href="index.html"><span><i class="bi ${I.icon}"></i></span>${esc(I.short)}</a><p>${esc(I.tagline)}</p></div><div><h3>Pages</h3>${nav}</div><div><h3>Contact</h3><p>${esc(D.thvPhone)}<br>${esc(D.thvEmail)}<br>${esc(I.locations[0][1])}</p></div></div><div class="wrap fb">© 2026 ${esc(I.brand)} (sample) · Website by The Harsmit Ventures<br><span class="legalnote">Fictional sample. Reviews, figures and names are examples, and forms on this page do not send or store anything. <a href="../../disclaimer.html">Disclaimer</a> · <a href="../../privacy.html">Privacy</a> · <a href="../../terms.html">Terms</a></span></div></footer>
-<a class="wafloat" href="${waLink(`Hi ${I.short}, I saw your website`)}" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+<main>${k === 'home' ? body(I, lv, k) : PR.pageHead(body(I, lv, k), I, lv)}</main>
+<footer class="foot"><div class="wrap fg"><div><a class="logo" href="index.html"><span><i class="bi ${I.icon}"></i></span>${esc(I.short)}</a><p>${esc(I.tagline)}</p></div><div><h3>Pages</h3>${nav}</div><div><h3>Contact</h3><p>${esc(D.thvPhone)}<br>${esc(D.thvEmail)}<br>${esc(I.locations[0][1])}</p></div></div><div class="wrap fb">© 2026 ${esc(I.brand)} (sample) · Website by The Harsmit Ventures<br><span class="legalnote">Fictional sample. Reviews, figures and names are examples, and forms on this page do not send or store anything. <a href="../../disclaimer.html">Disclaimer</a> · <a href="../../privacy.html">Privacy</a> · <a href="../../terms.html">Terms</a>${PR.has(I) ? ' · <a href="../../photo-credits.html">Photo credits</a>' : ''}</span></div></footer>
+${lv !== 'enterprise' ? `<aside class="tnudge" data-nudge hidden aria-label="Compare levels"><p><b>You are viewing ${L.name}.</b> ${lv === 'basic' ? 'See this business in Growth: photo hero, featured services, more pages and animation.' : 'See this business in Enterprise: full-screen photo hero, gallery, case studies and a chat assistant.'}</p><a href="../${lv === 'basic' ? 'mid' : 'enterprise'}/index.html">Open ${lv === 'basic' ? 'Growth' : 'Enterprise'} <i class="bi bi-arrow-right" aria-hidden="true"></i></a><button type="button" data-nudgex aria-label="Hide this tip"><i class="bi bi-x-lg"></i></button></aside>` : ''}<a class="wafloat" href="${waLink(`Hi ${I.short}, I saw your website`)}" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
 <script src="../../assets/demo.js"></script><script src="../../assets/audit-invite.js" defer></script>${chat}</body></html>`;
 }
 
 // ---------- level comparison panel (THV chrome, not part of the sample) ----------
 const LVPLAN = { basic: 'essential', mid: 'growth', enterprise: 'enterprise' };
 const LVEXTRA = {
-  basic: ['Home, About, Services and Contact pages in this sample', 'Your industry tool, such as a menu or booking form', 'No scroll animation: fast and simple'],
-  mid: ['8 pages in this sample, with FAQ, blog and reviews', 'Scroll animation and count-up numbers', 'How it works steps and trust sections'],
-  enterprise: ['10 pages in this sample, with case studies and locations', 'Client logo strip and review carousel', '24x7 chat assistant and owner dashboard demos']
+  basic: ['Home, About, Services and Contact pages in this sample', 'A framed cover photo and a photo about section', 'Your industry tool, such as a menu or booking form', 'No scroll animation: fast and simple'],
+  mid: ['8 pages in this sample, with FAQ, blog and reviews', 'Full-width photo hero and photo page headers', 'Featured service cards with photos', 'Scroll animation and count-up numbers'],
+  enterprise: ['10 pages in this sample, with case studies and locations', 'Full-screen moving photo hero with a see-through menu', 'Photo gallery and a full-width review banner', 'Client logo strip, review carousel, chat assistant and owner dashboard demos']
 };
 function levelPanel(I, lv, k) {
   const inr = n => '₹' + Number(n).toLocaleString('en-IN');
@@ -193,6 +195,7 @@ fs.copyFileSync(path.join(__dirname, 'assets', 'thv-logo.webp'), path.join(OUT, 
 // link preview cards, one per industry (scripts/og-cards.cjs); kept outside assets so they are not copied to www
 fs.cpSync(path.join(__dirname, 'assets', 'og'), path.join(OUT, 'og'), { recursive: true });
 fs.cpSync(path.join(__dirname, 'assets', 'bi'), path.join(OUT, 'assets', 'bi'), { recursive: true });
+if (fs.existsSync(path.join(__dirname, 'ph'))) fs.cpSync(path.join(__dirname, 'ph'), path.join(OUT, 'ph'), { recursive: true });
 console.log(`built ${Object.keys(ready).length} industries, ${n} pages, ${extra.length} extra pages`);
 console.log(`clean URLs: rewrote links in ${cleanSite(OUT)} pages`);
 // Selling pages go to www.theharsmitventures.com/websites (dist-www); the demo site keeps the samples (dist).
