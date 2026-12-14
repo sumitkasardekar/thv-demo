@@ -54,7 +54,7 @@ html[data-style=bold] .phbg img{filter:grayscale(.35) contrast(1.1)}
 .hero.ph .motif,.hero.ph .art,.hero.ph .hdiv{display:none}
 .hero.ph .htext,.hero.ph .htext h1,.hero.ph>.wrap>h1,.hero.ph h1{color:#fff}
 .hero.ph .lead,.hero.ph .htext p,.hero.ph .badges li,.hero.ph .ticks li{color:rgba(255,255,255,.88)}
-.hero.ph .kick{color:color-mix(in srgb,var(--a) 55%,#fff)}
+.hero.ph .kick{color:color-mix(in srgb,var(--a) 22%,#fff);text-shadow:0 1px 10px rgba(0,0,0,.45)}
 .hero.ph .kick span{color:inherit}
 .hero.ph .stats{border-color:rgba(255,255,255,.22)}
 .hero.ph .stats b{color:#fff}.hero.ph .stats span{color:rgba(255,255,255,.75)}
