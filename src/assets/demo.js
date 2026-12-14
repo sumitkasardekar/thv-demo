@@ -235,6 +235,15 @@ fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then
     pan.querySelector('[data-cmpx]').addEventListener('click', () => { open(false); b.focus(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pan.hidden) { open(false); b.focus(); } });
   }
+  const pop = document.querySelector('[data-pop]');
+  if (pop && typeof pop.showModal === 'function' && !document.documentElement.classList.contains('framed')) {
+    let seen = false; try { seen = sessionStorage.getItem('thvPop') === 'x'; } catch (e) {}
+    const done = () => { try { sessionStorage.setItem('thvPop', 'x'); } catch (e) {} };
+    if (!seen) { pop.showModal(); pop.querySelector('[data-popok]').focus({ preventScroll: true }); }
+    pop.querySelector('[data-popok]').addEventListener('click', () => { pop.close(); });
+    pop.addEventListener('close', done);
+    pop.addEventListener('click', e => { if (e.target === pop) pop.close(); });
+  }
   const d = document.querySelector('[data-disc]');
   if (d) {
     try { if (sessionStorage.getItem('thvDisc') === 'x') d.hidden = true; } catch (e) {}
@@ -245,3 +254,11 @@ fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then
   let tt;
   document.querySelectorAll('.stsw [data-style]').forEach(x => x.addEventListener('click', () => { tip.textContent = NOTE[x.dataset.style] || ''; tip.hidden = false; clearTimeout(tt); tt = setTimeout(() => { tip.hidden = true; }, 3200); }));
 }
+
+// Enterprise photo hero: header sits see-through over the photo until the page scrolls
+(function(){const b=document.body,t=document.querySelector('.top');if(!t||!b.classList.contains('lv-enterprise')||!b.classList.contains('has-ph')||!b.classList.contains('pg-home'))return;const f=()=>t.classList.toggle('solid',scrollY>40);f();addEventListener('scroll',f,{passive:true});})();
+
+// Level nudge (THV chrome): after half the page, suggest the next level once per visit
+(function(){const n=document.querySelector('[data-nudge]');if(!n||document.documentElement.classList.contains('framed'))return;try{if(sessionStorage.getItem('thvNudge')==='x')return}catch(e){}
+const f=()=>{const h=document.documentElement;if(scrollY+innerHeight>h.scrollHeight*.5){n.hidden=false;removeEventListener('scroll',f)}};addEventListener('scroll',f,{passive:true});
+n.querySelector('[data-nudgex]').addEventListener('click',()=>{n.hidden=true;try{sessionStorage.setItem('thvNudge','x')}catch(e){}});})();
