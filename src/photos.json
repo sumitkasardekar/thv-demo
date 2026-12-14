@@ -1,4 +1,433 @@
 {
+ "agro": [
+  {
+   "alt": "விவசாயின் நிலம்",
+   "source": "wikimedia",
+   "license": "CC BY 4.0",
+   "creator": "R.S Rakesh Thambikottai",
+   "page": "https://commons.wikimedia.org/wiki/File:%E0%AE%B5%E0%AE%BF%E0%AE%B5%E0%AE%9A%E0%AE%BE%E0%AE%AF%E0%AE%BF%E0%AE%A9%E0%AF%8D_%E0%AE%A8%E0%AE%BF%E0%AE%B2%E0%AE%AE%E0%AF%8D.jpg"
+  },
+  {
+   "alt": "Agriculture work 1",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Ch Maheswara Raju",
+   "page": "https://commons.wikimedia.org/wiki/File:Agriculture_work_1.jpg"
+  },
+  {
+   "alt": "Okra farming land, agriculture of Ramanathapuram, bhindi, ladies finger farming",
+   "source": "wikimedia",
+   "license": "CC BY 4.0",
+   "creator": "Karthik jeyaraman",
+   "page": "https://commons.wikimedia.org/wiki/File:Okra_farming_land,_agriculture_of_Ramanathapuram,_bhindi,_ladies_finger_farming.jpg"
+  },
+  {
+   "alt": "Rice farming preparing the soil",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "రవిచంద్ర",
+   "page": "https://commons.wikimedia.org/wiki/File:Rice_farming_preparing_the_soil.jpg"
+  },
+  {
+   "alt": "Decorative flower agricultural plan greenhouses in Ypsonas",
+   "source": "wikimedia",
+   "license": "cc0",
+   "creator": "Manyofmay",
+   "page": "https://commons.wikimedia.org/wiki/File:Decorative_flower_agricultural_plan_greenhouses_in_Ypsonas.jpg"
+  },
+  {
+   "alt": "Mulch Farming in Kerala 02",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Ganesh Mohan T",
+   "page": "https://commons.wikimedia.org/wiki/File:Mulch_Farming_in_Kerala_02.jpg"
+  }
+ ],
+ "architect": [
+  {
+   "alt": "Modern residential architecture with curved design and exposed brick in Mysore, India",
+   "source": "wikimedia",
+   "license": "CC BY 2.0",
+   "creator": "Evan Lovely",
+   "page": "https://commons.wikimedia.org/wiki/File:Modern_residential_architecture_with_curved_design_and_exposed_brick_in_Mysore,_India.jpg"
+  },
+  {
+   "alt": "Portuguese Colonial Architecture - Panaji - Goa - India - 01",
+   "source": "wikimedia",
+   "license": "CC BY-SA 3.0",
+   "creator": "Adam Jones Adam63",
+   "page": "https://commons.wikimedia.org/wiki/File:Portuguese_Colonial_Architecture_-_Panaji_-_Goa_-_India_-_01.JPG"
+  },
+  {
+   "alt": "Mysore, India Architecture - 26",
+   "source": "wikimedia",
+   "license": "CC BY 2.0",
+   "creator": "Evan Lovely",
+   "page": "https://commons.wikimedia.org/wiki/File:Mysore,_India_Architecture_-_26.jpg"
+  },
+  {
+   "alt": "Udaipur, India, Architecture of the Udaipur City Palace",
+   "source": "wikimedia",
+   "license": "CC BY 4.0",
+   "creator": "Vyacheslav Argenberg",
+   "page": "https://commons.wikimedia.org/wiki/File:Udaipur,_India,_Architecture_of_the_Udaipur_City_Palace.jpg"
+  },
+  {
+   "alt": "Architectural elements of OU college of arts (2)",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "iMahesh",
+   "page": "https://commons.wikimedia.org/wiki/File:Architectural_elements_of_OU_college_of_arts_(2).jpg"
+  },
+  {
+   "alt": "India Gate - Architecture inside",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Vinayakaprabhu",
+   "page": "https://commons.wikimedia.org/wiki/File:India_Gate_-_Architecture_inside.jpg"
+  },
+  {
+   "alt": "Architectural elements of OU college of arts (1)",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "iMahesh",
+   "page": "https://commons.wikimedia.org/wiki/File:Architectural_elements_of_OU_college_of_arts_(1).jpg"
+  },
+  {
+   "alt": "British Colonial Architecture on Zoo Grounds - Trivandrum - Kerala - India 02",
+   "source": "wikimedia",
+   "license": "CC BY-SA 3.0",
+   "creator": "Adam Jones Adam63",
+   "page": "https://commons.wikimedia.org/wiki/File:British_Colonial_Architecture_on_Zoo_Grounds_-_Trivandrum_-_Kerala_-_India_02.JPG"
+  }
+ ],
+ "auto": [
+  {
+   "alt": "Car repair garage in Brastad - cropped",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "W.carter",
+   "page": "https://commons.wikimedia.org/wiki/File:Car_repair_garage_in_Brastad_-_cropped.jpg"
+  },
+  {
+   "alt": "Auto Mechanic 066",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Amuzujoe",
+   "page": "https://commons.wikimedia.org/wiki/File:Auto_Mechanic_066.jpg"
+  },
+  {
+   "alt": "Young mechanic with laptop doing car diagnostic at automobile repair shop close",
+   "source": "wikimedia",
+   "license": "CC BY 2.0",
+   "creator": "Shixart1985",
+   "page": "https://commons.wikimedia.org/wiki/File:Young_mechanic_with_laptop_doing_car_diagnostic_at_automobile_repair_shop_close.jpg"
+  },
+  {
+   "alt": "Car repair shop",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Martin Vorel",
+   "page": "https://commons.wikimedia.org/wiki/File:Car_repair_shop.jpg"
+  },
+  {
+   "alt": "Mechanic working on a car battery",
+   "source": "wikimedia",
+   "license": "CC BY 4.0",
+   "creator": "Kwamitsey",
+   "page": "https://commons.wikimedia.org/wiki/File:Mechanic_working_on_a_car_battery.jpg"
+  },
+  {
+   "alt": "CarService",
+   "source": "wikimedia",
+   "license": "CC BY-SA 3.0",
+   "creator": "Mouleesha",
+   "page": "https://commons.wikimedia.org/wiki/File:CarService.JPG"
+  },
+  {
+   "alt": "Two mechanic working on a car",
+   "source": "wikimedia",
+   "license": "CC BY 4.0",
+   "creator": "Kwamitsey",
+   "page": "https://commons.wikimedia.org/wiki/File:Two_mechanic_working_on_a_car.jpg"
+  },
+  {
+   "alt": "Mechanic fixing suspension problems",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Regy05",
+   "page": "https://commons.wikimedia.org/wiki/File:Mechanic_fixing_suspension_problems.jpg"
+  }
+ ],
+ "autodealer": [
+  {
+   "alt": "Car Vintage",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Bady Qb",
+   "page": "https://stocksnap.io/photo/car-vintage-QVSPMN4K3S"
+  },
+  {
+   "alt": "Car Paintjob",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Leeroy",
+   "page": "https://stocksnap.io/photo/car-paintjob-90734C8136"
+  },
+  {
+   "alt": "Car Automotive",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Alan Cruk",
+   "page": "https://stocksnap.io/photo/car-automotive-Y0YKYAY0VN"
+  },
+  {
+   "alt": "Cars Scooters",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "RayBay",
+   "page": "https://stocksnap.io/photo/cars-scooters-A7FF99DE15"
+  },
+  {
+   "alt": "Car Dashboard",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Martin Vorel",
+   "page": "https://stocksnap.io/photo/car-dashboard-TFX66XBXTM"
+  },
+  {
+   "alt": "Iphone Car",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Pamela Webb",
+   "page": "https://stocksnap.io/photo/iphone-car-97HYWB7I7T"
+  }
+ ],
+ "autoparts": [
+  {
+   "alt": "Engine Block",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Leeroy",
+   "page": "https://stocksnap.io/photo/engine-block-739D74EEB8"
+  },
+  {
+   "alt": "Two mechanic working on a car",
+   "source": "wikimedia",
+   "license": "CC BY 4.0",
+   "creator": "Kwamitsey",
+   "page": "https://commons.wikimedia.org/wiki/File:Two_mechanic_working_on_a_car.jpg"
+  },
+  {
+   "alt": "Femme mecanicienne34",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Photokadaffi",
+   "page": "https://commons.wikimedia.org/wiki/File:Femme_mecanicienne34.jpg"
+  },
+  {
+   "alt": "Mekanik motor - motorcycle mechanic",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "madmalaysia",
+   "page": "https://commons.wikimedia.org/wiki/File:Mekanik_motor_-_motorcycle_mechanic.jpg"
+  },
+  {
+   "alt": "Mechanic fixing suspension problems",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Regy05",
+   "page": "https://commons.wikimedia.org/wiki/File:Mechanic_fixing_suspension_problems.jpg"
+  },
+  {
+   "alt": "Jumpercables Battery",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Pawel Kadysz",
+   "page": "https://stocksnap.io/photo/jumpercables-battery-T7T37KWY8G"
+  },
+  {
+   "alt": "Ratchet Sockets",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "One Idea LLC",
+   "page": "https://stocksnap.io/photo/ratchet-sockets-4RHOB6RC3S"
+  },
+  {
+   "alt": "Femme mecanicienne26",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Photokadaffi",
+   "page": "https://commons.wikimedia.org/wiki/File:Femme_mecanicienne26.jpg"
+  }
+ ],
+ "ayurveda": [
+  {
+   "alt": "Herbs Spices",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Patrycja Tomaszczyk",
+   "page": "https://stocksnap.io/photo/herbs-spices-6ASMNGB3YI"
+  },
+  {
+   "alt": "Rustic Vegetables",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Eneida Nieves",
+   "page": "https://stocksnap.io/photo/rustic-vegetables-MHAEYKL7J3"
+  },
+  {
+   "alt": "Tea Pot",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Cole Hutson",
+   "page": "https://stocksnap.io/photo/tea-pot-9IFQ69YLOO"
+  },
+  {
+   "alt": "Herb Flower",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Jessica Ruscello",
+   "page": "https://stocksnap.io/photo/herb-flower-W2ZUCQNI3V"
+  },
+  {
+   "alt": "Sage Herb",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Travel Photographer",
+   "page": "https://stocksnap.io/photo/sage-herb-D1IKJNK6GP"
+  },
+  {
+   "alt": "Colorful Spices",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Foodie Girl",
+   "page": "https://stocksnap.io/photo/colorful-spices-0XJAC8WFT0"
+  },
+  {
+   "alt": "Herbs Parsley",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Suzy Hazelwood",
+   "page": "https://stocksnap.io/photo/herbs-parsley-XVIICAUSKR"
+  },
+  {
+   "alt": "Lavender Herb",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Daria Shevtsova",
+   "page": "https://stocksnap.io/photo/lavender-herb-T3HQNAXDJO"
+  }
+ ],
+ "bakery": [
+  {
+   "alt": "Carrot Cake",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Lisa Fotios",
+   "page": "https://stocksnap.io/photo/carrot-cake-A48UPBB6XM"
+  },
+  {
+   "alt": "Thanksgiving Autum",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Element5 Digital",
+   "page": "https://stocksnap.io/photo/thanksgiving-autum-L4B2YC09F2"
+  },
+  {
+   "alt": "Bread Bakery",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Drew Coffman",
+   "page": "https://stocksnap.io/photo/bread-bakery-EA1243E167"
+  },
+  {
+   "alt": "White Cake",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Daria Shevtsova",
+   "page": "https://stocksnap.io/photo/white-cake-UDBNOU3RSU"
+  },
+  {
+   "alt": "Bread Baguette",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Krzysztof%20Puszczy%u0144ski",
+   "page": "https://stocksnap.io/photo/bread-baguette-9J9OUZYDZ3"
+  },
+  {
+   "alt": "People Man",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Zachary Staines",
+   "page": "https://stocksnap.io/photo/people-man-V5ZVS5WP3K"
+  },
+  {
+   "alt": "Baked Muffins",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Foodie Girl",
+   "page": "https://stocksnap.io/photo/baked-muffins-YQEORLHPYG"
+  },
+  {
+   "alt": "Donuts Bakery",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Daria Nepriakhina",
+   "page": "https://stocksnap.io/photo/donuts-bakery-IA7B7S9TSW"
+  }
+ ],
+ "buildmat": [
+  {
+   "alt": "Construction Builder",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Michal Jarmoluk",
+   "page": "https://stocksnap.io/photo/construction-builder-A5Q1BUP3OF"
+  },
+  {
+   "alt": "Construction Blueprint",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Burst",
+   "page": "https://stocksnap.io/photo/construction-blueprint-BZ4FJO6KZE"
+  },
+  {
+   "alt": "Level Construction",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Michal Jarmoluk",
+   "page": "https://stocksnap.io/photo/level-construction-ROG47AU0LS"
+  },
+  {
+   "alt": "Construction Worker",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Leeroy",
+   "page": "https://stocksnap.io/photo/construction-worker-6B70C91911"
+  },
+  {
+   "alt": "Construction Paving",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Leeroy",
+   "page": "https://stocksnap.io/photo/construction-paving-94708213BA"
+  },
+  {
+   "alt": "Construction Plans",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Burst",
+   "page": "https://stocksnap.io/photo/construction-plans-69YZFGFBSY"
+  },
+  {
+   "alt": "Construction Tools",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "The World is a Stage",
+   "page": "https://stocksnap.io/photo/construction-tools-ZEYJ3YBEGP"
+  }
+ ],
  "ca": [
   {
    "alt": "Business Meeting",
@@ -55,6 +484,108 @@
    "license": "cc0",
    "creator": "Artsy Crafty",
    "page": "https://stocksnap.io/photo/bank-finance-OLL4BSGLBE"
+  }
+ ],
+ "catering": [
+  {
+   "alt": "Open Air Buffet Dinner - Wikiconference India 2023 - Hyderabad 2023-04-27 6177",
+   "source": "wikimedia",
+   "license": "CC BY 3.0",
+   "creator": "Biswarup Ganguly",
+   "page": "https://commons.wikimedia.org/wiki/File:Open_Air_Buffet_Dinner_-_Wikiconference_India_2023_-_Hyderabad_2023-04-27_6177.jpg"
+  },
+  {
+   "alt": "Open Air Buffet Dinner - Wikiconference India 2023 - Hyderabad 2023-04-27 6173",
+   "source": "wikimedia",
+   "license": "CC BY 3.0",
+   "creator": "Biswarup Ganguly",
+   "page": "https://commons.wikimedia.org/wiki/File:Open_Air_Buffet_Dinner_-_Wikiconference_India_2023_-_Hyderabad_2023-04-27_6173.jpg"
+  },
+  {
+   "alt": "Cuisine of India by ArmAg (1)",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Armineaghayan",
+   "page": "https://commons.wikimedia.org/wiki/File:Cuisine_of_India_by_ArmAg_(1).jpg"
+  },
+  {
+   "alt": "Hotel breakfast buffet chafing dish with vegetable sandwiches, sambar, and idli alongside",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Dev Jadiya",
+   "page": "https://commons.wikimedia.org/wiki/File:Hotel_breakfast_buffet_chafing_dish_with_vegetable_sandwiches,_sambar,_and_idli_alongside_chutneys_in_Vidisha,_India_01.jpg"
+  },
+  {
+   "alt": "India, Day 9 (3334222190)",
+   "source": "wikimedia",
+   "license": "CC BY-SA 2.0",
+   "creator": "Scott Dexter from Brooklyn, US",
+   "page": "https://commons.wikimedia.org/wiki/File:India,_Day_9_(3334222190).jpg"
+  },
+  {
+   "alt": "Buffet Lunch - VMPME Workshop - Science City - Kolkata 2015-07-15 8601",
+   "source": "wikimedia",
+   "license": "CC BY 3.0",
+   "creator": "Biswarup Ganguly",
+   "page": "https://commons.wikimedia.org/wiki/File:Buffet_Lunch_-_VMPME_Workshop_-_Science_City_-_Kolkata_2015-07-15_8601.JPG"
+  },
+  {
+   "alt": "Buffet Spread in India",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Pradeepraajkumar1981",
+   "page": "https://commons.wikimedia.org/wiki/File:Buffet_Spread_in_India.jpg"
+  },
+  {
+   "alt": "Live Kitchen - Open Air Buffet Dinner - Wikiconference India 2023 - Hyderabad 2023-04-27 6",
+   "source": "wikimedia",
+   "license": "CC BY 3.0",
+   "creator": "Biswarup Ganguly",
+   "page": "https://commons.wikimedia.org/wiki/File:Live_Kitchen_-_Open_Air_Buffet_Dinner_-_Wikiconference_India_2023_-_Hyderabad_2023-04-27_6172.jpg"
+  }
+ ],
+ "cleaning": [
+  {
+   "alt": "Woman cleaning kitchen cabinets in a bright home",
+   "source": "wikimedia",
+   "license": "CC BY 2.0",
+   "creator": "Shixart1985",
+   "page": "https://commons.wikimedia.org/wiki/File:Woman_cleaning_kitchen_cabinets_in_a_bright_home.jpg"
+  },
+  {
+   "alt": "USS John C. Stennis Chief selectees clean Retsil Veterans Home 160901-N-EC099-084",
+   "source": "wikimedia",
+   "license": "pdm",
+   "creator": "Petty Officer 3rd Class Charles Gaddis IV",
+   "page": "https://commons.wikimedia.org/wiki/File:USS_John_C._Stennis_Chief_selectees_clean_Retsil_Veterans_Home_160901-N-EC099-084.jpg"
+  },
+  {
+   "alt": "Cleaning a coffee table at home with cleaning supplies and worn furniture",
+   "source": "wikimedia",
+   "license": "CC BY 2.0",
+   "creator": "Shixart1985",
+   "page": "https://commons.wikimedia.org/wiki/File:Cleaning_a_coffee_table_at_home_with_cleaning_supplies_and_worn_furniture.jpg"
+  },
+  {
+   "alt": "Person sprays cleaning solution on laptop screen at home while preparing to clean the devi",
+   "source": "wikimedia",
+   "license": "CC BY 2.0",
+   "creator": "Shixart1985",
+   "page": "https://commons.wikimedia.org/wiki/File:Person_sprays_cleaning_solution_on_laptop_screen_at_home_while_preparing_to_clean_the_device.jpg"
+  },
+  {
+   "alt": "USS John C. Stennis Chief selectees clean Retsil Veterans Home 160901-N-EC099-137",
+   "source": "wikimedia",
+   "license": "pdm",
+   "creator": "Petty Officer 3rd Class Charles Gaddis IV",
+   "page": "https://commons.wikimedia.org/wiki/File:USS_John_C._Stennis_Chief_selectees_clean_Retsil_Veterans_Home_160901-N-EC099-137.jpg"
+  },
+  {
+   "alt": "Indian home made brooms for cleaning outdoor, 2011-2",
+   "source": "wikimedia",
+   "license": "CC BY-SA 3.0",
+   "creator": "Thamizhpparithi Maari",
+   "page": "https://commons.wikimedia.org/wiki/File:Indian_home_made_brooms_for_cleaning_outdoor,_2011-2.jpg"
   }
  ],
  "clinic": [
@@ -115,6 +646,363 @@
    "page": "https://stocksnap.io/photo/doctor-working-WTWX4BZ4FD"
   }
  ],
+ "coaching": [
+  {
+   "alt": "Classroom at Rensselaer Polytechnic Institute",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Kenneth C. Zirkel",
+   "page": "https://commons.wikimedia.org/wiki/File:Classroom_at_Rensselaer_Polytechnic_Institute.jpg"
+  },
+  {
+   "alt": "Professor and students in a university classroom in Tennessee",
+   "source": "wikimedia",
+   "license": "CC BY 4.0",
+   "creator": "Harrison Keely",
+   "page": "https://commons.wikimedia.org/wiki/File:Professor_and_students_in_a_university_classroom_in_Tennessee.jpg"
+  },
+  {
+   "alt": "A science classroom at Lee University in Cleveland, Tennessee, United States 04",
+   "source": "wikimedia",
+   "license": "CC BY 4.0",
+   "creator": "Harrison Keely",
+   "page": "https://commons.wikimedia.org/wiki/File:A_science_classroom_at_Lee_University_in_Cleveland,_Tennessee,_United_States_04.jpg"
+  },
+  {
+   "alt": "A science classroom at Lee University in Cleveland, Tennessee, United States 01",
+   "source": "wikimedia",
+   "license": "CC BY 4.0",
+   "creator": "Harrison Keely",
+   "page": "https://commons.wikimedia.org/wiki/File:A_science_classroom_at_Lee_University_in_Cleveland,_Tennessee,_United_States_01.jpg"
+  },
+  {
+   "alt": "Students in a high school classroom in North Carolina 09",
+   "source": "wikimedia",
+   "license": "CC BY 4.0",
+   "creator": "Harrison Keely",
+   "page": "https://commons.wikimedia.org/wiki/File:Students_in_a_high_school_classroom_in_North_Carolina_09.jpg"
+  },
+  {
+   "alt": "Tiered Classroom",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Allengot",
+   "page": "https://commons.wikimedia.org/wiki/File:Tiered_Classroom.jpg"
+  },
+  {
+   "alt": "Students in a high school classroom in North Carolina 10",
+   "source": "wikimedia",
+   "license": "CC BY 4.0",
+   "creator": "Harrison Keely",
+   "page": "https://commons.wikimedia.org/wiki/File:Students_in_a_high_school_classroom_in_North_Carolina_10.jpg"
+  },
+  {
+   "alt": "A computer science classroom at Lee University in Cleveland, Tennessee, United States 02",
+   "source": "wikimedia",
+   "license": "CC BY 4.0",
+   "creator": "Harrison Keely",
+   "page": "https://commons.wikimedia.org/wiki/File:A_computer_science_classroom_at_Lee_University_in_Cleveland,_Tennessee,_United_States_02.jpg"
+  }
+ ],
+ "construction": [
+  {
+   "alt": "Les Portes d'Arcueil, construction 5",
+   "source": "wikimedia",
+   "license": "cc0",
+   "creator": "Syced",
+   "page": "https://commons.wikimedia.org/wiki/File:Les_Portes_d%27Arcueil,_construction_5.jpg"
+  },
+  {
+   "alt": "Construction of bridge",
+   "source": "wikimedia",
+   "license": "cc0",
+   "creator": "Saral Shots",
+   "page": "https://commons.wikimedia.org/wiki/File:Construction_of_bridge.jpg"
+  },
+  {
+   "alt": "Les Portes d'Arcueil, construction 4",
+   "source": "wikimedia",
+   "license": "cc0",
+   "creator": "Syced",
+   "page": "https://commons.wikimedia.org/wiki/File:Les_Portes_d%27Arcueil,_construction_4.jpg"
+  },
+  {
+   "alt": "Les Portes d'Arcueil, construction 6",
+   "source": "wikimedia",
+   "license": "cc0",
+   "creator": "Syced",
+   "page": "https://commons.wikimedia.org/wiki/File:Les_Portes_d%27Arcueil,_construction_6.jpg"
+  },
+  {
+   "alt": "Les Portes d'Arcueil, construction 3",
+   "source": "wikimedia",
+   "license": "cc0",
+   "creator": "Syced",
+   "page": "https://commons.wikimedia.org/wiki/File:Les_Portes_d%27Arcueil,_construction_3.jpg"
+  },
+  {
+   "alt": "Shasta dam under construction new edit",
+   "source": "wikimedia",
+   "license": "pdm",
+   "creator": "Russell Lee",
+   "page": "https://commons.wikimedia.org/wiki/File:Shasta_dam_under_construction_new_edit.jpg"
+  }
+ ],
+ "consulting": [
+  {
+   "alt": "2019 Meeting",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Michael Musto",
+   "page": "https://commons.wikimedia.org/wiki/File:2019_Meeting.jpg"
+  },
+  {
+   "alt": "20240919 Cee Hub Meeting 1",
+   "source": "wikimedia",
+   "license": "cc0",
+   "creator": "Basak",
+   "page": "https://commons.wikimedia.org/wiki/File:20240919_Cee_Hub_Meeting_1.jpg"
+  },
+  {
+   "alt": "Annual plan meeting Wikimedia Sudan 12",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Hassan Hassoon",
+   "page": "https://commons.wikimedia.org/wiki/File:Annual_plan_meeting_Wikimedia_Sudan_12.jpg"
+  },
+  {
+   "alt": "Sudan Wikimedia community meeting 10",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Hassan Hassoon",
+   "page": "https://commons.wikimedia.org/wiki/File:Sudan_Wikimedia_community_meeting_10.jpg"
+  },
+  {
+   "alt": "Informal Meeting of Ministers Responsible for Competitiveness (Research) Roundtable (25165",
+   "source": "wikimedia",
+   "license": "CC BY 2.0",
+   "creator": "EU2018BG Bulgarian Presidency",
+   "page": "https://commons.wikimedia.org/wiki/File:Informal_Meeting_of_Ministers_Responsible_for_Competitiveness_(Research)_Roundtable_(25165741857).jpg"
+  },
+  {
+   "alt": "SCVTA Board meeting 2019-11-07",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Grendelkhan",
+   "page": "https://commons.wikimedia.org/wiki/File:SCVTA_Board_meeting_2019-11-07.jpg"
+  }
+ ],
+ "diagnostics": [
+  {
+   "alt": "CDC India Laboratory Capacity (36397242613)",
+   "source": "wikimedia",
+   "license": "CC BY 2.0",
+   "creator": "CDC Global",
+   "page": "https://commons.wikimedia.org/wiki/File:CDC_India_Laboratory_Capacity_(36397242613).jpg"
+  },
+  {
+   "alt": "Bilal Djeghout Laboratory Abidi",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Bilal.djeghout",
+   "page": "https://commons.wikimedia.org/wiki/File:Bilal_Djeghout_Laboratory_Abidi.jpg"
+  },
+  {
+   "alt": "Disposable Pipette Tips in Laboratory Tip Boxes",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Gannu03",
+   "page": "https://commons.wikimedia.org/wiki/File:Disposable_Pipette_Tips_in_Laboratory_Tip_Boxes.jpg"
+  },
+  {
+   "alt": "A lab scientist labelling a cryovial tube to aliquot suspected COVID-19 sample at the NCDC",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Rubbyfem",
+   "page": "https://commons.wikimedia.org/wiki/File:A_lab_scientist_labelling_a_cryovial_tube_to_aliquot_suspected_COVID-19_sample_at_the_NCDC_National_Reference_Laboratory.jpg"
+  },
+  {
+   "alt": "Biochemist working in biochemical laboratory, Биохемичар 1",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Делфина",
+   "page": "https://commons.wikimedia.org/wiki/File:Biochemist_working_in_biochemical_laboratory,_%D0%91%D0%B8%D0%BE%D1%85%D0%B5%D0%BC%D0%B8%D1%87%D0%B0%D1%80_1.jpg"
+  },
+  {
+   "alt": "Chemical laboratory 234",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Anushka10patel",
+   "page": "https://commons.wikimedia.org/wiki/File:Chemical_laboratory_234.jpg"
+  }
+ ],
+ "electrical": [
+  {
+   "alt": "Electrician at work (2)",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Sid Mbog",
+   "page": "https://commons.wikimedia.org/wiki/File:Electrician_at_work_(2).jpg"
+  },
+  {
+   "alt": "Electrician at work, Goa, India. 3",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Fredericknoronha",
+   "page": "https://commons.wikimedia.org/wiki/File:Electrician_at_work,_Goa,_India._3.jpg"
+  },
+  {
+   "alt": "Electrician 02",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Amuzujoe",
+   "page": "https://commons.wikimedia.org/wiki/File:Electrician_02.jpg"
+  },
+  {
+   "alt": "Electrician Working",
+   "source": "wikimedia",
+   "license": "CC BY 2.0",
+   "creator": "photo taken by flickr user editor B",
+   "page": "https://commons.wikimedia.org/wiki/File:Electrician_Working.jpg"
+  },
+  {
+   "alt": "Electrician at work, Goa, India",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Fredericknoronha",
+   "page": "https://commons.wikimedia.org/wiki/File:Electrician_at_work,_Goa,_India.jpg"
+  },
+  {
+   "alt": "Electricians fixing electricity meter 5",
+   "source": "wikimedia",
+   "license": "cc0",
+   "creator": "Jeromi Mikhael",
+   "page": "https://commons.wikimedia.org/wiki/File:Electricians_fixing_electricity_meter_5.jpg"
+  },
+  {
+   "alt": "Electrician repairing a fun 4",
+   "source": "wikimedia",
+   "license": "CC BY 4.0",
+   "creator": "Kwamitsey",
+   "page": "https://commons.wikimedia.org/wiki/File:Electrician_repairing_a_fun_4.jpg"
+  }
+ ],
+ "electronics": [
+  {
+   "alt": "Macbook Laptop",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Wilfred Iven",
+   "page": "https://stocksnap.io/photo/macbook-laptop-RMATTE7HXJ"
+  },
+  {
+   "alt": "Macbook Laptop",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Startup Stock Photos",
+   "page": "https://stocksnap.io/photo/macbook-laptop-LEJ7HJ5BEA"
+  },
+  {
+   "alt": "Laptop Computer",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Startup Stock Photos",
+   "page": "https://stocksnap.io/photo/laptop-computer-4O4FZUVSIU"
+  },
+  {
+   "alt": "Macbook Laptop",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Marc Chouinard",
+   "page": "https://stocksnap.io/photo/macbook-laptop-DUAHA1V312"
+  },
+  {
+   "alt": "Macbook Laptop",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Negative Space",
+   "page": "https://stocksnap.io/photo/macbook-laptop-UNB7V2H5L4"
+  },
+  {
+   "alt": "Macbook Laptop",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Lauren Mancke",
+   "page": "https://stocksnap.io/photo/macbook-laptop-F7OLW2SG0C"
+  },
+  {
+   "alt": "Macbook Laptop",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Skitter Photo",
+   "page": "https://stocksnap.io/photo/macbook-laptop-CJSRRVR4JE"
+  },
+  {
+   "alt": "Macbook Laptop",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Leeroy",
+   "page": "https://stocksnap.io/photo/macbook-laptop-UDIGU0A2SN"
+  }
+ ],
+ "eyehospital": [
+  {
+   "alt": "PRIME CREW - EYE EXAMINATION - ASTRONAUT VIRGIL I. GRISSOM - PERSONNEL",
+   "source": "wikimedia",
+   "license": "pdm",
+   "creator": "NASA",
+   "page": "https://commons.wikimedia.org/wiki/File:PRIME_CREW_-_EYE_EXAMINATION_-_ASTRONAUT_VIRGIL_I._GRISSOM_-_PERSONNEL.jpg"
+  },
+  {
+   "alt": "US Navy 070809-N-9195K-015 Cmdr. Elizabeth Satter performs an eye exam on a local man duri",
+   "source": "wikimedia",
+   "license": "pdm",
+   "creator": "U.S. Navy photo by Mass Communication Specialist 3rd Class Patrick M. Kearney",
+   "page": "https://commons.wikimedia.org/wiki/File:US_Navy_070809-N-9195K-015_Cmdr._Elizabeth_Satter_performs_an_eye_exam_on_a_local_man_during_a_medical_civic_action_program_(MEDCAP)_at_Bunabun_Heath_Center_in_support_of_Pacific_Partnership.jpg"
+  },
+  {
+   "alt": "Luke AFB eye exam",
+   "source": "wikimedia",
+   "license": "pdm",
+   "creator": "U.S. Air Force photo/Staff Sgt. Darlene Seltmann",
+   "page": "https://commons.wikimedia.org/wiki/File:Luke_AFB_eye_exam.jpg"
+  },
+  {
+   "alt": "U.S. Navy Lt. Cmdr. Patricia Anderson, an optometrist with the Naval Reserve, performs an",
+   "source": "wikimedia",
+   "license": "pdm",
+   "creator": "Maj Guy Hayes",
+   "page": "https://commons.wikimedia.org/wiki/File:U.S._Navy_Lt._Cmdr._Patricia_Anderson,_an_optometrist_with_the_Naval_Reserve,_performs_an_eye_exam_at_the_Alaska_National_Guard_armory_in_Nome,_Alaska,_April_16,_2012_120416-F-ZH346-001.jpg"
+  },
+  {
+   "alt": "Spangdahlem Air Base Eye Exam (6456640)",
+   "source": "wikimedia",
+   "license": "pdm",
+   "creator": "U.S. Air Force photo by Senior Airman Kiana Mitchell",
+   "page": "https://commons.wikimedia.org/wiki/File:Spangdahlem_Air_Base_Eye_Exam_(6456640).jpg"
+  },
+  {
+   "alt": "Spangdahlem Air Base Eye Exam (6456641)",
+   "source": "wikimedia",
+   "license": "pdm",
+   "creator": "U.S. Air Force photo by Senior Airman Kiana Mitchell",
+   "page": "https://commons.wikimedia.org/wiki/File:Spangdahlem_Air_Base_Eye_Exam_(6456641).jpg"
+  },
+  {
+   "alt": "US Navy 070901-N-9195K-045 Cmdr. Elizabeth Satter performs an eye exam on a local woman du",
+   "source": "wikimedia",
+   "license": "pdm",
+   "creator": "U.S. Navy photo by Mass Communication Specialist 3rd Class Patrick M. Kearney",
+   "page": "https://commons.wikimedia.org/wiki/File:US_Navy_070901-N-9195K-045_Cmdr._Elizabeth_Satter_performs_an_eye_exam_on_a_local_woman_during_a_medical_civic_action_program_held_at_Delap_High_School.jpg"
+  },
+  {
+   "alt": "Corpsman gives eye exam to man in Tonga during Pacific Partnership. (5622924986)",
+   "source": "wikimedia",
+   "license": "pdm",
+   "creator": "Official U.S. Navy Page from United States of America",
+   "page": "https://commons.wikimedia.org/wiki/File:Corpsman_gives_eye_exam_to_man_in_Tonga_during_Pacific_Partnership._(5622924986).jpg"
+  }
+ ],
  "fashion": [
   {
    "alt": "Fashion Clothes",
@@ -173,6 +1061,1277 @@
    "page": "https://stocksnap.io/photo/fashion-clothes-0369993BB5"
   }
  ],
+ "furniture": [
+  {
+   "alt": "Sofa file 1434",
+   "source": "wikimedia",
+   "license": "cc0",
+   "creator": "Somiqureshi",
+   "page": "https://commons.wikimedia.org/wiki/File:Sofa_file_1434.jpg"
+  },
+  {
+   "alt": "Lady Catching Up On News (246080139)",
+   "source": "wikimedia",
+   "license": "cc0",
+   "creator": "\nNaren Morum",
+   "page": "https://commons.wikimedia.org/wiki/File:Lady_Catching_Up_On_News_(246080139).jpeg"
+  },
+  {
+   "alt": "Sofa MET DP278697",
+   "source": "wikimedia",
+   "license": "cc0",
+   "creator": "Duncan Phyfe",
+   "page": "https://commons.wikimedia.org/wiki/File:Sofa_MET_DP278697.jpg"
+  },
+  {
+   "alt": "Sofa MET DP171096",
+   "source": "wikimedia",
+   "license": "cc0",
+   "creator": "Duncan Phyfe",
+   "page": "https://commons.wikimedia.org/wiki/File:Sofa_MET_DP171096.jpg"
+  },
+  {
+   "alt": "Sofa MET DP171098",
+   "source": "wikimedia",
+   "license": "cc0",
+   "creator": "Duncan Phyfe",
+   "page": "https://commons.wikimedia.org/wiki/File:Sofa_MET_DP171098.jpg"
+  },
+  {
+   "alt": "Sofa MET ADA3269",
+   "source": "wikimedia",
+   "license": "cc0",
+   "creator": "Auguste Émile Leprince-Ringuet",
+   "page": "https://commons.wikimedia.org/wiki/File:Sofa_MET_ADA3269.jpg"
+  },
+  {
+   "alt": "Sofa MET APS2430",
+   "source": "wikimedia",
+   "license": "cc0",
+   "creator": "John Henry Belter",
+   "page": "https://commons.wikimedia.org/wiki/File:Sofa_MET_APS2430.jpg"
+  },
+  {
+   "alt": "Sofa MET DP-12204-002",
+   "source": "wikimedia",
+   "license": "cc0",
+   "creator": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Sofa_MET_DP-12204-002.jpg"
+  }
+ ],
+ "furnituremfg": [
+  {
+   "alt": "Menuisier sénégalais",
+   "source": "wikimedia",
+   "license": "cc0",
+   "creator": "Thiam Babel Design",
+   "page": "https://commons.wikimedia.org/wiki/File:Menuisier_s%C3%A9n%C3%A9galais.jpg"
+  },
+  {
+   "alt": "Carpenter working on an item 4",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Kambai Akau",
+   "page": "https://commons.wikimedia.org/wiki/File:Carpenter_working_on_an_item_4.jpg"
+  },
+  {
+   "alt": "Wooden Kitchen Utensils",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Subhadip Mukherjee",
+   "page": "https://commons.wikimedia.org/wiki/File:Wooden_Kitchen_Utensils.jpg"
+  },
+  {
+   "alt": "Woodwork on the doors of Vishrambaug Wada",
+   "source": "wikimedia",
+   "license": "CC BY 4.0",
+   "creator": "DesiBoy101",
+   "page": "https://commons.wikimedia.org/wiki/File:Woodwork_on_the_doors_of_Vishrambaug_Wada.jpg"
+  },
+  {
+   "alt": "Woodworking with Hand Tools at the North House Folk School in Grand Marais, MN",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Terasaface",
+   "page": "https://commons.wikimedia.org/wiki/File:Woodworking_with_Hand_Tools_at_the_North_House_Folk_School_in_Grand_Marais,_MN.jpg"
+  },
+  {
+   "alt": "Making square lumber 3",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Kambai Akau",
+   "page": "https://commons.wikimedia.org/wiki/File:Making_square_lumber_3.jpg"
+  },
+  {
+   "alt": "Menuiserie bois 07",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "CyrilShepherd2",
+   "page": "https://commons.wikimedia.org/wiki/File:Menuiserie_bois_07.jpg"
+  },
+  {
+   "alt": "Making square lumber 2",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Kambai Akau",
+   "page": "https://commons.wikimedia.org/wiki/File:Making_square_lumber_2.jpg"
+  }
+ ],
+ "gifts": [
+  {
+   "alt": "Gift Box",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "David Everett Strickler",
+   "page": "https://stocksnap.io/photo/gift-box-RIJZFSTJNH"
+  },
+  {
+   "alt": "Birthday Gift",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Porapak Apichodilok",
+   "page": "https://stocksnap.io/photo/birthday-gift-P36YO6TM0I"
+  },
+  {
+   "alt": "Christmas Gifts",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Patryk Dziejma",
+   "page": "https://stocksnap.io/photo/christmas-gifts-A3GOGU0BWF"
+  },
+  {
+   "alt": "Gifts Presents",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Lukasz Dec",
+   "page": "https://stocksnap.io/photo/gifts-presents-25UGQ8LTDV"
+  },
+  {
+   "alt": "Scissors Gift",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Negative Space",
+   "page": "https://stocksnap.io/photo/scissors-gift-4Z13US1N8H"
+  },
+  {
+   "alt": "Gift Box",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "George Dolgikh",
+   "page": "https://stocksnap.io/photo/gift-box-GYTXUYX26M"
+  },
+  {
+   "alt": "Gift Box",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Negative Space",
+   "page": "https://stocksnap.io/photo/gift-box-MVXFOGU8DF"
+  },
+  {
+   "alt": "Christmas Gifts",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Tofros.com",
+   "page": "https://stocksnap.io/photo/christmas-gifts-CC3WLB6N9V"
+  }
+ ],
+ "grocery": [
+  {
+   "alt": "Fresh fruits and vegetables in 2020 06",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Frankie Fouganthin",
+   "page": "https://commons.wikimedia.org/wiki/File:Fresh_fruits_and_vegetables_in_2020_06.jpg"
+  },
+  {
+   "alt": "Fruit and vegetable shop in Jaipur",
+   "source": "wikimedia",
+   "license": "cc0",
+   "creator": "Dudva",
+   "page": "https://commons.wikimedia.org/wiki/File:Fruit_and_vegetable_shop_in_Jaipur.jpg"
+  },
+  {
+   "alt": "02024 1708 greengrocer",
+   "source": "wikimedia",
+   "license": "cc0",
+   "creator": "Silar",
+   "page": "https://commons.wikimedia.org/wiki/File:02024_1708_greengrocer.jpg"
+  },
+  {
+   "alt": "IndianGrocery store",
+   "source": "wikimedia",
+   "license": "CC BY-SA 3.0",
+   "creator": "Rajesh dangi at en.wikipedia)Rajesh Dangi",
+   "page": "https://commons.wikimedia.org/wiki/File:IndianGrocery_store.JPG"
+  },
+  {
+   "alt": "Fresh fruits and vegetables in 2020 05",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Frankie Fouganthin",
+   "page": "https://commons.wikimedia.org/wiki/File:Fresh_fruits_and_vegetables_in_2020_05.jpg"
+  },
+  {
+   "alt": "02024 1707 greengrocer",
+   "source": "wikimedia",
+   "license": "cc0",
+   "creator": "Silar",
+   "page": "https://commons.wikimedia.org/wiki/File:02024_1707_greengrocer.jpg"
+  },
+  {
+   "alt": "Fresh vegetables and fruits at the market",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "FranHogan",
+   "page": "https://commons.wikimedia.org/wiki/File:Fresh_vegetables_and_fruits_at_the_market.jpg"
+  },
+  {
+   "alt": "Fresh fruits and vegetables in 2020 07",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Frankie Fouganthin",
+   "page": "https://commons.wikimedia.org/wiki/File:Fresh_fruits_and_vegetables_in_2020_07.jpg"
+  }
+ ],
+ "gym": [
+  {
+   "alt": "GYM Room in SLNS College",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Pranayraj1985",
+   "page": "https://commons.wikimedia.org/wiki/File:GYM_Room_in_SLNS_College.jpg"
+  },
+  {
+   "alt": "Gym shoolini",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Dreamz abhi",
+   "page": "https://commons.wikimedia.org/wiki/File:Gym_shoolini.jpg"
+  },
+  {
+   "alt": "Las Vegas, Nevada - Silver Sevens health club gym Inflight fitness selectorized gym 1",
+   "source": "wikimedia",
+   "license": "CC BY 4.0",
+   "creator": "Alexis Jazz",
+   "page": "https://commons.wikimedia.org/wiki/File:Las_Vegas,_Nevada_-_Silver_Sevens_health_club_gym_Inflight_fitness_selectorized_gym_1.jpg"
+  },
+  {
+   "alt": "Salle de muculation et gym Douala",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Minette  Lontsie",
+   "page": "https://commons.wikimedia.org/wiki/File:Salle_de_muculation_et_gym_Douala.jpg"
+  },
+  {
+   "alt": "19 Wrestling gym (Poly Haven)",
+   "source": "wikimedia",
+   "license": "cc0",
+   "creator": "Sergej Majboroda (https://polyhaven.com/all?a=Sergej%20Majboroda / https://web.a",
+   "page": "https://commons.wikimedia.org/wiki/File:19_Wrestling_gym_(Poly_Haven).jpg"
+  },
+  {
+   "alt": "Parimal Garden Gym Inside",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Rahilarious",
+   "page": "https://commons.wikimedia.org/wiki/File:Parimal_Garden_Gym_Inside.jpg"
+  },
+  {
+   "alt": "Las Vegas, Nevada - Silver Sevens health club gym threadmills",
+   "source": "wikimedia",
+   "license": "CC BY 4.0",
+   "creator": "Alexis Jazz",
+   "page": "https://commons.wikimedia.org/wiki/File:Las_Vegas,_Nevada_-_Silver_Sevens_health_club_gym_threadmills.jpg"
+  }
+ ],
+ "hardware": [
+  {
+   "alt": "Tools Hammer",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "energepic.com",
+   "page": "https://stocksnap.io/photo/tools-hammer-12ZHB0V43M"
+  },
+  {
+   "alt": "Tools People",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "m0851",
+   "page": "https://stocksnap.io/photo/tools-people-ERNYCFWP8I"
+  },
+  {
+   "alt": "Tools Workshop",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Barn Images",
+   "page": "https://stocksnap.io/photo/tools-workshop-KD30XPQR0A"
+  },
+  {
+   "alt": "Tools Level",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Leeroy",
+   "page": "https://stocksnap.io/photo/tools-level-0AD8F7B5B6"
+  },
+  {
+   "alt": "Wood Tools",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Todd Quackenbush",
+   "page": "https://stocksnap.io/photo/wood-tools-00F7DB5857"
+  },
+  {
+   "alt": "Construction Tools",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "The World is a Stage",
+   "page": "https://stocksnap.io/photo/construction-tools-ZEYJ3YBEGP"
+  },
+  {
+   "alt": "Wrench Tools",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Krzysztof%20Puszczy%u0144ski",
+   "page": "https://stocksnap.io/photo/wrench-tools-F91K0WLE2D"
+  },
+  {
+   "alt": "Handyman Tools",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "The World is a Stage",
+   "page": "https://stocksnap.io/photo/handyman-tools-UUUGZVEU0R"
+  }
+ ],
+ "homecare": [
+  {
+   "alt": "Smiling caregiver embracing happy senior woman in nursing home",
+   "source": "wikimedia",
+   "license": "pdm",
+   "creator": "agilemktg1",
+   "page": "https://commons.wikimedia.org/wiki/File:Smiling_caregiver_embracing_happy_senior_woman_in_nursing_home.jpg"
+  },
+  {
+   "alt": "USMC-110807-M-IX060-220",
+   "source": "wikimedia",
+   "license": "pdm",
+   "creator": "",
+   "page": "https://commons.wikimedia.org/wiki/File:USMC-110807-M-IX060-220.jpg"
+  },
+  {
+   "alt": "Smiling senior woman holding glass of espresso coffe closeup",
+   "source": "wikimedia",
+   "license": "CC BY 2.0",
+   "creator": "Shixart1985",
+   "page": "https://commons.wikimedia.org/wiki/File:Smiling_senior_woman_holding_glass_of_espresso_coffe_closeup.jpg"
+  },
+  {
+   "alt": "Beautiful senior woman with curly hair doing yoga at home",
+   "source": "wikimedia",
+   "license": "CC BY 2.0",
+   "creator": "Shixart1985",
+   "page": "https://commons.wikimedia.org/wiki/File:Beautiful_senior_woman_with_curly_hair_doing_yoga_at_home.jpg"
+  },
+  {
+   "alt": "Senior woman doing fitnes at home. Sports shoes closeup",
+   "source": "wikimedia",
+   "license": "CC BY 2.0",
+   "creator": "Shixart1985",
+   "page": "https://commons.wikimedia.org/wiki/File:Senior_woman_doing_fitnes_at_home._Sports_shoes_closeup.jpg"
+  },
+  {
+   "alt": "Business senior woman reading an old book at home closeup",
+   "source": "wikimedia",
+   "license": "CC BY 2.0",
+   "creator": "Shixart1985",
+   "page": "https://commons.wikimedia.org/wiki/File:Business_senior_woman_reading_an_old_book_at_home_closeup.jpg"
+  },
+  {
+   "alt": "Portrait of a senior blond woman hiding behind an open old book",
+   "source": "wikimedia",
+   "license": "CC BY 2.0",
+   "creator": "Shixart1985",
+   "page": "https://commons.wikimedia.org/wiki/File:Portrait_of_a_senior_blond_woman_hiding_behind_an_open_old_book.jpg"
+  }
+ ],
+ "hospital": [
+  {
+   "alt": "Wheelchair Hospital",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Direct Media",
+   "page": "https://stocksnap.io/photo/wheelchair-hospital-M38DGA9LK7"
+  },
+  {
+   "alt": "Hospital Medical",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Direct Media",
+   "page": "https://stocksnap.io/photo/hospital-medical-GZWA3OWENX"
+  },
+  {
+   "alt": "Doctor Looking",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "EVG Photos",
+   "page": "https://stocksnap.io/photo/doctor-looking-GSBJXWRSDV"
+  },
+  {
+   "alt": "Female Hospital",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Direct Media",
+   "page": "https://stocksnap.io/photo/female-hospital-KJZZ3VQWN9"
+  },
+  {
+   "alt": "Male Doctor",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Direct Media",
+   "page": "https://stocksnap.io/photo/male-doctor-KN1OCKC4Y2"
+  },
+  {
+   "alt": "Doctors Hospital",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Oles kanebckuu",
+   "page": "https://stocksnap.io/photo/doctors-hospital-5YUFL6LC0E"
+  },
+  {
+   "alt": "Wheelchair Hospital",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Direct Media",
+   "page": "https://stocksnap.io/photo/wheelchair-hospital-YZXTFGI0OY"
+  },
+  {
+   "alt": "Wheelchair Hospital",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Direct Media",
+   "page": "https://stocksnap.io/photo/wheelchair-hospital-7LH1WLQAA6"
+  }
+ ],
+ "insurance": [
+  {
+   "alt": "Family at Fatehpur Sikri, India (23578308526)",
+   "source": "wikimedia",
+   "license": "CC BY 2.0",
+   "creator": "Juan Antonio Segal from Madrid, Spain",
+   "page": "https://commons.wikimedia.org/wiki/File:Family_at_Fatehpur_Sikri,_India_(23578308526).jpg"
+  },
+  {
+   "alt": "Pune, Maharashtra, India, Family, Mothers and their children",
+   "source": "wikimedia",
+   "license": "CC BY 4.0",
+   "creator": "Vyacheslav Argenberg",
+   "page": "https://commons.wikimedia.org/wiki/File:Pune,_Maharashtra,_India,_Family,_Mothers_and_their_children.jpg"
+  },
+  {
+   "alt": "Family Portraits 42",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "MediaMOF",
+   "page": "https://commons.wikimedia.org/wiki/File:Family_Portraits_42.jpg"
+  },
+  {
+   "alt": "Family Portraits 44",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "MediaMOF",
+   "page": "https://commons.wikimedia.org/wiki/File:Family_Portraits_44.jpg"
+  },
+  {
+   "alt": "Family Portraits 58",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "MediaMOF",
+   "page": "https://commons.wikimedia.org/wiki/File:Family_Portraits_58.jpg"
+  },
+  {
+   "alt": "Family Portraits 39",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "MediaMOF",
+   "page": "https://commons.wikimedia.org/wiki/File:Family_Portraits_39.jpg"
+  }
+ ],
+ "itservices": [
+  {
+   "alt": "Une salle de coding de l'école 1337 Khouribga",
+   "source": "wikimedia",
+   "license": "CC BY 4.0",
+   "creator": "Bertrand SOUBEYRAND",
+   "page": "https://commons.wikimedia.org/wiki/File:Une_salle_de_coding_de_l%27%C3%A9cole_1337_Khouribga.jpg"
+  },
+  {
+   "alt": "CodingDaVinci2017 Working8",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Wladimir Raizberg (WMDE)",
+   "page": "https://commons.wikimedia.org/wiki/File:CodingDaVinci2017_Working8.jpg"
+  },
+  {
+   "alt": "Macro laptop coding (Unsplash)",
+   "source": "wikimedia",
+   "license": "cc0",
+   "creator": "Marc Mueller seven11nash",
+   "page": "https://commons.wikimedia.org/wiki/File:Macro_laptop_coding_(Unsplash).jpg"
+  },
+  {
+   "alt": "Laptop coding programs (Unsplash)",
+   "source": "wikimedia",
+   "license": "cc0",
+   "creator": "Tirza van Dijk tirzavandijk",
+   "page": "https://commons.wikimedia.org/wiki/File:Laptop_coding_programs_(Unsplash).jpg"
+  },
+  {
+   "alt": "Laptop computer",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "KK IN HK",
+   "page": "https://commons.wikimedia.org/wiki/File:Laptop_computer.jpeg"
+  },
+  {
+   "alt": "20181201 CodingDaVinci-8",
+   "source": "wikimedia",
+   "license": "CC BY 2.0",
+   "creator": "mainzed from Deutschland",
+   "page": "https://commons.wikimedia.org/wiki/File:20181201_CodingDaVinci-8.jpg"
+  },
+  {
+   "alt": "MSI laptop with English Wikipedia screenshot 20100614",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Kristoferb at English Wikipedia",
+   "page": "https://commons.wikimedia.org/wiki/File:MSI_laptop_with_English_Wikipedia_screenshot_20100614.jpg"
+  },
+  {
+   "alt": "Laptop computer",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "KK IN HK",
+   "page": "https://commons.wikimedia.org/wiki/File:Laptop_computer.jpg"
+  }
+ ],
+ "ivf": [
+  {
+   "alt": "Baby Mother",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Negative Space",
+   "page": "https://stocksnap.io/photo/baby-mother-S5Z87PIL7B"
+  },
+  {
+   "alt": "Baby Hands",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Bady Qb",
+   "page": "https://stocksnap.io/photo/baby-hands-AUXJX50V26"
+  },
+  {
+   "alt": "Pregnant Baby",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Freestocks.org",
+   "page": "https://stocksnap.io/photo/pregnant-baby-8E0DHVSNK8"
+  },
+  {
+   "alt": "Baby Holdinghands",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Michal Jarmoluk",
+   "page": "https://stocksnap.io/photo/baby-holdinghands-QRVD8NNHOU"
+  },
+  {
+   "alt": "Baby Child",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Freestocks.org",
+   "page": "https://stocksnap.io/photo/baby-child-HJ8M7LUVLT"
+  },
+  {
+   "alt": "Small Baby",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Studio 7042",
+   "page": "https://stocksnap.io/photo/small-baby-FKXNHWCQJK"
+  },
+  {
+   "alt": "Baby Crib",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Freestocks.org",
+   "page": "https://stocksnap.io/photo/baby-crib-17QW4I2CLU"
+  },
+  {
+   "alt": "Baby Feet",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Danielle MacInnes",
+   "page": "https://stocksnap.io/photo/baby-feet-ERFE4RDGMX"
+  }
+ ],
+ "jewellery": [
+  {
+   "alt": "Diamond Ring",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Anne Edgar",
+   "page": "https://stocksnap.io/photo/diamond-ring-V6XSRDWN2G"
+  },
+  {
+   "alt": "Hand Jewelry",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Kristin Hardwick",
+   "page": "https://stocksnap.io/photo/hand-jewelry-VHIX76K7EH"
+  },
+  {
+   "alt": "Woman Adult",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Christian Mackie",
+   "page": "https://stocksnap.io/photo/woman-adult-UIOVMDUXOM"
+  },
+  {
+   "alt": "Earrings Jewelry",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Petar Petkovski",
+   "page": "https://stocksnap.io/photo/earrings-jewelry-VHYI45MIFN"
+  },
+  {
+   "alt": "Wedding Rings",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Rickopan",
+   "page": "https://stocksnap.io/photo/wedding-rings-KH7YRRTVTS"
+  },
+  {
+   "alt": "Still Items",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Thorn Yang",
+   "page": "https://stocksnap.io/photo/still-items-NLSP8TGHFM"
+  },
+  {
+   "alt": "Wedding Rings",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Birch Landing Home",
+   "page": "https://stocksnap.io/photo/wedding-rings-C1ZAW5IMSC"
+  },
+  {
+   "alt": "Diamond Rose",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Bango Renders",
+   "page": "https://stocksnap.io/photo/diamond-rose-YHQSSBCLU9"
+  }
+ ],
+ "legal": [
+  {
+   "alt": "Law Books 8",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Vdollero",
+   "page": "https://commons.wikimedia.org/wiki/File:Law_Books_8.JPG"
+  },
+  {
+   "alt": "Lawyer Shashidhar Reddy",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "PULIMAMIDI SHASHIDHAR REDDY",
+   "page": "https://commons.wikimedia.org/wiki/File:Lawyer_Shashidhar_Reddy.jpg"
+  },
+  {
+   "alt": "Law Books 13",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Vdollero",
+   "page": "https://commons.wikimedia.org/wiki/File:Law_Books_13.JPG"
+  },
+  {
+   "alt": "Law Books 11",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Vdollero",
+   "page": "https://commons.wikimedia.org/wiki/File:Law_Books_11.JPG"
+  },
+  {
+   "alt": "Canadian law books (31460630695)",
+   "source": "wikimedia",
+   "license": "cc0",
+   "creator": "David Whelan",
+   "page": "https://commons.wikimedia.org/wiki/File:Canadian_law_books_(31460630695).jpg"
+  },
+  {
+   "alt": "Books on shelf at the Ghalib Chamber Law Library",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Linason Blessing",
+   "page": "https://commons.wikimedia.org/wiki/File:Books_on_shelf_at_the_Ghalib_Chamber_Law_Library.jpg"
+  },
+  {
+   "alt": "Hampshire County Law Books",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Whoisjohngalt",
+   "page": "https://commons.wikimedia.org/wiki/File:Hampshire_County_Law_Books.jpg"
+  },
+  {
+   "alt": "Ghalib Law Library Books on the shelve",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Iliaswiki23",
+   "page": "https://commons.wikimedia.org/wiki/File:Ghalib_Law_Library_Books_on_the_shelve.jpg"
+  }
+ ],
+ "lifts": [
+  {
+   "alt": "Lift at Rajiv Gandhi International Airport, hyderabad",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Wasiul Bahar",
+   "page": "https://commons.wikimedia.org/wiki/File:Lift_at_Rajiv_Gandhi_International_Airport,_hyderabad.jpg"
+  },
+  {
+   "alt": "Tower Crane on Austin High Rise 2020",
+   "source": "wikimedia",
+   "license": "CC BY 4.0",
+   "creator": "Larry D. Moore",
+   "page": "https://commons.wikimedia.org/wiki/File:Tower_Crane_on_Austin_High_Rise_2020.jpg"
+  },
+  {
+   "alt": "Lobby, Rookery Building, LaSalle Street and Adams Street, Chicago, IL",
+   "source": "wikimedia",
+   "license": "CC BY-SA 2.0",
+   "creator": "w_lemay",
+   "page": "https://commons.wikimedia.org/wiki/File:Lobby,_Rookery_Building,_LaSalle_Street_and_Adams_Street,_Chicago,_IL.jpg"
+  },
+  {
+   "alt": "Royal Schools of Mines Lobby and Stairs",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Shadowssettle",
+   "page": "https://commons.wikimedia.org/wiki/File:Royal_Schools_of_Mines_Lobby_and_Stairs.jpg"
+  },
+  {
+   "alt": "Elevator sign at Rajiv Gandhi International Airport, hyderabad",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Wasiul Bahar",
+   "page": "https://commons.wikimedia.org/wiki/File:Elevator_sign_at_Rajiv_Gandhi_International_Airport,_hyderabad.jpg"
+  },
+  {
+   "alt": "Skyscraper Los Angeles Downtown 2013",
+   "source": "wikimedia",
+   "license": "CC BY-SA 3.0",
+   "creator": "Tuxyso",
+   "page": "https://commons.wikimedia.org/wiki/File:Skyscraper_Los_Angeles_Downtown_2013.jpg"
+  },
+  {
+   "alt": "Modern office building lobby LCCN2011634372",
+   "source": "wikimedia",
+   "license": "pdm",
+   "creator": "Carol M. Highsmith",
+   "page": "https://commons.wikimedia.org/wiki/File:Modern_office_building_lobby_LCCN2011634372.tif"
+  },
+  {
+   "alt": "Modern office building lobby, photographed during the 1980s LCCN2011635907",
+   "source": "wikimedia",
+   "license": "pdm",
+   "creator": "Carol M. Highsmith",
+   "page": "https://commons.wikimedia.org/wiki/File:Modern_office_building_lobby,_photographed_during_the_1980s_LCCN2011635907.tif"
+  }
+ ],
+ "logistics": [
+  {
+   "alt": "Cargo Truck, Mumbai - India, April 25 2014. (14070885401)",
+   "source": "wikimedia",
+   "license": "CC BY-SA 2.0",
+   "creator": "Andrew Thomas from Shrewsbury, UK",
+   "page": "https://commons.wikimedia.org/wiki/File:Cargo_Truck,_Mumbai_-_India,_April_25_2014._(14070885401).jpg"
+  },
+  {
+   "alt": "Cargo Truck, Mumbai - India, April 25 2014. (13884969189)",
+   "source": "wikimedia",
+   "license": "CC BY-SA 2.0",
+   "creator": "Andrew Thomas from Shrewsbury, UK",
+   "page": "https://commons.wikimedia.org/wiki/File:Cargo_Truck,_Mumbai_-_India,_April_25_2014._(13884969189).jpg"
+  },
+  {
+   "alt": "Cargo Truck, Mumbai - India, April 25 2014. (14048473876)",
+   "source": "wikimedia",
+   "license": "CC BY-SA 2.0",
+   "creator": "Andrew Thomas from Shrewsbury, UK",
+   "page": "https://commons.wikimedia.org/wiki/File:Cargo_Truck,_Mumbai_-_India,_April_25_2014._(14048473876).jpg"
+  },
+  {
+   "alt": "Cargo Truck, Mumbai - India, April 25 2014. (14068381501)",
+   "source": "wikimedia",
+   "license": "CC BY-SA 2.0",
+   "creator": "Andrew Thomas from Shrewsbury, UK",
+   "page": "https://commons.wikimedia.org/wiki/File:Cargo_Truck,_Mumbai_-_India,_April_25_2014._(14068381501).jpg"
+  },
+  {
+   "alt": "Cargo Truck, Mumbai - India, April 25 2014. (14070936012)",
+   "source": "wikimedia",
+   "license": "CC BY-SA 2.0",
+   "creator": "Andrew Thomas from Shrewsbury, UK",
+   "page": "https://commons.wikimedia.org/wiki/File:Cargo_Truck,_Mumbai_-_India,_April_25_2014._(14070936012).jpg"
+  },
+  {
+   "alt": "Truck in India - overloaded",
+   "source": "wikimedia",
+   "license": "CC BY 2.0",
+   "creator": "strudelt",
+   "page": "https://commons.wikimedia.org/wiki/File:Truck_in_India_-_overloaded.jpg"
+  },
+  {
+   "alt": "Truck and Bus, Mumbai - India, April 15 2014. (14174516173)",
+   "source": "wikimedia",
+   "license": "CC BY-SA 2.0",
+   "creator": "Andrew Thomas from Shrewsbury, UK",
+   "page": "https://commons.wikimedia.org/wiki/File:Truck_and_Bus,_Mumbai_-_India,_April_15_2014._(14174516173).jpg"
+  },
+  {
+   "alt": "Truck and Rickshaws, Mumbai - India, April 12 2014. (13915129637)",
+   "source": "wikimedia",
+   "license": "CC BY-SA 2.0",
+   "creator": "Andrew Thomas from Shrewsbury, UK",
+   "page": "https://commons.wikimedia.org/wiki/File:Truck_and_Rickshaws,_Mumbai_-_India,_April_12_2014._(13915129637).jpg"
+  }
+ ],
+ "manufacturing": [
+  {
+   "alt": "Hergiswil-Glass-Factory.1",
+   "source": "wikimedia",
+   "license": "CC BY 4.0",
+   "creator": "GabrielleMerk",
+   "page": "https://commons.wikimedia.org/wiki/File:Hergiswil-Glass-Factory.1.jpg"
+  },
+  {
+   "alt": "Hergiswil-Glass-Factory.2",
+   "source": "wikimedia",
+   "license": "CC BY 4.0",
+   "creator": "GabrielleMerk",
+   "page": "https://commons.wikimedia.org/wiki/File:Hergiswil-Glass-Factory.2.jpg"
+  },
+  {
+   "alt": "Operating Industrial paper cutting machine trichy",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Siyaulhaque",
+   "page": "https://commons.wikimedia.org/wiki/File:Operating_Industrial_paper_cutting_machine_trichy.jpg"
+  },
+  {
+   "alt": "Leeds Industrial Museum machine tools vertical milling machine 7175",
+   "source": "wikimedia",
+   "license": "CC BY-SA 3.0",
+   "creator": "Photograph by Clem Rutter, Rochester, Kent. (www.clemrutter.net).",
+   "page": "https://commons.wikimedia.org/wiki/File:Leeds_Industrial_Museum_machine_tools_vertical_milling_machine_7175.JPG"
+  },
+  {
+   "alt": "Hergiswil-Glass-Factory.3",
+   "source": "wikimedia",
+   "license": "CC BY 4.0",
+   "creator": "GabrielleMerk",
+   "page": "https://commons.wikimedia.org/wiki/File:Hergiswil-Glass-Factory.3.jpg"
+  },
+  {
+   "alt": "Sandakan Sabah Plywood-Factory-23",
+   "source": "wikimedia",
+   "license": "CC BY-SA 3.0",
+   "creator": "CEphoto, Uwe Aranas",
+   "page": "https://commons.wikimedia.org/wiki/File:Sandakan_Sabah_Plywood-Factory-23.jpg"
+  },
+  {
+   "alt": "Industrial paper cutting machine trichy",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Siyaulhaque",
+   "page": "https://commons.wikimedia.org/wiki/File:Industrial_paper_cutting_machine_trichy.jpg"
+  }
+ ],
+ "ngo": [
+  {
+   "alt": "The Smiling Beauties",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Suneal patel",
+   "page": "https://commons.wikimedia.org/wiki/File:The_Smiling_Beauties.jpg"
+  },
+  {
+   "alt": "Children smiling",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Tonny Mpagi",
+   "page": "https://commons.wikimedia.org/wiki/File:Children_smiling.jpg"
+  },
+  {
+   "alt": "Group photograph of school children smiling in Laos",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Basile Morin",
+   "page": "https://commons.wikimedia.org/wiki/File:Group_photograph_of_school_children_smiling_in_Laos.jpg"
+  },
+  {
+   "alt": "Six children in the Mekong with buffalos and boat",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Basile Morin",
+   "page": "https://commons.wikimedia.org/wiki/File:Six_children_in_the_Mekong_with_buffalos_and_boat.jpg"
+  },
+  {
+   "alt": "Smiling girl in the rice fields with her grandmother in Laos",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Basile Morin",
+   "page": "https://commons.wikimedia.org/wiki/File:Smiling_girl_in_the_rice_fields_with_her_grandmother_in_Laos.jpg"
+  }
+ ],
+ "petcare": [
+  {
+   "alt": "Dog Pet",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Michal Kulesza",
+   "page": "https://stocksnap.io/photo/dog-pet-4T0BQID9GS"
+  },
+  {
+   "alt": "Dog Animals",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Angelina Litvin",
+   "page": "https://stocksnap.io/photo/dog-animals-5JE3UK74TH"
+  },
+  {
+   "alt": "Goldenretreiver Dog",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Michal Kulesza",
+   "page": "https://stocksnap.io/photo/goldenretreiver-dog-YAG9NYBYZW"
+  },
+  {
+   "alt": "Dog Puppy",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Jairo Alzate",
+   "page": "https://stocksnap.io/photo/dog-puppy-19KEJ58BB9"
+  },
+  {
+   "alt": "Dog Pet",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Dominik QN",
+   "page": "https://stocksnap.io/photo/dog-pet-29D0358C71"
+  },
+  {
+   "alt": "Dog Cat",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Krista Mangulsone",
+   "page": "https://stocksnap.io/photo/dog-cat-YNI4E0XAAS"
+  },
+  {
+   "alt": "Dog Tongue",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Lukasz Kowalewski",
+   "page": "https://stocksnap.io/photo/dog-tongue-REEH401AJS"
+  },
+  {
+   "alt": "Dog Pet",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Andrew Pons",
+   "page": "https://stocksnap.io/photo/dog-pet-JVSG0V22X6"
+  }
+ ],
+ "pharma": [
+  {
+   "alt": "A lime green generic medicine pill shot on a white background",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Subhrajyoti07",
+   "page": "https://commons.wikimedia.org/wiki/File:A_lime_green_generic_medicine_pill_shot_on_a_white_background.jpg"
+  },
+  {
+   "alt": "Small device to count pills manually",
+   "source": "wikimedia",
+   "license": "CC BY-SA 3.0",
+   "creator": "User:Mattes",
+   "page": "https://commons.wikimedia.org/wiki/File:Small_device_to_count_pills_manually.JPG"
+  },
+  {
+   "alt": "Tablets pills medicine medical waste",
+   "source": "wikimedia",
+   "license": "CC BY 3.0",
+   "creator": "Pöllö",
+   "page": "https://commons.wikimedia.org/wiki/File:Tablets_pills_medicine_medical_waste.jpg"
+  },
+  {
+   "alt": "A collection of generic medicine pills on a white background",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Subhrajyoti07",
+   "page": "https://commons.wikimedia.org/wiki/File:A_collection_of_generic_medicine_pills_on_a_white_background.jpg"
+  },
+  {
+   "alt": "Pill Organizer With Vitamins And Medicines",
+   "source": "wikimedia",
+   "license": "cc0",
+   "creator": "Stevepb",
+   "page": "https://commons.wikimedia.org/wiki/File:Pill_Organizer_With_Vitamins_And_Medicines.jpg"
+  },
+  {
+   "alt": "A generic white medicine pill on a white background",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Subhrajyoti07",
+   "page": "https://commons.wikimedia.org/wiki/File:A_generic_white_medicine_pill_on_a_white_background.jpg"
+  },
+  {
+   "alt": "Medicine Pill Dry Case. (47837958272)",
+   "source": "wikimedia",
+   "license": "CC BY 2.0",
+   "creator": "MIKI Yoshihito from Sapporo City,Hokkaido., JAPAN",
+   "page": "https://commons.wikimedia.org/wiki/File:Medicine_Pill_Dry_Case._(47837958272).jpg"
+  }
+ ],
+ "pharmacy": [
+  {
+   "alt": "Tablets Pills",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "khunkorn laowisit",
+   "page": "https://stocksnap.io/photo/tablets-pills-LT8Q65T7MA"
+  },
+  {
+   "alt": "Pills Medicine",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Michal Jarmoluk",
+   "page": "https://stocksnap.io/photo/pills-medicine-LKXZF7NM97"
+  },
+  {
+   "alt": "Pills Medicine",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Freestocks.org",
+   "page": "https://stocksnap.io/photo/pills-medicine-1ZOMOXPNDS"
+  },
+  {
+   "alt": "Pills Medicine",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Freestocks.org",
+   "page": "https://stocksnap.io/photo/pills-medicine-S5WGVL18A9"
+  },
+  {
+   "alt": "Pills Medicine",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Michal Jarmoluk",
+   "page": "https://stocksnap.io/photo/pills-medicine-I4P7JN8SCN"
+  },
+  {
+   "alt": "Pills Medicine",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Martin Vorel",
+   "page": "https://stocksnap.io/photo/pills-medicine-TPI078T0IS"
+  },
+  {
+   "alt": "Pills Medicine",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Michal Jarmoluk",
+   "page": "https://stocksnap.io/photo/pills-medicine-A608M2R440"
+  },
+  {
+   "alt": "Pills Tablets",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Michal Jarmoluk",
+   "page": "https://stocksnap.io/photo/pills-tablets-DJ9ULAB05C"
+  }
+ ],
+ "photography": [
+  {
+   "alt": "Young muslim woman in the Thar desert near Jaisalmer, India",
+   "source": "wikimedia",
+   "license": "CC BY-SA 3.0",
+   "creator": "Paulrudd",
+   "page": "https://commons.wikimedia.org/wiki/File:Young_muslim_woman_in_the_Thar_desert_near_Jaisalmer,_India.jpg"
+  },
+  {
+   "alt": "Woman harvesting wheat, Raisen district, Madhya Pradesh, India ggia version",
+   "source": "wikimedia",
+   "license": "CC BY-SA 3.0",
+   "creator": "Yann Forget",
+   "page": "https://commons.wikimedia.org/wiki/File:Woman_harvesting_wheat,_Raisen_district,_Madhya_Pradesh,_India_ggia_version.jpg"
+  },
+  {
+   "alt": "A photographer at University Beach, Pondicherry",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Satdeep Gill",
+   "page": "https://commons.wikimedia.org/wiki/File:A_photographer_at_University_Beach,_Pondicherry.jpg"
+  },
+  {
+   "alt": "India-0037 - Flickr - archer10 (Dennis)",
+   "source": "wikimedia",
+   "license": "CC BY-SA 2.0",
+   "creator": "Dennis G. Jarvis",
+   "page": "https://commons.wikimedia.org/wiki/File:India-0037_-_Flickr_-_archer10_(Dennis).jpg"
+  },
+  {
+   "alt": "White-throated Kingfisher in Ludhiana district, Punjab 03",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Satdeep Gill",
+   "page": "https://commons.wikimedia.org/wiki/File:White-throated_Kingfisher_in_Ludhiana_district,_Punjab_03.jpg"
+  },
+  {
+   "alt": "Krishna Pushkarani - Hampi Ruins",
+   "source": "wikimedia",
+   "license": "CC BY-SA 3.0",
+   "creator": "Dey.sandip",
+   "page": "https://commons.wikimedia.org/wiki/File:Krishna_Pushkarani_-_Hampi_Ruins.jpg"
+  },
+  {
+   "alt": "Catopsilia pyranthe male, Burdwan, West Bengal, India 14 09 2012",
+   "source": "wikimedia",
+   "license": "CC BY-SA 3.0",
+   "creator": "\nJoydeep\n\n",
+   "page": "https://commons.wikimedia.org/wiki/File:Catopsilia_pyranthe_male,_Burdwan,_West_Bengal,_India_14_09_2012.jpg"
+  },
+  {
+   "alt": "Blackbuck in Tal Chhapar Sanctuary November 2025 by Tisha Mukherjee 01",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Tisha Mukherjee",
+   "page": "https://commons.wikimedia.org/wiki/File:Blackbuck_in_Tal_Chhapar_Sanctuary_November_2025_by_Tisha_Mukherjee_01.jpg"
+  }
+ ],
+ "printing": [
+  {
+   "alt": "Screen printing demonstration at TEDxUTM",
+   "source": "wikimedia",
+   "license": "cc0",
+   "creator": "Ahmad Ali Karim",
+   "page": "https://commons.wikimedia.org/wiki/File:Screen_printing_demonstration_at_TEDxUTM.jpg"
+  },
+  {
+   "alt": "Printing at Bay View Printing Company",
+   "source": "wikimedia",
+   "license": "CC BY 4.0",
+   "creator": "Caelb375",
+   "page": "https://commons.wikimedia.org/wiki/File:Printing_at_Bay_View_Printing_Company.png"
+  },
+  {
+   "alt": "A Mitsubishi printing press in a printing company in Euljiro printing alley",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Aaaatu",
+   "page": "https://commons.wikimedia.org/wiki/File:A_Mitsubishi_printing_press_in_a_printing_company_in_Euljiro_printing_alley.jpg"
+  },
+  {
+   "alt": "Another printing company in Euljiro",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Aaaatu",
+   "page": "https://commons.wikimedia.org/wiki/File:Another_printing_company_in_Euljiro.jpg"
+  },
+  {
+   "alt": "OSCAL 2017 silkscreen printed materials 26",
+   "source": "wikimedia",
+   "license": "CC BY 4.0",
+   "creator": "Manolis Angelakis",
+   "page": "https://commons.wikimedia.org/wiki/File:OSCAL_2017_silkscreen_printed_materials_26.jpg"
+  },
+  {
+   "alt": "Toshiba e-STUDIO6529A Printer",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Gogerr",
+   "page": "https://commons.wikimedia.org/wiki/File:Toshiba_e-STUDIO6529A_Printer.jpg"
+  },
+  {
+   "alt": "A printing company in Euljiro printing alley, printing operator working on quality control",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Aaaatu",
+   "page": "https://commons.wikimedia.org/wiki/File:A_printing_company_in_Euljiro_printing_alley,_printing_operator_working_on_quality_control.jpg"
+  },
+  {
+   "alt": "Printing demo at Cherryburn",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Ian Alexander",
+   "page": "https://commons.wikimedia.org/wiki/File:Printing_demo_at_Cherryburn.jpg"
+  }
+ ],
+ "realestate": [
+  {
+   "alt": "Modern House Eraviputhenthurai Mar24 A7C 10223",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "\n\n\nThis Photo was taken by Timothy A. Gonsalves.  Feel free to use my photos, bu",
+   "page": "https://commons.wikimedia.org/wiki/File:Modern_House_Eraviputhenthurai_Mar24_A7C_10223.jpg"
+  },
+  {
+   "alt": "South Modern House Testa Zanskar Jun24 A7CR 01165",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "\n\n\nThis Photo was taken by Timothy A. Gonsalves.  Feel free to use my photos, bu",
+   "page": "https://commons.wikimedia.org/wiki/File:South_Modern_House_Testa_Zanskar_Jun24_A7CR_01165.jpg"
+  },
+  {
+   "alt": "Modern House Eraviputhenthurai Mar24 A7C 10232",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "\n\n\nThis Photo was taken by Timothy A. Gonsalves.  Feel free to use my photos, bu",
+   "page": "https://commons.wikimedia.org/wiki/File:Modern_House_Eraviputhenthurai_Mar24_A7C_10232.jpg"
+  },
+  {
+   "alt": "Modern Homes Town Jahanabad",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Himanshu Gupta",
+   "page": "https://commons.wikimedia.org/wiki/File:Modern_Homes_Town_Jahanabad.jpg"
+  },
+  {
+   "alt": "Modern residential architecture with curved design and exposed brick in Mysore, India",
+   "source": "wikimedia",
+   "license": "CC BY 2.0",
+   "creator": "Evan Lovely",
+   "page": "https://commons.wikimedia.org/wiki/File:Modern_residential_architecture_with_curved_design_and_exposed_brick_in_Mysore,_India.jpg"
+  },
+  {
+   "alt": "Modern house in kerala",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Kottakkalnet",
+   "page": "https://commons.wikimedia.org/wiki/File:Modern_house_in_kerala.jpg"
+  },
+  {
+   "alt": "Modern gray house in Punjab",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "SUKHDEEP2923",
+   "page": "https://commons.wikimedia.org/wiki/File:Modern_gray_house_in_Punjab.jpg"
+  },
+  {
+   "alt": "Modern house in the Joysana Retreat, a resort in Oinam town, near Nambol town, in Manipur",
+   "source": "wikimedia",
+   "license": "CC BY 4.0",
+   "creator": "Haoreima",
+   "page": "https://commons.wikimedia.org/wiki/File:Modern_house_in_the_Joysana_Retreat,_a_resort_in_Oinam_town,_near_Nambol_town,_in_Manipur_state_(Kangleipak)_08.jpg"
+  }
+ ],
  "restaurant": [
   {
    "alt": "Restaurant in Place D'Youville, Quebec City",
@@ -229,6 +2388,456 @@
    "license": "CC BY-SA 2.0",
    "creator": "Laura Blankenship",
    "page": "https://commons.wikimedia.org/wiki/File:%22A%22_Lodi_Garden_restaurant,_New_Delhi_India_2012.jpg"
+  }
+ ],
+ "salon": [
+  {
+   "alt": "Hairstylist at Paris Fashion Week 2019",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Rohit Verma ",
+   "page": "https://commons.wikimedia.org/wiki/File:Hairstylist_at_Paris_Fashion_Week_2019.jpg"
+  },
+  {
+   "alt": "A hairdresser at work in Ivory Coast",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Melchisedek ABAKA",
+   "page": "https://commons.wikimedia.org/wiki/File:A_hairdresser_at_work_in_Ivory_Coast.jpg"
+  },
+  {
+   "alt": "Peluquero de la Ciudad de México",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Ehécatl Cabrera",
+   "page": "https://commons.wikimedia.org/wiki/File:Peluquero_de_la_Ciudad_de_M%C3%A9xico.jpg"
+  },
+  {
+   "alt": "Seven Sisters hairdresser at work (close-up)",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "James Ó Nuanáin",
+   "page": "https://commons.wikimedia.org/wiki/File:Seven_Sisters_hairdresser_at_work_(close-up).jpg"
+  },
+  {
+   "alt": "Coiffeuse Douala1",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Hnkamwa",
+   "page": "https://commons.wikimedia.org/wiki/File:Coiffeuse_Douala1.jpg"
+  },
+  {
+   "alt": "HaircutMOZ",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Hanninnha24",
+   "page": "https://commons.wikimedia.org/wiki/File:HaircutMOZ.jpg"
+  },
+  {
+   "alt": "Seven Sisters hairdresser at work",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "James Ó Nuanáin",
+   "page": "https://commons.wikimedia.org/wiki/File:Seven_Sisters_hairdresser_at_work.jpg"
+  }
+ ],
+ "school": [
+  {
+   "alt": "A science classroom at Lee University in Cleveland, Tennessee, United States 04",
+   "source": "wikimedia",
+   "license": "CC BY 4.0",
+   "creator": "Harrison Keely",
+   "page": "https://commons.wikimedia.org/wiki/File:A_science_classroom_at_Lee_University_in_Cleveland,_Tennessee,_United_States_04.jpg"
+  },
+  {
+   "alt": "Professor and students in a university classroom in Tennessee",
+   "source": "wikimedia",
+   "license": "CC BY 4.0",
+   "creator": "Harrison Keely",
+   "page": "https://commons.wikimedia.org/wiki/File:Professor_and_students_in_a_university_classroom_in_Tennessee.jpg"
+  },
+  {
+   "alt": "A high school classroom in North Carolina 04",
+   "source": "wikimedia",
+   "license": "CC BY 4.0",
+   "creator": "Harrison Keely",
+   "page": "https://commons.wikimedia.org/wiki/File:A_high_school_classroom_in_North_Carolina_04.jpg"
+  },
+  {
+   "alt": "Empty classroom 2020",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Dobrislava",
+   "page": "https://commons.wikimedia.org/wiki/File:Empty_classroom_2020.jpg"
+  },
+  {
+   "alt": "Students in a high school classroom in North Carolina 09",
+   "source": "wikimedia",
+   "license": "CC BY 4.0",
+   "creator": "Harrison Keely",
+   "page": "https://commons.wikimedia.org/wiki/File:Students_in_a_high_school_classroom_in_North_Carolina_09.jpg"
+  },
+  {
+   "alt": "A computer science classroom at Lee University in Cleveland, Tennessee, United States 02",
+   "source": "wikimedia",
+   "license": "CC BY 4.0",
+   "creator": "Harrison Keely",
+   "page": "https://commons.wikimedia.org/wiki/File:A_computer_science_classroom_at_Lee_University_in_Cleveland,_Tennessee,_United_States_02.jpg"
+  },
+  {
+   "alt": "Classroom at Rensselaer Polytechnic Institute",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Kenneth C. Zirkel",
+   "page": "https://commons.wikimedia.org/wiki/File:Classroom_at_Rensselaer_Polytechnic_Institute.jpg"
+  },
+  {
+   "alt": "A Hayesville High School classroom in Clay County, N.C., in 2004",
+   "source": "wikimedia",
+   "license": "CC BY 4.0",
+   "creator": "Harrison Keely",
+   "page": "https://commons.wikimedia.org/wiki/File:A_Hayesville_High_School_classroom_in_Clay_County,_N.C.,_in_2004.jpg"
+  }
+ ],
+ "security": [
+  {
+   "alt": "Security camera, September 2018",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Cody Logan",
+   "page": "https://commons.wikimedia.org/wiki/File:Security_camera,_September_2018.jpg"
+  },
+  {
+   "alt": "Security Team",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Shahir Chundra",
+   "page": "https://commons.wikimedia.org/wiki/File:Security_Team.jpg"
+  },
+  {
+   "alt": "Shanghai Greenway CCTV Cameras",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Lukys1",
+   "page": "https://commons.wikimedia.org/wiki/File:Shanghai_Greenway_CCTV_Cameras.jpg"
+  },
+  {
+   "alt": "Vandal dome-style security camera next to signage on exterior of Target store",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Myotus",
+   "page": "https://commons.wikimedia.org/wiki/File:Vandal_dome-style_security_camera_next_to_signage_on_exterior_of_Target_store.jpg"
+  },
+  {
+   "alt": "Padlock 7642",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "ImagePerson",
+   "page": "https://commons.wikimedia.org/wiki/File:Padlock_7642.jpg"
+  },
+  {
+   "alt": "UC Syd, CCTV camera",
+   "source": "wikimedia",
+   "license": "CC BY-SA 2.0",
+   "creator": "Kent Madsen",
+   "page": "https://commons.wikimedia.org/wiki/File:UC_Syd,_CCTV_camera.jpg"
+  },
+  {
+   "alt": "Closed-circuit television (CCTV) cameras",
+   "source": "wikimedia",
+   "license": "cc0",
+   "creator": "Fourhazzy",
+   "page": "https://commons.wikimedia.org/wiki/File:Closed-circuit_television_(CCTV)_cameras.jpg"
+  }
+ ],
+ "solar": [
+  {
+   "alt": "Solar power panels in periyar university salem",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Thamizhpparithi Maari",
+   "page": "https://commons.wikimedia.org/wiki/File:Solar_power_panels_in_periyar_university_salem.jpg"
+  },
+  {
+   "alt": "Power backup for solar panels near Leh (4337361606)",
+   "source": "wikimedia",
+   "license": "CC BY-SA 2.0",
+   "creator": "Kiran Jonnalagadda from Bangalore, India",
+   "page": "https://commons.wikimedia.org/wiki/File:Power_backup_for_solar_panels_near_Leh_(4337361606).jpg"
+  },
+  {
+   "alt": "Solar Power Plant",
+   "source": "wikimedia",
+   "license": "pdm",
+   "creator": "Ggn77",
+   "page": "https://commons.wikimedia.org/wiki/File:Solar_Power_Plant.jpg"
+  },
+  {
+   "alt": "Sustainability Solar Panel",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Wikieditor11221",
+   "page": "https://commons.wikimedia.org/wiki/File:Sustainability_Solar_Panel.jpg"
+  },
+  {
+   "alt": "Solar panels near Leh (4336619499)",
+   "source": "wikimedia",
+   "license": "CC BY-SA 2.0",
+   "creator": "Kiran Jonnalagadda from Bangalore, India",
+   "page": "https://commons.wikimedia.org/wiki/File:Solar_panels_near_Leh_(4336619499).jpg"
+  },
+  {
+   "alt": "Solar panels in India",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "User: Manjunatha G, WELL Labs",
+   "page": "https://commons.wikimedia.org/wiki/File:Solar_panels_in_India.jpg"
+  },
+  {
+   "alt": "Solar panels at the Goa Science Centre, Miramar, circa 2006 4",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Fredericknoronha",
+   "page": "https://commons.wikimedia.org/wiki/File:Solar_panels_at_the_Goa_Science_Centre,_Miramar,_circa_2006_4.jpg"
+  },
+  {
+   "alt": "Solar Panel Flat",
+   "source": "wikimedia",
+   "license": "CC BY-SA 3.0",
+   "creator": "Ranjithsiji",
+   "page": "https://commons.wikimedia.org/wiki/File:Solar_Panel_Flat.JPG"
+  }
+ ],
+ "steel": [
+  {
+   "alt": "US Army soldier welding two metal pieces, Fort Gregg-Adams, Virginia, March 2025",
+   "source": "wikimedia",
+   "license": "pdm",
+   "creator": "Juan F. Jimenez, Army",
+   "page": "https://commons.wikimedia.org/wiki/File:US_Army_soldier_welding_two_metal_pieces,_Fort_Gregg-Adams,_Virginia,_March_2025.jpg"
+  },
+  {
+   "alt": "Welding activities by young man",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "KelvinJM",
+   "page": "https://commons.wikimedia.org/wiki/File:Welding_activities_by_young_man.jpg"
+  },
+  {
+   "alt": "Welding window burglar proof 1",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Kambai Akau",
+   "page": "https://commons.wikimedia.org/wiki/File:Welding_window_burglar_proof_1.jpg"
+  },
+  {
+   "alt": "Welding window burglar proof 2",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Kambai Akau",
+   "page": "https://commons.wikimedia.org/wiki/File:Welding_window_burglar_proof_2.jpg"
+  },
+  {
+   "alt": "Welding pipe",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Newfoundlandguy",
+   "page": "https://commons.wikimedia.org/wiki/File:Welding_pipe.jpg"
+  },
+  {
+   "alt": "Welding Aluminium Picture Frame",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Art Graphics",
+   "page": "https://commons.wikimedia.org/wiki/File:Welding_Aluminium_Picture_Frame.jpg"
+  },
+  {
+   "alt": "Welding man",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Myousry6666",
+   "page": "https://commons.wikimedia.org/wiki/File:Welding_man.jpg"
+  },
+  {
+   "alt": "Welding with precision 17",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Martin Hipangwa",
+   "page": "https://commons.wikimedia.org/wiki/File:Welding_with_precision_17.jpg"
+  }
+ ],
+ "studyabroad": [
+  {
+   "alt": "Indian Biometric Passport (2026) 01",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Gpkp",
+   "page": "https://commons.wikimedia.org/wiki/File:Indian_Biometric_Passport_(2026)_01.jpg"
+  },
+  {
+   "alt": "Indian Biometric Passport (2026) 02",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Gpkp",
+   "page": "https://commons.wikimedia.org/wiki/File:Indian_Biometric_Passport_(2026)_02.jpg"
+  },
+  {
+   "alt": "Indian Passport 01",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Gpkp",
+   "page": "https://commons.wikimedia.org/wiki/File:Indian_Passport_01.jpg"
+  },
+  {
+   "alt": "Four Different Passports",
+   "source": "wikimedia",
+   "license": "cc0",
+   "creator": "Horizon206",
+   "page": "https://commons.wikimedia.org/wiki/File:Four_Different_Passports.jpg"
+  },
+  {
+   "alt": "Indian Passport 03",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Gpkp",
+   "page": "https://commons.wikimedia.org/wiki/File:Indian_Passport_03.jpg"
+  },
+  {
+   "alt": "Travel (67916263)",
+   "source": "wikimedia",
+   "license": "CC BY 3.0",
+   "creator": "\nRavi Kumar",
+   "page": "https://commons.wikimedia.org/wiki/File:Travel_(67916263).jpeg"
+  },
+  {
+   "alt": "Russian passport with stamps",
+   "source": "wikimedia",
+   "license": "cc0",
+   "creator": "ChelizTolyattida",
+   "page": "https://commons.wikimedia.org/wiki/File:Russian_passport_with_stamps.jpg"
+  },
+  {
+   "alt": "Indian Passport Type",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Vikassinghhhh",
+   "page": "https://commons.wikimedia.org/wiki/File:Indian_Passport_Type.png"
+  }
+ ],
+ "travel": [
+  {
+   "alt": "Ella travel the hill country 25",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Nisal Senanayaka",
+   "page": "https://commons.wikimedia.org/wiki/File:Ella_travel_the_hill_country_25.jpg"
+  },
+  {
+   "alt": "Ella travel the hill country 11",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Nisal Senanayaka",
+   "page": "https://commons.wikimedia.org/wiki/File:Ella_travel_the_hill_country_11.jpg"
+  },
+  {
+   "alt": "Ella travel the hill country 04",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Nisal Senanayaka",
+   "page": "https://commons.wikimedia.org/wiki/File:Ella_travel_the_hill_country_04.jpg"
+  },
+  {
+   "alt": "Ella travel the hill country 16",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Nisal Senanayaka",
+   "page": "https://commons.wikimedia.org/wiki/File:Ella_travel_the_hill_country_16.jpg"
+  },
+  {
+   "alt": "Unforgettable travel EL JEEM",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "R.maabid",
+   "page": "https://commons.wikimedia.org/wiki/File:Unforgettable_travel_EL_JEEM.jpg"
+  },
+  {
+   "alt": "Ella travel the hill country 01",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Nisal Senanayaka",
+   "page": "https://commons.wikimedia.org/wiki/File:Ella_travel_the_hill_country_01.jpg"
+  },
+  {
+   "alt": "Ella travel the hill country 03",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Nisal Senanayaka",
+   "page": "https://commons.wikimedia.org/wiki/File:Ella_travel_the_hill_country_03.jpg"
+  },
+  {
+   "alt": "Ella travel the hill country 18",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Nisal Senanayaka",
+   "page": "https://commons.wikimedia.org/wiki/File:Ella_travel_the_hill_country_18.jpg"
+  }
+ ],
+ "yoga": [
+  {
+   "alt": "Sinemorec - Butamiata beach (by Pudelek)",
+   "source": "wikimedia",
+   "license": "CC BY-SA 3.0",
+   "creator": "Pudelek (Marcin Szala)",
+   "page": "https://commons.wikimedia.org/wiki/File:Sinemorec_-_Butamiata_beach_(by_Pudelek).JPG"
+  },
+  {
+   "alt": "Yoga Teacher Training India - Shiva Tattva Yoga, Rishikesh",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Shivatattvayoga",
+   "page": "https://commons.wikimedia.org/wiki/File:Yoga_Teacher_Training_India_-_Shiva_Tattva_Yoga,_Rishikesh_.jpg"
+  },
+  {
+   "alt": "Yoga in Seoul - 2021 (P1085151)",
+   "source": "wikimedia",
+   "license": "CC BY 2.0",
+   "creator": "jodukrae",
+   "page": "https://commons.wikimedia.org/wiki/File:Yoga_in_Seoul_-_2021_(P1085151).jpg"
+  },
+  {
+   "alt": "Yoga participants at yoga complex in Jindal Naturecure Institute , Bangalore , India 03",
+   "source": "wikimedia",
+   "license": "CC BY 4.0",
+   "creator": "Harvinder Chandigarh",
+   "page": "https://commons.wikimedia.org/wiki/File:Yoga_participants_at_yoga_complex_in_Jindal_Naturecure_Institute_,_Bangalore_,_India_03.jpg"
+  },
+  {
+   "alt": "Yoga in Seoul - 2021 (P1085186)",
+   "source": "wikimedia",
+   "license": "CC BY 2.0",
+   "creator": "jodukrae",
+   "page": "https://commons.wikimedia.org/wiki/File:Yoga_in_Seoul_-_2021_(P1085186).jpg"
+  },
+  {
+   "alt": "Meditation Centre, NISER",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Amiwins",
+   "page": "https://commons.wikimedia.org/wiki/File:Meditation_Centre,_NISER.jpg"
+  },
+  {
+   "alt": "Group meditation by East Coast Beach, Singapore",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Zcognito",
+   "page": "https://commons.wikimedia.org/wiki/File:Group_meditation_by_East_Coast_Beach,_Singapore.jpg"
+  },
+  {
+   "alt": "Kundalini Yoga Teacher Training in Rishikesh",
+   "source": "wikimedia",
+   "license": "CC BY 4.0",
+   "creator": "Yogasadhanaguru",
+   "page": "https://commons.wikimedia.org/wiki/File:Kundalini_Yoga_Teacher_Training_in_Rishikesh.jpg"
   }
  ]
 }
