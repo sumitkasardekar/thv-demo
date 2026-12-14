@@ -59,11 +59,11 @@
  ],
  "agro": [
   {
-   "alt": "விவசாயின் நிலம்",
-   "source": "wikimedia",
-   "license": "CC BY 4.0",
-   "creator": "R.S Rakesh Thambikottai",
-   "page": "https://commons.wikimedia.org/wiki/File:%E0%AE%B5%E0%AE%BF%E0%AE%B5%E0%AE%9A%E0%AE%BE%E0%AE%AF%E0%AE%BF%E0%AE%A9%E0%AF%8D_%E0%AE%A8%E0%AE%BF%E0%AE%B2%E0%AE%AE%E0%AF%8D.jpg"
+   "alt": "Wheat Background",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Travel Photographer",
+   "page": "https://stocksnap.io/photo/wheat-background-WUDNIZG6H4"
   },
   {
    "alt": "Agriculture work 1",
@@ -73,32 +73,46 @@
    "page": "https://commons.wikimedia.org/wiki/File:Agriculture_work_1.jpg"
   },
   {
-   "alt": "Okra farming land, agriculture of Ramanathapuram, bhindi, ladies finger farming",
-   "source": "wikimedia",
-   "license": "CC BY 4.0",
-   "creator": "Karthik jeyaraman",
-   "page": "https://commons.wikimedia.org/wiki/File:Okra_farming_land,_agriculture_of_Ramanathapuram,_bhindi,_ladies_finger_farming.jpg"
-  },
-  {
-   "alt": "Rice farming preparing the soil",
-   "source": "wikimedia",
-   "license": "CC BY-SA 4.0",
-   "creator": "రవిచంద్ర",
-   "page": "https://commons.wikimedia.org/wiki/File:Rice_farming_preparing_the_soil.jpg"
-  },
-  {
-   "alt": "Decorative flower agricultural plan greenhouses in Ypsonas",
-   "source": "wikimedia",
+   "alt": "Wheat Grains",
+   "source": "stocksnap",
    "license": "cc0",
-   "creator": "Manyofmay",
-   "page": "https://commons.wikimedia.org/wiki/File:Decorative_flower_agricultural_plan_greenhouses_in_Ypsonas.jpg"
+   "creator": "Paulina Moroz",
+   "page": "https://stocksnap.io/photo/wheat-grains-ZTR6YUEDD7"
   },
   {
-   "alt": "Mulch Farming in Kerala 02",
-   "source": "wikimedia",
-   "license": "CC BY-SA 4.0",
-   "creator": "Ganesh Mohan T",
-   "page": "https://commons.wikimedia.org/wiki/File:Mulch_Farming_in_Kerala_02.jpg"
+   "alt": "Nature Wheat",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Freestocks.org",
+   "page": "https://stocksnap.io/photo/nature-wheat-IM3VNB3844"
+  },
+  {
+   "alt": "Sugar Spoons",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Flat Lay Photos",
+   "page": "https://stocksnap.io/photo/sugar-spoons-3CCLQWRA3V"
+  },
+  {
+   "alt": "Wheat Background",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Travel Photographer",
+   "page": "https://stocksnap.io/photo/wheat-background-EVRIKIGBEY"
+  },
+  {
+   "alt": "Hay Bales",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Skitter Photo",
+   "page": "https://stocksnap.io/photo/hay-bales-0F52D72793"
+  },
+  {
+   "alt": "Food Eat",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Lisa Davies",
+   "page": "https://stocksnap.io/photo/food-eat-RXWC2PDCQQ"
   }
  ],
  "appliances": [
@@ -646,6 +660,64 @@
    "page": "https://commons.wikimedia.org/wiki/File:Live_Kitchen_-_Open_Air_Buffet_Dinner_-_Wikiconference_India_2023_-_Hyderabad_2023-04-27_6172.jpg"
   }
  ],
+ "cctv": [
+  {
+   "alt": "Concrete Wall",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Scott Webb",
+   "page": "https://stocksnap.io/photo/concrete-wall-70GQNT6XZM"
+  },
+  {
+   "alt": "Architecture Building",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Daniel von Appen",
+   "page": "https://stocksnap.io/photo/architecture-building-7BUYQ1UMA9"
+  },
+  {
+   "alt": "Technology Gadgets",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "WDnet Studio",
+   "page": "https://stocksnap.io/photo/technology-gadgets-SYRSHXD59H"
+  },
+  {
+   "alt": "Security Surveillance",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "The Building Envelope",
+   "page": "https://stocksnap.io/photo/security-surveillance-E8U0GNCPI8"
+  },
+  {
+   "alt": "Cable Wire",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Theo Thomaidis",
+   "page": "https://stocksnap.io/photo/cable-wire-FJ4PPOIOOE"
+  },
+  {
+   "alt": "CCTV VGP 2nd Main Beach Uthandi Aug22 D72 24927",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "\n\n\nThis Photo was taken by Timothy A. Gonsalves.  Feel free to use my photos, bu",
+   "page": "https://commons.wikimedia.org/wiki/File:CCTV_VGP_2nd_Main_Beach_Uthandi_Aug22_D72_24927.jpg"
+  },
+  {
+   "alt": "Cctv Camera",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Alex Knight",
+   "page": "https://stocksnap.io/photo/cctv-camera-1VZ50RICYR"
+  },
+  {
+   "alt": "Security camera, September 2018",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Cody Logan",
+   "page": "https://commons.wikimedia.org/wiki/File:Security_camera,_September_2018.jpg"
+  }
+ ],
  "cleaning": [
   {
    "alt": "Woman cleaning kitchen cabinets in a bright home",
@@ -1066,6 +1138,108 @@
    "license": "cc0",
    "creator": "Altered Reality",
    "page": "https://stocksnap.io/photo/gift-birthday-UTVTUMZ4LW"
+  }
+ ],
+ "coworking": [
+  {
+   "alt": "Business Meeting",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Direct Media",
+   "page": "https://stocksnap.io/photo/business-meeting-Z1ZIMB54UM"
+  },
+  {
+   "alt": "Coworker Working",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Burst",
+   "page": "https://stocksnap.io/photo/coworker-working-QEUHCFGQNP"
+  },
+  {
+   "alt": "Working Typing",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Bench Accounting",
+   "page": "https://stocksnap.io/photo/working-typing-0E0M5W9O3V"
+  },
+  {
+   "alt": "Writing Papers",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Helloquence",
+   "page": "https://stocksnap.io/photo/writing-papers-Y01VDYAX63"
+  },
+  {
+   "alt": "Working Women",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Kristin Hardwick",
+   "page": "https://stocksnap.io/photo/working-women-DC7JUJKYTQ"
+  },
+  {
+   "alt": "Man Woman",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Burst",
+   "page": "https://stocksnap.io/photo/man-woman-6XELVX8KAN"
+  },
+  {
+   "alt": "Business Women",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Direct Media",
+   "page": "https://stocksnap.io/photo/business-women-BOWOZQBREK"
+  },
+  {
+   "alt": "Macbook Laptop",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Wilfred Iven",
+   "page": "https://stocksnap.io/photo/macbook-laptop-RMATTE7HXJ"
+  }
+ ],
+ "dental": [
+  {
+   "alt": "Chair Dentist",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Daniel Frank",
+   "page": "https://stocksnap.io/photo/chair-dentist-3J10QN5PTS"
+  },
+  {
+   "alt": "Dentist Orthodontist",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Michal Jarmoluk",
+   "page": "https://stocksnap.io/photo/dentist-orthodontist-6HV52GTPO3"
+  },
+  {
+   "alt": "Chair Dentist",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Daniel Frank",
+   "page": "https://stocksnap.io/photo/chair-dentist-N79O15BH30"
+  },
+  {
+   "alt": "Chair Dentist",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Daniel Frank",
+   "page": "https://stocksnap.io/photo/chair-dentist-E4SV0WQ539"
+  },
+  {
+   "alt": "Clinic Doctor",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Mali Maeder",
+   "page": "https://stocksnap.io/photo/clinic-doctor-6C4YTOELUE"
+  },
+  {
+   "alt": "People Girl",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Allef Vinicius",
+   "page": "https://stocksnap.io/photo/people-girl-693PZB7YZT"
   }
  ],
  "diagnostics": [
@@ -2803,6 +2977,108 @@
    "page": "https://commons.wikimedia.org/wiki/File:Smiling_girl_in_the_rice_fields_with_her_grandmother_in_Laos.jpg"
   }
  ],
+ "optical": [
+  {
+   "alt": "Eyeglasses Blackandwhite",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Stephen Niemeier",
+   "page": "https://stocksnap.io/photo/eyeglasses-blackandwhite-1W2R2CXCOW"
+  },
+  {
+   "alt": "Woman Sunglasses",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Bruce Mars",
+   "page": "https://stocksnap.io/photo/woman-sunglasses-MO7PZ7AYIC"
+  },
+  {
+   "alt": "Eyeglasses Book",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Skitter Photo",
+   "page": "https://stocksnap.io/photo/eyeglasses-book-OU5DSWRBTQ"
+  },
+  {
+   "alt": "Eyeglasses Frame",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Keilidh Ewan",
+   "page": "https://stocksnap.io/photo/eyeglasses-frame-9HS4URMGHI"
+  },
+  {
+   "alt": "Eyeglasses Paper",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Mari Helin-Tuominen",
+   "page": "https://stocksnap.io/photo/eyeglasses-paper-PYTV05HP7I"
+  },
+  {
+   "alt": "Woman Sunglasses",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Garon Piceli",
+   "page": "https://stocksnap.io/photo/woman-sunglasses-FRHAMZCZ2X"
+  },
+  {
+   "alt": "Sunglasses Sand",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Nitin Dhumal",
+   "page": "https://stocksnap.io/photo/sunglasses-sand-96YLE8L499"
+  },
+  {
+   "alt": "Eyeglasses Macbook",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Aliis Sinisalu",
+   "page": "https://stocksnap.io/photo/eyeglasses-macbook-2SLJBDK4T0"
+  }
+ ],
+ "packaging": [
+  {
+   "alt": "Cardboard Box",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Matt Bango",
+   "page": "https://stocksnap.io/photo/cardboard-box-USP4WCYPBW"
+  },
+  {
+   "alt": "Box Boxes",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Bench Accounting",
+   "page": "https://stocksnap.io/photo/box-boxes-WP1KHDXGOY"
+  },
+  {
+   "alt": "Gift Box",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Negative Space",
+   "page": "https://stocksnap.io/photo/gift-box-MVXFOGU8DF"
+  },
+  {
+   "alt": "Gift Box",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Altered Reality",
+   "page": "https://stocksnap.io/photo/gift-box-YZOCM3TBYT"
+  },
+  {
+   "alt": "Gift Box",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "David Everett Strickler",
+   "page": "https://stocksnap.io/photo/gift-box-RIJZFSTJNH"
+  },
+  {
+   "alt": "Gift Box",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "George Dolgikh",
+   "page": "https://stocksnap.io/photo/gift-box-GYTXUYX26M"
+  }
+ ],
  "pestcontrol": [
   {
    "alt": "House Home",
@@ -3378,18 +3654,32 @@
  ],
  "realestate": [
   {
-   "alt": "Modern House Eraviputhenthurai Mar24 A7C 10223",
-   "source": "wikimedia",
-   "license": "CC BY-SA 4.0",
-   "creator": "\n\n\nThis Photo was taken by Timothy A. Gonsalves.  Feel free to use my photos, bu",
-   "page": "https://commons.wikimedia.org/wiki/File:Modern_House_Eraviputhenthurai_Mar24_A7C_10223.jpg"
+   "alt": "Apartment Condo",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Jimmy Chang",
+   "page": "https://stocksnap.io/photo/apartment-condo-BNH9766JSL"
   },
   {
-   "alt": "South Modern House Testa Zanskar Jun24 A7CR 01165",
-   "source": "wikimedia",
-   "license": "CC BY-SA 4.0",
-   "creator": "\n\n\nThis Photo was taken by Timothy A. Gonsalves.  Feel free to use my photos, bu",
-   "page": "https://commons.wikimedia.org/wiki/File:South_Modern_House_Testa_Zanskar_Jun24_A7CR_01165.jpg"
+   "alt": "Modern Building",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Matt Bango",
+   "page": "https://stocksnap.io/photo/modern-building-PK7IF2AJDW"
+  },
+  {
+   "alt": "Modern Building",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "The Building Envelope",
+   "page": "https://stocksnap.io/photo/modern-building-LTN3DJWLQR"
+  },
+  {
+   "alt": "Modern Building",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Mike Moloney",
+   "page": "https://stocksnap.io/photo/modern-building-KJMCMT9L2C"
   },
   {
    "alt": "Modern House Eraviputhenthurai Mar24 A7C 10232",
@@ -3399,39 +3689,25 @@
    "page": "https://commons.wikimedia.org/wiki/File:Modern_House_Eraviputhenthurai_Mar24_A7C_10232.jpg"
   },
   {
-   "alt": "Modern Homes Town Jahanabad",
+   "alt": "Modern Building",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "The Building Envelope",
+   "page": "https://stocksnap.io/photo/modern-building-9HV31ATTJD"
+  },
+  {
+   "alt": "Architecture Buildings",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "J%E1n%20Jakub%20Nani%u0161ta",
+   "page": "https://stocksnap.io/photo/architecture-buildings-XVS8FFEABO"
+  },
+  {
+   "alt": "Modern House Eraviputhenthurai Mar24 A7C 10223",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
-   "creator": "Himanshu Gupta",
-   "page": "https://commons.wikimedia.org/wiki/File:Modern_Homes_Town_Jahanabad.jpg"
-  },
-  {
-   "alt": "Modern residential architecture with curved design and exposed brick in Mysore, India",
-   "source": "wikimedia",
-   "license": "CC BY 2.0",
-   "creator": "Evan Lovely",
-   "page": "https://commons.wikimedia.org/wiki/File:Modern_residential_architecture_with_curved_design_and_exposed_brick_in_Mysore,_India.jpg"
-  },
-  {
-   "alt": "Modern house in kerala",
-   "source": "wikimedia",
-   "license": "CC BY-SA 4.0",
-   "creator": "Kottakkalnet",
-   "page": "https://commons.wikimedia.org/wiki/File:Modern_house_in_kerala.jpg"
-  },
-  {
-   "alt": "Modern gray house in Punjab",
-   "source": "wikimedia",
-   "license": "CC BY-SA 4.0",
-   "creator": "SUKHDEEP2923",
-   "page": "https://commons.wikimedia.org/wiki/File:Modern_gray_house_in_Punjab.jpg"
-  },
-  {
-   "alt": "Modern house in the Joysana Retreat, a resort in Oinam town, near Nambol town, in Manipur",
-   "source": "wikimedia",
-   "license": "CC BY 4.0",
-   "creator": "Haoreima",
-   "page": "https://commons.wikimedia.org/wiki/File:Modern_house_in_the_Joysana_Retreat,_a_resort_in_Oinam_town,_near_Nambol_town,_in_Manipur_state_(Kangleipak)_08.jpg"
+   "creator": "\n\n\nThis Photo was taken by Timothy A. Gonsalves.  Feel free to use my photos, bu",
+   "page": "https://commons.wikimedia.org/wiki/File:Modern_House_Eraviputhenthurai_Mar24_A7C_10223.jpg"
   }
  ],
  "recruitment": [
@@ -4042,6 +4318,64 @@
    "license": "CC BY-SA 3.0",
    "creator": "Diego Delso",
    "page": "https://commons.wikimedia.org/wiki/File:Phimeanakas,_Angkor_Thom,_Camboya,_2013-08-16,_DD_12.jpg"
+  }
+ ],
+ "textile": [
+  {
+   "alt": "Sewingmachine Fabric",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Jakub Rostkowski",
+   "page": "https://stocksnap.io/photo/sewingmachine-fabric-KIQZK3COIU"
+  },
+  {
+   "alt": "String Crafts",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Terri Bleeker",
+   "page": "https://stocksnap.io/photo/string-crafts-8DR2721L3N"
+  },
+  {
+   "alt": "Purple Fabric",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Seacoast Sage",
+   "page": "https://stocksnap.io/photo/purple-fabric-OKWIFWMLD4"
+  },
+  {
+   "alt": "Colorful Sari",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Seacoast Sage",
+   "page": "https://stocksnap.io/photo/colorful-sari-DC17RTS8K9"
+  },
+  {
+   "alt": "Fabric Texture",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Seacoast Sage",
+   "page": "https://stocksnap.io/photo/fabric-texture-TYBVHV6IAD"
+  },
+  {
+   "alt": "Sewing Thread",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Jaroslaw%20Puszczy%u0144ski",
+   "page": "https://stocksnap.io/photo/sewing-thread-BNPINSTRSE"
+  },
+  {
+   "alt": "Sewing String",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Marcin Milewski",
+   "page": "https://stocksnap.io/photo/sewing-string-IOADNBK0WN"
+  },
+  {
+   "alt": "Sewing Thread",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Birch Landing Home",
+   "page": "https://stocksnap.io/photo/sewing-thread-TUSNCRKPBJ"
   }
  ],
  "travel": [
