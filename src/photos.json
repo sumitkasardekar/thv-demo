@@ -1,4 +1,62 @@
 {
+ "academy": [
+  {
+   "alt": "Music Notes",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Radek Grzybowski",
+   "page": "https://stocksnap.io/photo/music-notes-5ORW0DPIR5"
+  },
+  {
+   "alt": "Couple Dancing",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Senior Living",
+   "page": "https://stocksnap.io/photo/couple-dancing-W573GGPRDW"
+  },
+  {
+   "alt": "Microphone Music",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Freestocks.org",
+   "page": "https://stocksnap.io/photo/microphone-music-8KQC04JDT0"
+  },
+  {
+   "alt": "Band Music",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Jens Thekkeveettil",
+   "page": "https://stocksnap.io/photo/band-music-RJWNF1GVHZ"
+  },
+  {
+   "alt": "Ukulele Music",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Pawel Kadysz",
+   "page": "https://stocksnap.io/photo/ukulele-music-5ZPN66JSA4"
+  },
+  {
+   "alt": "Music Sheet",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Aleksander%20D%u0119bowski",
+   "page": "https://stocksnap.io/photo/music-sheet-8Q3VKD9LIU"
+  },
+  {
+   "alt": "Electricguitar Music",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Tomasz%20Gaw%u0142owski",
+   "page": "https://stocksnap.io/photo/electricguitar-music-EOLQZQAPWS"
+  },
+  {
+   "alt": "Couple Dancing",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Senior Living",
+   "page": "https://stocksnap.io/photo/couple-dancing-2LSBSSWRFG"
+  }
+ ],
  "agro": [
   {
    "alt": "விவசாயின் நிலம்",
@@ -41,6 +99,50 @@
    "license": "CC BY-SA 4.0",
    "creator": "Ganesh Mohan T",
    "page": "https://commons.wikimedia.org/wiki/File:Mulch_Farming_in_Kerala_02.jpg"
+  }
+ ],
+ "appliances": [
+  {
+   "alt": "Kitchen Sink",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "The Pic Pac",
+   "page": "https://stocksnap.io/photo/kitchen-sink-L07UXRLREE"
+  },
+  {
+   "alt": "Kitchen Stove",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Jordan Sanchez",
+   "page": "https://stocksnap.io/photo/kitchen-stove-T79SNT9MGV"
+  },
+  {
+   "alt": "Kitchen Teapot",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Matt Bango",
+   "page": "https://stocksnap.io/photo/kitchen-teapot-ND9JSEK2QN"
+  },
+  {
+   "alt": "Kitchen Stove",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Jens Johnsson",
+   "page": "https://stocksnap.io/photo/kitchen-stove-5SBBBGM9KH"
+  },
+  {
+   "alt": "House Kitchen",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Jaros%u0142aw%20Ceborski",
+   "page": "https://stocksnap.io/photo/house-kitchen-PST1NUKHXP"
+  },
+  {
+   "alt": "Kitchen Spoon",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Jess Watters",
+   "page": "https://stocksnap.io/photo/kitchen-spoon-49FQQBTLIN"
   }
  ],
  "architect": [
@@ -646,6 +748,64 @@
    "page": "https://stocksnap.io/photo/doctor-working-WTWX4BZ4FD"
   }
  ],
+ "cloudkitchen": [
+  {
+   "alt": "Cooking Ingredients",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Tim Sullivan",
+   "page": "https://stocksnap.io/photo/cooking-ingredients-573HXXCQWB"
+  },
+  {
+   "alt": "Couple Love",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Direct Media",
+   "page": "https://stocksnap.io/photo/couple-love-AFCR9IPWBS"
+  },
+  {
+   "alt": "Cutting Fruit",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Direct Media",
+   "page": "https://stocksnap.io/photo/cutting-fruit-ULIKLNPKK0"
+  },
+  {
+   "alt": "Carrots Ingredients",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Tim Sullivan",
+   "page": "https://stocksnap.io/photo/carrots-ingredients-QGUACA3J1P"
+  },
+  {
+   "alt": "Kitchen Teapot",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Matt Bango",
+   "page": "https://stocksnap.io/photo/kitchen-teapot-ND9JSEK2QN"
+  },
+  {
+   "alt": "House Home",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Mike Birdy",
+   "page": "https://stocksnap.io/photo/house-home-SG5BA6JI8V"
+  },
+  {
+   "alt": "Spice Jar",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Candace McDaniel",
+   "page": "https://stocksnap.io/photo/spice-jar-MZJ54E9D0E"
+  },
+  {
+   "alt": "Bowl Apples",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Tim Sullivan",
+   "page": "https://stocksnap.io/photo/bowl-apples-2SHBGB4ZCZ"
+  }
+ ],
  "coaching": [
   {
    "alt": "Classroom at Rensselaer Polytechnic Institute",
@@ -702,6 +862,64 @@
    "license": "CC BY 4.0",
    "creator": "Harrison Keely",
    "page": "https://commons.wikimedia.org/wiki/File:A_computer_science_classroom_at_Lee_University_in_Cleveland,_Tennessee,_United_States_02.jpg"
+  }
+ ],
+ "college": [
+  {
+   "alt": "Elementary Graduation in the Philippines",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Julan Shirwod Nueva",
+   "page": "https://commons.wikimedia.org/wiki/File:Elementary_Graduation_in_the_Philippines.jpg"
+  },
+  {
+   "alt": "People Girls",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Brodie Vissers",
+   "page": "https://stocksnap.io/photo/people-girls-Y2AHVPYB51"
+  },
+  {
+   "alt": "Education Graduation",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Candace McDaniel",
+   "page": "https://stocksnap.io/photo/education-graduation-XAL3MIM3OC"
+  },
+  {
+   "alt": "Math Equation",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Snufkin",
+   "page": "https://stocksnap.io/photo/math-equation-GQ1ZPF01BL"
+  },
+  {
+   "alt": "People Student",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Davide Cantelli",
+   "page": "https://stocksnap.io/photo/people-student-EWT7K0DQLN"
+  },
+  {
+   "alt": "Library Books",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Josh Felise",
+   "page": "https://stocksnap.io/photo/library-books-4TDHSPIMJ6"
+  },
+  {
+   "alt": "People Girls",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Brodie Vissers",
+   "page": "https://stocksnap.io/photo/people-girls-N444PJYUP9"
+  },
+  {
+   "alt": "Terra Nova High School graduation",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "VirginiaBeach78",
+   "page": "https://commons.wikimedia.org/wiki/File:Terra_Nova_High_School_graduation.jpg"
   }
  ],
  "construction": [
@@ -792,6 +1010,64 @@
    "page": "https://commons.wikimedia.org/wiki/File:SCVTA_Board_meeting_2019-11-07.jpg"
   }
  ],
+ "courier": [
+  {
+   "alt": "Pictures Photos",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Joanna Kosinska",
+   "page": "https://stocksnap.io/photo/pictures-photos-TP3GQ9C2S3"
+  },
+  {
+   "alt": "Clipboard Hand",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Kristin Hardwick",
+   "page": "https://stocksnap.io/photo/clipboard-hand-TRKNLIGFAJ"
+  },
+  {
+   "alt": "Gift Box",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Altered Reality",
+   "page": "https://stocksnap.io/photo/gift-box-PIHUS3UFDJ"
+  },
+  {
+   "alt": "Cardboard Box",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Matt Bango",
+   "page": "https://stocksnap.io/photo/cardboard-box-USP4WCYPBW"
+  },
+  {
+   "alt": "Vintage Packaging",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Eneida Nieves",
+   "page": "https://stocksnap.io/photo/vintage-packaging-DXPPJOEVZP"
+  },
+  {
+   "alt": "Post Boxes",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Bruce Mars",
+   "page": "https://stocksnap.io/photo/post-boxes-7RXXVCE42D"
+  },
+  {
+   "alt": "Mail Box",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Matt Bango",
+   "page": "https://stocksnap.io/photo/mail-box-ECNUHMTZJ4"
+  },
+  {
+   "alt": "Gift Birthday",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Altered Reality",
+   "page": "https://stocksnap.io/photo/gift-birthday-UTVTUMZ4LW"
+  }
+ ],
  "diagnostics": [
   {
    "alt": "CDC India Laboratory Capacity (36397242613)",
@@ -836,13 +1112,71 @@
    "page": "https://commons.wikimedia.org/wiki/File:Chemical_laboratory_234.jpg"
   }
  ],
+ "driving": [
+  {
+   "alt": "Road Highway",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Kaique Rocha",
+   "page": "https://stocksnap.io/photo/road-highway-66X7POV7YQ"
+  },
+  {
+   "alt": "Woman Driving",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Burst",
+   "page": "https://stocksnap.io/photo/woman-driving-G8GSBPQZUB"
+  },
+  {
+   "alt": "Driving Car",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Matheus Bertelli",
+   "page": "https://stocksnap.io/photo/driving-car-ZUFTSZQS2P"
+  },
+  {
+   "alt": "Driving Steeringwheel",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Juan Di Nella",
+   "page": "https://stocksnap.io/photo/driving-steeringwheel-42EEF15DFA"
+  },
+  {
+   "alt": "Guy Man",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Negative Space",
+   "page": "https://stocksnap.io/photo/guy-man-F2QIF4C8DI"
+  },
+  {
+   "alt": "Car Vehicle",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "JD Weiher",
+   "page": "https://stocksnap.io/photo/car-vehicle-39YYILK2JA"
+  },
+  {
+   "alt": "Highway Road",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Markus Spiske",
+   "page": "https://stocksnap.io/photo/highway-road-AOEI2XN99G"
+  },
+  {
+   "alt": "Drive Road",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Oliur Rahman",
+   "page": "https://stocksnap.io/photo/drive-road-FQRO5OYESR"
+  }
+ ],
  "electrical": [
   {
-   "alt": "Electrician at work (2)",
-   "source": "wikimedia",
-   "license": "CC BY-SA 4.0",
-   "creator": "Sid Mbog",
-   "page": "https://commons.wikimedia.org/wiki/File:Electrician_at_work_(2).jpg"
+   "alt": "Electrician Electricity",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Michal Jarmoluk",
+   "page": "https://stocksnap.io/photo/electrician-electricity-3A5FXM89OG"
   },
   {
    "alt": "Electrician at work, Goa, India. 3",
@@ -852,18 +1186,25 @@
    "page": "https://commons.wikimedia.org/wiki/File:Electrician_at_work,_Goa,_India._3.jpg"
   },
   {
-   "alt": "Electrician 02",
+   "alt": "Electrician at work (2)",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
-   "creator": "Amuzujoe",
-   "page": "https://commons.wikimedia.org/wiki/File:Electrician_02.jpg"
+   "creator": "Sid Mbog",
+   "page": "https://commons.wikimedia.org/wiki/File:Electrician_at_work_(2).jpg"
   },
   {
-   "alt": "Electrician Working",
+   "alt": "Electricians fixing electricity meter 5",
    "source": "wikimedia",
-   "license": "CC BY 2.0",
-   "creator": "photo taken by flickr user editor B",
-   "page": "https://commons.wikimedia.org/wiki/File:Electrician_Working.jpg"
+   "license": "cc0",
+   "creator": "Jeromi Mikhael",
+   "page": "https://commons.wikimedia.org/wiki/File:Electricians_fixing_electricity_meter_5.jpg"
+  },
+  {
+   "alt": "Electrician Electricity",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Michal Jarmoluk",
+   "page": "https://stocksnap.io/photo/electrician-electricity-QJ55PI34SY"
   },
   {
    "alt": "Electrician at work, Goa, India",
@@ -873,11 +1214,11 @@
    "page": "https://commons.wikimedia.org/wiki/File:Electrician_at_work,_Goa,_India.jpg"
   },
   {
-   "alt": "Electricians fixing electricity meter 5",
+   "alt": "Electrician 02",
    "source": "wikimedia",
-   "license": "cc0",
-   "creator": "Jeromi Mikhael",
-   "page": "https://commons.wikimedia.org/wiki/File:Electricians_fixing_electricity_meter_5.jpg"
+   "license": "CC BY-SA 4.0",
+   "creator": "Amuzujoe",
+   "page": "https://commons.wikimedia.org/wiki/File:Electrician_02.jpg"
   },
   {
    "alt": "Electrician repairing a fun 4",
@@ -945,6 +1286,57 @@
    "page": "https://stocksnap.io/photo/macbook-laptop-UDIGU0A2SN"
   }
  ],
+ "engineering": [
+  {
+   "alt": "Engine Block",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Leeroy",
+   "page": "https://stocksnap.io/photo/engine-block-739D74EEB8"
+  },
+  {
+   "alt": "Brooklyn Glass (32606)a",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Rhododendrites",
+   "page": "https://commons.wikimedia.org/wiki/File:Brooklyn_Glass_(32606)a.jpg"
+  },
+  {
+   "alt": "Engine Machine",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Michael Mroczek",
+   "page": "https://stocksnap.io/photo/engine-machine-RDQ85OYVLO"
+  },
+  {
+   "alt": "Duisburg, Landschaftspark Duisburg-Nord -- 2020 -- 7824-6",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Dietmar Rabich",
+   "page": "https://commons.wikimedia.org/wiki/File:Duisburg,_Landschaftspark_Duisburg-Nord_--_2020_--_7824-6.jpg"
+  },
+  {
+   "alt": "Engine Guages",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Little Visuals",
+   "page": "https://stocksnap.io/photo/engine-guages-0A130D5CED"
+  },
+  {
+   "alt": "Jumpercables Battery",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Pawel Kadysz",
+   "page": "https://stocksnap.io/photo/jumpercables-battery-T7T37KWY8G"
+  },
+  {
+   "alt": "Engineer with Steam from Toy Train - Darjeeling - West Bengal - India (12406822853)",
+   "source": "wikimedia",
+   "license": "CC BY-SA 2.0",
+   "creator": "Adam Jones from Kelowna, BC, Canada",
+   "page": "https://commons.wikimedia.org/wiki/File:Engineer_with_Steam_from_Toy_Train_-_Darjeeling_-_West_Bengal_-_India_(12406822853).jpg"
+  }
+ ],
  "events": [
   {
    "alt": "Goa, India -- Traditional wedding of a Catholic couple",
@@ -1003,62 +1395,120 @@
    "page": "https://commons.wikimedia.org/wiki/File:India_-_Colours_of_India_-_006_-_Wedding_Meal.jpg"
   }
  ],
+ "exim": [
+  {
+   "alt": "Container Van",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Chuttersnap",
+   "page": "https://stocksnap.io/photo/container-van-PYJKVJ1ST1"
+  },
+  {
+   "alt": "Airport Airplane",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Andrew Branch",
+   "page": "https://stocksnap.io/photo/airport-airplane-PEQJJ1O6ZY"
+  },
+  {
+   "alt": "Container Van",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Chuttersnap",
+   "page": "https://stocksnap.io/photo/container-van-3WNMV618K6"
+  },
+  {
+   "alt": "Cardboard Box",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Matt Bango",
+   "page": "https://stocksnap.io/photo/cardboard-box-USP4WCYPBW"
+  },
+  {
+   "alt": "Container Van",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Chuttersnap",
+   "page": "https://stocksnap.io/photo/container-van-DMDOCAYEKT"
+  },
+  {
+   "alt": "Cargo Ships",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Martin%20D%F6rsch",
+   "page": "https://stocksnap.io/photo/cargo-ships-1CFC9715A4"
+  },
+  {
+   "alt": "Container Van",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Chuttersnap",
+   "page": "https://stocksnap.io/photo/container-van-NSDBMD9SMN"
+  },
+  {
+   "alt": "Boats Ships",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Markus Spiske",
+   "page": "https://stocksnap.io/photo/boats-ships-27D9PQ26RJ"
+  }
+ ],
  "eyehospital": [
   {
-   "alt": "PRIME CREW - EYE EXAMINATION - ASTRONAUT VIRGIL I. GRISSOM - PERSONNEL",
-   "source": "wikimedia",
-   "license": "pdm",
-   "creator": "NASA",
-   "page": "https://commons.wikimedia.org/wiki/File:PRIME_CREW_-_EYE_EXAMINATION_-_ASTRONAUT_VIRGIL_I._GRISSOM_-_PERSONNEL.jpg"
+   "alt": "Eye Closeup",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Lisa Fotios",
+   "page": "https://stocksnap.io/photo/eye-closeup-LXZ77IYCTB"
   },
   {
-   "alt": "US Navy 070809-N-9195K-015 Cmdr. Elizabeth Satter performs an eye exam on a local man duri",
-   "source": "wikimedia",
-   "license": "pdm",
-   "creator": "U.S. Navy photo by Mass Communication Specialist 3rd Class Patrick M. Kearney",
-   "page": "https://commons.wikimedia.org/wiki/File:US_Navy_070809-N-9195K-015_Cmdr._Elizabeth_Satter_performs_an_eye_exam_on_a_local_man_during_a_medical_civic_action_program_(MEDCAP)_at_Bunabun_Heath_Center_in_support_of_Pacific_Partnership.jpg"
+   "alt": "Woman Glasses",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Christian Mackie",
+   "page": "https://stocksnap.io/photo/woman-glasses-7RKWHUXLMQ"
   },
   {
-   "alt": "Luke AFB eye exam",
-   "source": "wikimedia",
-   "license": "pdm",
-   "creator": "U.S. Air Force photo/Staff Sgt. Darlene Seltmann",
-   "page": "https://commons.wikimedia.org/wiki/File:Luke_AFB_eye_exam.jpg"
+   "alt": "Reading Glasses",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Artsy Crafty",
+   "page": "https://stocksnap.io/photo/reading-glasses-ZY79KSA2I1"
   },
   {
-   "alt": "U.S. Navy Lt. Cmdr. Patricia Anderson, an optometrist with the Naval Reserve, performs an",
-   "source": "wikimedia",
-   "license": "pdm",
-   "creator": "Maj Guy Hayes",
-   "page": "https://commons.wikimedia.org/wiki/File:U.S._Navy_Lt._Cmdr._Patricia_Anderson,_an_optometrist_with_the_Naval_Reserve,_performs_an_eye_exam_at_the_Alaska_National_Guard_armory_in_Nome,_Alaska,_April_16,_2012_120416-F-ZH346-001.jpg"
+   "alt": "Eye Humaneye",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Salvatore Ventura",
+   "page": "https://stocksnap.io/photo/eye-humaneye-ATX4KHFRHK"
   },
   {
-   "alt": "Spangdahlem Air Base Eye Exam (6456640)",
-   "source": "wikimedia",
-   "license": "pdm",
-   "creator": "U.S. Air Force photo by Senior Airman Kiana Mitchell",
-   "page": "https://commons.wikimedia.org/wiki/File:Spangdahlem_Air_Base_Eye_Exam_(6456640).jpg"
+   "alt": "Eye Green",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Pawe%u0142%20Chrz%u0105szczewski",
+   "page": "https://stocksnap.io/photo/eye-green-OUH9F7WAG7"
   },
   {
-   "alt": "Spangdahlem Air Base Eye Exam (6456641)",
-   "source": "wikimedia",
-   "license": "pdm",
-   "creator": "U.S. Air Force photo by Senior Airman Kiana Mitchell",
-   "page": "https://commons.wikimedia.org/wiki/File:Spangdahlem_Air_Base_Eye_Exam_(6456641).jpg"
+   "alt": "Reading Glasses",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Kristin Hardwick",
+   "page": "https://stocksnap.io/photo/reading-glasses-2RHWIACZP0"
   },
   {
-   "alt": "US Navy 070901-N-9195K-045 Cmdr. Elizabeth Satter performs an eye exam on a local woman du",
-   "source": "wikimedia",
-   "license": "pdm",
-   "creator": "U.S. Navy photo by Mass Communication Specialist 3rd Class Patrick M. Kearney",
-   "page": "https://commons.wikimedia.org/wiki/File:US_Navy_070901-N-9195K-045_Cmdr._Elizabeth_Satter_performs_an_eye_exam_on_a_local_woman_during_a_medical_civic_action_program_held_at_Delap_High_School.jpg"
+   "alt": "Eyes Eyelashes",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Soroush Karimi",
+   "page": "https://stocksnap.io/photo/eyes-eyelashes-2B47ZJBEU3"
   },
   {
-   "alt": "Corpsman gives eye exam to man in Tonga during Pacific Partnership. (5622924986)",
-   "source": "wikimedia",
-   "license": "pdm",
-   "creator": "Official U.S. Navy Page from United States of America",
-   "page": "https://commons.wikimedia.org/wiki/File:Corpsman_gives_eye_exam_to_man_in_Tonga_during_Pacific_Partnership._(5622924986).jpg"
+   "alt": "Eye",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Skitter Photo",
+   "page": "https://stocksnap.io/photo/eye-FURMEWK4OJ"
   }
  ],
  "fashion": [
@@ -1121,11 +1571,11 @@
  ],
  "furniture": [
   {
-   "alt": "Sofa file 1434",
-   "source": "wikimedia",
+   "alt": "House Interior",
+   "source": "stocksnap",
    "license": "cc0",
-   "creator": "Somiqureshi",
-   "page": "https://commons.wikimedia.org/wiki/File:Sofa_file_1434.jpg"
+   "creator": "Nathan Fertig",
+   "page": "https://stocksnap.io/photo/house-interior-WDVIQZEXML"
   },
   {
    "alt": "Lady Catching Up On News (246080139)",
@@ -1135,46 +1585,46 @@
    "page": "https://commons.wikimedia.org/wiki/File:Lady_Catching_Up_On_News_(246080139).jpeg"
   },
   {
-   "alt": "Sofa MET DP278697",
-   "source": "wikimedia",
+   "alt": "Interior Design",
+   "source": "stocksnap",
    "license": "cc0",
-   "creator": "Duncan Phyfe",
-   "page": "https://commons.wikimedia.org/wiki/File:Sofa_MET_DP278697.jpg"
+   "creator": "Kristin Hardwick",
+   "page": "https://stocksnap.io/photo/interior-design-HIH67XC5G0"
   },
   {
-   "alt": "Sofa MET DP171096",
-   "source": "wikimedia",
+   "alt": "House Home",
+   "source": "stocksnap",
    "license": "cc0",
-   "creator": "Duncan Phyfe",
-   "page": "https://commons.wikimedia.org/wiki/File:Sofa_MET_DP171096.jpg"
+   "creator": "Kari Shea",
+   "page": "https://stocksnap.io/photo/house-home-6M49G7YDLK"
   },
   {
-   "alt": "Sofa MET DP171098",
-   "source": "wikimedia",
+   "alt": "Interior Design",
+   "source": "stocksnap",
    "license": "cc0",
-   "creator": "Duncan Phyfe",
-   "page": "https://commons.wikimedia.org/wiki/File:Sofa_MET_DP171098.jpg"
+   "creator": "Breather",
+   "page": "https://stocksnap.io/photo/interior-design-478BZDEA2Y"
   },
   {
-   "alt": "Sofa MET ADA3269",
-   "source": "wikimedia",
+   "alt": "House Interior",
+   "source": "stocksnap",
    "license": "cc0",
-   "creator": "Auguste Émile Leprince-Ringuet",
-   "page": "https://commons.wikimedia.org/wiki/File:Sofa_MET_ADA3269.jpg"
+   "creator": "Tim Wright",
+   "page": "https://stocksnap.io/photo/house-interior-XCOZ3XTV7M"
   },
   {
-   "alt": "Sofa MET APS2430",
-   "source": "wikimedia",
+   "alt": "Office Business",
+   "source": "stocksnap",
    "license": "cc0",
-   "creator": "John Henry Belter",
-   "page": "https://commons.wikimedia.org/wiki/File:Sofa_MET_APS2430.jpg"
+   "creator": "Sophia Baboolal",
+   "page": "https://stocksnap.io/photo/office-business-S5GFL81F72"
   },
   {
-   "alt": "Sofa MET DP-12204-002",
-   "source": "wikimedia",
+   "alt": "Living Room",
+   "source": "stocksnap",
    "license": "cc0",
-   "creator": "",
-   "page": "https://commons.wikimedia.org/wiki/File:Sofa_MET_DP-12204-002.jpg"
+   "creator": "Dan Gold",
+   "page": "https://stocksnap.io/photo/living-room-BI0P6D3WL9"
   }
  ],
  "furnituremfg": [
@@ -1571,46 +2021,118 @@
  ],
  "insurance": [
   {
-   "alt": "Family at Fatehpur Sikri, India (23578308526)",
-   "source": "wikimedia",
-   "license": "CC BY 2.0",
-   "creator": "Juan Antonio Segal from Madrid, Spain",
-   "page": "https://commons.wikimedia.org/wiki/File:Family_at_Fatehpur_Sikri,_India_(23578308526).jpg"
+   "alt": "Family Playing",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Direct Media",
+   "page": "https://stocksnap.io/photo/family-playing-AJU8ODUJSV"
   },
   {
-   "alt": "Pune, Maharashtra, India, Family, Mothers and their children",
-   "source": "wikimedia",
-   "license": "CC BY 4.0",
-   "creator": "Vyacheslav Argenberg",
-   "page": "https://commons.wikimedia.org/wiki/File:Pune,_Maharashtra,_India,_Family,_Mothers_and_their_children.jpg"
+   "alt": "Family Breakfast",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Direct Media",
+   "page": "https://stocksnap.io/photo/family-breakfast-LSPZTLDLOS"
   },
   {
-   "alt": "Family Portraits 42",
-   "source": "wikimedia",
-   "license": "CC BY-SA 4.0",
-   "creator": "MediaMOF",
-   "page": "https://commons.wikimedia.org/wiki/File:Family_Portraits_42.jpg"
+   "alt": "Bed Family",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Direct Media",
+   "page": "https://stocksnap.io/photo/bed-family-UO3Z9KZYOL"
   },
   {
-   "alt": "Family Portraits 44",
-   "source": "wikimedia",
-   "license": "CC BY-SA 4.0",
-   "creator": "MediaMOF",
-   "page": "https://commons.wikimedia.org/wiki/File:Family_Portraits_44.jpg"
+   "alt": "People Family",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Natalya Zaritskaya",
+   "page": "https://stocksnap.io/photo/people-family-Z59RZ5SREK"
   },
   {
-   "alt": "Family Portraits 58",
-   "source": "wikimedia",
-   "license": "CC BY-SA 4.0",
-   "creator": "MediaMOF",
-   "page": "https://commons.wikimedia.org/wiki/File:Family_Portraits_58.jpg"
+   "alt": "Black Family",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Family First",
+   "page": "https://stocksnap.io/photo/black-family-HBADKDBJYU"
   },
   {
-   "alt": "Family Portraits 39",
-   "source": "wikimedia",
-   "license": "CC BY-SA 4.0",
-   "creator": "MediaMOF",
-   "page": "https://commons.wikimedia.org/wiki/File:Family_Portraits_39.jpg"
+   "alt": "Family Home",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Direct Media",
+   "page": "https://stocksnap.io/photo/family-home-CBOFZY8SFU"
+  },
+  {
+   "alt": "Interior Dining",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Kristin Hardwick",
+   "page": "https://stocksnap.io/photo/interior-dining-LHKILYV8X0"
+  },
+  {
+   "alt": "Family Portrait",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Family Moments",
+   "page": "https://stocksnap.io/photo/family-portrait-OIUD9DEKPG"
+  }
+ ],
+ "interiors": [
+  {
+   "alt": "House Interior",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Nathan Fertig",
+   "page": "https://stocksnap.io/photo/house-interior-WDVIQZEXML"
+  },
+  {
+   "alt": "Interior Design",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Breather",
+   "page": "https://stocksnap.io/photo/interior-design-478BZDEA2Y"
+  },
+  {
+   "alt": "Interior Living",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Jaros%u0142aw%20Ceborski",
+   "page": "https://stocksnap.io/photo/interior-living-6SMA09U7Y8"
+  },
+  {
+   "alt": "House Interior",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "NeONBRAND",
+   "page": "https://stocksnap.io/photo/house-interior-APBDJIC32G"
+  },
+  {
+   "alt": "Modern Interior",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Dahl House Design",
+   "page": "https://stocksnap.io/photo/modern-interior-KWRZNZ6DC6"
+  },
+  {
+   "alt": "Interior Dining",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Kristin Hardwick",
+   "page": "https://stocksnap.io/photo/interior-dining-LHKILYV8X0"
+  },
+  {
+   "alt": "Living Room",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Dan Gold",
+   "page": "https://stocksnap.io/photo/living-room-BI0P6D3WL9"
+  },
+  {
+   "alt": "House Interior",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Naomi Hébert",
+   "page": "https://stocksnap.io/photo/house-interior-ZZ1IHRDEML"
   }
  ],
  "itservices": [
@@ -1787,6 +2309,64 @@
    "page": "https://stocksnap.io/photo/diamond-rose-YHQSSBCLU9"
   }
  ],
+ "laundry": [
+  {
+   "alt": "Laundry Laundromat",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Ryan McGuire",
+   "page": "https://stocksnap.io/photo/laundry-laundromat-611E343F6D"
+  },
+  {
+   "alt": "People Woman",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Kristopher Roller",
+   "page": "https://stocksnap.io/photo/people-woman-DUO1RQIUJ2"
+  },
+  {
+   "alt": "Clothes Sweaters",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Michal Kulesza",
+   "page": "https://stocksnap.io/photo/clothes-sweaters-OA0AFM3HYZ"
+  },
+  {
+   "alt": "Clothes Clothing",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Artificial Photography",
+   "page": "https://stocksnap.io/photo/clothes-clothing-KJ9ZK1L8WS"
+  },
+  {
+   "alt": "Clothes Shirts",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Jay Mantri",
+   "page": "https://stocksnap.io/photo/clothes-shirts-BD2F94946C"
+  },
+  {
+   "alt": "Clothespins Clothesline",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Erik-Jan Leusink",
+   "page": "https://stocksnap.io/photo/clothespins-clothesline-DE3YKC6CUM"
+  },
+  {
+   "alt": "People Woman",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Kristopher Roller",
+   "page": "https://stocksnap.io/photo/people-woman-FJPBVKMQZH"
+  },
+  {
+   "alt": "Fashion Clothes",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Terje Sollie",
+   "page": "https://stocksnap.io/photo/fashion-clothes-3WTQ3M15W8"
+  }
+ ],
  "legal": [
   {
    "alt": "Law Books 8",
@@ -1901,6 +2481,64 @@
    "license": "pdm",
    "creator": "Carol M. Highsmith",
    "page": "https://commons.wikimedia.org/wiki/File:Modern_office_building_lobby,_photographed_during_the_1980s_LCCN2011635907.tif"
+  }
+ ],
+ "loans": [
+  {
+   "alt": "Keys Door",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "WDnet Studio",
+   "page": "https://stocksnap.io/photo/keys-door-Z1TKDI29FZ"
+  },
+  {
+   "alt": "Work Business",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Kristin Hardwick",
+   "page": "https://stocksnap.io/photo/work-business-J5LXKNDREC"
+  },
+  {
+   "alt": "Key Necklace",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Daryn Bartlett",
+   "page": "https://stocksnap.io/photo/key-necklace-HTOTME2TTP"
+  },
+  {
+   "alt": "Keys Door",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "George Becker",
+   "page": "https://stocksnap.io/photo/keys-door-MO3XRZ5T5E"
+  },
+  {
+   "alt": "Work Business",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Matt Moloney",
+   "page": "https://stocksnap.io/photo/work-business-WQ2JMRIIQB"
+  },
+  {
+   "alt": "Guy Man",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Negative Space",
+   "page": "https://stocksnap.io/photo/guy-man-F2QIF4C8DI"
+  },
+  {
+   "alt": "Keyboard Keys",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "FOCA Stock",
+   "page": "https://stocksnap.io/photo/keyboard-keys-9EJ2TLEMN1"
+  },
+  {
+   "alt": "Keyboard Keys",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Birch Landing Home",
+   "page": "https://stocksnap.io/photo/keyboard-keys-MOHQMAZY8Q"
   }
  ],
  "logistics": [
@@ -2049,6 +2687,64 @@
    "page": "https://commons.wikimedia.org/wiki/File:Smiling_girl_in_the_rice_fields_with_her_grandmother_in_Laos.jpg"
   }
  ],
+ "pestcontrol": [
+  {
+   "alt": "House Home",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Binyamin Mellish",
+   "page": "https://stocksnap.io/photo/house-home-LJ515CPAKI"
+  },
+  {
+   "alt": "House Home",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Joshua Ness",
+   "page": "https://stocksnap.io/photo/house-home-CLD6T4J9VZ"
+  },
+  {
+   "alt": "Farmhouse Kitchen",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Matt Bango",
+   "page": "https://stocksnap.io/photo/farmhouse-kitchen-QSX4WH8BDB"
+  },
+  {
+   "alt": "Home House",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Breather",
+   "page": "https://stocksnap.io/photo/home-house-87ONRC5PWV"
+  },
+  {
+   "alt": "House Home",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Olu Eletu",
+   "page": "https://stocksnap.io/photo/house-home-36UBBAQB99"
+  },
+  {
+   "alt": "House Home",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "WDnet Studio",
+   "page": "https://stocksnap.io/photo/house-home-9G5X445AP9"
+  },
+  {
+   "alt": "House Home",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Binyamin Mellish",
+   "page": "https://stocksnap.io/photo/house-home-L9VZ6SOGBB"
+  },
+  {
+   "alt": "House Home",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Kari Shea",
+   "page": "https://stocksnap.io/photo/house-home-6M49G7YDLK"
+  }
+ ],
  "petcare": [
   {
    "alt": "Dog Pet",
@@ -2105,6 +2801,64 @@
    "license": "cc0",
    "creator": "Andrew Pons",
    "page": "https://stocksnap.io/photo/dog-pet-JVSG0V22X6"
+  }
+ ],
+ "pg": [
+  {
+   "alt": "Bedroom Bed",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Mary Whitney",
+   "page": "https://stocksnap.io/photo/bedroom-bed-XWI13131WH"
+  },
+  {
+   "alt": "Bedroom Bed",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Snufkin",
+   "page": "https://stocksnap.io/photo/bedroom-bed-ZV7Z7MG09V"
+  },
+  {
+   "alt": "Bedroom Bed",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Mary Whitney",
+   "page": "https://stocksnap.io/photo/bedroom-bed-9R85GU3I2P"
+  },
+  {
+   "alt": "Apartment Bed",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Medhat Ayad",
+   "page": "https://stocksnap.io/photo/apartment-bed-EGXWIV409M"
+  },
+  {
+   "alt": "Couple Bedroom",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Living Together",
+   "page": "https://stocksnap.io/photo/couple-bedroom-4JPSR9YY1P"
+  },
+  {
+   "alt": "Apartment Hotel",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Chuttersnap",
+   "page": "https://stocksnap.io/photo/apartment-hotel-23GHW48NKH"
+  },
+  {
+   "alt": "Bedroom Clean",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Burst",
+   "page": "https://stocksnap.io/photo/bedroom-clean-OE0F9BHXJQ"
+  },
+  {
+   "alt": "Bedroom Bed",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Jay Mantri",
+   "page": "https://stocksnap.io/photo/bedroom-bed-12B5400E80"
   }
  ],
  "pharma": [
@@ -2274,6 +3028,122 @@
    "page": "https://commons.wikimedia.org/wiki/File:Blackbuck_in_Tal_Chhapar_Sanctuary_November_2025_by_Tisha_Mukherjee_01.jpg"
   }
  ],
+ "physio": [
+  {
+   "alt": "Stretching Exercises",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Direct Media",
+   "page": "https://stocksnap.io/photo/stretching-exercises-XUK1TN40FB"
+  },
+  {
+   "alt": "Stretching Exercises",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Direct Media",
+   "page": "https://stocksnap.io/photo/stretching-exercises-HUVYWA4LKS"
+  },
+  {
+   "alt": "Stretch Fitness",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Healthy Living",
+   "page": "https://stocksnap.io/photo/stretch-fitness-TRVYWK59ST"
+  },
+  {
+   "alt": "Stretching Exercises",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Direct Media",
+   "page": "https://stocksnap.io/photo/stretching-exercises-Q2CTH2BFO7"
+  },
+  {
+   "alt": "Stretching Exercises",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Direct Media",
+   "page": "https://stocksnap.io/photo/stretching-exercises-7W9HOCBW19"
+  },
+  {
+   "alt": "Woman Stretch",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Burst",
+   "page": "https://stocksnap.io/photo/woman-stretch-SUQUSI7SXM"
+  },
+  {
+   "alt": "City Stretched",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Burst",
+   "page": "https://stocksnap.io/photo/city-stretched-FPVFLV8R7I"
+  },
+  {
+   "alt": "Woman Stretch",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Daria Shevtsova",
+   "page": "https://stocksnap.io/photo/woman-stretch-MVCPFTBOTT"
+  }
+ ],
+ "plastics": [
+  {
+   "alt": "Drainage Pipes",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Tim Sullivan",
+   "page": "https://stocksnap.io/photo/drainage-pipes-J7GDUQ3PHC"
+  },
+  {
+   "alt": "Tools People",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "m0851",
+   "page": "https://stocksnap.io/photo/tools-people-ERNYCFWP8I"
+  },
+  {
+   "alt": "Green Plastic",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Freestocks.org",
+   "page": "https://stocksnap.io/photo/green-plastic-KGH6D505C2"
+  },
+  {
+   "alt": "Plastic Texture",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Solo Shutter",
+   "page": "https://stocksnap.io/photo/plastic-texture-PASQZS0DHR"
+  },
+  {
+   "alt": "Factory Automotive",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "AJ Yorio",
+   "page": "https://stocksnap.io/photo/factory-automotive-2PJ81W5Q7X"
+  },
+  {
+   "alt": "Industrial Complex",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Matthew Henry",
+   "page": "https://stocksnap.io/photo/industrial-complex-BASDBS5VNN"
+  },
+  {
+   "alt": "Industrial Garage",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Steve Johnson",
+   "page": "https://stocksnap.io/photo/industrial-garage-UNDI0L0FI2"
+  },
+  {
+   "alt": "Plastic Green",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Ian Schneider",
+   "page": "https://stocksnap.io/photo/plastic-green-G8M5MG3NLB"
+  }
+ ],
  "printing": [
   {
    "alt": "Screen printing demonstration at TEDxUTM",
@@ -2332,6 +3202,64 @@
    "page": "https://commons.wikimedia.org/wiki/File:Printing_demo_at_Cherryburn.jpg"
   }
  ],
+ "pumps": [
+  {
+   "alt": "Pipes Pipeline",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Jay Mantri",
+   "page": "https://stocksnap.io/photo/pipes-pipeline-F6C12E015C"
+  },
+  {
+   "alt": "Hands Water",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Creative Vix",
+   "page": "https://stocksnap.io/photo/hands-water-ATC6FVMLTU"
+  },
+  {
+   "alt": "Pipes Valve",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Little Visuals",
+   "page": "https://stocksnap.io/photo/pipes-valve-3B1DC409EF"
+  },
+  {
+   "alt": "Drainage Pipes",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Tim Sullivan",
+   "page": "https://stocksnap.io/photo/drainage-pipes-J7GDUQ3PHC"
+  },
+  {
+   "alt": "River Water",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Jens Johnsson",
+   "page": "https://stocksnap.io/photo/river-water-37O88WH3DD"
+  },
+  {
+   "alt": "Two blue water meters on a matte red painted brick facade with pipes in Seoul",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Basile Morin",
+   "page": "https://commons.wikimedia.org/wiki/File:Two_blue_water_meters_on_a_matte_red_painted_brick_facade_with_pipes_in_Seoul.jpg"
+  },
+  {
+   "alt": "Glass Water",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Krzysztof%20Puszczy%u0144ski",
+   "page": "https://stocksnap.io/photo/glass-water-SVHF6MUWVZ"
+  },
+  {
+   "alt": "Water Drop",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Pawe%u0142%20Chrz%u0105szczewski",
+   "page": "https://stocksnap.io/photo/water-drop-RZGTIF02NB"
+  }
+ ],
  "realestate": [
   {
    "alt": "Modern House Eraviputhenthurai Mar24 A7C 10223",
@@ -2388,6 +3316,122 @@
    "license": "CC BY 4.0",
    "creator": "Haoreima",
    "page": "https://commons.wikimedia.org/wiki/File:Modern_house_in_the_Joysana_Retreat,_a_resort_in_Oinam_town,_near_Nambol_town,_in_Manipur_state_(Kangleipak)_08.jpg"
+  }
+ ],
+ "recruitment": [
+  {
+   "alt": "Business People",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Direct Media",
+   "page": "https://stocksnap.io/photo/business-people-JQCQP5J6LP"
+  },
+  {
+   "alt": "Business Woman",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Direct Media",
+   "page": "https://stocksnap.io/photo/business-woman-FPQIEQBMPA"
+  },
+  {
+   "alt": "Business People",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Direct Media",
+   "page": "https://stocksnap.io/photo/business-people-DUXISHKTT3"
+  },
+  {
+   "alt": "Business People",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Direct Media",
+   "page": "https://stocksnap.io/photo/business-people-FRU4Y0OBEY"
+  },
+  {
+   "alt": "Business People",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Direct Media",
+   "page": "https://stocksnap.io/photo/business-people-HWLNQD65VR"
+  },
+  {
+   "alt": "Writing Papers",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Helloquence",
+   "page": "https://stocksnap.io/photo/writing-papers-Y01VDYAX63"
+  },
+  {
+   "alt": "Working Together",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Kristin Hardwick",
+   "page": "https://stocksnap.io/photo/working-together-DKO3B7QNG7"
+  },
+  {
+   "alt": "Business People",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Direct Media",
+   "page": "https://stocksnap.io/photo/business-people-IS1XRUWYW4"
+  }
+ ],
+ "resort": [
+  {
+   "alt": "Log Cabin",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Eneida Nieves",
+   "page": "https://stocksnap.io/photo/log-cabin-T0BHAFEFFR"
+  },
+  {
+   "alt": "Nature Landscape",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Dino Reichmuth",
+   "page": "https://stocksnap.io/photo/nature-landscape-FWO7Y49Q5M"
+  },
+  {
+   "alt": "Cabin House",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Alex Robert",
+   "page": "https://stocksnap.io/photo/cabin-house-FPE8G2EQCN"
+  },
+  {
+   "alt": "Cabin Hut",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Ashley Knedler",
+   "page": "https://stocksnap.io/photo/cabin-hut-T7AVUVCYR0"
+  },
+  {
+   "alt": "Mill Mountain",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Sam Jotham",
+   "page": "https://stocksnap.io/photo/mill-mountain-ARAGQYVAYC"
+  },
+  {
+   "alt": "Mountains Valleys",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Antonio Grosz",
+   "page": "https://stocksnap.io/photo/mountains-valleys-0MOCM0IQIE"
+  },
+  {
+   "alt": "Lake Mountains",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "eberhard grossgasteiger",
+   "page": "https://stocksnap.io/photo/lake-mountains-XX0FZY0UPY"
+  },
+  {
+   "alt": "Mountains Valleys",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Rachel Davis",
+   "page": "https://stocksnap.io/photo/mountains-valleys-FVIYKRN6CI"
   }
  ],
  "restaurant": [
@@ -2608,6 +3652,64 @@
    "page": "https://commons.wikimedia.org/wiki/File:Closed-circuit_television_(CCTV)_cameras.jpg"
   }
  ],
+ "skinclinic": [
+  {
+   "alt": "Beauty Skincare",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Authentic Stock",
+   "page": "https://stocksnap.io/photo/beauty-skincare-0Q23V7QFR8"
+  },
+  {
+   "alt": "Woman Skin",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Authentic Stock",
+   "page": "https://stocksnap.io/photo/woman-skin-L7CBSFA42B"
+  },
+  {
+   "alt": "Woman Skin",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Authentic Stock",
+   "page": "https://stocksnap.io/photo/woman-skin-0CAUJR8SRJ"
+  },
+  {
+   "alt": "Beauty Skincare",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Authentic Stock",
+   "page": "https://stocksnap.io/photo/beauty-skincare-LRSAT4NCLS"
+  },
+  {
+   "alt": "Woman Skin",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Authentic Stock",
+   "page": "https://stocksnap.io/photo/woman-skin-HT0IEUFSBY"
+  },
+  {
+   "alt": "Woman Skin",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Authentic Stock",
+   "page": "https://stocksnap.io/photo/woman-skin-9WHICY69BN"
+  },
+  {
+   "alt": "Beauty Skincare",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Authentic Stock",
+   "page": "https://stocksnap.io/photo/beauty-skincare-BSXHIPGGHI"
+  },
+  {
+   "alt": "Smiling Woman",
+   "source": "stocksnap",
+   "license": "cc0",
+   "creator": "Authentic Stock",
+   "page": "https://stocksnap.io/photo/smiling-woman-3WMJWQPS9L"
+  }
+ ],
  "solar": [
   {
    "alt": "Solar power panels in periyar university salem",
@@ -2780,6 +3882,50 @@
    "license": "CC BY-SA 4.0",
    "creator": "Vikassinghhhh",
    "page": "https://commons.wikimedia.org/wiki/File:Indian_Passport_Type.png"
+  }
+ ],
+ "temple": [
+  {
+   "alt": "Brihadisvara Temple during Maha Shivaratri-WUS03611 (edit)",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Original:  Rainer Halama\nDerivative work:  UnpetitproleX",
+   "page": "https://commons.wikimedia.org/wiki/File:Brihadisvara_Temple_during_Maha_Shivaratri-WUS03611_(edit).jpg"
+  },
+  {
+   "alt": "Khandoba temple Pune",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "PKharote",
+   "page": "https://commons.wikimedia.org/wiki/File:Khandoba_temple_Pune.jpg"
+  },
+  {
+   "alt": "Shiva Temple Chittaurgarh Fort",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Navneet Sharma",
+   "page": "https://commons.wikimedia.org/wiki/File:Shiva_Temple_Chittaurgarh_Fort.jpg"
+  },
+  {
+   "alt": "Bageshwori Temple (3)",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Bijay chaurasia",
+   "page": "https://commons.wikimedia.org/wiki/File:Bageshwori_Temple_(3).JPG"
+  },
+  {
+   "alt": "Temple 49",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Kamalimaddy",
+   "page": "https://commons.wikimedia.org/wiki/File:Temple_49.jpg"
+  },
+  {
+   "alt": "Phimeanakas, Angkor Thom, Camboya, 2013-08-16, DD 12",
+   "source": "wikimedia",
+   "license": "CC BY-SA 3.0",
+   "creator": "Diego Delso",
+   "page": "https://commons.wikimedia.org/wiki/File:Phimeanakas,_Angkor_Thom,_Camboya,_2013-08-16,_DD_12.jpg"
   }
  ],
  "travel": [
