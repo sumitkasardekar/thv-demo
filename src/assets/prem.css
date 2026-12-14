@@ -215,3 +215,5 @@ html.framed .tnudge{display:none}
 }
 @media (pointer:coarse){.top .logo{min-height:44px}}
 .lv-enterprise.has-ph.pg-home .top:not(.solid) .nav a[aria-current]{background:rgba(255,255,255,.16);color:#fff}
+/* touch targets: menu add buttons and range sliders */
+@media (pointer:coarse){.madd{width:44px;height:44px}.sgr input[type=range]{min-height:44px}}
