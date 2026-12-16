@@ -134,6 +134,8 @@ function groceryHi(ctx) {
   const G = require('../i18n/grocery-hi.js');
   const I = Object.assign({ slug: 'grocery', name: base.name }, G, { look: G.look || base.look, sig: G.sig || base.sig });
   let h = demoPage(I, 'basic', 'home');
+  // The English "What this level includes" strip is THV chrome for the English samples; this Hindi page leaves it out.
+  h = h.replace(/<aside class="lvinc"[\s\S]*?<\/aside>\n?/, '');
   const EN = '../../grocery/basic/';
   const order = waLink('नमस्ते DailyBasket, मुझे सामान ऑर्डर करना है।');
   const navHi = `<a href="index.html" aria-current="page">होम</a><a href="${EN}about.html" hreflang="en">हमारे बारे में</a><a href="${EN}services.html" hreflang="en">सेवाएँ</a><a href="${EN}contact.html" hreflang="en">संपर्क</a>`;

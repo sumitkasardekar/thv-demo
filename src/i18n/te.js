@@ -37,13 +37,16 @@ module.exports = {
     clinic: 'డాక్టర్ క్లినిక్', dental: 'పళ్ల క్లినిక్', diagnostics: 'ల్యాబ్', hospital: 'ఆసుపత్రి', physio: 'ఫిజియో',
     petcare: 'జంతువుల క్లినిక్', ayurveda: 'ఆయుర్వేదం', ivf: 'IVF, మెటర్నిటీ', eyehospital: 'కంటి ఆసుపత్రి', skinclinic: 'స్కిన్, హెయిర్',
     homecare: 'హోమ్ నర్సింగ్', restaurant: 'రెస్టారెంట్', hotel: 'హోటల్, ఫంక్షన్ హాల్', catering: 'క్యాటరింగ్', cloudkitchen: 'టిఫిన్ సర్వీస్',
+    homeservices: 'ప్లంబర్, ఎలక్ట్రీషియన్', florist: 'పూల దుకాణం', homeopathy: 'హోమియోపతి', dietician: 'డైటీషియన్',
     resort: 'రిసార్ట్, హోమ్‌స్టే', realestate: 'బిల్డర్', interiors: 'ఇంటీరియర్', construction: 'కాంట్రాక్టర్', architect: 'ఆర్కిటెక్ట్',
     pg: 'హాస్టల్, PG', ca: 'CA, ట్యాక్స్', legal: 'లాయర్', insurance: 'ఇన్సూరెన్స్', loans: 'లోన్లు', recruitment: 'ఉద్యోగాలు, HR',
     coaching: 'కోచింగ్ సెంటర్', school: 'స్కూల్', college: 'కాలేజీ', studyabroad: 'విదేశాల్లో చదువు', academy: 'సంగీతం, డాన్స్', driving: 'డ్రైవింగ్ స్కూల్',
     salon: 'సెలూన్, బ్యూటీ పార్లర్', gym: 'జిమ్', photography: 'ఫోటో స్టూడియో', yoga: 'యోగా', textile: 'బట్టల పరిశ్రమ', solar: 'సోలార్',
     gems: 'వజ్రాలు', security: 'సెక్యూరిటీ గార్డులు', logistics: 'ట్రాన్స్‌పోర్ట్', packers: 'ప్యాకర్స్ మూవర్స్', cleaning: 'క్లీనింగ్',
     pestcontrol: 'పెస్ట్ కంట్రోల్', travel: 'ట్రావెల్ ఏజెన్సీ', auto: 'గ్యారేజ్, మెకానిక్', events: 'పెళ్లిళ్లు, ఈవెంట్లు', ngo: 'NGO, ట్రస్ట్', temple: 'గుడి ట్రస్ట్',
-    laundry: 'లాండ్రీ, డ్రై క్లీనింగ్', cctv: 'CCTV', courier: 'కొరియర్', printing: 'ప్రింటింగ్', pumps: 'పంపులు, బోర్‌వెల్', lifts: 'లిఫ్ట్'
+    laundry: 'లాండ్రీ, డ్రై క్లీనింగ్', cctv: 'CCTV', courier: 'కొరియర్', printing: 'ప్రింటింగ్', pumps: 'పంపులు, బోర్‌వెల్', lifts: 'లిఫ్ట్',
+    turf: 'టర్ఫ్, బాక్స్ క్రికెట్', library: 'లైబ్రరీ, స్టడీ రూమ్', bridal: 'పెళ్లి మేకప్, మెహందీ', taxi: 'టాక్సీ, అద్దె కారు',
+    ceramics: 'టైల్స్, శానిటరీవేర్', dyes: 'డై, కెమికల్', cnc: 'CNC జాబ్ వర్క్', brass: 'ఇత్తడి పార్ట్స్', glass: 'గాజు, అల్యూమినియం కిటికీలు'
   },
   // Made for your business, not generated. Say only what is true of the result and the people.
   made: {

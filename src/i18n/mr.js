@@ -37,13 +37,16 @@ module.exports = {
     clinic: 'डॉक्टरांचा दवाखाना', dental: 'दातांचा दवाखाना', diagnostics: 'लॅब', hospital: 'हॉस्पिटल', physio: 'फिजिओ',
     petcare: 'प्राण्यांचा दवाखाना', ayurveda: 'आयुर्वेद', ivf: 'IVF, मॅटर्निटी', eyehospital: 'डोळ्यांचं हॉस्पिटल', skinclinic: 'स्किन, केस',
     homecare: 'होम नर्सिंग', restaurant: 'रेस्टॉरंट', hotel: 'लॉज, बँक्वेट हॉल', catering: 'केटरिंग', cloudkitchen: 'डबा सर्विस',
+    homeservices: 'प्लंबर, इलेक्ट्रिशियन', florist: 'फुलांचे दुकान', homeopathy: 'होमिओपॅथी', dietician: 'आहारतज्ज्ञ',
     resort: 'रिसॉर्ट, होमस्टे', realestate: 'बिल्डर', interiors: 'इंटिरियर', construction: 'ठेकेदार', architect: 'आर्किटेक्ट',
     pg: 'हॉस्टेल, PG', ca: 'CA, टॅक्स', legal: 'वकील', insurance: 'विमा', loans: 'लोन', recruitment: 'नोकरी, HR',
     coaching: 'क्लासेस', school: 'शाळा', college: 'कॉलेज', studyabroad: 'परदेशात शिक्षण', academy: 'संगीत, डान्स', driving: 'ड्रायव्हिंग स्कूल',
     salon: 'सलून, पार्लर', gym: 'जिम', photography: 'फोटो स्टुडिओ', yoga: 'योगा', textile: 'कापड उद्योग', solar: 'सोलर',
     gems: 'हिरे', security: 'सिक्युरिटी गार्ड', logistics: 'ट्रान्सपोर्ट', packers: 'पॅकर्स मूव्हर्स', cleaning: 'साफसफाई',
     pestcontrol: 'पेस्ट कंट्रोल', travel: 'ट्रॅव्हल एजन्सी', auto: 'गॅरेज', events: 'लग्न, इव्हेंट', ngo: 'NGO, ट्रस्ट', temple: 'मंदिर ट्रस्ट',
-    laundry: 'लॉन्ड्री, ड्राय क्लीन', cctv: 'CCTV', courier: 'कुरियर', printing: 'प्रिंटिंग', pumps: 'पंप, बोअरवेल', lifts: 'लिफ्ट'
+    laundry: 'लॉन्ड्री, ड्राय क्लीन', cctv: 'CCTV', courier: 'कुरियर', printing: 'प्रिंटिंग', pumps: 'पंप, बोअरवेल', lifts: 'लिफ्ट',
+    turf: 'टर्फ, बॉक्स क्रिकेट', library: 'अभ्यासिका, लायब्ररी', bridal: 'ब्रायडल मेकअप, मेहंदी', taxi: 'टॅक्सी, भाड्याची गाडी',
+    ceramics: 'टाइल्स, सॅनिटरीवेअर', dyes: 'डाय, केमिकल', cnc: 'CNC जॉब वर्क', brass: 'पितळी पार्ट्स', glass: 'काच, ॲल्युमिनियम खिडकी'
   },
   // Made for your business, not generated. Say only what is true of the result and the people.
   made: {
