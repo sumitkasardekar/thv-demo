@@ -172,7 +172,7 @@ window.THV_MINE = 1;
     rr(100, 1160, W - 200, 150, 18, mix(P, '#000000', .15));
     x.fillStyle = '#fff'; x.font = `800 30px ${F}`; x.fillText('Talk to ' + (me.name.length > 30 ? me.name.slice(0, 30) + '...' : me.name), 140, 1222);
     x.font = `500 22px ${F}`; x.fillText([me.city, me.phone].filter(Boolean).join('  ·  ') || 'Call or WhatsApp us', 140, 1266);
-    x.fillStyle = '#5b6577'; x.font = `500 17px ${F}`; x.fillText('Preview made in your browser by The Harsmit Ventures. Sample design, your website can differ.', 100, 1390);
+    x.fillStyle = '#5b6577'; x.font = `500 17px ${F}`; x.fillText('A preview of how your website could look, made in your browser by The Harsmit Ventures.', 100, 1390);
     return new Promise(ok => { try { c.toBlob(b => ok(b), 'image/png'); } catch (e) { ok(null); } });
   }
   async function download(doc, btn) {
@@ -193,7 +193,7 @@ window.THV_MINE = 1;
     document.querySelectorAll('.mreveal').forEach(r => r.remove());
     const r = document.createElement('div'); r.className = 'mreveal'; r.setAttribute('role', 'status');
     const logo = getLogo();
-    r.innerHTML = `<div class="mrcard">${logo ? `<img src="${logo}" alt="">` : '<i class="bi bi-stars" aria-hidden="true"></i>'}<p><b>Your website is ready</b><span>${e2(me.name)}${me.city ? ', ' + e2(me.city) : ''}</span></p><button type="button" aria-label="Close"><i class="bi bi-x-lg" aria-hidden="true"></i></button></div>`;
+    r.innerHTML = `<div class="mrcard">${logo ? `<img src="${logo}" alt="">` : '<i class="bi bi-stars" aria-hidden="true"></i>'}<p><b>This is your future website</b><span>${e2(me.name)}${me.city ? ', ' + e2(me.city) : ''}</span></p><button type="button" aria-label="Close"><i class="bi bi-x-lg" aria-hidden="true"></i></button></div>`;
     document.body.append(r);
     const close = () => { r.classList.add('out'); setTimeout(() => r.remove(), 300); };
     r.querySelector('button').addEventListener('click', close); setTimeout(close, 4200);
@@ -227,9 +227,9 @@ window.THV_MINE = 1;
 <label class="mcp"><input type="color" name="color2" value="${hexOk(me.color2) ? me.color2 : (hexOk(me.color) ? me.color : '#c89930')}"><span>Accent</span></label>
 <button type="button" class="mbtn ml" data-fromlogo disabled><i class="bi bi-magic" aria-hidden="true"></i> From my logo</button><button type="button" class="mbtn ml" data-orig>Sample colours</button></div>
 <p class="mmsg" data-cmsg role="status">${hexOk(me.color) ? 'Your colours are on. Text is kept easy to read.' : 'The sample colours are on. Pick yours or take them from your logo.'}</p></fieldset>
-<div class="mact"><button type="submit" class="mbtn mpri"><i class="bi bi-stars" aria-hidden="true"></i> Show my website</button><button type="button" class="mbtn ml" data-clear><i class="bi bi-trash3" aria-hidden="true"></i> Clear my details</button></div>
-<div class="mmore" data-more hidden><button type="button" class="mbtn ml" data-png><i class="bi bi-download" aria-hidden="true"></i> Download a picture</button><button type="button" class="mbtn ml" data-share><i class="bi bi-link-45deg" aria-hidden="true"></i> Copy share link</button><a class="mbtn mgold" data-get href="/pricing#quote" target="_blank" rel="noopener">Get this website <i class="bi bi-arrow-right" aria-hidden="true"></i></a><a class="mbtn mwa" data-getwa href="https://wa.me/${WA}" target="_blank" rel="noopener"><i class="bi bi-whatsapp" aria-hidden="true"></i> Ask THV on WhatsApp</a>
-<p class="mmsg" data-smsg role="status"></p><p class="mfine">A share link carries only your business name, colours, industry, level and style. Your logo and phone number stay with you. Getting this website opens THV's own enquiry form or WhatsApp; your contact details go only if you send them yourself.</p></div>
+<div class="mact"><button type="submit" class="mbtn mpri"><i class="bi bi-stars" aria-hidden="true"></i> See my future website</button><button type="button" class="mbtn ml" data-clear><i class="bi bi-trash3" aria-hidden="true"></i> Clear my details</button></div>
+<div class="mmore" data-more hidden><button type="button" class="mbtn ml" data-png><i class="bi bi-download" aria-hidden="true"></i> Download a picture</button><button type="button" class="mbtn ml" data-share><i class="bi bi-link-45deg" aria-hidden="true"></i> Copy share link</button><a class="mbtn mgold" data-get href="/pricing#quote" target="_blank" rel="noopener">Get this built by THV <i class="bi bi-arrow-right" aria-hidden="true"></i></a><a class="mbtn mwa" data-getwa href="https://wa.me/${WA}" target="_blank" rel="noopener"><i class="bi bi-whatsapp" aria-hidden="true"></i> Ask THV on WhatsApp</a>
+<p class="mmsg" data-smsg role="status"></p><p class="mfine">A share link carries only your business name, colours, industry, level and style. Your logo and phone number stay with you. Get this built by THV opens THV's own enquiry form or WhatsApp; your contact details go only if you send them yourself.</p></div>
 </form>`;
     const f = host.querySelector('form'), el = n => f.elements[n];
     const q = s => f.querySelector(s);
