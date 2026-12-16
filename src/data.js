@@ -6,13 +6,19 @@ module.exports = {
   // Legal details shown on privacy.html, terms.html and disclaimer.html. Fill the empty ones before going live; empty fields are left out.
   legal: { entity: 'The Harsmit Ventures', entityType: 'A business carried on by a Hindu Undivided Family (HUF)', address: '', city: 'Ahmedabad, Gujarat, India', gstin: '24ABOHS0995R1Z1', grievanceName: 'Sumit Kasardekar', grievanceEmail: 'support@theharsmitventures.com', jurisdiction: 'Ahmedabad, Gujarat', updated: '8 December 2026' },
   // Sample levels (the three sample websites per industry). Names match the business plans below.
+  // One source for every place that describes the levels: the level cards on the home page, the "Compare levels"
+  // panel and the "What this level includes" strip on every sample page. `features` is what the level gives you;
+  // `sample` is what you can click in this sample (the page count is added by build.js from the real pages).
   levels: {
     basic: { name: 'Essential', pages: 'Up to 20 pages', blurb: 'A clean, fast website that gets you found and contacted.',
-      features: ['Clean, simple design', 'Enquiry form and WhatsApp button', 'Tap-to-call and Google Maps', 'Google setup and analytics', 'Works on every phone'] },
+      features: ['Clean, simple design that loads fast', 'Home, about, services and contact pages', 'Enquiry form, WhatsApp and tap-to-call', 'Google Maps, Google setup and analytics', 'Works on every phone'],
+      sample: ['A framed cover photo and a short photo about section', 'Your industry tool, such as a menu or booking form', 'No scroll animation, so it stays fast and simple'] },
     mid: { name: 'Growth', pages: 'Up to 50 pages', blurb: 'A richer website with animation, more pages and trust-building sections.',
-      features: ['Everything in Essential', 'Scroll animation and illustrated sections', 'Industry or product pages', 'FAQ, blog and reviews sections', 'Careers or offers page'] },
+      features: ['Everything in Essential', 'Photo gallery and customer reviews', 'Enquiry section with a map on the home page', 'FAQ, blog and industry or product pages', 'Careers or offers page', 'Scroll animation and illustrated sections'],
+      sample: ['Full-width photo hero and photo page headers', 'Featured service cards and a photo gallery', 'Enquiry form with a map block and a blog teaser', 'Scroll animation and count-up numbers'] },
     enterprise: { name: 'Enterprise', pages: '80+ pages', blurb: 'A premium website built to look like the market leader.',
-      features: ['Everything in Growth', 'Premium animated design', 'Case studies and branch locations', 'Careers with job openings', 'Built to rank across many areas'] }
+      features: ['Everything in Growth', 'Premium animated design with a full-screen photo hero', 'Catalogue with filters and a sample quote calculator', 'Printable brochure and client logo strip', 'Case studies, branch locations and careers with job openings', 'Built to rank across many areas'],
+      sample: ['Full-screen moving photo hero with a see-through menu', 'Filterable catalogue, sample estimate calculator and printable brochure', 'Client logo strip, review carousel, chat assistant and owner dashboard demos', 'English and Hindi language switch demo (a full second language is an add-on)'] }
   },
   // Fixed prices, in rupees, plus 18% GST. Not negotiable. `sample` is the sample level that shows the design.
   plans: [
