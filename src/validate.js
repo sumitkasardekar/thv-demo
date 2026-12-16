@@ -1,6 +1,6 @@
 // node validate.js [slug...]  -> checks industry content files against the schema
 const fs=require('fs'),path=require('path');
-const icons=new Set(Object.keys(JSON.parse(fs.readFileSync('/tmp/claude-0/s/634776756075/scratchpad/demo/icons.json','utf8'))));
+const icons=new Set([...fs.readFileSync(path.join(__dirname,'assets/bi/bootstrap-icons.min.css'),'utf8').matchAll(/\.bi-([a-z0-9-]+)::?before/g)].map(m=>m[1]));
 const D=require('./data.js');const bad=[];
 const reserved=['index','about','services','contact','faq','blog','cases','locations'];
 const hex=/^#[0-9A-Fa-f]{6}$/;
