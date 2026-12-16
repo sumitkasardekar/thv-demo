@@ -71,5 +71,5 @@ module.exports = {
   ["How much hard disk does your CCTV need?", "Simple maths for 15 or 30 days of recording."],
   ["Five places burglars check first", "And where to place cameras to cover them."]
  ],
- clients: ["Shivneri Heights Society", "Deccan Auto Components", "Bibi Ka Maqbara Road Traders", "Kranti Chowk Clinic", "Sunbeam English School", "Osmanpura Jewellers"]
+ clients: ["Shivneri Heights Society", "Deccan Auto Components", "Bibi Ka Maqbara Road Traders", "Kranti Chowk Clinic", "Sunray English School", "Osmanpura Jewellers"]
 };

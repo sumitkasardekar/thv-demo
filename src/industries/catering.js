@@ -66,5 +66,5 @@ module.exports = {
   ["Veg and non-veg at one event: how we keep them separate", "Our kitchen rules, explained."],
   ["Planning an office lunch service", "What to ask a caterer before you sign."]
  ],
- clients: ["Nexa Softworks", "Jubilee Hills Club Members", "Little Stars School", "Hitech Health Clinic", "Greenfield Apartments", "Sai Function Hall"]
+ clients: ["Nexora Softworks", "Jubilee Hills Club Members", "Little Stars School", "Hitech Health Clinic", "Greenfield Apartments", "Sai Function Hall"]
 };

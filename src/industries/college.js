@@ -69,5 +69,5 @@ module.exports = {
   ["Documents to carry for admission", "A simple checklist so you need only one visit."],
   ["How to use the college library well", "Timings, borrowing rules and the digital catalogue."]
  ],
- clients: ["Devaraja Silk Traders", "Gokulam Software Park", "Nanjangud Foods", "Heritage City Bank", "Kaveri Auto Components", "Sri Ranga Print House"]
+ clients: ["Devaraja Silk Traders", "Gokulam Software Park", "Nanjangud Foods", "Heritage City Traders", "Kaveri Auto Components", "Sri Ranga Print House"]
 };

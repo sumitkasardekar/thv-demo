@@ -66,5 +66,5 @@ module.exports = {
   ["How to spot a fake packers and movers company", "Five checks before you pay an advance."],
   ["Packing your kitchen the right way", "Glasses, gas stove and spices, safely packed."]
  ],
- clients: ["Brigade Heights RWA", "Nimbus Labs", "GreenLeaf Apartments", "Orbit Software", "Kavya Interiors", "TechPark Suites"]
+ clients: ["Bridgeview Heights RWA", "Nimbus Labs", "GreenLeaf Apartments", "Orbit Software", "Kavya Interiors", "TechPark Suites"]
 };

@@ -66,5 +66,5 @@ module.exports = {
   ["Sector 150 or Noida Extension?", "Comparing prices, travel and daily needs."],
   ["What to check at possession", "A simple snag list for new homeowners."]
  ],
- clients: ["State Bank partner branch", "Housing Finance Desk", "Meadows Residents Association", "Vista Owners Society", "Courtyard Residents Group", "Residency RWA"]
+ clients: ["Meadows Home Buyers Forum", "Lakeside Homeowners Group", "Meadows Residents Association", "Vista Owners Society", "Courtyard Residents Group", "Residency RWA"]
 };

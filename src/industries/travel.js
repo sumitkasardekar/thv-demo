@@ -66,5 +66,5 @@ module.exports = {
   ["Day cruise or overnight houseboat?", "How to choose, and what each one includes."],
   ["Documents for your first Dubai trip", "Passport, visa and what to carry at the airport."]
  ],
- clients: ["Lakeshore Infotech", "St. Mary's Alumni", "Spice Coast Traders", "Cochin Rotary Group", "Harbour Clinics", "Pearl Builders"]
+ clients: ["Lakeshore Infotech", "St. Mary's Alumni", "Spice Coast Traders", "Cochin Service Club", "Harbour Clinics", "Pearl Builders"]
 };

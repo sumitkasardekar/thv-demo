@@ -67,5 +67,5 @@ module.exports = {
   ["What to eat before a morning workout", "Easy Indian options that will not upset your stomach."],
   ["Five mistakes people make with deadlifts", "And how a coach fixes them in one session."]
  ],
- clients: ["Northbridge Tech", "Greenleaf Residency", "Sahyadri Cricket Academy", "Bluestone Analytics", "Riverview Society", "Orbit Software"]
+ clients: ["Northbridge Tech", "Greenleaf Residency", "Sahyadri Cricket Academy", "Bluestem Analytics", "Riverview Society", "Orbit Software"]
 };
