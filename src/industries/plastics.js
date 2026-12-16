@@ -11,7 +11,7 @@ module.exports = {
  font: "Manrope",
  intro: "Plastic components, housings and assemblies moulded on 22 machines at Ambad MIDC. We supply auto, electrical and appliance makers across Maharashtra, with mould design and tool repair in-house.",
  cta: "Request a quote",
- stats: [["20 years", "In plastic moulding"], ["22", "Moulding machines"], ["35,000 sq ft", "Plant"], ["ISO 9001", "Certified quality system"]],
+ stats: [["20 years", "In plastic moulding"], ["22", "Moulding machines"], ["35,000 sq ft", "Plant"], ["ISO 9001", "Quality system"]],
  services: [
   ["Injection Moulding", "Machines from 60 to 650 tonnes for parts from 5 g to 2.5 kg."],
   ["Engineering Plastics", "Parts in PP, ABS, nylon, polycarbonate and glass-filled grades."],

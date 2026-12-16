@@ -45,17 +45,17 @@ module.exports = {
  ],
  faqs: [
   ["How do you charge for drilling?", "By the foot, plus casing pipe. The rate depends on rock type and is fixed in the quote."],
-  ["Can you guarantee water?", "No one can guarantee groundwater. We study nearby borewells to choose the best spot and depth."],
+  ["Can you guarantee water?", "No one can guarantee groundwater. We study nearby borewells to choose the right spot and depth."],
   ["Do you need any permission to drill?", "Rules vary by area. We tell you what is needed for your location before starting."],
   ["Do you repair pumps bought elsewhere?", "Yes. We repair and rewind all major makes at our workshop or on site."]
  ],
  extraTitle: "Repair rates",
  extraPage: "repair-rates",
  jobs: [
-  ["Motor rewinding", "Single phase, up to 1.5 HP", "From Rs 2,200"],
-  ["Pump lifting and refitting", "Borewell up to 300 feet", "From Rs 3,500"],
-  ["Borewell flushing", "Compressor cleaning, up to 400 feet", "From Rs 4,000"],
-  ["Tank cleaning", "Overhead or sump, up to 2,000 litres", "From Rs 800"]
+  ["Motor rewinding", "Single phase, up to 1.5 HP", "From â¹2,200"],
+  ["Pump lifting and refitting", "Borewell up to 300 feet", "From â¹3,500"],
+  ["Borewell flushing", "Compressor cleaning, up to 400 feet", "From â¹4,000"],
+  ["Tank cleaning", "Overhead or sump, up to 2,000 litres", "From â¹800"]
  ],
  cases: [
   ["Apartment complex, KK Nagar", "New borewell and pressure pump system", "Steady water to all 24 flats"],

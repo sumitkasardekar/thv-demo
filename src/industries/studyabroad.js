@@ -45,7 +45,7 @@ module.exports = {
  ],
  faqs: [
   ["Do you guarantee a visa?", "No. Visa decisions are made only by the embassy or high commission. We help you prepare a complete and honest file."],
-  ["What does counselling cost?", "The first counselling session is free. Service fees are explained in writing before you sign up."],
+  ["What does counselling cost?", "The first counselling session is free. Any costs are explained in writing before you sign up."],
   ["What IELTS or PTE score do I need?", "It depends on the country, course and university. We check the current requirement for each course on your list."],
   ["Can you help with an education loan?", "We can share a list of documents banks usually ask for and guide you through the process. Loan approval is the bank's decision."]
  ],

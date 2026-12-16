@@ -67,7 +67,9 @@ function wwwChrome(h) {
   if (/<html lang="en"/.test(h)) h = h.replace(/<footer class="hf">/, `<aside class="wsaud" aria-label="Free website health check"><div class="w wsaudr"><span class="wsaud-ic" aria-hidden="true"><i class="bi bi-speedometer2"></i></span><div class="wsaud-t"><b>Already have a website? Get a free health check</b><p>See what is stopping your website from bringing in customers: SEO, AI search, speed, security and more. Report by email, free.</p></div><a class="wsaud-b" href="${WWW}/free-audit?utm_source=websites&amp;utm_medium=banner&amp;utm_campaign=websites-pages">Check my website <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div></aside><footer class="hf">`);
   h = h.replace(/<footer class="hf">([\s\S]*?)<\/footer>/, (all, inner) => {
     const who = ((inner.match(/<div class="w hfr"><div>([\s\S]*?)<br>/) || [])[1] || '').trim().replace(/^The Harsmit Ventures\s*·\s*/, '');
-    return `<aside class="wfnote" aria-label="Websites"><div class="w"><nav aria-label="Website plans">${SITE_LINKS.map(a).join('')}</nav><p>Sample websites are fictional businesses made by THV to show designs. Prices are fixed and shown with GST.</p></div></aside>`
+    // This note is English on every page; on the language pages it is marked lang="en" so screen readers switch voice.
+    const en = /<html lang="en"/.test(h) ? '' : ' lang="en"';
+    return `<aside class="wfnote" aria-label="Websites"${en}><div class="w"><nav aria-label="Website plans">${SITE_LINKS.map(a).join('')}</nav><p>Sample websites are fictional businesses made by THV to show designs. Prices are fixed and shown with GST.</p></div></aside>`
       + `<div class="thvc thvc-foot"><!--thv:foot--><footer class="hf wf"><div class="w"><div class="wfg"><div><p class="wfn">The Harsmit Ventures</p><p>${who}</p></div>`
       + `<nav aria-label="The Harsmit Ventures"><h2>The Harsmit Ventures</h2>${THV_LINKS.map(a).join('')}</nav></div>`
       + `<nav class="wfl" aria-label="Legal">${MAIN_LEGAL.map(a).join('')}</nav></div></footer><!--/thv:foot--></div>`;

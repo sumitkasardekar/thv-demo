@@ -44,7 +44,7 @@ module.exports = {
  faqs: [
   ["Do you take reservations?", "Yes, and we recommend booking for dinner on weekends. Call or WhatsApp us."],
   ["Do you have vegetarian dishes?", "Yes. Our menu has a full vegetarian section, and we can make a few dishes vegan."],
-  ["Is there parking nearby?", "Street parking is limited in Fontainhas. There is paid parking near the Panjim Church, a short walk away."],
+  ["Is there parking nearby?", "Street parking is hard to find in Fontainhas. There is paid parking near the Panjim Church, a short walk away."],
   ["Do you serve alcohol?", "We serve beer, wine and local feni with meals."]
  ],
  extraTitle: "Events",

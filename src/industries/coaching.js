@@ -48,7 +48,7 @@ module.exports = {
  jobs: [
   ["JEE Two-Year Batch", "Starts April, Talwandi centre, scholarship test every Sunday", "Admissions open"],
   ["NEET Two-Year Batch", "Starts April, Talwandi centre", "Admissions open"],
-  ["NEET Repeater Batch", "Starts June, limited seats", "Few seats left"],
+  ["NEET Repeater Batch", "Starts June", "Admissions open"],
   ["Foundation Class 9", "Starts April, evening batch at Indra Vihar", "Admissions open"]
  ],
  cases: [

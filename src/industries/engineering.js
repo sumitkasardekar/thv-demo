@@ -11,7 +11,7 @@ module.exports = {
  font: "Libre Franklin",
  intro: "CNC machined components, pump and motor parts, and custom machines for factories across south India. Our plant at SIDCO Kurichi runs two shifts with in-house inspection.",
  cta: "Request a quote",
- stats: [["31 years", "In engineering"], ["45", "CNC and VMC machines"], ["300+", "Clients served"], ["ISO 9001", "Certified quality system"]],
+ stats: [["31 years", "In engineering"], ["45", "CNC and VMC machines"], ["300+", "Clients served"], ["ISO 9001", "Quality system"]],
  services: [
   ["CNC Turning", "Shafts, bushes and flanges up to 400 mm diameter in steel, cast iron and brass."],
   ["VMC & HMC Machining", "Housings, brackets and manifolds with tight tolerances."],

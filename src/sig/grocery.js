@@ -5,7 +5,7 @@ module.exports = {
   sub: 'Pick what you need, send the list and we deliver in Jayanagar and nearby areas by evening.',
   tabs: ['Staples', 'Fresh', 'Dairy', 'Household'],
   items: [
-   ['Sona masoori rice, 10 kg', 'Aged, everyday rice for home meals.', '₹640', 0, 'Best seller'],
+   ['Sona masoori rice, 10 kg', 'Aged, everyday rice for home meals.', '₹640', 0, 'Popular'],
    ['Toor dal, 1 kg', 'Unpolished, cooks soft for sambar.', '₹165', 0],
    ['Whole wheat atta, 5 kg', 'Chakki-ground, for soft chapatis.', '₹285', 0],
    ['Ragi flour, 1 kg', 'Stone-ground, for ragi mudde and dosa.', '₹78', 0],

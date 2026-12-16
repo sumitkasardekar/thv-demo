@@ -172,7 +172,10 @@ function groceryHi(ctx) {
   swap('</i> WhatsApp us</a>', '</i> WhatsApp कीजिए</a>', true);
   swap('<h2>Our services</h2>', '<h2>हमारी सेवाएँ</h2>');
   swap('>Ask price <i', '>भाव पूछें <i', true);
-  swap('<h2>Why choose us</h2>', '<h2>हमें क्यों चुनें</h2>');
+  // The photo 'About' block (premium.js) replaces 'Why choose us' when the sample has photos.
+  if (h.includes('<h2>Why choose us</h2>')) swap('<h2>Why choose us</h2>', '<h2>हमें क्यों चुनें</h2>');
+  // premium.js links 'Our story' to about.html next to the page; there is no Hindi About page, so open the English one.
+  if (h.includes('href="about.html">Our story<')) swap('href="about.html">Our story<', `href="${EN}about.html" hreflang="en">हमारी कहानी<`);
   swap('aria-selected="true">All<', 'aria-selected="true">सभी<');
   swap('<b data-count>0</b> selected', '<b data-count>0</b> चुने गए');
   swap(/aria-label="Add ([^"]+)"/g, 'aria-label="$1 जोड़ें"');

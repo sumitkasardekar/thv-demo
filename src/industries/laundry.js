@@ -25,12 +25,12 @@ module.exports = {
  segTitle: "Price list",
  segPage: "prices",
  segments: [
-  ["Wash & Fold", "From Rs 69 per kg."],
-  ["Wash & Iron", "From Rs 99 per kg."],
-  ["Shirt or Trouser Press", "Rs 15 per piece."],
-  ["Suit Dry Clean", "From Rs 349 for two pieces."],
-  ["Silk Saree Dry Clean", "From Rs 249."],
-  ["Double Blanket", "From Rs 299."]
+  ["Wash & Fold", "From â¹69 per kg."],
+  ["Wash & Iron", "From â¹99 per kg."],
+  ["Shirt or Trouser Press", "â¹15 per piece."],
+  ["Suit Dry Clean", "From â¹349 for two pieces."],
+  ["Silk Saree Dry Clean", "From â¹249."],
+  ["Double Blanket", "From â¹299."]
  ],
  steps: [
   ["Book a pickup", "By phone, WhatsApp or this website."],
@@ -44,7 +44,7 @@ module.exports = {
   ["We send hostel bedsheets every week. Counts always match and nothing goes missing.", "Hostel Warden, Six Mile"]
  ],
  faqs: [
-  ["Is pickup really free?", "Yes, for orders above Rs 299 within our service areas."],
+  ["Is pickup really free?", "Yes, for orders above â¹299 within our service areas."],
   ["What if a stain does not come out?", "We try twice and tell you before delivery. Some old stains cannot be removed fully."],
   ["How do you prevent mix-ups?", "Every item gets a numbered tag at pickup and is checked again before delivery."],
   ["Do you have monthly plans?", "Yes. Plans start at 20 kg a month, with pickups twice a week."]
@@ -52,9 +52,9 @@ module.exports = {
  extraTitle: "Monthly plans",
  extraPage: "plans",
  jobs: [
-  ["Single plan", "20 kg wash and fold, 2 pickups a week", "Rs 1,199 per month"],
-  ["Family plan", "40 kg wash and iron, 2 pickups a week", "Rs 2,999 per month"],
-  ["Office wear plan", "60 shirts or trousers pressed", "Rs 799 per month"],
+  ["Single plan", "20 kg wash and fold, 2 pickups a week", "â¹1,199 per month"],
+  ["Family plan", "40 kg wash and iron, 2 pickups a week", "â¹2,999 per month"],
+  ["Office wear plan", "60 shirts or trousers pressed", "â¹799 per month"],
   ["Business linen", "Hotels, hostels and salons", "Custom quote"]
  ],
  cases: [
