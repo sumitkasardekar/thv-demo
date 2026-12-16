@@ -79,13 +79,13 @@ module.exports = {
   plans: {
     starter: { best: 'કૅફે, સલૂન, ટિફિન સર્વિસ, ટ્યુશન અને નાની દુકાનો', pages: '6 પેજ સુધી', days: '7 કામકાજના દિવસ',
       features: ['અમારી sample libraryની ડિઝાઇન, તમારા રંગોમાં', 'દરેક ફોન પર બરાબર ચાલે', 'WhatsApp, કૉલ અને enquiry બટન', 'Google Maps અને દુકાન ખૂલવાનો સમય', 'તમે text અને ફોટા મોકલો, અમે મૂકી દઈશું', 'ફેરફારનો 1 રાઉન્ડ'] },
-    starterplus: { tag: 'સૌથી વધુ પસંદ', best: 'રેસ્ટોરન્ટ, ક્લિનિક, બુટિક અને લોકલ સર્વિસ', pages: '8 પેજ સુધી', days: '7 કામકાજના દિવસ',
+    starterplus: { tag: 'સૂચવેલ', best: 'રેસ્ટોરન્ટ, ક્લિનિક, બુટિક અને લોકલ સર્વિસ', pages: '8 પેજ સુધી', days: '7 કામકાજના દિવસ',
       features: ['Starterની બધી વસ્તુઓ', '3માંથી કોઈ પણ ડિઝાઇન સ્ટાઇલ', 'મેનુ, ભાવપત્રક કે ગેલેરી પેજ', 'હોમ પેજનું text અમે લખીશું', 'Google searchનું બેઝિક setup', 'ફેરફારના 2 રાઉન્ડ'] },
     starterpro: { best: 'વધુ સર્વિસ કે 2 બ્રાન્ચવાળા નાના બિઝનેસ', pages: '12 પેજ સુધી', days: '10 કામકાજના દિવસ',
       features: ['Starter Plusની બધી વસ્તુઓ', 'દરેક પેજનું text અમે લખીશું', 'Scroll animation', 'Offers, FAQ અને reviews સેક્શન', 'Google Analytics setup', 'ફેરફારના 3 રાઉન્ડ'] },
     essential: { best: 'જામેલા બિઝનેસ અને સર્વિસ ફર્મ', pages: '20 પેજ સુધી', days: '15 કામકાજના દિવસ',
       features: ['Starter Proની બધી વસ્તુઓ', 'તમારા બિઝનેસ માટે બનાવેલી ડિઝાઇન', 'દરેક મુખ્ય સર્વિસનું અલગ પેજ', 'Search માટે તૈયાર page titles અને sitemap', 'ફેરફારના 3 રાઉન્ડ'] },
-    growth: { tag: 'સૌથી ફાયદાકારક', best: 'મેન્યુફેક્ચરર, હૉસ્પિટલ, શાળા અને ઘણી સર્વિસવાળી ફર્મ', pages: '50 પેજ સુધી', days: '15 કામકાજના દિવસ',
+    growth: { tag: 'વધુ પેજ', best: 'મેન્યુફેક્ચરર, હૉસ્પિટલ, શાળા અને ઘણી સર્વિસવાળી ફર્મ', pages: '50 પેજ સુધી', days: '15 કામકાજના દિવસ',
       features: ['Essentialની બધી વસ્તુઓ', 'Industry કે product માટે અલગ પેજ', 'Blog, FAQ અને reviews', 'Careers કે offers પેજ', 'ચિત્રોવાળા સેક્શન અને scroll animation'] },
     enterprise: { best: 'મોટી બ્રાન્ડ, ગ્રુપ અને ઘણી જગ્યાએ ફેલાયેલા બિઝનેસ', pages: '80+ પેજ', days: 'Quotationમાં નક્કી થશે',
       features: ['Growthની બધી વસ્તુઓ', 'Premium animated ડિઝાઇન', 'Case studies અને branch locations', 'Job openings સાથે careers પેજ', 'ઘણાં શહેરોના searchને ધ્યાનમાં રાખીને બનેલી'] }

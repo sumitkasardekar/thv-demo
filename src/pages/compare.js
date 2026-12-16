@@ -85,7 +85,7 @@ ${ROWS.map(([t, a, b, c, na, nb, nc], i) => `<tr style="--d:${i * 70}ms"><th sco
 <ul class="cm-st">${STATEMENTS.map(([ic, t, d], i) => `<li style="--d:${i * 90}ms"><i class="bi ${ic}" aria-hidden="true"></i><div><b>${esc(t)}</b><span>${esc(d)}</span></div></li>`).join('')}</ul></div></section>
 
 <section class="cm-sec"><div class="w"><h2>Three options at a glance</h2><div class="cm-who" data-anim>${WHO.map((w, i) => `<article class="cm-c ${w.k}" style="--d:${i * 140}ms">${w.k === 'thv' ? '<span class="cm-tag">Our way</span>' : ''}<i class="bi ${w.icon}" aria-hidden="true"></i><h3>${esc(w.name)}</h3>
-<dl><dt>Typical cost</dt><dd>${esc(w.cost)}</dd><dt>Time to go live</dt><dd>${esc(w.time)}</dd><dt>Best for</dt><dd>${esc(w.best)}</dd><dt>Worth knowing</dt><dd>${esc(w.watch)}</dd></dl></article>`).join('')}</div></div></section>
+<dl><dt>Typical cost</dt><dd>${esc(w.cost)}</dd><dt>Time to go live</dt><dd>${esc(w.time)}</dd><dt>Good for</dt><dd>${esc(w.best)}</dd><dt>Worth knowing</dt><dd>${esc(w.watch)}</dd></dl></article>`).join('')}</div></div></section>
 
 <section class="cm-sec alt"><div class="w"><h2>What a website usually costs in the first year</h2><p class="cm-p">Each bar runs from the lowest to the highest typical price. Further right means more expensive.</p>${chart}</div></section>
 

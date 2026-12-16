@@ -16,14 +16,14 @@ module.exports = {
   // panel and the "What this level includes" strip on every sample page. `features` is what the level gives you;
   // `sample` is what you can click in this sample (the page count is added by build.js from the real pages).
   levels: {
-    basic: { name: 'Essential', pages: 'Up to 20 pages', blurb: 'A clean, fast website that gets you found and contacted.',
+    basic: { name: 'Essential', pages: 'Up to 20 pages', blurb: 'A clean, fast website that is easy to find and contact.',
       features: ['Clean, simple design that loads fast', 'Home, about, services and contact pages', 'Enquiry form, WhatsApp and tap-to-call', 'Google Maps, Google setup and analytics', 'Works on every phone'],
       sample: ['A framed cover photo and a short photo about section', 'Your industry tool, such as a menu or booking form', 'No scroll animation, so it stays fast and simple'] },
     mid: { name: 'Growth', pages: 'Up to 50 pages', blurb: 'A richer website with animation, more pages and trust-building sections.',
       features: ['Everything in Essential', 'Photo gallery and customer reviews', 'Enquiry section with a map on the home page', 'FAQ, blog and industry or product pages', 'Careers or offers page', 'Scroll animation and illustrated sections'],
       sample: ['Full-width photo hero and photo page headers', 'Featured service cards and a photo gallery', 'Enquiry form with a map block and a blog teaser', 'Scroll animation and count-up numbers'] },
     enterprise: { name: 'Enterprise', pages: '80+ pages', blurb: 'A premium website built to look like the market leader.',
-      features: ['Everything in Growth', 'Premium animated design with a full-screen photo hero', 'Catalogue with filters and a sample quote calculator', 'Printable brochure and client logo strip', 'Case studies, branch locations and careers with job openings', 'Built to rank across many areas'],
+      features: ['Everything in Growth', 'Premium animated design with a full-screen photo hero', 'Catalogue with filters and a sample quote calculator', 'Printable brochure and client logo strip', 'Case studies, branch locations and careers with job openings', 'Pages for each area you serve'],
       sample: ['Full-screen moving photo hero with a see-through menu', 'Filterable catalogue, sample estimate calculator and printable brochure', 'Client logo strip, review carousel, chat assistant and owner dashboard demos', 'English and Hindi language switch demo (a full second language is an add-on)'] }
   },
   // Fixed prices, in rupees, plus 18% GST. Not negotiable. `sample` is the sample level that shows the design.
@@ -31,7 +31,7 @@ module.exports = {
     { key: 'starter', group: 'small', name: 'Starter', price: 4999, pages: 'Up to 6 pages', days: '7 working days', rounds: 1, sample: 'basic', host: 2499, amc: 4999,
       best: 'Cafés, salons, tiffin services, tutors and small shops',
       features: ['A design from our sample library in your colours', 'Works on every phone', 'WhatsApp, call and enquiry buttons', 'Google Maps and opening hours', 'You send the text and photos, we set them up', '1 round of changes'] },
-    { key: 'starterplus', group: 'small', name: 'Starter Plus', price: 7499, pages: 'Up to 8 pages', days: '7 working days', rounds: 2, sample: 'basic', host: 2499, amc: 4999, tag: 'Most chosen',
+    { key: 'starterplus', group: 'small', name: 'Starter Plus', price: 7499, pages: 'Up to 8 pages', days: '7 working days', rounds: 2, sample: 'basic', host: 2499, amc: 4999, tag: 'Recommended',
       best: 'Restaurants, clinics, boutiques and local services',
       features: ['Everything in Starter', 'Any of the 3 design styles', 'Menu, price list or gallery page', 'We write the text for your home page', 'Basic Google search setup', '2 rounds of changes'] },
     { key: 'starterpro', group: 'small', name: 'Starter Pro', price: 9999, pages: 'Up to 12 pages', days: '10 working days', rounds: 3, sample: 'basic', host: 2499, amc: 4999,
@@ -40,12 +40,12 @@ module.exports = {
     { key: 'essential', group: 'business', name: 'Essential', price: 14999, pages: 'Up to 20 pages', days: '15 working days', rounds: 3, sample: 'basic', host: 3999, amc: 9999,
       best: 'Established businesses and service firms',
       features: ['Everything in Starter Pro', 'A design made for your business', 'A page for each main service', 'Search-ready page titles and sitemap', '3 rounds of changes'] },
-    { key: 'growth', group: 'business', name: 'Growth', price: 34999, pages: 'Up to 50 pages', days: '15 working days', rounds: 3, sample: 'mid', host: 3999, amc: 9999, tag: 'Best value',
+    { key: 'growth', group: 'business', name: 'Growth', price: 34999, pages: 'Up to 50 pages', days: '15 working days', rounds: 3, sample: 'mid', host: 3999, amc: 9999, tag: 'More pages',
       best: 'Manufacturers, hospitals, schools and multi-service firms',
       features: ['Everything in Essential', 'Industry or product pages', 'Blog, FAQ and reviews', 'Careers or offers page', 'Illustrated sections and scroll animation'] },
     { key: 'enterprise', group: 'business', name: 'Enterprise', price: 74999, pages: '80+ pages', days: 'Agreed in your quotation', rounds: 3, sample: 'enterprise', host: 3999, amc: 9999,
       best: 'Market leaders, groups and multi-location brands',
-      features: ['Everything in Growth', 'Premium animated design', 'Case studies and branch locations', 'Careers with job openings', 'Built to rank across many cities'] }
+      features: ['Everything in Growth', 'Premium animated design', 'Case studies and branch locations', 'Careers with job openings', 'Pages for each city you serve'] }
   ],
   // Add-ons: one-time unless `unit` says otherwise. `from`: starting price, final cost depends on availability.
   // `host` and `amc` take their price from the chosen plan. `min`: lowest plan it is offered on.

@@ -80,13 +80,13 @@ module.exports = {
   plans: {
     starter: { best: 'ক্যাফে, সেলুন, টিফিন সার্ভিস, টিউশন আর ছোট দোকান', pages: '6 পেজ পর্যন্ত', days: '7 কাজের দিন',
       features: ['আমাদের sample library থেকে ডিজাইন, আপনার রঙে', 'সব ফোনে ঠিকঠাক চলে', 'WhatsApp, ফোন আর enquiry বোতাম', 'Google Maps আর দোকান খোলার সময়', 'আপনি text আর ছবি পাঠান, আমরা বসিয়ে দেব', 'বদলের 1 রাউন্ড'] },
-    starterplus: { tag: 'সবচেয়ে বেশি পছন্দের', best: 'রেস্টুরেন্ট, ক্লিনিক, বুটিক আর লোকাল সার্ভিস', pages: '8 পেজ পর্যন্ত', days: '7 কাজের দিন',
+    starterplus: { tag: 'প্রস্তাবিত', best: 'রেস্টুরেন্ট, ক্লিনিক, বুটিক আর লোকাল সার্ভিস', pages: '8 পেজ পর্যন্ত', days: '7 কাজের দিন',
       features: ['Starter এর সবকিছু', '3টি ডিজাইন স্টাইলের যেকোনো একটি', 'মেনু, রেট লিস্ট বা গ্যালারি পেজ', 'হোম পেজের text আমরা লিখে দেব', 'Google search এর বেসিক setup', 'বদলের 2 রাউন্ড'] },
     starterpro: { best: 'বেশি সার্ভিস বা 2টি ব্রাঞ্চ আছে এমন ছোট ব্যবসা', pages: '12 পেজ পর্যন্ত', days: '10 কাজের দিন',
       features: ['Starter Plus এর সবকিছু', 'প্রতিটি পেজের text আমরা লিখে দেব', 'Scroll animation', 'Offers, FAQ আর reviews সেকশন', 'Google Analytics setup', 'বদলের 3 রাউন্ড'] },
     essential: { best: 'জমে যাওয়া ব্যবসা আর সার্ভিস ফার্ম', pages: '20 পেজ পর্যন্ত', days: '15 কাজের দিন',
       features: ['Starter Pro এর সবকিছু', 'আপনার ব্যবসার জন্য বানানো ডিজাইন', 'প্রতিটি মূল সার্ভিসের আলাদা পেজ', 'Search এর জন্য তৈরি page titles আর sitemap', 'বদলের 3 রাউন্ড'] },
-    growth: { tag: 'সবচেয়ে লাভজনক', best: 'ম্যানুফ্যাকচারার, হাসপাতাল, স্কুল আর অনেক সার্ভিসের ফার্ম', pages: '50 পেজ পর্যন্ত', days: '15 কাজের দিন',
+    growth: { tag: 'আরও বেশি পেজ', best: 'ম্যানুফ্যাকচারার, হাসপাতাল, স্কুল আর অনেক সার্ভিসের ফার্ম', pages: '50 পেজ পর্যন্ত', days: '15 কাজের দিন',
       features: ['Essential এর সবকিছু', 'Industry বা product এর আলাদা পেজ', 'Blog, FAQ আর reviews', 'Careers বা offers পেজ', 'ছবি দেওয়া সেকশন আর scroll animation'] },
     enterprise: { best: 'বড় ব্র্যান্ড, গ্রুপ আর অনেক জায়গায় ছড়ানো ব্যবসা', pages: '80+ পেজ', days: 'Quotation এ ঠিক হবে',
       features: ['Growth এর সবকিছু', 'Premium animated ডিজাইন', 'Case studies আর branch locations', 'Job openings সহ careers পেজ', 'অনেক শহরের search মাথায় রেখে বানানো'] }
