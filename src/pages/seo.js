@@ -62,6 +62,7 @@ module.exports = ctx => {
   const ADD_SLUG = {
     autodealer: ['crmlite', 'gbp', 'reviews', 'waauto', 'bot'], buildmat: ['wa', 'gbp', 'crm', 'bill', 'reviews'], hardware: ['wa', 'gbp', 'bill', 'reviews', 'crm'],
     jewellery: ['wa', 'gbp', 'reviews', 'book', 'lang'], furniture: ['wa', 'gbp', 'reviews', 'book', 'pay'],
+    homeopathy: ['book', 'waauto', 'gbp', 'reviews', 'lang'], dietician: ['book', 'pay', 'waauto', 'gbp', 'reviews'], florist: ['wa', 'shop', 'pay', 'gbp', 'reviews'], homeservices: ['book', 'waauto', 'gbp', 'reviews', 'bill'],
     hospital: ['book', 'bot', 'lang', 'crmlite', 'dash'], homecare: ['book', 'waauto', 'crmlite', 'gbp', 'reviews'], diagnostics: ['book', 'pay', 'waauto', 'gbp', 'reviews'],
     cloudkitchen: ['wa', 'pay', 'waauto', 'gbp', 'reviews'], catering: ['wa', 'crmlite', 'pay', 'gbp', 'reviews'], hotel: ['book', 'pay', 'gbp', 'reviews', 'lang'], resort: ['book', 'pay', 'gbp', 'reviews', 'bot'],
     pg: ['gbp', 'reviews', 'book', 'pay', 'waauto'], coworking: ['book', 'pay', 'crmlite', 'gbp', 'reviews'],

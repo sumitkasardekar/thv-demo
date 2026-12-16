@@ -1286,6 +1286,43 @@
    "page": "https://commons.wikimedia.org/wiki/File:Chemical_laboratory_234.jpg"
   }
  ],
+ "dietician": [
+  {
+   "alt": "Fresh seasonal fruits stacked at a fruit shop",
+   "source": "wikimedia",
+   "license": "CC BY-SA 3.0",
+   "creator": "Rvkindia",
+   "page": "https://commons.wikimedia.org/wiki/File:Variety_of_Fruits_in_a_shop!.JPG"
+  },
+  {
+   "alt": "Home style vegetarian thali with dal, sabzi, roti and papad",
+   "source": "wikimedia",
+   "license": "CC BY-SA 2.0",
+   "creator": "Ankur P",
+   "page": "https://commons.wikimedia.org/wiki/File:%275%27_A_vegetarian_thali,_traditional_style_of_serving_a_meal_in_India.jpg"
+  },
+  {
+   "alt": "Bowl of fresh green salad",
+   "source": "wikimedia",
+   "license": "CC BY-SA 2.0",
+   "creator": "FitTasteTic",
+   "page": "https://commons.wikimedia.org/wiki/File:10_minute_Recipe_for_a_Healthy_Garden_Salad.jpg"
+  },
+  {
+   "alt": "Fresh vegetables at a market stall in Mumbai",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Vardhanjp",
+   "page": "https://commons.wikimedia.org/wiki/File:Vegetable_market_in_Mumbai.jpg"
+  },
+  {
+   "alt": "Traditional vegetarian meal served on a banana leaf",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Kashmira3091",
+   "page": "https://commons.wikimedia.org/wiki/File:Chitpavan_Brahmin_Thali.jpg"
+  }
+ ],
  "driving": [
   {
    "alt": "Road Highway",
@@ -1743,6 +1780,43 @@
    "page": "https://stocksnap.io/photo/fashion-clothes-0369993BB5"
   }
  ],
+ "florist": [
+  {
+   "alt": "Heaps of marigold, chrysanthemum and rose flowers at a flower market",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "आर्या जोशी",
+   "page": "https://commons.wikimedia.org/wiki/File:Marigold_flower_in_the_market_for_Vijayadashami_Festival.jpg"
+  },
+  {
+   "alt": "Flower sellers making fresh garlands",
+   "source": "wikimedia",
+   "license": "CC BY 2.0",
+   "creator": "Jon Connell from Cambridge, UK",
+   "page": "https://commons.wikimedia.org/wiki/File:Making_garlands_of_flowers_(4571088816).jpg"
+  },
+  {
+   "alt": "Flower shop with garlands, bouquets and baskets of loose flowers",
+   "source": "wikimedia",
+   "license": "CC BY 2.0",
+   "creator": "{ pranav } from Hyderabad, India",
+   "page": "https://commons.wikimedia.org/wiki/File:Flowers_shop_(6617499583).jpg"
+  },
+  {
+   "alt": "Fresh marigold and chrysanthemum flowers for garlands",
+   "source": "wikimedia",
+   "license": "CC BY 2.0",
+   "creator": "Jon Connell from Cambridge, UK",
+   "page": "https://commons.wikimedia.org/wiki/File:Bag_of_garland_flowers_(4570987135).jpg"
+  },
+  {
+   "alt": "Cart full of fresh rose petals at a flower market",
+   "source": "wikimedia",
+   "license": "CC BY-SA 3.0",
+   "creator": "Daniel VILLAFRUELA",
+   "page": "https://commons.wikimedia.org/wiki/File:Bundi-Flowers_market-Rose_petals-20131015.jpg"
+  }
+ ],
  "furniture": [
   {
    "alt": "House Interior",
@@ -2191,6 +2265,80 @@
    "license": "CC BY 2.0",
    "creator": "Shixart1985",
    "page": "https://commons.wikimedia.org/wiki/File:Portrait_of_a_senior_blond_woman_hiding_behind_an_open_old_book.jpg"
+  }
+ ],
+ "homeopathy": [
+  {
+   "alt": "Rows of homeopathy medicine bottles on a clinic shelf",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "KEmel49",
+   "page": "https://commons.wikimedia.org/wiki/File:Homeopathy_medicine_containers_in_shelf.jpg"
+  },
+  {
+   "alt": "Homeopathic globules in a small container",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Billjones94",
+   "page": "https://commons.wikimedia.org/wiki/File:Homeopathic_globules_or_pills,_in_West_Bengal,_India,_photographed_on_February_2,_2023.jpg"
+  },
+  {
+   "alt": "Glass vials of white homeopathic globules",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Dr. Moumita Sahana",
+   "page": "https://commons.wikimedia.org/wiki/File:Homeopathic_Globules.jpg"
+  },
+  {
+   "alt": "Homeopathic globules beside an open glass vial",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Dr. Moumita Sahana",
+   "page": "https://commons.wikimedia.org/wiki/File:HomeopathIc_Globules.jpg"
+  },
+  {
+   "alt": "Homeopathy medicine bottles at a dispensary",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Billjones94",
+   "page": "https://commons.wikimedia.org/wiki/File:Homeopathy_medicine_bottles.jpg"
+  }
+ ],
+ "homeservices": [
+  {
+   "alt": "Electrician repairing a switchboard at a home in Goa",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Fredericknoronha",
+   "page": "https://commons.wikimedia.org/wiki/File:Electrician_at_work,_Goa,_India._2.jpg"
+  },
+  {
+   "alt": "Plumber fixing the pipes under a kitchen sink",
+   "source": "wikimedia",
+   "license": "CC BY 2.0",
+   "creator": "photo taken by flickr user rick",
+   "page": "https://commons.wikimedia.org/wiki/File:Plumber_at_work.jpg"
+  },
+  {
+   "alt": "Electrician repairing the motor of a ceiling fan",
+   "source": "wikimedia",
+   "license": "CC BY 4.0",
+   "creator": "Kwamitsey",
+   "page": "https://commons.wikimedia.org/wiki/File:Electrician_repairing_a_fun_3.jpg"
+  },
+  {
+   "alt": "Carpenter at work in his wood shop",
+   "source": "wikimedia",
+   "license": "CC BY-SA 3.0",
+   "creator": "Bhaskaranaidu",
+   "page": "https://commons.wikimedia.org/wiki/File:Carpenter_at_work.JPG"
+  },
+  {
+   "alt": "Plumber checking the water tanks on a rooftop",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Cbliu",
+   "page": "https://commons.wikimedia.org/wiki/File:A_plumber_and_water_tank.jpg"
   }
  ],
  "hospital": [
