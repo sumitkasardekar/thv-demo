@@ -36,6 +36,7 @@ module.exports = {
     clinic: 'ಡಾಕ್ಟರ್ ಕ್ಲಿನಿಕ್', dental: 'ಹಲ್ಲಿನ ಕ್ಲಿನಿಕ್', diagnostics: 'ಲ್ಯಾಬ್', hospital: 'ಆಸ್ಪತ್ರೆ', physio: 'ಫಿಸಿಯೋ',
     petcare: 'ಪಶು ಕ್ಲಿನಿಕ್', ayurveda: 'ಆಯುರ್ವೇದ', ivf: 'IVF, ಹೆರಿಗೆ ಆಸ್ಪತ್ರೆ', eyehospital: 'ಕಣ್ಣಿನ ಆಸ್ಪತ್ರೆ', skinclinic: 'ಸ್ಕಿನ್, ಹೇರ್',
     homecare: 'ಹೋಮ್ ನರ್ಸಿಂಗ್', restaurant: 'ಹೋಟೆಲ್, ರೆಸ್ಟೋರೆಂಟ್', hotel: 'ಲಾಡ್ಜ್, ಕಲ್ಯಾಣ ಮಂಟಪ', catering: 'ಕೇಟರಿಂಗ್', cloudkitchen: 'ಟಿಫಿನ್ ಸರ್ವೀಸ್',
+    homeservices: 'ಪ್ಲಂಬರ್, ಎಲೆಕ್ಟ್ರಿಷಿಯನ್', florist: 'ಹೂವಿನ ಅಂಗಡಿ', homeopathy: 'ಹೋಮಿಯೋಪತಿ', dietician: 'ಡಯಟೀಷಿಯನ್',
     resort: 'ರೆಸಾರ್ಟ್, ಹೋಮ್‌ಸ್ಟೇ', realestate: 'ಬಿಲ್ಡರ್', interiors: 'ಇಂಟೀರಿಯರ್', construction: 'ಕಾಂಟ್ರಾಕ್ಟರ್', architect: 'ಆರ್ಕಿಟೆಕ್ಟ್',
     pg: 'ಹಾಸ್ಟೆಲ್, PG', ca: 'CA, ಟ್ಯಾಕ್ಸ್', legal: 'ವಕೀಲರು', insurance: 'ವಿಮೆ', loans: 'ಸಾಲ', recruitment: 'ಉದ್ಯೋಗ, HR',
     coaching: 'ಕೋಚಿಂಗ್ ಕ್ಲಾಸ್', school: 'ಶಾಲೆ', college: 'ಕಾಲೇಜು', studyabroad: 'ವಿದೇಶದಲ್ಲಿ ಓದು', academy: 'ಸಂಗೀತ, ಡ್ಯಾನ್ಸ್', driving: 'ಡ್ರೈವಿಂಗ್ ಸ್ಕೂಲ್',

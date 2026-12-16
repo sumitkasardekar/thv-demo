@@ -37,6 +37,7 @@ module.exports = {
     clinic: 'ڈاکٹر کا کلینک', dental: 'دانتوں کا کلینک', diagnostics: 'لیب', hospital: 'اسپتال', physio: 'فزیو',
     petcare: 'جانوروں کا کلینک', ayurveda: 'آیوروید، یونانی', ivf: 'IVF، زچگی', eyehospital: 'آنکھوں کا اسپتال', skinclinic: 'جلد، بال',
     homecare: 'گھر پر نرسنگ', restaurant: 'ریسٹورنٹ', hotel: 'ہوٹل، بینکوئٹ', catering: 'کیٹرنگ', cloudkitchen: 'ٹفن سروس',
+    homeservices: 'پلمبر، الیکٹریشن', florist: 'پھولوں کی دکان', homeopathy: 'ہومیوپیتھی', dietician: 'ڈائٹیشین',
     resort: 'ریزورٹ، ہوم اسٹے', realestate: 'بلڈر', interiors: 'انٹیریئر', construction: 'ٹھیکیدار', architect: 'آرکیٹیکٹ',
     pg: 'ہاسٹل، PG', ca: 'CA، ٹیکس', legal: 'وکیل', insurance: 'بیمہ', loans: 'لون، قرض', recruitment: 'نوکری، HR',
     coaching: 'کوچنگ کلاس', school: 'اسکول', college: 'کالج', studyabroad: 'بیرون ملک پڑھائی', academy: 'موسیقی، ڈانس', driving: 'ڈرائیونگ اسکول',

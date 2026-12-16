@@ -53,7 +53,7 @@ html[data-style=bold] .sgo.big output{color:#fff}
 .mcard p{margin:4px 0 0;color:var(--mut);font-size:14px}
 .mright{display:grid;justify-items:end;align-content:space-between;gap:8px}
 .price{font-weight:700;white-space:nowrap}
-.madd{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--p);background:none;color:var(--p);cursor:pointer;font-size:16px}
+.madd{width:44px;height:44px;flex:none;border-radius:50%;border:1.5px solid var(--p);background:none;color:var(--p);cursor:pointer;font-size:16px}
 .mcard.picked{border-color:var(--p);background:color-mix(in srgb,var(--p) 6%,var(--bg))}
 .mcard.picked .madd{background:var(--p);color:#fff}
 .mbar{position:sticky;bottom:12px;margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--ink);color:#fff;border-radius:999px;padding:8px 8px 8px 20px;box-shadow:0 18px 40px -18px rgba(0,0,0,.6)}

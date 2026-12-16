@@ -35,6 +35,7 @@ module.exports = {
     clinic: 'ડૉક્ટરનું દવાખાનું', dental: 'દાંતનું દવાખાનું', diagnostics: 'લેબ', hospital: 'હૉસ્પિટલ', physio: 'ફિઝિયો',
     petcare: 'પશુ દવાખાનું', ayurveda: 'આયુર્વેદ', ivf: 'IVF, મેટરનિટી', eyehospital: 'આંખની હૉસ્પિટલ', skinclinic: 'સ્કિન, હેર',
     homecare: 'હોમ નર્સિંગ', restaurant: 'રેસ્ટોરન્ટ', hotel: 'હોટલ, બેન્ક્વેટ', catering: 'કેટરિંગ', cloudkitchen: 'ટિફિન સર્વિસ',
+    homeservices: 'પ્લમ્બર, ઇલેક્ટ્રિશિયન', florist: 'ફૂલની દુકાન', homeopathy: 'હોમિયોપેથી', dietician: 'ડાયેટિશિયન',
     resort: 'રિસોર્ટ, હોમસ્ટે', realestate: 'બિલ્ડર', interiors: 'ઇન્ટિરિયર', construction: 'કૉન્ટ્રાક્ટર', architect: 'આર્કિટેક્ટ',
     pg: 'હોસ્ટેલ, PG', ca: 'CA, ટેક્સ', legal: 'વકીલ', insurance: 'વીમો', loans: 'લોન', recruitment: 'નોકરી, HR',
     coaching: 'ટ્યુશન ક્લાસ', school: 'શાળા', college: 'કૉલેજ', studyabroad: 'વિદેશમાં ભણતર', academy: 'સંગીત, ડાન્સ', driving: 'ડ્રાઇવિંગ સ્કૂલ',

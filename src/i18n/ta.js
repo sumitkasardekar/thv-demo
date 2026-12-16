@@ -36,6 +36,7 @@ module.exports = {
     clinic: 'டாக்டர் கிளினிக்', dental: 'பல் கிளினிக்', diagnostics: 'லேப்', hospital: 'மருத்துவமனை', physio: 'பிசியோ',
     petcare: 'கால்நடை கிளினிக்', ayurveda: 'ஆயுர்வேதம்', ivf: 'IVF, பிரசவம்', eyehospital: 'கண் மருத்துவமனை', skinclinic: 'தோல், முடி',
     homecare: 'வீட்டில் நர்சிங்', restaurant: 'உணவகம்', hotel: 'ஹோட்டல், மண்டபம்', catering: 'கேட்டரிங்', cloudkitchen: 'டிஃபன் சர்வீஸ்',
+    homeservices: 'பிளம்பர், எலக்ட்ரீஷியன்', florist: 'பூக்கடை', homeopathy: 'ஹோமியோபதி', dietician: 'டயட்டீஷியன்',
     resort: 'ரிசார்ட், ஹோம்ஸ்டே', realestate: 'பில்டர்', interiors: 'இன்டீரியர்', construction: 'கான்ட்ராக்டர்', architect: 'ஆர்கிடெக்ட்',
     pg: 'ஹாஸ்டல், PG', ca: 'CA, வரி', legal: 'வக்கீல்', insurance: 'காப்பீடு', loans: 'லோன்', recruitment: 'வேலைவாய்ப்பு, HR',
     coaching: 'கோச்சிங் கிளாஸ்', school: 'பள்ளி', college: 'கல்லூரி', studyabroad: 'வெளிநாட்டுப் படிப்பு', academy: 'இசை, நடனம்', driving: 'டிரைவிங் ஸ்கூல்',
