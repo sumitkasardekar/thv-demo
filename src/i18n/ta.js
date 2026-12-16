@@ -42,7 +42,8 @@ module.exports = {
     salon: 'சலூன், பியூட்டி பார்லர்', gym: 'ஜிம்', photography: 'போட்டோ ஸ்டுடியோ', yoga: 'யோகா', textile: 'ஜவுளித் தொழில்', solar: 'சோலார்',
     gems: 'வைரம்', security: 'செக்யூரிட்டி', logistics: 'டிரான்ஸ்போர்ட்', packers: 'பேக்கர்ஸ் மூவர்ஸ்', cleaning: 'சுத்தம் செய்தல்',
     pestcontrol: 'பூச்சி கட்டுப்பாடு', travel: 'டிராவல்ஸ்', auto: 'வொர்க்ஷாப்', events: 'கல்யாணம், நிகழ்ச்சிகள்', ngo: 'NGO, அறக்கட்டளை', temple: 'கோயில் அறக்கட்டளை',
-    laundry: 'லாண்டரி, டிரை கிளீனிங்', cctv: 'CCTV', courier: 'கூரியர்', printing: 'பிரிண்டிங்', pumps: 'பம்ப், போர்வெல்', lifts: 'லிஃப்ட்'
+    laundry: 'லாண்டரி, டிரை கிளீனிங்', cctv: 'CCTV', courier: 'கூரியர்', printing: 'பிரிண்டிங்', pumps: 'பம்ப், போர்வெல்', lifts: 'லிஃப்ட்',
+    ceramics: 'டைல்ஸ், சானிட்டரிவேர்', dyes: 'டை, கெமிக்கல்', cnc: 'CNC ஜாப் வொர்க்', brass: 'பித்தளை பாகங்கள்'
   },
   sampleBox: {
     kick: 'புதியது',

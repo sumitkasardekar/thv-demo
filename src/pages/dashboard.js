@@ -50,5 +50,5 @@ module.exports = ctx => {
 </div></section>
 <noscript><p class="w dfine">Turn on JavaScript to see the sample charts.</p></noscript>
 <script type="application/json" id="dashdata">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
-  return [{ path: 'dashboard.html', html: shell.page({ title: 'Owner dashboard demo · The Harsmit Ventures', desc: 'Try a sample owner dashboard: visitors, enquiries, calls, WhatsApp clicks and top pages for a fictional business, in 84 industries.', body, css: ['dash.css'], script: '<script src="assets/dash.js" defer></script>' }) }];
+  return [{ path: 'dashboard.html', html: shell.page({ title: 'Owner dashboard demo · The Harsmit Ventures', desc: `Try a sample owner dashboard: visitors, enquiries, calls, WhatsApp clicks and top pages for a fictional business, in ${D.industries.length} industries.`, body, css: ['dash.css'], script: '<script src="assets/dash.js" defer></script>' }) }];
 };

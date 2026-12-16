@@ -43,7 +43,8 @@ module.exports = {
     salon: 'سیلون، پارلر', gym: 'جم', photography: 'فوٹو اسٹوڈیو', yoga: 'یوگا', textile: 'کپڑے کی صنعت', solar: 'سولر',
     gems: 'ہیرے، جواہرات', security: 'سیکیورٹی گارڈ', logistics: 'ٹرانسپورٹ', packers: 'پیکرز موورز', cleaning: 'صفائی',
     pestcontrol: 'پیسٹ کنٹرول', travel: 'ٹریول ایجنسی', auto: 'گیراج', events: 'شادی، تقریبات', ngo: 'NGO، ٹرسٹ', temple: 'مندر، مسجد ٹرسٹ',
-    laundry: 'لانڈری، ڈرائی کلین', cctv: 'CCTV', courier: 'کوریئر', printing: 'پرنٹنگ', pumps: 'پمپ، بورویل', lifts: 'لفٹ'
+    laundry: 'لانڈری، ڈرائی کلین', cctv: 'CCTV', courier: 'کوریئر', printing: 'پرنٹنگ', pumps: 'پمپ، بورویل', lifts: 'لفٹ',
+    ceramics: 'ٹائلز، سینیٹری ویئر', dyes: 'ڈائی، کیمیکل', cnc: 'CNC جاب ورک', brass: 'پیتل کے پارٹس'
   },
   sampleBox: {
     kick: 'نیا',
