@@ -213,3 +213,5 @@ console.log(`clean URLs: rewrote links in ${cleanSite(OUT)} pages`);
 // Selling pages go to www.theharsmitventures.com/websites (dist-www); the demo site keeps the samples (dist).
 const SP = require('./split.js')(OUT, path.join(__dirname, '..', 'dist-www'));
 console.log(`split: ${SP.moved} pages for www, ${SP.kept} pages stay on the demo site`);
+// llms.txt for answer engines, copied to the main website with the rest of dist-www (www.theharsmitventures.com/websites/llms.txt)
+fs.writeFileSync(path.join(__dirname, '..', 'dist-www', 'websites', 'llms.txt'), require('./websites-seo.js').llms(D, require('./chrome.js').LANGS.filter(l => l.code !== 'en')));

@@ -24,7 +24,7 @@ module.exports = function hubPages(ctx, ready) {
   const ext = 'target="_blank" rel="noopener"';
 
   const head = (title, desc, canonical, extra = '') => `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title>
-<meta name="description" content="${esc(desc)}"><link rel="canonical" href="${canonical}">${C.alternates(site)}
+<meta name="description" content="${esc(desc)}"><meta name="robots" content="index,follow"><link rel="canonical" href="${canonical}">${C.alternates(site)}
 ${require('./og.js').ogTags(esc, { title, desc, url: canonical })}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -85,6 +85,42 @@ ${require('./og.js').ogTags(esc, { title, desc, url: canonical })}
 <div class="whycta"><a class="hb pri" href="#samples">Find a sample for your business <i class="bi bi-arrow-up"></i></a><a class="hb line" href="/pricing">See prices</a></div>
 </div></section>`;
 
+  // Not generated: what every website gets, the difference from a typical generated page, and how we build.
+  // Say only what is true of the result and the people. No promises about results or rankings.
+  const proof = [
+    ['bi-file-earmark-text', 'No filler text', 'Every line is about your business, your services and your city.'],
+    ['bi-camera', 'No fake photos', 'Your own photos or real licensed photography. Never AI-made faces or products.'],
+    ['bi-tools', 'Built by hand', 'Not a drag-and-drop template, so it is fast and clean.'],
+    ['bi-phone', 'Checked by a person', 'On every screen, from a small phone to a TV, before it goes live.'],
+    ['bi-people', 'A real team you can call', 'You talk to THV, not a chatbot.']
+  ];
+  const made = `<section class="made" id="not-generated" aria-labelledby="made-h"><div class="w"><div class="madeh"><p class="kick2">What you will never get from us: filler, fake photos or a chatbot</p><h2 id="made-h">What you get</h2></div>
+<ul class="mgrid">${proof.map(([ic, t, d]) => `<li><i class="bi ${ic}" aria-hidden="true"></i><h3>${t}</h3><p>${d}</p></li>`).join('')}</ul></div></section>`;
+  const S = ready.lifts || ready.clinic || ready[first];
+  const sJob = (S.jobs || []).find(j => /Rs\s?[\d,]+/.test(j[2] || ''));
+  const sPhoto = require('fs').existsSync(require('path').join(__dirname, 'ph', S.slug, '1.webp'));
+  const versus = `<section class="vs" id="difference" aria-labelledby="vs-h"><div class="w"><div class="madeh"><p class="kick2">See the difference</p><h2 id="vs-h">A typical generated website, next to a THV website</h2><p class="lead">Two home pages, side by side. One could belong to any business. The other could only belong to one.</p></div>
+<div class="vsg">
+<figure class="vsc gen"><figcaption class="vsl"><i class="bi bi-copy" aria-hidden="true"></i> A typical generated website</figcaption>
+<div class="vsm" aria-hidden="true"><div class="tb3"><i></i><i></i><i></i><span>yourbusiness.example</span></div><div class="vsb"><p class="vsh">We are committed to excellence</p><p>We provide innovative solutions tailored to your unique needs. Our dedicated team delivers quality you can trust, every time.</p><div class="vsimg"><i class="bi bi-image"></i><span>Stock photo goes here</span></div><div class="vst"><span>Quality</span><span>Innovation</span><span>Excellence</span></div></div></div>
+<ul class="vsn"><li><i class="bi bi-dash-circle" aria-hidden="true"></i>Could be any business, in any city</li><li><i class="bi bi-dash-circle" aria-hidden="true"></i>No real services, prices or address</li><li><i class="bi bi-dash-circle" aria-hidden="true"></i>A photo of people who are not you</li></ul></figure>
+<figure class="vsc thv"><figcaption class="vsl"><i class="bi bi-person-check" aria-hidden="true"></i> A THV website <span class="vstag">Sample</span></figcaption>
+<div class="vsm"><div class="tb3"><i></i><i></i><i></i><span>${esc(S.short.toLowerCase().replace(/[^a-z]/g, ''))}.in</span></div><div class="vsb">${sPhoto ? `<img src="/ph/${S.slug}/1-s.webp" alt="Photo on the ${esc(S.brand)} sample website" width="560" height="373" loading="lazy" decoding="async">` : ''}<p class="vsh">${esc(S.brand)}</p><p class="vscity"><i class="bi bi-geo-alt" aria-hidden="true"></i> ${esc(S.city)}</p><p>${esc(S.tagline)}.</p>
+<ul class="vss">${S.services.slice(0, 3).map(x => `<li><b>${esc(x[0])}</b><span>${esc(x[1])}</span></li>`).join('')}</ul>${sJob ? `<p class="vsp"><span>${esc(sJob[0])} <small>(sample price)</small></span><b>${esc(sJob[2].replace(/Rs\.?\s?/g, '₹'))}</b></p>` : ''}</div></div>
+<ul class="vsn yes"><li><i class="bi bi-check2-circle" aria-hidden="true"></i>Its own services, named and explained</li><li><i class="bi bi-check2-circle" aria-hidden="true"></i>${sJob ? 'A clear price and the city it serves' : 'The city it serves and how to reach it'}</li><li><i class="bi bi-check2-circle" aria-hidden="true"></i>Photos that match the business</li></ul>
+<a class="hb pri" href="/${S.slug}/growth">Open the ${esc(S.brand)} sample <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a></figure>
+</div>
+<p class="rnote">Illustration only. The left side is a made-up page, not any real website. ${esc(S.brand)} is a made-up business used for our sample websites; its prices are examples.</p></div></section>`;
+  const how = [
+    ['bi-ear', 'We listen to your business', 'A call about your services, customers, prices and city.'],
+    ['bi-pencil', 'We write your words', 'Clear, simple text from what you tell us, checked with you.'],
+    ['bi-brush', 'We design and build', 'By hand, around your own photos, colours and brand.'],
+    ['bi-display', 'We check on every screen', 'Small phones, tablets, laptops and big TVs, one by one.'],
+    ['bi-hand-thumbs-up', 'You approve before it goes live', 'You see the whole website first and ask for changes.']
+  ];
+  const build = `<section class="mhow" id="how-we-build" aria-labelledby="mhow-h"><div class="w"><div class="madeh"><p class="kick2">People, not a generator</p><h2 id="mhow-h">How we build your website</h2></div>
+<ol class="mstep">${how.map(([ic, t, d], i) => `<li><span class="msn">${i + 1}</span><i class="bi ${ic}" aria-hidden="true"></i><h3>${t}.</h3><p>${d}</p></li>`).join('')}</ol></div></section>`;
+
   const teaser = `<section class="ptz" id="prices"><div class="w">
 <div class="ptzh"><div><p class="kick">Fixed prices</p><h2>Clear prices, shown upfront</h2><p>Every customer pays the same. GST is shown on every price. Pick what you need and get your proposal instantly.</p></div><a class="hb gold" href="/pricing">See all prices <i class="bi bi-arrow-right"></i></a></div>
 <div class="ptzc"><a class="ptzi" href="/pricing#plans"><small>Small business plans</small><b>from ${inr(fromSmall)}</b><span>Up to 12 pages · live in 7 to 10 working days</span></a><a class="ptzi" href="/pricing?group=business#plans"><small>Business plans</small><b>from ${inr(fromBig)}</b><span>20 to 80+ pages · custom design</span></a><a class="ptzi" href="/pricing#bundles"><small>Bundles</small><b>from ${inr(fromKit)}</b><span>A website plus the add-ons you need, for one price</span></a></div>
@@ -132,10 +168,11 @@ setSty(['classic','modern','bold'].includes(st)?st:'classic');
 const h=location.hash.slice(1);if(h&&document.getElementById(h)&&document.getElementById(h).classList.contains('panel'))show(h,true);else sync();
 }</script>`;
 
-  const home = head('Sample Websites and Prices · The Harsmit Ventures', `See working sample websites for ${list.length} industries, see why every business needs a website today, and get fixed website prices from ${inr(fromSmall)} plus GST.`, site + '/') + `<body>
+  const SEO = require('./websites-seo.js'), FAQ = SEO.faq(D);
+  const home = head('Websites made for your business · The Harsmit Ventures', `Websites made for your business, not generated. Live samples for ${list.length} industries and fixed prices from ${inr(fromSmall)} plus GST, shown upfront.`, site + '/', SEO.jsonld(D, { url: SEO.WWW + '/websites', items: FAQ })) + `<body>
 ${header('')}
 <main>
-<section class="intro"><div class="w ig"><div><p class="kick">${list.length} industries · 3 design styles · from ${inr(fromSmall)}</p><h1>See the website <em>your business could have.</em></h1><p>Choose your industry, a design style and a level. Open the sample and click around like a real website. Prices are fixed and shown upfront, from ${inr(fromSmall)} plus GST.</p></div>
+<section class="intro"><div class="w ig"><div><p class="kick">${list.length} industries · 3 design styles · from ${inr(fromSmall)}</p><h1>Made for your business. <em>Not generated.</em></h1><p class="hline">Your words, your photos, your business. Written, designed and checked by people.</p><p>The Harsmit Ventures (THV) builds websites for small and growing businesses across India, from shops and clinics to schools and factories. Fixed prices from ${inr(fromSmall)} plus GST. Pick your industry and open a live sample.</p></div>
 <form class="finder" data-finder aria-label="Find a sample website">
 <label class="fd"><span>Category</span><select data-cat><option value="">All categories</option>${groups.map(g => `<option>${esc(g)}</option>`).join('')}</select></label>
 <label class="fd"><span>Industry</span><select data-ind>${opts(first)}</select></label>
@@ -151,9 +188,11 @@ ${header('')}
 <section class="prom" aria-label="Our promise"><div class="w"><ul class="promu"><li><i class="bi bi-brush" aria-hidden="true"></i><b>Hand-crafted, no AI-template feel</b></li><li><i class="bi bi-shield-check" aria-hidden="true"></i><b>Secure by default</b></li><li><i class="bi bi-phone" aria-hidden="true"></i><b>Easy on every phone</b></li><li><i class="bi bi-tag" aria-hidden="true"></i><b>One fixed price, GST upfront</b></li><li><i class="bi bi-key" aria-hidden="true"></i><b>Your domain, in your name</b></li></ul>
 <p class="promc"><a href="/compare">Developer vs AI app builder vs THV: see how we compare <i class="bi bi-arrow-right" aria-hidden="true"></i></a><a href="/guides">Free guides: Google Maps, WhatsApp, reviews <i class="bi bi-arrow-right" aria-hidden="true"></i></a></p></div></section>
 </section>
+${made}
 <div class="marq" aria-label="Industries with sample websites"><div>${[...list, ...list].map(x => `<span><i class="bi ${ready[x.slug].icon}"></i>${esc(x.name)}</span>`).join('')}</div></div>
 <div class="w" id="samples">${panels}</div>
-${realWork}${videos}${why}${teaser}
+${versus}${build}${realWork}${videos}${why}${teaser}
+${SEO.faqSection(esc, SEO.EN_FAQ.h, FAQ)}
 </main>
 ${LEGAL.footer()}
 ${homeScript}</body></html>`;
