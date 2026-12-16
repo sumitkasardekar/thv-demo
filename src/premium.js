@@ -67,5 +67,5 @@ module.exports = ({ esc, waLink, sec, head2 }) => {
     return html.replace('<section class="phead">', `<section class="phead ph-head"><div class="phbg" aria-hidden="true">${img(I, lv === 'enterprise' ? 2 : 1, '', '100vw', true)}<span class="phov"></span></div>`);
   }
 
-  return { has, hero, about, featured, gallery, statement, pageHead, count };
+  return { has, hero, about, featured, gallery, statement, pageHead, count, img };
 };

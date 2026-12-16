@@ -160,7 +160,7 @@ fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then
     const orig = new WeakMap(), origAttr = new WeakMap(), t0 = document.title;
     const shortOf = n => n.length <= 22 ? n : n.split(/\s+/).slice(0, 2).join(' ');
     const fmtPhone = p => { const d = String(p || '').replace(/\D/g, '').replace(/^(91|0)(?=\d{10}$)/, ''); return d.length === 10 ? '+91 ' + d.slice(0, 5) + ' ' + d.slice(5) : ''; };
-    const skip = el => el.closest('.thvbar,.mepanel,.tdisc,.cmppanel,script,style,noscript');
+    const skip = el => el.closest('.thvbar,.mepanel,.tdisc,.cmppanel,.lvinc,script,style,noscript');
     function swap(text, me) {
       if (!me) return text;
       let t = text;
@@ -194,6 +194,7 @@ fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then
       const want = document.querySelector('.twant');
       if (want) { if (!want.dataset.o) want.dataset.o = want.href; const u = new URL(want.dataset.o); want.href = me ? u.origin + u.pathname + '?text=' + encodeURIComponent(u.searchParams.get('text') + ' My business: ' + me.name + (me.city ? ', ' + me.city : '') + '.') : want.dataset.o; }
       root.classList.toggle('isme', !!me);
+      if (window.thvLangRe) window.thvLangRe();
     }
     window.thvApplyMe = apply;
     apply();
@@ -262,3 +263,60 @@ fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then
 (function(){const n=document.querySelector('[data-nudge]');if(!n||document.documentElement.classList.contains('framed'))return;try{if(sessionStorage.getItem('thvNudge')==='x')return}catch(e){}
 const f=()=>{const h=document.documentElement;if(scrollY+innerHeight>h.scrollHeight*.5){n.hidden=false;removeEventListener('scroll',f)}};addEventListener('scroll',f,{passive:true});
 n.querySelector('[data-nudgex]').addEventListener('click',()=>{n.hidden=true;try{sessionStorage.setItem('thvNudge','x')}catch(e){}});})();
+
+// ---------- level features (Growth and Enterprise samples) ----------
+{
+  const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
+  // Catalogue: filter buttons and a search box, all in the browser
+  document.querySelectorAll('[data-catalog]').forEach(w => {
+    const items = [...w.querySelectorAll('.ctit')], q = w.querySelector('[data-q]'), cnt = w.querySelector('[data-ctc]'), empty = w.querySelector('[data-empty]');
+    let f = 'all';
+    const run = () => {
+      const t = (q.value || '').trim().toLowerCase(); let n = 0;
+      items.forEach(it => { const ok = (f === 'all' || it.dataset.cat === f) && (!t || it.dataset.t.includes(t)); it.hidden = !ok; if (ok) n++; });
+      cnt.textContent = n + ' of ' + items.length + ' items shown'; empty.hidden = n > 0;
+    };
+    w.querySelectorAll('[data-f]').forEach(b => b.addEventListener('click', () => {
+      f = b.dataset.f; w.querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); run();
+    }));
+    q.addEventListener('input', run);
+  });
+  // Sample estimate: worked out here, nothing is sent
+  document.querySelectorAll('[data-qcalc]').forEach(w => {
+    const base = JSON.parse(w.dataset.base), s = w.querySelector('[data-qs]'), n = w.querySelector('[data-qn]'), out = w.querySelector('[data-qo]');
+    const run = () => {
+      const qty = Math.min(50, Math.max(1, parseInt(n.value, 10) || 1));
+      const sp = +((w.querySelector('input[type=radio]:checked') || {}).value || 1);
+      const ex = [...w.querySelectorAll('[data-qx]:checked')].reduce((a, c) => a + +c.dataset.qx, 0);
+      const v = base[+s.value] * qty * sp * (1 + ex);
+      out.textContent = inr(Math.round(v * .9 / 100) * 100) + ' to ' + inr(Math.round(v * 1.1 / 100) * 100);
+    };
+    w.querySelectorAll('[data-qd]').forEach(b => b.addEventListener('click', () => { n.value = Math.min(50, Math.max(1, (parseInt(n.value, 10) || 1) + +b.dataset.qd)); run(); }));
+    w.querySelectorAll('select,input').forEach(i => { i.addEventListener('input', run); i.addEventListener('change', run); });
+    run();
+  });
+  // "Compare all three levels" in the level strip opens the Compare panel
+  document.querySelectorAll('[data-cmpopen]').forEach(b => b.addEventListener('click', () => {
+    const c = document.querySelector('[data-cmp]'); if (!c) return;
+    if (c.getAttribute('aria-expanded') !== 'true') c.click();
+    scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }));
+  // Language switch (Enterprise demo): menu and main headings in English or Hindi. Kept for this tab only.
+  const g = document.querySelector('[data-langsw]');
+  if (g) {
+    const els = [...document.querySelectorAll('[data-hi]')];
+    let cur = 'en';
+    const set = (l, quiet) => {
+      cur = l;
+      els.forEach(e => { if (e.dataset.en === undefined) e.dataset.en = e.textContent; e.textContent = l === 'hi' ? e.dataset.hi : e.dataset.en; if (l === 'hi') e.lang = 'hi'; else e.removeAttribute('lang'); });
+      g.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
+      document.documentElement.classList.toggle('lang-hi', l === 'hi');
+      try { sessionStorage.setItem('thvLang', l); } catch (e) {}
+      if (l === 'en' && !quiet && window.thvApplyMe) window.thvApplyMe();
+    };
+    window.thvLangRe = () => { if (cur === 'hi') { els.forEach(e => { if (e.textContent !== e.dataset.hi) e.dataset.en = e.textContent; }); set('hi', true); } };
+    g.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => set(b.dataset.lang)));
+    let l0 = 'en'; try { l0 = sessionStorage.getItem('thvLang') || 'en'; } catch (e) {}
+    if (l0 === 'hi') set('hi', true);
+  }
+}
