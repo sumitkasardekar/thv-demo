@@ -57,7 +57,7 @@ module.exports = ctx => {
 <section class="apcta"><div class="w acta"><div><h2>Want an app for your business?</h2><p>Tell us about your business and we will send a fixed quote.</p></div><div class="abtns"><a class="hb gold" href="index.html#quote">Get a quote</a><a class="hb line" href="${waLink('Hi THV, I saw the mobile app demo and want an app for my business.')}" target="_blank" rel="noopener"><i class="bi bi-whatsapp" aria-hidden="true"></i> Ask on WhatsApp</a></div></div></section>
 <noscript><p class="w afine">Turn on JavaScript to try the sample apps.</p></noscript>
 <script type="application/json" id="appdata">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
-  return [{ path: 'apps.html', html: shell.page({ title: 'Mobile app demo · The Harsmit Ventures', desc: 'Try sample Android and iPhone apps for 84 industries, see a store listing, and check fixed app prices from The Harsmit Ventures.', body, css: ['apps.css'], script: `<script>(${client.toString()})()</script>` }) }];
+  return [{ path: 'apps.html', html: shell.page({ title: 'Mobile app demo · The Harsmit Ventures', desc: `Try sample Android and iPhone apps for ${D.industries.length} industries, see a store listing, and check fixed app prices from The Harsmit Ventures.`, body, css: ['apps.css'], script: `<script>(${client.toString()})()</script>` }) }];
 };
 
 // Runs in the browser (inlined into apps.html). Keep it self-contained.

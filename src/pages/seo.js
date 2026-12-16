@@ -42,7 +42,7 @@ module.exports = ctx => {
     hotel: ['starterpro', 'essential'], resort: ['starterpro', 'essential'],
     realestate: ['essential', 'growth'], construction: ['essential', 'growth'], pg: ['starterplus', 'starterpro'],
     college: ['growth', 'essential'], school: ['essential', 'growth'], driving: ['starterplus', 'starterpro'],
-    manufacturing: ['growth', 'essential'], pharma: ['growth', 'essential'], engineering: ['growth', 'essential'], textile: ['growth', 'essential'], steel: ['growth', 'essential'],
+    manufacturing: ['growth', 'essential'], pharma: ['growth', 'essential'], engineering: ['growth', 'essential'], textile: ['growth', 'essential'], steel: ['growth', 'essential'], dyes: ['growth', 'essential'], cnc: ['essential', 'growth'],
     logistics: ['essential', 'growth'], security: ['essential', 'growth'], autodealer: ['starterpro', 'essential']
   };
   // Relevant ready-made kit per industry.
@@ -60,16 +60,19 @@ module.exports = ctx => {
     'Lifestyle': ['book', 'gbp', 'reviews', 'wa', 'pay'], 'Industry & B2B': ['crmlite', 'wa', 'seo', 'lang', 'dash'], 'Services': ['book', 'gbp', 'reviews', 'waauto', 'crm']
   };
   const ADD_SLUG = {
-    autodealer: ['crmlite', 'gbp', 'reviews', 'waauto', 'bot'], buildmat: ['wa', 'gbp', 'crm', 'bill', 'reviews'], hardware: ['wa', 'gbp', 'bill', 'reviews', 'crm'],
+    autodealer: ['crmlite', 'gbp', 'reviews', 'waauto', 'bot'], buildmat: ['wa', 'gbp', 'crm', 'bill', 'reviews'], glass: ['wa', 'gbp', 'crmlite', 'reviews', 'waauto'], hardware: ['wa', 'gbp', 'bill', 'reviews', 'crm'],
     jewellery: ['wa', 'gbp', 'reviews', 'book', 'lang'], furniture: ['wa', 'gbp', 'reviews', 'book', 'pay'],
+    homeopathy: ['book', 'waauto', 'gbp', 'reviews', 'lang'], dietician: ['book', 'pay', 'waauto', 'gbp', 'reviews'], florist: ['wa', 'shop', 'pay', 'gbp', 'reviews'], homeservices: ['book', 'waauto', 'gbp', 'reviews', 'bill'],
     hospital: ['book', 'bot', 'lang', 'crmlite', 'dash'], homecare: ['book', 'waauto', 'crmlite', 'gbp', 'reviews'], diagnostics: ['book', 'pay', 'waauto', 'gbp', 'reviews'],
     cloudkitchen: ['wa', 'pay', 'waauto', 'gbp', 'reviews'], catering: ['wa', 'crmlite', 'pay', 'gbp', 'reviews'], hotel: ['book', 'pay', 'gbp', 'reviews', 'lang'], resort: ['book', 'pay', 'gbp', 'reviews', 'bot'],
     pg: ['gbp', 'reviews', 'book', 'pay', 'waauto'], coworking: ['book', 'pay', 'crmlite', 'gbp', 'reviews'],
     driving: ['book', 'gbp', 'reviews', 'pay', 'waauto'], college: ['waauto', 'crmpro', 'lang', 'bot', 'app'],
     photography: ['book', 'gbp', 'reviews', 'pay', 'crmlite'], gym: ['book', 'pay', 'waauto', 'gbp', 'app'],
+    turf: ['book', 'pay', 'waauto', 'gbp', 'reviews'], bridal: ['book', 'wa', 'gbp', 'reviews', 'pay'], library: ['book', 'pay', 'gbp', 'reviews', 'waauto'], taxi: ['book', 'waauto', 'pay', 'gbp', 'reviews'],
     packers: ['book', 'gbp', 'reviews', 'crmlite', 'bill'], travel: ['crmlite', 'waauto', 'pay', 'bot', 'reviews'], events: ['crmlite', 'waauto', 'gbp', 'reviews', 'pay'],
     ngo: ['pay', 'lang', 'crm', 'waauto', 'seo'], temple: ['pay', 'lang', 'waauto', 'gbp', 'app'], courier: ['waauto', 'bot', 'bill', 'gbp', 'crm'], logistics: ['crmlite', 'bot', 'waauto', 'seo', 'dash'],
     security: ['crmlite', 'seo', 'gbp', 'bill', 'dash'], gems: ['wa', 'lang', 'pay', 'crmlite', 'seo'], exim: ['crmlite', 'lang', 'seo', 'bot', 'dash'],
+    ceramics: ['crmlite', 'wa', 'lang', 'seo', 'gbp'], dyes: ['crmlite', 'lang', 'seo', 'bot', 'dash'], cnc: ['crmlite', 'wa', 'seo', 'bill', 'dash'], brass: ['crmlite', 'lang', 'wa', 'seo', 'bot'],
     printing: ['wa', 'pay', 'bill', 'gbp', 'crm'], pumps: ['wa', 'gbp', 'crmlite', 'bill', 'lang'], lifts: ['crmlite', 'waauto', 'bill', 'gbp', 'dash'], solar: ['crmlite', 'gbp', 'reviews', 'waauto', 'lang'],
     loans: ['crmlite', 'waauto', 'bot', 'gbp', 'lang'], insurance: ['crmlite', 'waauto', 'gbp', 'reviews', 'lang'], recruitment: ['crmlite', 'bot', 'waauto', 'seo', 'dash'],
     studyabroad: ['crmlite', 'waauto', 'bot', 'gbp', 'reviews'], pharmacy: ['wa', 'waauto', 'pay', 'gbp', 'reviews'], grocery: ['wa', 'shop', 'pay', 'waauto', 'gbp']
@@ -134,7 +137,7 @@ ${D.plans.map(p => `<div class="s-pr${p.key === recKey ? ' s-rec' : ''}" role="r
     const sample = lv => `../${I.slug}/${lv}/index.html`;
 
     // FAQs: the industry's own questions reworded, then general ones.
-    const safeFaqs = I.faqs.filter(([q, a]) => !/guarant|promise|profit|returns|rank|win\b/i.test(q + ' ' + a));
+    const safeFaqs = I.faqs.filter(([q, a]) => !/guarant|promise|profit|returns|rank|win\b|fee|paid|commission|registered|licen[cs]ed|agent|distributor|irdai|rbi|sebi|brokerage/i.test(q + ' ' + a));
     const own = safeFaqs.slice(0, 2).map(([q, a]) => [`Will my website answer "${q}" for my ${who}?`, `Yes. Your FAQ section answers questions like this in your own words, so ${who} get the answer before they call. On the ${I.name} sample, the answer reads: "${a}" On your website we use your real answer.`]);
     const faqs = [
       ...(sig.title ? [[`Will my website have a tool like the "${sig.kick}" on the samples?`, `It can. The samples show "${sig.title}". ${(sig.sub || '').trim()} We can build a tool like this for your business and confirm the setup and any extra cost in your written quotation.`.replace(/\s+/g, ' ')]] : []),

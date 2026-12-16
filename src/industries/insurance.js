@@ -38,7 +38,7 @@ module.exports = {
   ["Shop insurance sorted in one visit, and they explained the exclusions clearly.", "Shop owner, Jambli Naka"]
  ],
  faqs: [
-  ["Do you charge a fee for advice?", "No. We are paid by insurers as registered agents and distributors. We tell you this upfront."],
+  ["What happens in the first meeting?", "We understand your family, your income and the policies you already have, then explain your options in plain words. You decide in your own time."],
   ["Will you help me with a claim?", "Yes. We help with paperwork and follow-ups. The final decision on a claim is made by the insurer."],
   ["Can you promise returns on investments?", "No. Mutual fund investments are subject to market risks. We explain risks and past performance honestly."],
   ["Can you look at my existing policies?", "Yes. Bring your policy papers to our office and we explain what each one covers."]

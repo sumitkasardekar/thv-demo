@@ -13,8 +13,9 @@ module.exports = {
 
   hero: {
     kick: (n, from) => `${n} রকমের ব্যবসা · 3টি ডিজাইন স্টাইল · ${from} থেকে`,
-    h1: 'দেখুন, আপনার ব্যবসার website কেমন দেখতে হতে পারে',
-    p: from => `আপনার ব্যবসা আর লেভেল বেছে নিন, তারপর sample website খুলে আসল website এর মতো চালিয়ে দেখুন। দাম ফিক্সড এবং আগে থেকেই পরিষ্কার লেখা আছে, ${from} + GST থেকে।`,
+    h1: 'আপনার ব্যবসার জন্য তৈরি website। Generate করা নয়।',
+    line: 'আপনার কথা, আপনার ছবি, আপনার ব্যবসা। মানুষ লেখেন, ডিজাইন করেন আর যাচাই করেন।',
+    p: from => `THV সারা ভারতে ছোট ও বাড়তে থাকা ব্যবসার জন্য website বানায়, দোকান আর ক্লিনিক থেকে স্কুল আর কারখানা পর্যন্ত। ফিক্সড দাম, ${from} + GST থেকে। আপনার ব্যবসা বেছে live sample খুলুন।`,
     prices: 'দাম দেখুন'
   },
   pick: {
@@ -36,13 +37,36 @@ module.exports = {
     clinic: 'ডাক্তারখানা', dental: 'দাঁতের ডাক্তার', diagnostics: 'ল্যাব, প্যাথলজি', hospital: 'হাসপাতাল, নার্সিংহোম', physio: 'ফিজিওথেরাপি',
     petcare: 'পশু চিকিৎসা', ayurveda: 'আয়ুর্বেদ', ivf: 'IVF, প্রসূতি', eyehospital: 'চোখের হাসপাতাল', skinclinic: 'স্কিন, চুল',
     homecare: 'বাড়িতে নার্সিং', restaurant: 'রেস্টুরেন্ট', hotel: 'হোটেল, অনুষ্ঠান বাড়ি', catering: 'ক্যাটারিং', cloudkitchen: 'টিফিন সার্ভিস',
+    homeservices: 'প্লাম্বার, ইলেকট্রিশিয়ান', florist: 'ফুলের দোকান', homeopathy: 'হোমিওপ্যাথি', dietician: 'ডায়েটিশিয়ান',
     resort: 'রিসর্ট, হোমস্টে', realestate: 'প্রোমোটার', interiors: 'ইন্টেরিয়র', construction: 'ঠিকাদার', architect: 'আর্কিটেক্ট',
     pg: 'মেস, PG', ca: 'CA, ট্যাক্স', legal: 'উকিল', insurance: 'বিমা', loans: 'লোন', recruitment: 'চাকরি, HR',
     coaching: 'কোচিং, টিউশন', school: 'স্কুল', college: 'কলেজ', studyabroad: 'বিদেশে পড়াশোনা', academy: 'গান, নাচের স্কুল', driving: 'ড্রাইভিং স্কুল',
     salon: 'সেলুন, পার্লার', gym: 'জিম', photography: 'ফটো স্টুডিও', yoga: 'যোগ ব্যায়াম', textile: 'কাপড়ের ব্যবসা', solar: 'সোলার',
     gems: 'হিরে, রত্ন', security: 'সিকিউরিটি গার্ড', logistics: 'ট্রান্সপোর্ট', packers: 'প্যাকার্স মুভার্স', cleaning: 'সাফাই',
     pestcontrol: 'পোকামাকড় দমন', travel: 'ট্রাভেল এজেন্সি', auto: 'গাড়ির গ্যারেজ', events: 'বিয়ে, অনুষ্ঠান', ngo: 'NGO, ট্রাস্ট', temple: 'মন্দির ট্রাস্ট',
-    laundry: 'লন্ড্রি, ড্রাই ক্লিন', cctv: 'CCTV', courier: 'কুরিয়ার', printing: 'ছাপাখানা', pumps: 'পাম্প, টিউবওয়েল', lifts: 'লিফট'
+    laundry: 'লন্ড্রি, ড্রাই ক্লিন', cctv: 'CCTV', courier: 'কুরিয়ার', printing: 'ছাপাখানা', pumps: 'পাম্প, টিউবওয়েল', lifts: 'লিফট',
+    turf: 'টার্ফ, বক্স ক্রিকেট', library: 'লাইব্রেরি, স্টাডি রুম', bridal: 'ব্রাইডাল মেকআপ, মেহেন্দি', taxi: 'ট্যাক্সি, গাড়ি ভাড়া',
+    ceramics: 'টাইলস, স্যানিটারিওয়্যার', dyes: 'রং, কেমিক্যাল', cnc: 'CNC জব ওয়ার্ক', brass: 'পিতলের পার্টস', glass: 'কাচ, অ্যালুমিনিয়াম জানালা'
+  },
+  // Made for your business, not generated. Say only what is true of the result and the people.
+  made: {
+    kick: 'আমাদের কাছ থেকে কখনও পাবেন না: ফাঁকা কথার text, নকল ছবি বা chatbot',
+    h: 'আপনি কী পাবেন',
+    items: [
+      ['ফাঁকা কথা নেই', 'প্রতিটি লাইন আপনার ব্যবসা, আপনার সার্ভিস আর আপনার শহর নিয়ে।'],
+      ['নকল ছবি নেই', 'আপনার নিজের ছবি বা আসল licensed ছবি। AI দিয়ে বানানো মুখ বা প্রোডাক্ট কখনও নয়।'],
+      ['হাতে তৈরি', 'Drag-and-drop template নয়, তাই দ্রুত আর পরিষ্কার।'],
+      ['একজন মানুষ যাচাই করেন', 'ছোট ফোন থেকে TV পর্যন্ত, প্রতিটি স্ক্রিনে, live হওয়ার আগে।'],
+      ['আসল টিম, যাদের ফোন করতে পারেন', 'আপনি THV এর সাথে কথা বলেন, chatbot এর সাথে নয়।']
+    ],
+    stepsH: 'আমরা কীভাবে আপনার website তৈরি করি',
+    steps: [
+      ['আমরা আপনার ব্যবসার কথা শুনি', 'আপনার সার্ভিস, ক্রেতা, দাম আর শহর নিয়ে একটি কল।'],
+      ['আমরা আপনার কথা লিখি', 'আপনি যা বলেন তা থেকে পরিষ্কার, সহজ text, আপনার সাথে মিলিয়ে।'],
+      ['আমরা ডিজাইন করে তৈরি করি', 'হাতে, আপনার ছবি, রং আর ব্র্যান্ড অনুযায়ী।'],
+      ['আমরা প্রতিটি স্ক্রিনে যাচাই করি', 'ছোট ফোন, ট্যাবলেট, ল্যাপটপ আর বড় TV, একে একে।'],
+      ['Live হওয়ার আগে আপনি অনুমোদন দেন', 'আগে আপনি পুরো website দেখেন আর পরিবর্তন বলেন।']
+    ]
   },
   sampleBox: {
     kick: 'নতুন',
@@ -155,6 +179,19 @@ module.exports = {
       'Work starts when we have your text and photos': 'আপনার text আর ছবি পেলে তবেই কাজ শুরু হয়',
       'Changes after go-live are charged separately': 'Website live হওয়ার পরের বদলের চার্জ আলাদা'
     }
+  },
+  // Visible FAQ and the FAQPage JSON-LD (src/websites-seo.js fills in prices and days from data.js). Only what is true.
+  faq: {
+    h: 'Website নিয়ে প্রশ্ন',
+    items: [
+      ['আহমেদাবাদে একটি website বানাতে কত খরচ?', (s, e, g, n) => `আমাদের দাম ফিক্সড এবং সব ক্রেতার জন্য একই, আহমেদাবাদে বা ভারতের যেকোনো জায়গায়। Starter plan শুরু ${s} থেকে। তিনটি business লেভেল: Essential ${e}, Growth ${g} আর Enterprise ${n}। সব দাম + 18% GST।`],
+      ['তৈরি হতে কত সময় লাগে?', (a, b, c) => `Starter plan এ ${a} থেকে ${b} working day আর Essential ও Growth এ ${c} working day লাগে, আপনার advance, text আর ছবি পাওয়ার দিন থেকে। Enterprise এর সময় আপনার quotation এ ঠিক হয়।`],
+      ['Domain আর hosting কি পাওয়া যায়?', (d, hs, hb, em) => `এগুলোর দাম আলাদা, যাতে আপনি শুধু দরকারি জিনিসের দাম দেন। Domain বছরে ${d} থেকে, আপনার নামে কেনা হয়। SSL সহ hosting Starter plan এ বছরে ${hs} আর business plan এ বছরে ${hb}। আপনার আগে থেকে domain বা hosting থাকলে সেটাই চলবে। Business email setup ${em}; mailbox এর বিল দেয় email provider।`],
+      ['আমি কি নিজে website বদলাতে পারব?', (r1, r2, amc, k) => `বদল করে আমাদের টিম, তাই কোনো software শিখতে হবে না। Live হওয়ার আগে আপনার plan এ ${r1} থেকে ${r2} রাউন্ড বদল থাকে। তারপর yearly maintenance, বছরে ${amc} থেকে, এ থাকে update, backup আর বছরে ${k}টি পর্যন্ত ছোট বদল। Live হওয়ার পরে অন্য বদলের quote আলাদা দেওয়া হয়।`],
+      ['ফোনে কি ঠিকমতো চলবে?', 'হ্যাঁ। প্রতিটি website সব ফোনে চলে, call আর WhatsApp বোতাম সহ। Live হওয়ার আগে একজন মানুষ প্রতিটি পেজ ছোট ফোন, ট্যাবলেট, ল্যাপটপ আর বড় স্ক্রিনে যাচাই করেন।'],
+      ['Website কি আমার ব্যবসার জন্য তৈরি, না template?', 'Starter plan এ আমাদের sample library র একটি ডিজাইন আপনার রং, আপনার text আর ছবি দিয়ে সাজানো হয়। Essential আর তার ওপরের plan এ ডিজাইন আপনার ব্যবসার জন্য তৈরি হয়। দুটোতেই website হাতে তৈরি, আর প্রতিটি পেজ আপনার ব্যবসা নিয়ে।'],
+      ['Essential, Growth আর Enterprise কী?', (e, g, n, s) => `এগুলো তিনটি লেভেল, যাদের live sample আপনি এই পেজে খুলতে পারেন, সাধারণ থেকে premium: Essential ${e}, Growth ${g} আর Enterprise ${n}, প্রতিটি + 18% GST। ${s} থেকে শুরু Starter plan এ Essential ডিজাইন কম পেজ সহ থাকে।`]
+    ]
   },
   cta: {
     h: 'আপনার website নিয়ে কথা বলুন',

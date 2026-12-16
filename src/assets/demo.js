@@ -173,7 +173,7 @@ function fit(){hs.forEach(h=>{h.style.fontSize='';let n=0;while(h.scrollWidth>h.
 fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);
 new MutationObserver(fit).observe(document.documentElement,{attributes:true,attributeFilter:['data-style']});})();
 // ---------- "Your name on it": shows this sample with the visitor's own business details ----------
-// Kept only in this browser (localStorage). Nothing is sent anywhere.
+// Kept only on this device, for this tab (sessionStorage). Nothing is sent anywhere.
 {
   const root = document.documentElement, KEY = 'thvMe', ds = root.dataset;
   // The THV website (another domain) passes the visitor's choices in the link (?style=&me=) or, for the live preview,
@@ -181,15 +181,16 @@ new MutationObserver(fit).observe(document.documentElement,{attributes:true,attr
   const clean = v => {
     if (!v || typeof v !== 'object') return null;
     const t = (x, n) => String(x || '').replace(/[<>]/g, '').trim().slice(0, n);
-    const o = { name: t(v.name, 40), city: t(v.city, 30), phone: String(v.phone || '').replace(/[^\d+ ]/g, '').slice(0, 16), color: /^#[0-9a-f]{6}$/i.test(v.color || '') ? v.color : '' };
+    const o = { name: t(v.name, 40), city: t(v.city, 30), phone: String(v.phone || '').replace(/[^\d+ ]/g, '').slice(0, 16), color: /^#[0-9a-f]{6}$/i.test(v.color || '') ? v.color : '', color2: /^#[0-9a-f]{6}$/i.test(v.color2 || '') ? v.color2 : '', tag: t(v.tag, 60) };
     return o.name ? o : null;
   };
-  const store = v => { try { const c = clean(v); if (c) localStorage.setItem(KEY, JSON.stringify(c)); else localStorage.removeItem(KEY); } catch (e) {} };
+  const store = v => { try { const c = clean(v); if (c) sessionStorage.setItem(KEY, JSON.stringify(c)); else sessionStorage.removeItem(KEY); } catch (e) {} };
   try {
     const q = new URLSearchParams(location.search);
     if (q.has('me') || q.has('style')) {
       const m = q.get('me');
-      if (m !== null) store(m ? JSON.parse(decodeURIComponent(escape(atob(m.replace(/-/g, '+').replace(/_/g, '/'))))) : null);
+      // a link carries only the name and colours, never a phone number or logo
+      if (m !== null) { const v = m ? JSON.parse(decodeURIComponent(escape(atob(m.replace(/-/g, '+').replace(/_/g, '/'))))) : null; store(v && { name: v.name, color: v.color, color2: v.color2 }); }
       q.delete('me'); q.delete('style');
       history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash);
     }
@@ -203,7 +204,7 @@ new MutationObserver(fit).observe(document.documentElement,{attributes:true,attr
   });
   if (ds.brand) {
     const COLORS = [['', 'Original'], ['#0B5394', 'Blue'], ['#0F766E', 'Teal'], ['#15803D', 'Green'], ['#B91C1C', 'Red'], ['#9D174D', 'Rose'], ['#6D28D9', 'Purple'], ['#B45309', 'Amber'], ['#1F2937', 'Charcoal']];
-    const get = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || 'null'); return v && v.name ? v : null; } catch (e) { return null; } };
+    const get = () => { try { const v = JSON.parse(sessionStorage.getItem(KEY) || 'null'); return v && v.name ? v : null; } catch (e) { return null; } };
     const rx = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const orig = new WeakMap(), origAttr = new WeakMap(), t0 = document.title;
     const shortOf = n => n.length <= 22 ? n : n.split(/\s+/).slice(0, 2).join(' ');
@@ -214,6 +215,7 @@ new MutationObserver(fit).observe(document.documentElement,{attributes:true,attr
       let t = text;
       const pairs = [[ds.brand, me.name], [ds.short, shortOf(me.name)]];
       if (me.city) pairs.push([ds.city, me.city]);
+      if (me.tag && ds.tag) pairs.push([ds.tag, me.tag]);
       const ph = fmtPhone(me.phone); if (ph) pairs.push([ds.phone, ph]);
       pairs.forEach(([a, b]) => { if (a && b && a !== b) t = t.replace(new RegExp('(^|[^\\w])' + rx(a) + '(?![\\w])', 'g'), (m, pre) => pre + b); });
       return t;
@@ -228,14 +230,15 @@ new MutationObserver(fit).observe(document.documentElement,{attributes:true,attr
       }
       document.querySelectorAll('[alt],[aria-label],[placeholder],a[href^="tel:"]').forEach(el => {
         if (skip(el)) return;
-        let o = origAttr.get(el); if (!o) { o = {}; ['alt', 'aria-label', 'placeholder', 'href'].forEach(a => { if (el.hasAttribute(a)) o[a] = el.getAttribute(a); }); origAttr.set(el, o); }
+        let o = origAttr.get(el); if (!o) { o = {}; ['alt', 'aria-label', 'placeholder'].concat(el.matches('a[href^="tel:"]') ? ['href'] : []).forEach(a => { if (el.hasAttribute(a)) o[a] = el.getAttribute(a); }); origAttr.set(el, o); }
         for (const a in o) {
           if (a === 'href') { const ph = me && fmtPhone(me.phone); el.setAttribute('href', ph ? 'tel:' + ph.replace(/\s/g, '') : o.href); }
           else el.setAttribute(a, swap(o[a], me));
         }
       });
       document.title = swap(t0, me);
-      if (me && me.color) { root.style.setProperty('--p', me.color); root.style.setProperty('--s', 'color-mix(in srgb, ' + me.color + ' 9%, #fff)'); }
+      if (window.thvMineColors) window.thvMineColors(me);
+      else if (me && me.color) { root.style.setProperty('--p', me.color); root.style.setProperty('--s', 'color-mix(in srgb, ' + me.color + ' 9%, #fff)'); }
       else { root.style.removeProperty('--p'); root.style.removeProperty('--s'); }
       const cd = document.getElementById('chatdata');
       if (cd) { try { if (!cd.dataset.o) cd.dataset.o = cd.textContent; const j = JSON.parse(cd.dataset.o); if (me) { j.brand = me.name; j.short = shortOf(me.name); if (me.city) j.city = me.city; } cd.textContent = JSON.stringify(j).replace(/</g, '\\u003c'); } catch (e) {} }
@@ -250,7 +253,7 @@ new MutationObserver(fit).observe(document.documentElement,{attributes:true,attr
     addEventListener('storage', e => { if (e.key === KEY) apply(); });
 
     const btn = document.querySelector('[data-me]');
-    if (btn) {
+    if (btn && !window.THV_MINE) {
       const me0 = get() || {};
       const pan = document.createElement('div');
       pan.className = 'mepanel'; pan.hidden = true; pan.setAttribute('role', 'dialog'); pan.setAttribute('aria-label', 'See this sample with your business name');
@@ -267,11 +270,11 @@ new MutationObserver(fit).observe(document.documentElement,{attributes:true,attr
       pan.querySelector('form').addEventListener('submit', e => {
         e.preventDefault(); const f = Object.fromEntries(new FormData(e.target)); for (const k in f) f[k] = String(f[k]).trim().slice(0, 40);
         if (!f.name) return e.target.elements.name.focus();
-        try { localStorage.setItem(KEY, JSON.stringify(f)); } catch (x) {}
+        try { sessionStorage.setItem(KEY, JSON.stringify(f)); } catch (x) {}
         apply(); open(false); btn.focus();
         window.va && window.va('event', { name: 'sample_personalised', data: { industry: ds.ind } });
       });
-      pan.querySelector('[data-meoff]').addEventListener('click', () => { try { localStorage.removeItem(KEY); } catch (x) {} pan.querySelector('form').reset(); pan.querySelectorAll('input:not([type=radio])').forEach(i => { i.value = ''; }); apply(); open(false); btn.focus(); });
+      pan.querySelector('[data-meoff]').addEventListener('click', () => { try { sessionStorage.removeItem(KEY); } catch (x) {} pan.querySelector('form').reset(); pan.querySelectorAll('input:not([type=radio])').forEach(i => { i.value = ''; }); apply(); open(false); btn.focus(); });
       document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pan.hidden) { open(false); btn.focus(); } });
     }
   }

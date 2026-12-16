@@ -156,10 +156,10 @@ function demoPage(I, lv, k) {
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=${encodeURIComponent(I.font)}:wght@500;700;800&family=Inter:wght@400;500;600&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Archivo:wght@700;800;900${ent ? '&family=Noto+Sans+Devanagari:wght@500;700' : ''}&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/demo.css"><link rel="stylesheet" href="../../assets/arch.css"><link rel="stylesheet" href="../../assets/sig.css"><link rel="stylesheet" href="../../assets/prem.css"><link rel="stylesheet" href="../../assets/levels.css">${ent ? '<link rel="stylesheet" href="../../assets/chat.css">' : ''}
+<link rel="stylesheet" href="../../assets/demo.css"><link rel="stylesheet" href="../../assets/arch.css"><link rel="stylesheet" href="../../assets/sig.css"><link rel="stylesheet" href="../../assets/prem.css"><link rel="stylesheet" href="../../assets/levels.css"><link rel="stylesheet" href="../../assets/mine.css">${ent ? '<link rel="stylesheet" href="../../assets/chat.css">' : ''}
 <style>:root{--p:${I.p};--s:${I.s};--a:${I.a};--ink:${I.ink};--hf:'${I.font}'}html[data-style=bold]{--a:${boldAccent(I.a)};--pt:${boldAccent(I.p)};--ab:${boldButton(I.a)[0]};--abt:${boldButton(I.a)[1]}}</style><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script><script defer src="/_vercel/insights/script.js"></script></head>
 <body class="lv-${lv} pg-${k}${PR.has(I) ? ' has-ph' : ''} arch-${A.famOf(I)} v${A.varOf(I)}${I.look && I.look.shape ? ' shape-' + I.look.shape : ''}">
-<div class="thvbar"><div class="wrap tb"><a class="tback" href="../../index.html#${I.slug}"><i class="bi bi-arrow-left"></i> All samples</a><nav class="lvsw" aria-label="Website level">${sw}</nav><button type="button" class="tcmp" data-cmp aria-expanded="false" aria-controls="cmp"><i class="bi bi-layout-three-columns"></i><span class="tl"> Compare levels</span><span class="ts" aria-hidden="true"> Compare</span></button><div class="stsw" role="group" aria-label="Design style">${STY.map(([k, n]) => `<button type="button" data-style="${k}">${n}</button>`).join('')}</div>${ent ? `<a class="tdash" data-dash href="../../dashboard.html?i=${I.slug}"><i class="bi bi-speedometer2"></i><span class="tl"> Owner dashboard</span><span class="ts" aria-hidden="true"> Dashboard</span></a>` : ''}<button type="button" class="tme" data-me aria-expanded="false"><i class="bi bi-pencil-square"></i><span class="tl"> Your name on it</span><span class="ts" aria-hidden="true"> Your name</span></button><a class="twant" href="${want}" target="_blank" rel="noopener">I want this website</a></div></div>
+<div class="thvbar"><div class="wrap tb"><a class="tback" href="../../index.html#${I.slug}"><i class="bi bi-arrow-left"></i> All samples</a><nav class="lvsw" aria-label="Website level">${sw}</nav><button type="button" class="tcmp" data-cmp aria-expanded="false" aria-controls="cmp"><i class="bi bi-layout-three-columns"></i><span class="tl"> Compare levels</span><span class="ts" aria-hidden="true"> Compare</span></button><div class="stsw" role="group" aria-label="Design style">${STY.map(([k, n]) => `<button type="button" data-style="${k}">${n}</button>`).join('')}</div>${ent ? `<a class="tdash" data-dash href="../../dashboard.html?i=${I.slug}"><i class="bi bi-speedometer2"></i><span class="tl"> Owner dashboard</span><span class="ts" aria-hidden="true"> Dashboard</span></a>` : ''}<button type="button" class="tme" data-me aria-expanded="false"><i class="bi bi-stars"></i><span class="tl"> Make it mine</span><span class="ts" aria-hidden="true"> Make it mine</span></button><a class="twant" href="${want}" target="_blank" rel="noopener">I want this website</a></div></div>
 <dialog class="tpop" data-pop aria-labelledby="tpoph"><div class="tpopb"><span class="tpopi"><i class="bi bi-info-circle" aria-hidden="true"></i></span><h2 id="tpoph">This is a demo website</h2><p>${esc(I.brand)} is a made-up business, shown only to give you ideas. Your own website will be designed for your business, so its look, pages, text, photos and features can be different from this demo.</p><p class="tpops">Reviews, numbers and names here are examples. Forms on this demo do not send or store anything.</p><div class="tpopa"><button type="button" class="tpopok" data-popok>Got it, show me the demo</button><a href="../../disclaimer.html">Read the disclaimer</a></div></div></dialog>
 ${levelPanel(I, lv, k)}<div class="tdisc" data-disc><div class="wrap"><i class="bi bi-info-circle" aria-hidden="true"></i><p><b>This is a sample.</b> <span class="dme">Preview with your details, only you can see it. </span><span class="dl">${esc(I.brand)} is a made-up business. Your website is designed for your business, so its pages, text, photos and features can differ from this sample.</span><span class="ds">Made-up business. Your website can differ.</span> <a href="../../disclaimer.html">Disclaimer</a></p><button type="button" data-discx aria-label="Hide this note"><i class="bi bi-x-lg"></i></button></div></div>
 ${A.strip(I)}<header class="top"><div class="wrap hd"><a class="logo" href="index.html"><span><i class="bi ${I.icon}"></i></span>${esc(I.short)}</a><button class="burger" type="button" aria-label="Menu" aria-expanded="false" data-burger><i class="bi bi-list"></i></button><nav class="nav" data-nav>${headNav}</nav>${ent ? LVL.langSwitch : ''}<a class="btn pri sm hcta" href="contact.html">${esc(I.cta)}</a></div></header>
@@ -167,7 +167,7 @@ ${A.strip(I)}<header class="top"><div class="wrap hd"><a class="logo" href="inde
 ${LVL.strip(I, lv, k)}
 <footer class="foot"><div class="wrap fg"><div><a class="logo" href="index.html"><span><i class="bi ${I.icon}"></i></span>${esc(I.short)}</a><p>${esc(I.tagline)}</p></div><div><h3>Pages</h3>${nav}</div><div><h3>Contact</h3><p>${esc(D.thvPhone)}<br>${esc(D.thvEmail)}<br>${esc(I.locations[0][1])}</p></div></div><div class="wrap fb">© 2026 ${esc(I.brand)} (sample) · Website by The Harsmit Ventures<br><span class="legalnote">Fictional sample. Reviews, figures and names are examples, and forms on this page do not send or store anything. <a href="../../disclaimer.html">Disclaimer</a> · <a href="../../privacy.html">Privacy</a> · <a href="../../terms.html">Terms</a>${PR.has(I) ? ' · <a href="../../photo-credits.html">Photo credits</a>' : ''}${ent ? ' · <a href="brochure.html">Brochure</a>' : ''}</span></div></footer>
 ${(N => N ? `<aside class="tnudge" data-nudge hidden aria-label="Compare levels"><p><b>You are viewing ${L.name}.</b> ${esc(N.name)} adds: ${esc(N.text)}.</p><a href="../${N.key}/index.html">Open ${esc(N.name)} <i class="bi bi-arrow-right" aria-hidden="true"></i></a><button type="button" data-nudgex aria-label="Hide this tip"><i class="bi bi-x-lg"></i></button></aside>` : '')(LVL.nudge(lv))}<a class="wafloat" href="${waLink(`Hi ${I.short}, I saw your website`)}" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
-<script src="../../assets/demo.js"></script><script src="../../assets/audit-invite.js" defer></script>${chat}</body></html>`;
+<script src="../../assets/mine.js"></script><script src="../../assets/demo.js"></script><script src="../../assets/audit-invite.js" defer></script>${chat}</body></html>`;
 }
 
 // ---------- level comparison panel (THV chrome, not part of the sample) ----------
@@ -270,3 +270,44 @@ console.log(`clean URLs: rewrote links in ${cleanSite(OUT)} pages`);
 // Selling pages go to www.theharsmitventures.com/websites (dist-www); the demo site keeps the samples (dist).
 const SP = require('./split.js')(OUT, path.join(__dirname, '..', 'dist-www'));
 console.log(`split: ${SP.moved} pages for www, ${SP.kept} pages stay on the demo site`);
+// llms.txt for answer engines, copied to the main website with the rest of dist-www (www.theharsmitventures.com/websites/llms.txt)
+fs.writeFileSync(path.join(__dirname, '..', 'dist-www', 'websites', 'llms.txt'), require('./websites-seo.js').llms(D, require('./chrome.js').LANGS.filter(l => l.code !== 'en')));
+// llms.txt for answer engines: what the demo site is and how to browse it. Served at demo.theharsmitventures.com/llms.txt.
+{
+  const WWW = 'https://www.theharsmitventures.com', DEMO = D.site.replace(/\/$/, '');
+  const inr = n => '₹' + Number(n).toLocaleString('en-IN');
+  const from = Math.min(...D.plans.map(p => p.price)), groups = [...new Set(D.industries.map(x => x.group))];
+  const lv = Object.entries(D.levels).map(([k, L]) => `- ${L.name} (${DEMO}/<industry>/${LVURL[k]}): ${L.pages.toLowerCase()}. ${L.blurb}`).join('\n');
+  const inds = groups.map(g => `### ${g}\n` + D.industries.filter(x => x.group === g && ready[x.slug]).map(x => `- [${x.name}](${DEMO}/${x.slug}/${LVURL.basic}): sample brand ${ready[x.slug].brand}, ${ready[x.slug].city}`).join('\n')).join('\n\n');
+  fs.writeFileSync(path.join(OUT, 'llms.txt'), `# THV sample websites (demo site)
+
+> demo.theharsmitventures.com shows working sample websites built by The Harsmit Ventures (THV), Ahmedabad, Gujarat, India. Every business on this site is made up: names, addresses, reviews and prices on the samples are examples, not real businesses. Real plans, prices and quotes are on ${WWW}/websites.
+
+## How to browse
+- Each industry has three sample levels. Open ${DEMO}/<industry>/essential, /growth or /enterprise.
+- Each sample can be switched between 3 design styles (Classic, Modern, Bold) with the bar at the top.
+- "Make it mine" in that bar shows the sample with the visitor's own business name. It is kept only in the visitor's browser.
+
+## Sample levels
+${lv}
+
+## Other demos
+- [CRM demo](${DEMO}/crm): an enquiry pipeline with stages and follow-ups.
+- [Mobile app demo](${DEMO}/apps): a website as an Android and iOS app.
+- [WhatsApp demo](${DEMO}/whatsapp): catalogue, auto-replies and order updates.
+- [Owner dashboard demo](${DEMO}/dashboard): visitors, enquiries and calls on one screen.
+
+## Prices and quotes (on the main website)
+- [Plans and prices](${WWW}/websites/pricing): fixed prices from ${inr(from)} plus 18% GST.
+- [Sample websites and how we build](${WWW}/websites)
+- [Websites by industry](${WWW}/websites/industries)
+
+## Industries with sample websites
+${inds}
+
+## Contact
+- Phone and WhatsApp: ${D.thvPhone}
+- Email: ${D.thvEmail}
+- Website: ${WWW}
+`);
+}

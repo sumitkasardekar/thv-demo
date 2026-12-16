@@ -13,6 +13,9 @@ module.exports = ({ D, esc, waLink, scene, sec, head2, cards }) => {
 
   const MSG = `<p class="fmsg" role="status" hidden>Thank you. On a real website this goes straight to the owner's email and WhatsApp.</p>`;
   const opts = I => I.services.map(x => `<option>${esc(x[0])}</option>`).join('');
+  // Optional per-industry hero form fields (I.qform: [{ name, label, type: 'select' | 'text' | 'number' | 'tel', options?, mode?, auto?, req? }]).
+  // A select without options lists the industry's services. Industries without qform keep the default fields.
+  const qfields = I => I.qform ? I.qform.map(f => `<label>${esc(f.label)}${f.type === 'select' ? `<select name="${esc(f.name)}">${f.options ? f.options.map(o => `<option>${esc(o)}</option>`).join('') : opts(I)}</select>` : `<input name="${esc(f.name)}" type="${esc(f.type || 'text')}"${f.mode ? ` inputmode="${esc(f.mode)}"` : ''}${f.auto ? ` autocomplete="${esc(f.auto)}"` : ''}${f.req ? ' required' : ''}>`}</label>`).join('') : '';
   const wa = I => `<a class="btn sec" href="${waLink(`Hi ${I.short}, I saw your website`)}" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> WhatsApp us</a>`;
   const cta = I => `<a class="btn pri" href="contact.html">${esc(I.cta)}</a>`;
   const stats = (I, cls = 'stats') => `<div class="${cls}">${I.stats.map(([n, l]) => `<div><b class="num" data-n="${esc(n)}">${esc(n)}</b><span>${esc(l)}</span></div>`).join('')}</div>`;
@@ -65,7 +68,7 @@ ${lv !== 'basic' ? stats(I, 'stats dots') : ''}</div></section>`;
 
   const estateHero = (I, lv) => `<section class="hero h-estate ${varOf(I) ? 'flip' : ''}">${art.skyline()}<div class="wrap">
 <div class="htext"><p class="kick">${esc(I.tagline)}</p><h1>${esc(I.brand)}</h1><p class="lead">${esc(I.intro)}</p><div class="btns">${cta(I)}${wa(I)}</div></div></div>
-<div class="wrap"><form class="ebar" data-form novalidate><label>Interested in<select name="s">${opts(I)}</select></label><label>Area in ${esc(I.city)}<input name="a" autocomplete="address-level2"></label><label>Phone<input name="p" type="tel" required autocomplete="tel"></label><button class="btn pri" type="submit">${esc(I.cta)}</button>${MSG}</form>
+<div class="wrap"><form class="ebar${I.qform ? ' q' + I.qform.length : ''}" data-form novalidate>${qfields(I) || `<label>Interested in<select name="s">${opts(I)}</select></label><label>Area in ${esc(I.city)}<input name="a" autocomplete="address-level2"></label><label>Phone<input name="p" type="tel" required autocomplete="tel"></label>`}<button class="btn pri" type="submit">${esc(I.cta)}</button>${MSG}</form>
 ${lv !== 'basic' ? stats(I, 'stats line') : ''}</div></section>`;
 
   const editorialHero = (I, lv) => `<section class="hero h-ed"><div class="wrap edgrid ${varOf(I) ? 'flip' : ''}">

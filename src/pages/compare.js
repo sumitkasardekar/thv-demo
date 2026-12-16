@@ -58,7 +58,7 @@ ${ROWS.map(([t, a, b, c, na, nb, nc], i) => `<tr style="--d:${i * 70}ms"><th sco
 <tr class="cmm-time" style="--d:${ROWS.length * 70}ms"><th scope="row">Your time needed</th><td data-h="Developer or agency"><span class="cmm-meter" style="--m:55%"></span><small>Some: briefs, reviews, follow-ups</small></td><td data-h="AI app builder"><span class="cmm-meter" style="--m:95%"></span><small>A lot: you build, test and fix</small></td><td data-h="THV"><span class="cmm-meter thv" style="--m:20%"></span><small>A little: share details, approve</small></td></tr>
 </tbody></table></div><p class="cmm-key"><span><i class="bi bi-check-circle-fill"></i> Yes</span><span><i class="bi bi-dash-circle"></i> Depends on who or how</span><span><i class="bi bi-x-circle"></i> Usually not, or you do it yourself</span></p>`;
 
-  const COUNTS = [[84, '', 'industries with live samples'], [3, '', 'design styles to choose from'], [11, '', 'languages on this site'], [7, ' days', 'to go live on Starter plans'], [1, '', 'fixed price for everyone']];
+  const COUNTS = [[D.industries.length, '', 'industries with live samples'], [3, '', 'design styles to choose from'], [11, '', 'languages on this site'], [7, ' days', 'to go live on Starter plans'], [1, '', 'fixed price for everyone']];
   const counters = `<div class="cmk" data-anim>${COUNTS.map(([n, u, l]) => `<div><b data-count="${n}">${n}</b><span>${esc(u)}</span><p>${esc(l)}</p></div>`).join('')}</div>`;
 
   const CAN = [
