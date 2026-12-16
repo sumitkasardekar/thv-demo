@@ -34,7 +34,7 @@ function hubPage(ctx, L) {
   const opts = groups.map(g => `<optgroup label="${esc(t(L.groups, g, g))}" data-g="${esc(g)}">${list.filter(x => x.group === g).map(x => `<option value="${x.slug}"${x.slug === first ? ' selected' : ''}>${indName(x)}</option>`).join('')}</optgroup>`).join('');
   const lvName = l => `${D.levels[l].name} (${esc(L.levels.items[l].pages)})`;
   const hero = `<section class="intro i-hero" id="samples"><div class="w ig">
-<div><p class="kick">${esc(L.hero.kick(list.length, from))}</p><h1>${esc(L.hero.h1)}</h1><p>${esc(L.hero.p(from))}</p>
+<div><p class="kick">${esc(L.hero.kick(list.length, from))}</p><h1>${esc(L.hero.h1)}</h1><p class="hline">${esc(L.hero.line)}</p><p>${esc(L.hero.p(from))}</p>
 <div class="ibtns"><a class="hb wa2" href="${waLink(L.waMain)}" ${extA}><i class="bi bi-whatsapp"></i> ${esc(L.cta.wa)}</a><a class="hb line" href="#prices">${esc(L.hero.prices)}</a></div></div>
 <form class="finder ipick" data-ipick aria-label="${esc(L.pick.h)}"><p class="ipick-h">${esc(L.pick.h)}</p>
 <label class="fd"><span>${esc(L.pick.cat)}</span><select data-cat><option value="">${esc(L.pick.all)}</option>${groups.map(g => `<option value="${esc(g)}">${esc(t(L.groups, g, g))}</option>`).join('')}</select></label>
@@ -43,6 +43,13 @@ function hubPage(ctx, L) {
 <a class="hb gold" data-go href="../${first}/basic/index.html">${esc(L.pick.go)} <i class="bi bi-box-arrow-up-right"></i></a>
 <p class="ipnote"><i class="bi bi-info-circle"></i> ${esc(L.pick.note)}</p>
 </form></div></section>`;
+
+  // Made for your business, not generated: the same proof points and steps as the English home page.
+  const M = L.made, MI = ['bi-file-earmark-text', 'bi-camera', 'bi-tools', 'bi-phone', 'bi-people'], HI = ['bi-ear', 'bi-pencil', 'bi-brush', 'bi-display', 'bi-hand-thumbs-up'];
+  const made = `<section class="made" id="not-generated" aria-labelledby="made-h"><div class="w"><div class="madeh"><p class="kick2">${esc(M.kick)}</p><h2 id="made-h">${esc(M.h)}</h2></div>
+<ul class="mgrid">${M.items.map(([h, d], i) => `<li><i class="bi ${MI[i]}" aria-hidden="true"></i><h3>${esc(h)}</h3><p>${esc(d)}</p></li>`).join('')}</ul></div></section>
+<section class="mhow" id="how-we-build" aria-labelledby="mhow-h"><div class="w"><div class="madeh"><h2 id="mhow-h">${esc(M.stepsH)}</h2></div>
+<ol class="mstep">${M.steps.map(([h, d], i) => `<li><span class="msn">${i + 1}</span><i class="bi ${HI[i]}" aria-hidden="true"></i><h3>${esc(h)}</h3><p>${esc(d)}</p></li>`).join('')}</ol></div></section>`;
 
   const sampleBox = `<section class="isample"><div class="w"><div class="isbox"><span class="isicon" aria-hidden="true"><i class="bi bi-basket"></i></span><div><p class="iskick">${esc(L.sampleBox.kick)}</p><h2>${esc(L.sampleBox.h)}</h2><p>${esc(L.sampleBox.p)}</p></div><a class="hb pri" href="${sampleHref}" lang="hi">${esc(L.sampleBox.btn)} <i class="bi bi-arrow-right"></i></a></div></div></section>`;
 
@@ -109,11 +116,12 @@ function fill(){const g=cat.value,keep=ind.value;ind.innerHTML='';[...new Set(al
 cat.addEventListener('change',fill);ind.addEventListener('change',upd);lvl.addEventListener('change',upd);$('[data-ipick]').addEventListener('submit',e=>e.preventDefault());upd()}</script>`;
 
   const site = D.site.replace(/\/$/, '');
-  const head = `<link rel="stylesheet" href="/assets/i18n.css">${C.alternates(site)}`;
+  const SEO = require('../websites-seo.js'), FAQ = SEO.faq(D, L.faq);
+  const head = `<link rel="stylesheet" href="/assets/i18n.css">${C.alternates(site)}${SEO.jsonld(D, { lang: L.code, url: `${SEO.WWW}/websites/${L.code}`, crumb: L.name, items: FAQ })}`;
   const html = shell.page({
     title: L.title, desc: L.desc(list.length), depth: 1, lang: L.code, dir: L.dir, nav: L.nav, canonical: `${site}/${L.code}`, head,
     talk: L.talk, talkHref: waLink(L.waTalk),
-    body: hero + sampleBox + levels + pricing + kits + addons + cta, script
+    body: hero + made + sampleBox + levels + pricing + kits + addons + SEO.faqSection(esc, L.faq.h, FAQ) + cta, script
   });
   return html;
 }
@@ -126,6 +134,8 @@ function groceryHi(ctx) {
   const G = require('../i18n/grocery-hi.js');
   const I = Object.assign({ slug: 'grocery', name: base.name }, G, { look: G.look || base.look, sig: G.sig || base.sig });
   let h = demoPage(I, 'basic', 'home');
+  // The English "What this level includes" strip is THV chrome for the English samples; this Hindi page leaves it out.
+  h = h.replace(/<aside class="lvinc"[\s\S]*?<\/aside>\n?/, '');
   const EN = '../../grocery/basic/';
   const order = waLink('नमस्ते DailyBasket, मुझे सामान ऑर्डर करना है।');
   const navHi = `<a href="index.html" aria-current="page">होम</a><a href="${EN}about.html" hreflang="en">हमारे बारे में</a><a href="${EN}services.html" hreflang="en">सेवाएँ</a><a href="${EN}contact.html" hreflang="en">संपर्क</a>`;

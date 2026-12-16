@@ -1,6 +1,6 @@
 # THV Sample Websites
 
-Sample-website showroom for demo.theharsmitventures.com: 84 industries, 3 design styles, 3 levels, a quote form that emails through Resend, and Privacy, Terms and Disclaimer pages.
+Sample-website showroom for demo.theharsmitventures.com: sample websites for every industry in `src/data.js`, 3 design styles, 3 levels, a quote form that emails through Resend, and Privacy, Terms and Disclaimer pages.
 
 - Build: `node src/build.js` (writes `dist/`)
 - Check content: `node src/validate.js`
