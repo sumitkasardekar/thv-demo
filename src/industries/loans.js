@@ -45,7 +45,7 @@ module.exports = {
  ],
  faqs: [
   ["Can you guarantee my loan approval?", "No. Approval, loan amount and interest rate are decided by the bank or NBFC after their own checks. We help you apply with a complete file."],
-  ["Do you charge a fee?", "The first meeting is free. Any service fee is told to you in writing before we start work."],
+  ["What do I need for the first meeting?", "Your ID, address proof and recent income papers. We check which options fit you and explain each one in plain words before you decide."],
   ["What documents do I need for a home loan?", "Usually ID and address proof, income proof, bank statements and property papers. We give you a full list for your case."],
   ["Will checking options affect my credit score?", "Talking to us does not. A lender may check your credit report when you formally apply."]
  ],
