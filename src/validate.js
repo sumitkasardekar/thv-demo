@@ -1,7 +1,6 @@
 // node validate.js [slug...]  -> checks industry content files against the schema
 const fs=require('fs'),path=require('path');
-// Icon names come from the bundled Bootstrap Icons stylesheet (src/assets/bi), so this runs from a fresh checkout.
-const icons=new Set([...fs.readFileSync(path.join(__dirname,'assets','bi','bootstrap-icons.min.css'),'utf8').matchAll(/\.bi-([a-z0-9-]+)::?before/g)].map(m=>m[1]));
+const icons=new Set([...fs.readFileSync(path.join(__dirname,'assets/bi/bootstrap-icons.min.css'),'utf8').matchAll(/\.bi-([a-z0-9-]+)::?before/g)].map(m=>m[1]));
 // Samples are spread across India, so Gujarat places are refused, except for industries listed here.
 // glass: the owner asked for an Ahmedabad sample for a local prospect.
 const GUJ_OK=['glass'];

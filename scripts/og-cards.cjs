@@ -71,6 +71,8 @@ h1{margin:14px 0 0;font-size:${name.length > 28 ? 40 : 46}px;line-height:1.08;fo
   // skip the "This is a demo website" popup, which would otherwise cover the picture
   await site.addInitScript(() => { try { sessionStorage.setItem('thvPop', 'x'); } catch (e) {} });
   const pic = await b.newPage({ viewport: { width: 1200, height: 630 } });
+  // skip the 'This is a demo website' pop-up, as a visitor who has already closed it
+  await site.addInitScript(() => { try { sessionStorage.setItem('thvPop', 'x'); } catch (e) {} });
   let total = 0;
   for (const x of list) {
     await site.goto(`${base}/${x.slug}/growth`, { waitUntil: 'load' });
