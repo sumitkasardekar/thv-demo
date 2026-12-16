@@ -90,7 +90,10 @@ html.mine-c[data-style=bold] .madd{border-color:var(--mine-pl)}
 .mst h1{font-size:clamp(28px,3.4vw,44px);line-height:1.1;margin:0 0 8px;color:var(--tx)}
 .mst .mlead{margin:0 0 20px;color:var(--mut);max-width:70ch}
 .msg2{display:grid;gap:clamp(16px,2vw,28px);grid-template-columns:1fr}
-@media (min-width:980px){.msg2{grid-template-columns:minmax(340px,420px) 1fr;align-items:start}.msside{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;overscroll-behavior:contain}}
+@media (min-width:980px){.msg2{grid-template-columns:minmax(340px,420px) 1fr;align-items:start}
+ /* the form grows to its full height; the preview and its buttons stay in view beside it */
+ .mstage{position:sticky;top:12px}
+}
 @media (min-width:2200px){.msg2{grid-template-columns:480px 1fr}}
 .msside{--mbg:var(--card);--mfg:var(--tx);--mmut:var(--mut);--mline:var(--line);--mfield:var(--card);--mfieldfg:var(--tx);--mlink:var(--p,#0B5394);
  background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:18px;padding:clamp(14px,1.6vw,22px);display:grid;gap:14px}
@@ -124,8 +127,15 @@ html[data-theme=dark] .mseg input:checked+span{background:#E2B85A;border-color:#
 .mdev.laptop::after{content:"";display:block;height:14px;margin:0 -2.5%;border-radius:0 0 14px 14px;background:linear-gradient(#cfd5de,#9aa3b1)}
 .mdev.phone{max-width:min(100%,calc(var(--dw) * 1px + 28px))}
 @media (max-width:979px){.mdev.phone{max-width:min(100%,360px)}}
+.mcta{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;align-self:flex-end}
+.mcta .mbtn{border-color:var(--line);color:var(--tx)}
+.mcta .mgold{background:#C89930;border-color:#C89930;color:#0B1F3A}
+.mcta .mwa{border-color:#25D366}
+@media (max-width:420px){.mcta .mbtn{flex:1 1 100%}}
 .mcap{text-align:center;font-size:13px;color:var(--mut);margin:0}
 
 /* site header on the studio page stays white in dark mode, so its menu text stays dark (4.5:1 or better) */
 html[data-theme=dark] .hh .hnav a:not([aria-current]){color:#14213a}
 html[data-theme=dark] .hh .hnav a:not([aria-current]):hover{color:#8a6516}
+/* on laptop and desktop the device frame is sized to fit the screen height, so the preview and its buttons are always in view */
+@media (min-width:980px){.mdev,.mdev.phone{max-width:min(100%,calc(var(--dw) * 1px + 28px),calc((100vh - 250px) * var(--dw) / var(--dh) + 28px))}}

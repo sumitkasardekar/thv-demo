@@ -26,9 +26,9 @@ ${hasHi ? `<div data-langw hidden>${seg('lang', 'Language', [['en', 'English'], 
 <div data-mhost></div>
 </div>
 <div class="mstage" data-mstage>
-<div class="mbar">${seg('dev', 'Screen', [['phone', 'Phone', 'bi-phone'], ['tablet', 'Tablet', 'bi-tablet'], ['laptop', 'Laptop', 'bi-laptop']], 'laptop')}<p class="mnote" data-mwhat></p></div>
+<div class="mbar">${seg('dev', 'Screen', [['phone', 'Phone', 'bi-phone'], ['tablet', 'Tablet', 'bi-tablet'], ['laptop', 'Laptop', 'bi-laptop']], 'laptop')}<div class="mcta"><a class="mbtn mgold" data-get2 href="/pricing#quote" target="_blank" rel="noopener">I want this website <i class="bi bi-arrow-right" aria-hidden="true"></i></a><a class="mbtn mwa" data-getwa2 href="https://wa.me/919712188122" target="_blank" rel="noopener"><i class="bi bi-whatsapp" aria-hidden="true"></i> Ask THV on WhatsApp</a></div></div>
 <div class="mdev laptop" data-mdev><div class="mframe"><div class="mscreen" data-mscreen><iframe data-mframe title="Your personalised sample website"></iframe></div></div></div>
-<p class="mcap">A sample design with a made-up business underneath. Your own website is designed for your business, so it can differ. <a href="/disclaimer">Disclaimer</a></p>
+<p class="mcap"><span data-mwhat></span>. A sample design with a made-up business underneath. Your own website is designed for your business, so it can differ. <a href="/disclaimer">Disclaimer</a></p>
 </div>
 </div></div></section>`;
 
@@ -46,7 +46,7 @@ function load(){const u=src();if(fr.dataset.u!==u){fr.dataset.u=u;fr.classList.a
 fr.addEventListener('load',()=>{fr.classList.remove('ld');paint()});
 const F=M.form($('[data-mhost]'),{change:()=>sync(),done:()=>{if(innerWidth<980)$('[data-mstage]').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})},doc:()=>fr.contentDocument,share:()=>M.shareUrl(src(),val('st'))});
 function sync(){if(langw)langw.hidden=ind.value!=='grocery';$('[data-seg=lv]').disabled=hi();load();paint();const lv=hi()?'basic':val('lv'),st=val('st');
- F.links(M.getLinks(NAMES[ind.value]||'business',ind.value,lv,st));$('[data-mwhat]').textContent=(NAMES[ind.value]||'')+', '+({basic:'Essential',mid:'Growth',enterprise:'Enterprise'})[lv]+', '+st[0].toUpperCase()+st.slice(1)+(hi()?', Hindi':'');
+ const L=M.getLinks(NAMES[ind.value]||'business',ind.value,lv,st);F.links(L);$('[data-get2]').href=L.quote;$('[data-getwa2]').href=L.wa;$('[data-mwhat]').textContent=(NAMES[ind.value]||'')+', '+({basic:'Essential',mid:'Growth',enterprise:'Enterprise'})[lv]+', '+st[0].toUpperCase()+st.slice(1)+(hi()?', Hindi':'');
  try{localStorage.setItem('thvStyle',st)}catch(e){}const u=new URL(location.href);u.search='';u.searchParams.set('i',ind.value);u.searchParams.set('l',LU[val('lv')]);u.searchParams.set('s',st);if(hi())u.searchParams.set('lang','hi');history.replaceState(null,'',u.pathname+u.search)}
 ind.addEventListener('change',sync);$$('input[name=lv],input[name=st],input[name=lang]').forEach(i=>i.addEventListener('change',sync));
 $$('input[name=dev]').forEach(i=>i.addEventListener('change',fit));
