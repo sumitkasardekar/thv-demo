@@ -108,3 +108,6 @@ html:not([data-theme=dark]) :is(.s-cta,.s-sig,.ictab,.sv-cta,.svclink,.apcta,.cm
 .s-jump a{color:var(--tx);border-color:var(--line)}
 .s-jump a:hover{color:var(--hl);border-color:var(--hl)}
 :is(.s-cta,.s-sig,.ictab,.sv-cta,.svclink,.apcta,.cm-sec.dark,.ptz,.gl-help,.jnote) .kick{color:var(--g2)!important}
+.gl-l a{min-height:44px}
+.gl-bc a,.promc a{display:inline-flex;align-items:center;min-height:44px}
+.wsub .hsec{min-height:44px}

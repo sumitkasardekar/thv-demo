@@ -218,3 +218,6 @@ html[data-style=bold] .arch-estate .steps b{border-color:var(--pt,#fff)}
 .rbar .ferr,.ebar .ferr{grid-column:1/-1}.pbar .ferr{flex-basis:100%;border-radius:16px}
 
 .bro .skip{position:absolute;left:8px;top:-200px;z-index:1000;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:#0B1F3A;color:#fff;font:600 16px/1.2 system-ui,sans-serif;text-decoration:none}.bro .skip:focus{top:8px}
+/* more 44px touch targets: inline desktop menu on tablets, the menu button at 280px, no scroll hint on touch */
+.burger{flex:none}
+@media (pointer:coarse){.top .nav a{min-height:44px;display:inline-flex;align-items:center}.phscroll{display:none}}

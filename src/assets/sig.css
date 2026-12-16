@@ -129,7 +129,7 @@ html[data-style=bold] .qres h3{color:var(--a)}
 .gtile figcaption{position:static;background:rgba(0,0,0,.62)}
 .gtile figcaption b{overflow-wrap:break-word;hyphens:manual}
 @media (max-width:600px){.ggrid{grid-auto-rows:minmax(130px,auto)}.gtile>i{font-size:36px}}
-@media (max-width:359px){.ggrid{grid-template-columns:1fr}}
+@media (max-width:420px){.ggrid{grid-template-columns:1fr;grid-auto-rows:minmax(120px,auto)}}
 /* #41 stacked timetable on phones: timings wrap inside their card, labels never split mid-word */
 @media (max-width:600px){.sig-sched td:first-child{white-space:normal}.tpanel td::before{overflow-wrap:normal;word-break:normal}}
 @media (max-width:400px){.tpanel td{grid-template-columns:1fr!important;gap:2px!important}}
