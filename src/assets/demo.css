@@ -51,7 +51,7 @@ img,svg{max-width:100%}
 .btn.sm{min-height:40px;padding:0 16px;font-size:14px}
 .btn.wide{width:100%}
 .btn.pri{background:var(--p);color:#fff}
-html[data-style=bold] .btn.pri{background:var(--a);color:#0c0f14}
+html[data-style=bold] .btn.pri{background:var(--ab,var(--a));color:var(--abt,#0c0f14)}
 .btn.sec{border-color:var(--line);color:var(--fg);background:var(--card)}
 .btn.light{background:#fff;color:var(--p)}
 .btn.ghost{border-color:rgba(255,255,255,.45);color:#fff}
@@ -288,7 +288,7 @@ html[data-style=modern] .card{border-color:transparent;box-shadow:var(--sh)}
 html[data-style=bold] h1{letter-spacing:-.025em}
 html[data-style=bold] h2{letter-spacing:-.02em;font-weight:800}
 html[data-style=bold] .kick{text-transform:uppercase;letter-spacing:.14em;font-size:13px}
-html[data-style=bold] .btn.pri{box-shadow:0 12px 32px -12px var(--a)}
+html[data-style=bold] .btn.pri{box-shadow:0 12px 32px -12px var(--ab,var(--a))}
 html[data-style=bold] .card{background:linear-gradient(180deg,#171d26,#12161d)}
 html[data-style=bold] .card:hover{border-color:color-mix(in srgb,var(--a) 55%,var(--line))}
 /* Modern: colourful and rounded */

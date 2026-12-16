@@ -192,7 +192,8 @@ html[data-style=bold] .langsw button[aria-pressed=true]{background:var(--a)}
 /* #13 the sample note is light, so its focus ring is dark */
 .tdisc a:focus-visible,.tdisc button:focus-visible{outline:3px solid #0B1F3A;outline-offset:2px;box-shadow:0 0 0 7px #fff}
 /* #19 Bold style: the accent is lifted for dark pages (build.js boldAccent), so text placed on the accent is dark */
-html[data-style=bold] :is(.tile.t1,.avatar:nth-child(2) .av,.mh span,.h-campus .kick span,.arch-menu .steps b,.arch-shop .steps b,.tabs button[aria-selected=true],.mcard em,.sig-cmp thead em,.lg.s1 b,.ctb button[aria-pressed=true],.langsw button[aria-pressed=true],.chatbub,.cmsg.me,.ccall button,.csend){color:#0c0f14}
+html[data-style=bold] :is(.tile.t1,.avatar:nth-child(2) .av,.mh span,.h-campus .kick span,.arch-menu .steps b,.arch-shop .steps b,.tabs button[aria-selected=true],.mcard em,.sig-cmp thead em,.lg.s1 b,.ctb button[aria-pressed=true],.langsw button[aria-pressed=true],.chatbub,.cmsg.me,.ccall button,.csend){background:var(--ab,var(--a));color:var(--abt,#0c0f14)}
+html[data-style=bold] :is(.tabs button[aria-selected=true],.ctb button[aria-pressed=true]){border-color:var(--ab,var(--a))}
 html[data-style=bold] .sig-cmp thead th span,html[data-style=bold] .arch-estate .steps b{color:var(--pt,#fff)}
 html[data-style=bold] .arch-estate .steps b{border-color:var(--pt,#fff)}
 /* #20 Enterprise desktop menu: a wider header row from 1280px, tighter link spacing, and a "More" list (demo.js)
@@ -221,3 +222,4 @@ html[data-style=bold] .arch-estate .steps b{border-color:var(--pt,#fff)}
 /* more 44px touch targets: inline desktop menu on tablets, the menu button at 280px, no scroll hint on touch */
 .burger{flex:none}
 @media (pointer:coarse){.top .nav a{min-height:44px;display:inline-flex;align-items:center}.phscroll{display:none}}
+html[data-style=bold] .zrow .znum{-webkit-text-stroke-color:var(--pt,#fff)}html[data-style=bold] .zrow:nth-child(even) .znum{-webkit-text-stroke-color:var(--a)}
