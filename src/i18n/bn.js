@@ -42,7 +42,7 @@ module.exports = {
     salon: 'সেলুন, পার্লার', gym: 'জিম', photography: 'ফটো স্টুডিও', yoga: 'যোগ ব্যায়াম', textile: 'কাপড়ের ব্যবসা', solar: 'সোলার',
     gems: 'হিরে, রত্ন', security: 'সিকিউরিটি গার্ড', logistics: 'ট্রান্সপোর্ট', packers: 'প্যাকার্স মুভার্স', cleaning: 'সাফাই',
     pestcontrol: 'পোকামাকড় দমন', travel: 'ট্রাভেল এজেন্সি', auto: 'গাড়ির গ্যারেজ', events: 'বিয়ে, অনুষ্ঠান', ngo: 'NGO, ট্রাস্ট', temple: 'মন্দির ট্রাস্ট',
-    laundry: 'লন্ড্রি, ড্রাই ক্লিন', cctv: 'CCTV', courier: 'কুরিয়ার', printing: 'ছাপাখানা', pumps: 'পাম্প, টিউবওয়েল', lifts: 'লিফট'
+    laundry: 'লন্ড্রি, ড্রাই ক্লিন', cctv: 'CCTV', courier: 'কুরিয়ার', printing: 'ছাপাখানা', pumps: 'পাম্প, টিউবওয়েল', lifts: 'লিফট', glass: 'কাচ, অ্যালুমিনিয়াম জানালা'
   },
   sampleBox: {
     kick: 'নতুন',
