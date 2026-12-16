@@ -169,7 +169,7 @@ window.thvNavFit=fit;fit();addEventListener('resize',fit);if(document.fonts)docu
 // Long single words in a hero heading (for example an uppercase temple name in the Bold style) never overflow:
 // the heading steps its font size down until its longest word fits the column.
 (function(){const hs=[...document.querySelectorAll('main h1')];if(!hs.length)return;
-function fit(){hs.forEach(h=>{h.style.fontSize='';let n=0;while(h.scrollWidth>h.clientWidth+1&&n++<40){const f=parseFloat(getComputedStyle(h).fontSize);if(f<=20)break;h.style.fontSize=(f*0.95)+'px';}});}
+function fit(){hs.forEach(h=>{h.style.fontSize='';let n=0;while(h.scrollWidth>h.clientWidth&&n++<40){const f=parseFloat(getComputedStyle(h).fontSize);if(f<=20)break;h.style.fontSize=(f*0.95)+'px';}});}
 fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);
 new MutationObserver(fit).observe(document.documentElement,{attributes:true,attributeFilter:['data-style']});})();
 // ---------- "Your name on it": shows this sample with the visitor's own business details ----------

@@ -26,7 +26,7 @@ p{margin:0 0 1em}
 .hb.line{border-color:var(--line);color:var(--tx);background:var(--card)}
 .hb.wa{background:#1a7f4b;color:#fff;width:100%}
 /* focus ring: navy ring with a white halo (light) or gold ring with a navy halo (dark), at least 3:1 on every background */
-.hb:focus-visible,a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid #0B1F3A;outline-offset:2px;box-shadow:0 0 0 7px #fff}
+.hb:focus-visible,a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid #0B1F3A;outline-offset:2px;box-shadow:0 0 0 7px #fff!important}
 .intro{padding:clamp(40px,6vw,76px) 0;background:var(--n);color:#fff}
 .intro h1{color:#fff}
 .intro p{color:#c9d3e0;font-size:18px;max-width:50ch}
@@ -650,7 +650,7 @@ main[tabindex="-1"]:focus{outline:none;box-shadow:none}
 @media (prefers-reduced-motion:reduce){.mqp{display:none}}
 
 /* Night Patrol fixes (16 Dec 2026): hub contrast */
-html[data-theme=dark] :is(.hb,a,button,select,input,summary,textarea,[tabindex]):focus-visible{outline-color:#E2B85A;box-shadow:0 0 0 7px #0B1F3A}
+html[data-theme=dark] :is(.hb,a,button,select,input,summary,textarea,[tabindex]):focus-visible{outline-color:#E2B85A;box-shadow:0 0 0 7px #0B1F3A!important}
 /* #29 journey step numbers: dark gold on light pages */
 .journey .jn{color:#86641A}
 html[data-theme=dark] .journey .jn{color:var(--g2)}
