@@ -201,3 +201,42 @@ console.log(`clean URLs: rewrote links in ${cleanSite(OUT)} pages`);
 // Selling pages go to www.theharsmitventures.com/websites (dist-www); the demo site keeps the samples (dist).
 const SP = require('./split.js')(OUT, path.join(__dirname, '..', 'dist-www'));
 console.log(`split: ${SP.moved} pages for www, ${SP.kept} pages stay on the demo site`);
+// llms.txt for answer engines: what the demo site is and how to browse it. Served at demo.theharsmitventures.com/llms.txt.
+{
+  const WWW = 'https://www.theharsmitventures.com', DEMO = D.site.replace(/\/$/, '');
+  const inr = n => '₹' + Number(n).toLocaleString('en-IN');
+  const from = Math.min(...D.plans.map(p => p.price)), groups = [...new Set(D.industries.map(x => x.group))];
+  const lv = Object.entries(D.levels).map(([k, L]) => `- ${L.name} (${DEMO}/<industry>/${LVURL[k]}): ${L.pages.toLowerCase()}. ${L.blurb}`).join('\n');
+  const inds = groups.map(g => `### ${g}\n` + D.industries.filter(x => x.group === g && ready[x.slug]).map(x => `- [${x.name}](${DEMO}/${x.slug}/${LVURL.basic}): sample brand ${ready[x.slug].brand}, ${ready[x.slug].city}`).join('\n')).join('\n\n');
+  fs.writeFileSync(path.join(OUT, 'llms.txt'), `# THV sample websites (demo site)
+
+> demo.theharsmitventures.com shows working sample websites built by The Harsmit Ventures (THV), Ahmedabad, Gujarat, India. Every business on this site is made up: names, addresses, reviews and prices on the samples are examples, not real businesses. Real plans, prices and quotes are on ${WWW}/websites.
+
+## How to browse
+- Each industry has three sample levels. Open ${DEMO}/<industry>/essential, /growth or /enterprise.
+- Each sample can be switched between 3 design styles (Classic, Modern, Bold) with the bar at the top.
+- "Your name on it" in that bar shows the sample with the visitor's own business name. It is kept only in the visitor's browser.
+
+## Sample levels
+${lv}
+
+## Other demos
+- [CRM demo](${DEMO}/crm): an enquiry pipeline with stages and follow-ups.
+- [Mobile app demo](${DEMO}/apps): a website as an Android and iOS app.
+- [WhatsApp demo](${DEMO}/whatsapp): catalogue, auto-replies and order updates.
+- [Owner dashboard demo](${DEMO}/dashboard): visitors, enquiries and calls on one screen.
+
+## Prices and quotes (on the main website)
+- [Plans and prices](${WWW}/websites/pricing): fixed prices from ${inr(from)} plus 18% GST.
+- [Sample websites and how we build](${WWW}/websites)
+- [Websites by industry](${WWW}/websites/industries)
+
+## Industries with sample websites
+${inds}
+
+## Contact
+- Phone and WhatsApp: ${D.thvPhone}
+- Email: ${D.thvEmail}
+- Website: ${WWW}
+`);
+}
