@@ -493,6 +493,50 @@
    "page": "https://stocksnap.io/photo/donuts-bakery-IA7B7S9TSW"
   }
  ],
+ "bridal": [
+  {
+   "alt": "Bride with mehendi, bangles and a marigold in her hands",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "AmanAgrahari01",
+   "page": "https://commons.wikimedia.org/wiki/File:Indian_UttarPradesh_Bride_Images_(03).jpg"
+  },
+  {
+   "alt": "A bride getting a white gajra pinned into her hair",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "VeroMotiv",
+   "page": "https://commons.wikimedia.org/wiki/File:Beautiful_Indian_Bride.jpg"
+  },
+  {
+   "alt": "Close-up of bridal eye makeup in red and gold",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Jodhsingh pabla",
+   "page": "https://commons.wikimedia.org/wiki/File:Indian_bride_with_false_eyelashes.jpg"
+  },
+  {
+   "alt": "Indian bride in gold jewellery and bridal makeup",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Jodhsingh pabla",
+   "page": "https://commons.wikimedia.org/wiki/File:Indian_bride_dress.jpg"
+  },
+  {
+   "alt": "Mehendi being drawn on a palm with a cone",
+   "source": "wikimedia",
+   "license": "CC BY-SA 2.0",
+   "creator": "Mike from Vancouver, Canada",
+   "page": "https://commons.wikimedia.org/wiki/File:Henna_hand_tattoo_(5343329958).jpg"
+  },
+  {
+   "alt": "Bridal mehendi designs on both hands",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "AKS.9955",
+   "page": "https://commons.wikimedia.org/wiki/File:Mehndi_front.JPG"
+  }
+ ],
  "buildmat": [
   {
    "alt": "Construction Builder",
@@ -1286,6 +1330,43 @@
    "page": "https://commons.wikimedia.org/wiki/File:Chemical_laboratory_234.jpg"
   }
  ],
+ "dietician": [
+  {
+   "alt": "Fresh seasonal fruits stacked at a fruit shop",
+   "source": "wikimedia",
+   "license": "CC BY-SA 3.0",
+   "creator": "Rvkindia",
+   "page": "https://commons.wikimedia.org/wiki/File:Variety_of_Fruits_in_a_shop!.JPG"
+  },
+  {
+   "alt": "Home style vegetarian thali with dal, sabzi, roti and papad",
+   "source": "wikimedia",
+   "license": "CC BY-SA 2.0",
+   "creator": "Ankur P",
+   "page": "https://commons.wikimedia.org/wiki/File:%275%27_A_vegetarian_thali,_traditional_style_of_serving_a_meal_in_India.jpg"
+  },
+  {
+   "alt": "Bowl of fresh green salad",
+   "source": "wikimedia",
+   "license": "CC BY-SA 2.0",
+   "creator": "FitTasteTic",
+   "page": "https://commons.wikimedia.org/wiki/File:10_minute_Recipe_for_a_Healthy_Garden_Salad.jpg"
+  },
+  {
+   "alt": "Fresh vegetables at a market stall in Mumbai",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Vardhanjp",
+   "page": "https://commons.wikimedia.org/wiki/File:Vegetable_market_in_Mumbai.jpg"
+  },
+  {
+   "alt": "Traditional vegetarian meal served on a banana leaf",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Kashmira3091",
+   "page": "https://commons.wikimedia.org/wiki/File:Chitpavan_Brahmin_Thali.jpg"
+  }
+ ],
  "driving": [
   {
    "alt": "Road Highway",
@@ -1741,6 +1822,43 @@
    "license": "cc0",
    "creator": "Chelsea Francis",
    "page": "https://stocksnap.io/photo/fashion-clothes-0369993BB5"
+  }
+ ],
+ "florist": [
+  {
+   "alt": "Heaps of marigold, chrysanthemum and rose flowers at a flower market",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "आर्या जोशी",
+   "page": "https://commons.wikimedia.org/wiki/File:Marigold_flower_in_the_market_for_Vijayadashami_Festival.jpg"
+  },
+  {
+   "alt": "Flower sellers making fresh garlands",
+   "source": "wikimedia",
+   "license": "CC BY 2.0",
+   "creator": "Jon Connell from Cambridge, UK",
+   "page": "https://commons.wikimedia.org/wiki/File:Making_garlands_of_flowers_(4571088816).jpg"
+  },
+  {
+   "alt": "Flower shop with garlands, bouquets and baskets of loose flowers",
+   "source": "wikimedia",
+   "license": "CC BY 2.0",
+   "creator": "{ pranav } from Hyderabad, India",
+   "page": "https://commons.wikimedia.org/wiki/File:Flowers_shop_(6617499583).jpg"
+  },
+  {
+   "alt": "Fresh marigold and chrysanthemum flowers for garlands",
+   "source": "wikimedia",
+   "license": "CC BY 2.0",
+   "creator": "Jon Connell from Cambridge, UK",
+   "page": "https://commons.wikimedia.org/wiki/File:Bag_of_garland_flowers_(4570987135).jpg"
+  },
+  {
+   "alt": "Cart full of fresh rose petals at a flower market",
+   "source": "wikimedia",
+   "license": "CC BY-SA 3.0",
+   "creator": "Daniel VILLAFRUELA",
+   "page": "https://commons.wikimedia.org/wiki/File:Bundi-Flowers_market-Rose_petals-20131015.jpg"
   }
  ],
  "furniture": [
@@ -2272,6 +2390,80 @@
    "page": "https://commons.wikimedia.org/wiki/File:Portrait_of_a_senior_blond_woman_hiding_behind_an_open_old_book.jpg"
   }
  ],
+ "homeopathy": [
+  {
+   "alt": "Rows of homeopathy medicine bottles on a clinic shelf",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "KEmel49",
+   "page": "https://commons.wikimedia.org/wiki/File:Homeopathy_medicine_containers_in_shelf.jpg"
+  },
+  {
+   "alt": "Homeopathic globules in a small container",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Billjones94",
+   "page": "https://commons.wikimedia.org/wiki/File:Homeopathic_globules_or_pills,_in_West_Bengal,_India,_photographed_on_February_2,_2023.jpg"
+  },
+  {
+   "alt": "Glass vials of white homeopathic globules",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Dr. Moumita Sahana",
+   "page": "https://commons.wikimedia.org/wiki/File:Homeopathic_Globules.jpg"
+  },
+  {
+   "alt": "Homeopathic globules beside an open glass vial",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Dr. Moumita Sahana",
+   "page": "https://commons.wikimedia.org/wiki/File:HomeopathIc_Globules.jpg"
+  },
+  {
+   "alt": "Homeopathy medicine bottles at a dispensary",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Billjones94",
+   "page": "https://commons.wikimedia.org/wiki/File:Homeopathy_medicine_bottles.jpg"
+  }
+ ],
+ "homeservices": [
+  {
+   "alt": "Electrician repairing a switchboard at a home in Goa",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Fredericknoronha",
+   "page": "https://commons.wikimedia.org/wiki/File:Electrician_at_work,_Goa,_India._2.jpg"
+  },
+  {
+   "alt": "Plumber fixing the pipes under a kitchen sink",
+   "source": "wikimedia",
+   "license": "CC BY 2.0",
+   "creator": "photo taken by flickr user rick",
+   "page": "https://commons.wikimedia.org/wiki/File:Plumber_at_work.jpg"
+  },
+  {
+   "alt": "Electrician repairing the motor of a ceiling fan",
+   "source": "wikimedia",
+   "license": "CC BY 4.0",
+   "creator": "Kwamitsey",
+   "page": "https://commons.wikimedia.org/wiki/File:Electrician_repairing_a_fun_3.jpg"
+  },
+  {
+   "alt": "Carpenter at work in his wood shop",
+   "source": "wikimedia",
+   "license": "CC BY-SA 3.0",
+   "creator": "Bhaskaranaidu",
+   "page": "https://commons.wikimedia.org/wiki/File:Carpenter_at_work.JPG"
+  },
+  {
+   "alt": "Plumber checking the water tanks on a rooftop",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Cbliu",
+   "page": "https://commons.wikimedia.org/wiki/File:A_plumber_and_water_tank.jpg"
+  }
+ ],
  "hospital": [
   {
    "alt": "Wheelchair Hospital",
@@ -2792,6 +2984,50 @@
    "license": "CC BY-SA 4.0",
    "creator": "Iliaswiki23",
    "page": "https://commons.wikimedia.org/wiki/File:Ghalib_Law_Library_Books_on_the_shelve.jpg"
+  }
+ ],
+ "library": [
+  {
+   "alt": "Rows of wooden study desks in a quiet reading room",
+   "source": "wikimedia",
+   "license": "CC BY-SA 3.0",
+   "creator": "RrezeDonjete",
+   "page": "https://commons.wikimedia.org/wiki/File:Reading_room,_National_Library_of_Kosovo.JPG"
+  },
+  {
+   "alt": "Readers at long tables in a busy Indian reading room",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Sumitsurai",
+   "page": "https://commons.wikimedia.org/wiki/File:Rammohun_Library_and_Free_Reading_Room_-_Main_Reading_Room_(2).jpg"
+  },
+  {
+   "alt": "Study cubicles with chairs in a bright study hall",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Seti75",
+   "page": "https://commons.wikimedia.org/wiki/File:Reading_Room_at_Isidro_Fabela.jpg"
+  },
+  {
+   "alt": "Students studying together at a library table",
+   "source": "wikimedia",
+   "license": "pdm",
+   "creator": "Tatyana Zayseva",
+   "page": "https://commons.wikimedia.org/wiki/File:Khazar_University_Library_Reading_Hall.JPG"
+  },
+  {
+   "alt": "Study desks and chairs in a quiet reading room",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Sdkb",
+   "page": "https://commons.wikimedia.org/wiki/File:Performing_Arts_Reading_Room,_Library_of_Congress.jpg"
+  },
+  {
+   "alt": "People reading at desks beside book shelves",
+   "source": "wikimedia",
+   "license": "CC BY-SA 3.0",
+   "creator": "Wbohorquezm",
+   "page": "https://commons.wikimedia.org/wiki/File:Biblioteca_Piloto_del_Caribe_Sala.jpg"
   }
  ],
  "lifts": [
@@ -4471,6 +4707,43 @@
    "page": "https://commons.wikimedia.org/wiki/File:Indian_Passport_Type.png"
   }
  ],
+ "taxi": [
+  {
+   "alt": "A hill road curving past tea gardens in Sikkim",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Sujay25",
+   "page": "https://commons.wikimedia.org/wiki/File:MDS_20100502-0076.jpg"
+  },
+  {
+   "alt": "A van on a wet hill road beside the Darjeeling toy train",
+   "source": "wikimedia",
+   "license": "CC BY-SA 3.0",
+   "creator": "Aranya449",
+   "page": "https://commons.wikimedia.org/wiki/File:Toy_train_of_darjeeling.JPG"
+  },
+  {
+   "alt": "Winding roads through tea gardens near Kurseong",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Subhamwiki1984",
+   "page": "https://commons.wikimedia.org/wiki/File:Tea_estate_in_kurseong.jpg"
+  },
+  {
+   "alt": "A road through tea gardens and tall pines in Darjeeling",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Guneetk021",
+   "page": "https://commons.wikimedia.org/wiki/File:Darjeeling_Tea_Gardens.jpg"
+  },
+  {
+   "alt": "A quiet forest road with a painted crash barrier in the hills",
+   "source": "wikimedia",
+   "license": "CC BY 4.0",
+   "creator": "Alexkom000",
+   "page": "https://commons.wikimedia.org/wiki/File:2024-03-14_Senchal_Road_4.jpg"
+  }
+ ],
  "temple": [
   {
    "alt": "Brihadisvara Temple during Maha Shivaratri-WUS03611 (edit)",
@@ -4629,6 +4902,43 @@
    "license": "CC BY-SA 4.0",
    "creator": "Nisal Senanayaka",
    "page": "https://commons.wikimedia.org/wiki/File:Ella_travel_the_hill_country_18.jpg"
+  }
+ ],
+ "turf": [
+  {
+   "alt": "Floodlit five-a-side football turf at night",
+   "source": "wikimedia",
+   "license": "cc0",
+   "creator": "Nguyendinh Deptrai",
+   "page": "https://commons.wikimedia.org/wiki/File:Bong_da_mini.jpg"
+  },
+  {
+   "alt": "Netted cricket practice lanes with stumps on an artificial pitch",
+   "source": "wikimedia",
+   "license": "cc0",
+   "creator": "Mertbiol",
+   "page": "https://commons.wikimedia.org/wiki/File:Cricket_nets,_Fred_Mayhead_Memorial_Ground,_Normandy_Cricket_Club,_Surrey_01.jpg"
+  },
+  {
+   "alt": "Covered cricket net lanes on green and blue artificial turf",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Acabashi",
+   "page": "https://commons.wikimedia.org/wiki/File:Hertford_Cricket_Club_Hertfordshire_England_cricket_nets_01.jpg"
+  },
+  {
+   "alt": "A netted cricket lane with a green turf pitch",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Acabashi",
+   "page": "https://commons.wikimedia.org/wiki/File:Cricket_nets_at_Old_Camdenians_Cricket_Club,_Mill_Hill,_London_01.jpg"
+  },
+  {
+   "alt": "Cricket stumps and a red ball on green grass",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Acabashi",
+   "page": "https://commons.wikimedia.org/wiki/File:Cricket_ball_and_wicket_at_Takeley_Cricket_Club_ground,_Essex,_England_02.jpg"
   }
  ],
  "yoga": [

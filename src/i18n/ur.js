@@ -37,13 +37,15 @@ module.exports = {
     clinic: 'ڈاکٹر کا کلینک', dental: 'دانتوں کا کلینک', diagnostics: 'لیب', hospital: 'اسپتال', physio: 'فزیو',
     petcare: 'جانوروں کا کلینک', ayurveda: 'آیوروید، یونانی', ivf: 'IVF، زچگی', eyehospital: 'آنکھوں کا اسپتال', skinclinic: 'جلد، بال',
     homecare: 'گھر پر نرسنگ', restaurant: 'ریسٹورنٹ', hotel: 'ہوٹل، بینکوئٹ', catering: 'کیٹرنگ', cloudkitchen: 'ٹفن سروس',
+    homeservices: 'پلمبر، الیکٹریشن', florist: 'پھولوں کی دکان', homeopathy: 'ہومیوپیتھی', dietician: 'ڈائٹیشین',
     resort: 'ریزورٹ، ہوم اسٹے', realestate: 'بلڈر', interiors: 'انٹیریئر', construction: 'ٹھیکیدار', architect: 'آرکیٹیکٹ',
     pg: 'ہاسٹل، PG', ca: 'CA، ٹیکس', legal: 'وکیل', insurance: 'بیمہ', loans: 'لون، قرض', recruitment: 'نوکری، HR',
     coaching: 'کوچنگ کلاس', school: 'اسکول', college: 'کالج', studyabroad: 'بیرون ملک پڑھائی', academy: 'موسیقی، ڈانس', driving: 'ڈرائیونگ اسکول',
     salon: 'سیلون، پارلر', gym: 'جم', photography: 'فوٹو اسٹوڈیو', yoga: 'یوگا', textile: 'کپڑے کی صنعت', solar: 'سولر',
     gems: 'ہیرے، جواہرات', security: 'سیکیورٹی گارڈ', logistics: 'ٹرانسپورٹ', packers: 'پیکرز موورز', cleaning: 'صفائی',
     pestcontrol: 'پیسٹ کنٹرول', travel: 'ٹریول ایجنسی', auto: 'گیراج', events: 'شادی، تقریبات', ngo: 'NGO، ٹرسٹ', temple: 'مندر، مسجد ٹرسٹ',
-    laundry: 'لانڈری، ڈرائی کلین', cctv: 'CCTV', courier: 'کوریئر', printing: 'پرنٹنگ', pumps: 'پمپ، بورویل', lifts: 'لفٹ', glass: 'شیشہ، ایلومینیم کھڑکی'
+    laundry: 'لانڈری، ڈرائی کلین', cctv: 'CCTV', courier: 'کوریئر', printing: 'پرنٹنگ', pumps: 'پمپ، بورویل', lifts: 'لفٹ',
+    turf: 'ٹرف، باکس کرکٹ', library: 'لائبریری، اسٹڈی روم', bridal: 'دلہن میک اپ، مہندی', taxi: 'ٹیکسی، کرائے کی گاڑی', glass: 'شیشہ، ایلومینیم کھڑکی'
   },
   sampleBox: {
     kick: 'نیا',

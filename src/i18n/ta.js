@@ -36,13 +36,15 @@ module.exports = {
     clinic: 'டாக்டர் கிளினிக்', dental: 'பல் கிளினிக்', diagnostics: 'லேப்', hospital: 'மருத்துவமனை', physio: 'பிசியோ',
     petcare: 'கால்நடை கிளினிக்', ayurveda: 'ஆயுர்வேதம்', ivf: 'IVF, பிரசவம்', eyehospital: 'கண் மருத்துவமனை', skinclinic: 'தோல், முடி',
     homecare: 'வீட்டில் நர்சிங்', restaurant: 'உணவகம்', hotel: 'ஹோட்டல், மண்டபம்', catering: 'கேட்டரிங்', cloudkitchen: 'டிஃபன் சர்வீஸ்',
+    homeservices: 'பிளம்பர், எலக்ட்ரீஷியன்', florist: 'பூக்கடை', homeopathy: 'ஹோமியோபதி', dietician: 'டயட்டீஷியன்',
     resort: 'ரிசார்ட், ஹோம்ஸ்டே', realestate: 'பில்டர்', interiors: 'இன்டீரியர்', construction: 'கான்ட்ராக்டர்', architect: 'ஆர்கிடெக்ட்',
     pg: 'ஹாஸ்டல், PG', ca: 'CA, வரி', legal: 'வக்கீல்', insurance: 'காப்பீடு', loans: 'லோன்', recruitment: 'வேலைவாய்ப்பு, HR',
     coaching: 'கோச்சிங் கிளாஸ்', school: 'பள்ளி', college: 'கல்லூரி', studyabroad: 'வெளிநாட்டுப் படிப்பு', academy: 'இசை, நடனம்', driving: 'டிரைவிங் ஸ்கூல்',
     salon: 'சலூன், பியூட்டி பார்லர்', gym: 'ஜிம்', photography: 'போட்டோ ஸ்டுடியோ', yoga: 'யோகா', textile: 'ஜவுளித் தொழில்', solar: 'சோலார்',
     gems: 'வைரம்', security: 'செக்யூரிட்டி', logistics: 'டிரான்ஸ்போர்ட்', packers: 'பேக்கர்ஸ் மூவர்ஸ்', cleaning: 'சுத்தம் செய்தல்',
     pestcontrol: 'பூச்சி கட்டுப்பாடு', travel: 'டிராவல்ஸ்', auto: 'வொர்க்ஷாப்', events: 'கல்யாணம், நிகழ்ச்சிகள்', ngo: 'NGO, அறக்கட்டளை', temple: 'கோயில் அறக்கட்டளை',
-    laundry: 'லாண்டரி, டிரை கிளீனிங்', cctv: 'CCTV', courier: 'கூரியர்', printing: 'பிரிண்டிங்', pumps: 'பம்ப், போர்வெல்', lifts: 'லிஃப்ட்', glass: 'கண்ணாடி, அலுமினியம் ஜன்னல்'
+    laundry: 'லாண்டரி, டிரை கிளீனிங்', cctv: 'CCTV', courier: 'கூரியர்', printing: 'பிரிண்டிங்', pumps: 'பம்ப், போர்வெல்', lifts: 'லிஃப்ட்',
+    turf: 'டர்ஃப், பாக்ஸ் கிரிக்கெட்', library: 'நூலகம், படிப்பு அறை', bridal: 'மணப்பெண் அலங்காரம், மருதாணி', taxi: 'டாக்சி, வாடகை கார்', glass: 'கண்ணாடி, அலுமினியம் ஜன்னல்'
   },
   sampleBox: {
     kick: 'புதியது',
