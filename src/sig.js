@@ -58,12 +58,26 @@ ${S.results.map(([t, d], i) => `<div class="qres" data-res="${i}" hidden><p clas
     gallery: S => `<div class="sigw sig-gal" data-gal><div class="tabs" role="tablist">${['All', ...S.filters].map((t, i) => `<button type="button" role="tab" data-filter="${i - 1}" aria-selected="${i === 0}">${esc(t)}</button>`).join('')}</div>
 <div class="ggrid">${S.items.map(([t, f, ic], i) => `<figure class="gtile g${i % 5}" data-cat="${f}"><i class="bi ${esc(ic || 'bi-image')}"></i><figcaption><b>${esc(t)}</b><span>${esc(S.filters[f])}</span></figcaption></figure>`).join('')}</div></div>`,
   };
+  // Optional extra sections (sig.extra), for an industry that needs more than one tool on its home page.
+  // They show on Growth and Enterprise only (hidden on Essential in sig.css). Types: photos, guide, leadform, areas.
+  const X = {
+    photos: (S, I) => `<div class="sigw sig-gal sig-photos" data-gal><div class="tabs" role="tablist">${['All', ...S.filters].map((t, i) => `<button type="button" role="tab" data-filter="${i - 1}" aria-selected="${i === 0}">${esc(t)}</button>`).join('')}</div>
+<div class="ggrid">${S.items.map(([t, f, n]) => `<figure class="gtile xph" data-cat="${f}"><img src="/ph/${I.slug}/${n}.webp" srcset="/ph/${I.slug}/${n}-s.webp 560w, /ph/${I.slug}/${n}.webp 960w" sizes="(max-width:600px) 50vw, 360px" alt="${esc(t)}" width="960" height="640" loading="lazy" decoding="async"><figcaption><b>${esc(t)}</b><span>${esc(S.filters[f])}</span></figcaption></figure>`).join('')}</div></div>`,
+    guide: S => `<div class="sigw sig-guide"><table><thead><tr><th scope="col">${esc(S.corner || 'Type')}</th>${S.cols.map(c => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${S.rows.map(([n, ...v]) => `<tr><th scope="row">${esc(n)}</th>${v.map((x, j) => `<td data-l="${esc(S.cols[j])}">${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>${S.cta ? `<a class="btn pri" href="contact.html">${esc(S.cta)}</a>` : ''}</div>`,
+    leadform: S => `<div class="sigw sig-lead"><form class="form" data-form novalidate>${S.fields.map(f => `<label>${esc(f.label)}${f.options ? `<select name="${esc(f.name)}">${f.options.map(o => `<option>${esc(o)}</option>`).join('')}</select>` : `<input name="${esc(f.name)}" type="${esc(f.type || 'text')}"${f.mode ? ` inputmode="${esc(f.mode)}"` : ''}${f.auto ? ` autocomplete="${esc(f.auto)}"` : ''}${f.req ? ' required' : ''}>`}</label>`).join('')}<button class="btn pri wide" type="submit">${esc(S.cta || 'Send')}</button><p class="fmsg" role="status" hidden>${esc(S.done || 'Thank you. This is a demo, so nothing was sent.')}</p></form></div>`,
+    areas: S => `<div class="sigw sig-areas"><div class="xareas">${S.groups.map(([g, list]) => `<div><h3>${esc(g)}</h3><ul>${list.map(a => `<li><i class="bi bi-geo-alt" aria-hidden="true"></i>${esc(a)}</li>`).join('')}</ul></div>`).join('')}</div><div class="map" aria-label="Map placeholder"><i class="bi bi-map" aria-hidden="true"></i><span>${esc(S.map || 'Google Map appears here on the real website')}</span></div></div>`,
+  };
+  const XSPLIT = { leadform: 1 };
+  const extra = I => (I.sig.extra || []).filter(S => X[S.type]).map((S, i) => {
+    const inner = XSPLIT[S.type] ? `<div class="sigsplit">${head(S)}${X[S.type](S, I)}</div>` : head(S, 'wide') + X[S.type](S, I);
+    return `<section class="band sig sigx sigsec-${S.type}${i % 2 ? '' : ' alt'}" id="${esc(S.id || S.type)}"><div class="wrap">${inner}${S.note ? `<p class="signote">${esc(S.note)}</p>` : ''}</div></section>`;
+  }).join('');
   const SPLIT = { calc: 1, quiz: 1, track: 1 };
   const section = I => {
     const S = I.sig; if (!S || !W[S.type]) return '';
     const id = 'sg-' + I.slug;
     const inner = SPLIT[S.type] ? `<div class="sigsplit">${head(S)}${W[S.type](S, id)}</div>` : head(S, 'wide') + W[S.type](S, id);
-    return `<section class="band sig sigsec-${S.type}" id="try"><div class="wrap">${inner}${note(S)}</div></section>`;
+    return `<section class="band sig sigsec-${S.type}" id="try"><div class="wrap">${inner}${note(S)}</div></section>` + extra(I);
   };
   return { section, decorate, MOTIFS: Object.keys(MOTIFS), DIVS: Object.keys(DIV) };
 };

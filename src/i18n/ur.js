@@ -46,7 +46,7 @@ module.exports = {
     pestcontrol: 'پیسٹ کنٹرول', travel: 'ٹریول ایجنسی', auto: 'گیراج', events: 'شادی، تقریبات', ngo: 'NGO، ٹرسٹ', temple: 'مندر، مسجد ٹرسٹ',
     laundry: 'لانڈری، ڈرائی کلین', cctv: 'CCTV', courier: 'کوریئر', printing: 'پرنٹنگ', pumps: 'پمپ، بورویل', lifts: 'لفٹ',
     turf: 'ٹرف، باکس کرکٹ', library: 'لائبریری، اسٹڈی روم', bridal: 'دلہن میک اپ، مہندی', taxi: 'ٹیکسی، کرائے کی گاڑی',
-    ceramics: 'ٹائلز، سینیٹری ویئر', dyes: 'ڈائی، کیمیکل', cnc: 'CNC جاب ورک', brass: 'پیتل کے پارٹس'
+    ceramics: 'ٹائلز، سینیٹری ویئر', dyes: 'ڈائی، کیمیکل', cnc: 'CNC جاب ورک', brass: 'پیتل کے پارٹس', glass: 'شیشہ، ایلومینیم کھڑکی'
   },
   sampleBox: {
     kick: 'نیا',
