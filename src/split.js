@@ -123,7 +123,9 @@ module.exports = function split(OUT, WOUT) {
   const pri = s => s === '/websites' ? '0.9' : /^\/websites\/(pricing|industries)$/.test(s) ? '0.9' : /guides/.test(s) ? '0.6' : '0.8';
   fs.writeFileSync(path.join(WOUT, 'websites', 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${wsite.sort().map(s => `<url><loc>${WWW}${s}</loc><lastmod>${today}</lastmod><priority>${pri(s)}</priority></url>`).join('\n')}\n</urlset>\n`);
   for (const x of ['sitemap.xml']) fs.rmSync(path.join(OUT, x), { force: true });
-  fs.writeFileSync(path.join(OUT, 'robots.txt'), 'User-agent: *\nAllow: /\nDisallow: /api/\n');
+  // Every demo page is noindex (meta tag above and X-Robots-Tag in vercel.json), so the demo has no sitemap of its own:
+  // robots.txt points crawlers to the www sitemap, where the indexable pages live.
+  fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${WWW}/websites/sitemap.xml\n`);
   return { moved, kept };
 };
 module.exports.sell = sell;
