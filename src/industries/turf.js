@@ -11,7 +11,7 @@ module.exports = {
  font: "Archivo",
  intro: "Two covered turfs in Dharampeth and Manish Nagar for box cricket, 5-a-side and 7-a-side football. Pick a slot, pay a small advance on UPI and walk in with your team. Lights, bats, balls and bibs are ready when you arrive.",
  cta: "Book a slot",
- stats: [["2", "Turfs in Nagpur"], ["6 am to 1 am", "Open every day"], ["1,800+", "Matches played a month"], ["120+", "Office and college teams"]],
+ stats: [["2", "Turfs in Nagpur"], ["19", "Hours open every day"], ["1,800+", "Matches played a month"], ["120+", "Office and college teams"]],
  services: [
   ["Box Cricket", "A netted 70 by 40 ft turf with stumps, bats, tennis balls and a scoreboard app."],
   ["5-a-side Football", "A 100 by 60 ft pitch with goals, bibs and a size 5 ball."],

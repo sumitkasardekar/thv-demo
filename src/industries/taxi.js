@@ -11,7 +11,7 @@ module.exports = {
  font: "Manrope",
  intro: "Clean cars with local drivers from Siliguri to Darjeeling, Gangtok, Kalimpong, Mirik and the Dooars. Airport and NJP station pickups, day rentals in the city and multi-day hill tours, with the fare told to you before you book.",
  cta: "Get a fare",
- stats: [["60+", "Cars in our fleet"], ["24 x 7", "Airport and station pickups"], ["12,000+", "Trips a year"], ["15 years", "Driving in the hills"]],
+ stats: [["60+", "Cars in our fleet"], ["24 x 7", "Airport and station pickups"], ["12,000+", "Trips a year"], ["15", "Years driving in the hills"]],
  services: [
   ["Airport and Station Transfers", "Pickup from Bagdogra airport and NJP station, with name board and help with bags."],
   ["Hill Station Trips", "One-way or return trips to Darjeeling, Gangtok, Kalimpong and Mirik."],

@@ -11,7 +11,7 @@ module.exports = {
  font: "Playfair Display",
  intro: "A bridal makeup and mehendi team in Ludhiana for brides, their families and guests. We do the haldi, mehendi, wedding and reception looks at our Sarabha Nagar studio, at your home or at the venue, anywhere in Punjab.",
  cta: "Check your date",
- stats: [["900+", "Brides so far"], ["14", "Makeup and mehendi artists"], ["8 years", "In Ludhiana"], ["4.8", "Average rating from brides"]],
+ stats: [["900+", "Brides so far"], ["14", "Makeup and mehendi artists"], ["8", "Years in Ludhiana"], ["4.8", "Average rating from brides"]],
  services: [
   ["Bridal Makeup", "HD or airbrush makeup, hairstyling and dupatta draping on the wedding day."],
   ["Bridal Mehendi", "Full hands and feet in Arabic, Rajasthani or portrait designs with natural henna."],

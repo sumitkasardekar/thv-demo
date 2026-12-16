@@ -11,7 +11,7 @@ module.exports = {
  font: "Literata",
  intro: "A paid self-study library in Civil Lines and Katra for students preparing for UPSC, state PSC, SSC, banking and university exams. Your own desk with a lamp, charging point, locker, Wi-Fi and silence, open from 6 am to midnight.",
  cta: "Book a seat",
- stats: [["240", "Study seats"], ["18 hours", "Open every day"], ["2", "Branches in Prayagraj"], ["1,500+", "Students so far"]],
+ stats: [["240", "Study seats"], ["18", "Hours open every day"], ["2", "Branches in Prayagraj"], ["1,500+", "Students so far"]],
  services: [
   ["Reserved Seats", "The same desk every day, with your own locker and lamp."],
   ["Shift Seats", "Morning, evening or night shifts for students with classes or jobs."],
@@ -20,7 +20,7 @@ module.exports = {
   ["Lockers", "A lockable cupboard for books and notes, so you do not carry them daily."],
   ["Newspapers and Discussion Room", "Daily papers, monthly magazines and a separate room to talk."]
  ],
- segTitle: "Who studies here",
+ segTitle: "Study groups",
  segPage: "students",
  segments: [
   ["UPSC and State PSC", "Long study hours with newspapers and current affairs at hand."],
