@@ -39,7 +39,7 @@ module.exports = {
   ["Arrive and settle in", "Tea on arrival and a short walk around the property."]
  ],
  reviews: [
-  ["We stayed in a valley cottage for four nights. Very quiet, warm rooms and the best rajma we have had.", "Guest from Delhi, stayed in Mashobra"],
+  ["We stayed in a valley cottage for four nights. Very quiet, warm rooms and lovely home-style rajma.", "Guest from Delhi, stayed in Mashobra"],
   ["The homestay family treated our kids like their own. The orchard walk was the highlight.", "Family from Chandigarh, stayed in Naldehra"],
   ["Booked the whole property for a team offsite. Good Wi-Fi in the main lounge and helpful staff.", "Team lead, Gurugram company"]
  ],

@@ -51,7 +51,7 @@ module.exports = {
  extraPage: "offers",
  jobs: [
   ["Site visit offer", "Free pick-up and drop from Noida and Delhi", "Weekends"],
-  ["Early booking price", "Lower rates on the new tower at Greenarc Meadows", "Limited units"],
+  ["Early booking price", "Launch rates on the new tower at Greenarc Meadows", "Ask for details"],
   ["Low booking amount", "Book with a smaller first payment on 2 BHK flats", "This month"],
   ["Referral reward", "Existing owners get a gift voucher for every referral", "All year"]
  ],

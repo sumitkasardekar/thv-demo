@@ -11,7 +11,7 @@ module.exports = {
  font: "Outfit",
  intro: "A coach-led gym in Baner and Kothrud for people with jobs, families and busy weeks. Small batches, proper form and plans that you can keep up.",
  cta: "Book a free trial",
- stats: [["2,500+", "Members trained"], ["18", "Certified coaches"], ["6 am to 10 pm", "Open every day"], ["2", "Studios in Pune"]],
+ stats: [["2,500+", "Members trained"], ["18", "Trained coaches"], ["6 am to 10 pm", "Open every day"], ["2", "Studios in Pune"]],
  services: [
   ["Strength Training", "Barbell and dumbbell training with a coach watching your form."],
   ["Personal Training", "One-to-one sessions with a plan built around your goal and schedule."],
@@ -46,7 +46,7 @@ module.exports = {
   ["I have never been to a gym. Is that okay?", "Yes. Most of our members started as beginners. We start slow and teach the basics first."],
   ["Do you have separate batches for women?", "Yes. We run women-only batches in the morning and evening at both studios."],
   ["Can I pause my membership?", "Yes. You can pause for up to 30 days a year for travel or illness."],
-  ["Is parking available?", "Both studios have two-wheeler parking and limited car parking."]
+  ["Is parking available?", "Both studios have two-wheeler parking and some car parking."]
  ],
  extraTitle: "Membership plans",
  extraPage: "membership",

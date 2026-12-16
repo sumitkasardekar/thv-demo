@@ -63,7 +63,7 @@ module.exports = {
  locations: [["Hotel & banquet", "Near Fateh Sagar, Udaipur"], ["Booking office", "Hiran Magri, Udaipur"]],
  posts: [
   ["Planning a wedding in Udaipur: a simple checklist", "Dates, guest count and what to book first."],
-  ["Best time to visit Udaipur", "Weather, festivals and crowds through the year."],
+  ["When to visit Udaipur", "Weather, festivals and crowds through the year."],
   ["Three lakes to see in one day", "An easy route from our hotel."]
  ],
  clients: ["Aravalli Pharma", "Lakeside Tours", "Mewar Marble Traders", "Rajasthan Travel Desk", "Sunrise Events", "Udai Motors"]

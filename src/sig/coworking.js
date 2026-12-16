@@ -3,7 +3,7 @@ module.exports = {
  sig: {
   type: 'compare', kick: 'Plans and prices', title: 'Find the right seat at Benz Circle',
   sub: 'Monthly plans with no long lock-in. Every plan includes fast Wi-Fi, power backup, housekeeping and the front desk.',
-  rows: ['Monthly price', 'Your own fixed seat', 'Storage locker', 'Access hours', 'Meeting room credits', 'Business address', 'Best for'],
+  rows: ['Monthly price', 'Your own fixed seat', 'Storage locker', 'Access hours', 'Meeting room credits', 'Business address', 'Good for'],
   cols: [
    { name: 'Hot desk', price: '₹4,500 a month', vals: ['₹4,500', 'no', 'no', '9 am to 8 pm, Mon to Sat', '2 hours a month', 'no', 'Freelancers and students'] },
    { name: 'Dedicated desk', price: '₹6,500 a month', tag: 'Most chosen', vals: ['₹6,500', 'yes', 'yes', '24 x 7', '5 hours a month', 'yes', 'Remote workers and consultants'] },

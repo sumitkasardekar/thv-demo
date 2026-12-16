@@ -39,7 +39,7 @@ module.exports = {
   ["We get groceries for our PG from here. Good rates and on time.", "PG Owner, BTM Layout"]
  ],
  faqs: [
-  ["What is the minimum order for home delivery?", "Rs 500 for free delivery. Smaller orders have a small delivery charge."],
+  ["What is the minimum order for home delivery?", "â¹500 for free delivery. Smaller orders have a small delivery charge."],
   ["Which areas do you deliver to?", "Jayanagar, JP Nagar, BTM Layout, HSR Layout, Koramangala and nearby areas."],
   ["Can I return items?", "Yes. If any fresh item is not good, tell us the same day and we will replace it."],
   ["Do you have organic products?", "Yes, we stock organic dals, millets, jaggery and some vegetables."]
@@ -48,7 +48,7 @@ module.exports = {
  extraPage: "offers",
  jobs: [
   ["Weekend vegetable sale", "Fresh vegetables at lower prices every Saturday and Sunday", "Every weekend"],
-  ["Monthly list discount", "5% off on monthly grocery orders above Rs 3,000", "All year"],
+  ["Monthly list discount", "5% off on monthly grocery orders above â¹3,000", "All year"],
   ["Festival combo packs", "Ready packs for pooja and festival cooking", "During festivals"],
   ["Buy 2 get 1 on snacks", "On selected biscuits and namkeen", "This month"]
  ],

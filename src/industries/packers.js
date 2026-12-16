@@ -42,9 +42,9 @@ module.exports = {
   ["Our office of 30 people moved on a Saturday. We started work on Monday as usual.", "Office Manager, Indiranagar"]
  ],
  faqs: [
-  ["How much does a 2 BHK move within Bengaluru cost?", "Most local 2 BHK moves cost between Rs 9,000 and Rs 18,000, depending on items, floors and lift access. You get an exact price after the survey."],
+  ["How much does a 2 BHK move within Bengaluru cost?", "Most local 2 BHK moves cost between â¹9,000 and â¹18,000, depending on items, floors and lift access. You get an exact price after the survey."],
   ["Is my stuff insured?", "Yes. We offer transit insurance on every move. The cost depends on the declared value."],
-  ["How early should I book?", "A week ahead is best. Month-end and weekends fill up fast."],
+  ["How early should I book?", "About a week ahead. Month-end and weekends are busy."],
   ["Do you dismantle and fix furniture?", "Yes. Beds, wardrobes and TV units are taken apart and fitted again at the new home."]
  ],
  extraTitle: "Offers",

@@ -52,10 +52,10 @@ module.exports = {
  extraTitle: "Packages",
  extraPage: "packages",
  jobs: [
-  ["Home 4-camera kit", "4 HD cameras, recorder, 1 TB disk and phone setup", "From Rs 18,500"],
-  ["Shop 8-camera kit", "8 HD cameras, recorder, 2 TB disk and monitor", "From Rs 32,000"],
-  ["Video door phone", "7-inch screen with door camera, fitted", "From Rs 9,800"],
-  ["Smart home starter", "Smart switches for 4 rooms with app control", "From Rs 24,000"]
+  ["Home 4-camera kit", "4 HD cameras, recorder, 1 TB disk and phone setup", "From â¹18,500"],
+  ["Shop 8-camera kit", "8 HD cameras, recorder, 2 TB disk and monitor", "From â¹32,000"],
+  ["Video door phone", "7-inch screen with door camera, fitted", "From â¹9,800"],
+  ["Smart home starter", "Smart switches for 4 rooms with app control", "From â¹24,000"]
  ],
  cases: [
   ["Housing society, CIDCO N-5", "24 cameras at gates, lifts and parking", "Footage helped settle two parking disputes in a month"],

@@ -62,7 +62,7 @@ module.exports = {
  ],
  locations: [["Main office", "Panampilly Nagar, Kochi"], ["Branch", "MG Road, Ernakulam"]],
  posts: [
-  ["Best time to visit Munnar", "Weather, crowds and prices month by month."],
+  ["When to visit Munnar", "Weather, crowds and prices month by month."],
   ["Day cruise or overnight houseboat?", "How to choose, and what each one includes."],
   ["Documents for your first Dubai trip", "Passport, visa and what to carry at the airport."]
  ],

@@ -48,7 +48,7 @@ module.exports = {
   ["Is admission based on marks?", "Yes. Seats are given by merit in the qualifying exam and as per university and government rules."],
   ["Can fees be paid in instalments?", "Yes, fees can be paid in two instalments each year. The office can explain the schedule."],
   ["Do you help with jobs after the degree?", "Our placement cell runs training and invites companies for campus drives. Selection depends on the companies and the student."],
-  ["Is there a hostel?", "Yes, separate hostels for men and women within 1 km of the campus, with limited seats."]
+  ["Is there a hostel?", "Yes, separate hostels for men and women within 1 km of the campus. Ask us about rooms."]
  ],
  extraTitle: "Notices",
  extraPage: "notices",
