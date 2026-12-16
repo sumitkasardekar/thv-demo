@@ -37,6 +37,15 @@ Neighbouring industries in the same group must not share the same motif + shape 
 - `track` (order / case / shipment status): `label`, `sample` (a demo ID like 'CN-48213'), `placeholder`, `stages: [[name, text, 'done' | 'now' | 'next'], ...]` (4 to 6 stages; done first, then one now, then next).
 - `gallery` (portfolio with filters): `filters: [names]` (3 to 5), `items: [[title, filterIndex, 'bi-icon-name'], ...]` (8 to 12). Icons are Bootstrap Icons names.
 
+## sig.extra (optional)
+A list of extra sections shown on the home page right after the signature section, on Growth and Enterprise only (hidden on Essential). Each has `type`, `kick`, `title`, optional `sub`, `points`, `note`, `id` (anchor) and the fields for its type:
+- `photos` (project gallery with filters): `filters: [names]` (2 to 5), `items: [[caption, filterIndex, photoNumber], ...]` (4 to 12). `photoNumber` is a file in `src/ph/<slug>/` (`<n>.webp` and `<n>-s.webp`, numbers above 8 are fine).
+- `guide` (comparison table, one row per option, shown as cards on phones): `corner` (first column heading), `cols: [labels]`, `rows: [[name, ...one value per col]]`, `cta?`.
+- `leadform` (demo enquiry form, sends nothing): `fields: [{ name, label, type?, options?, mode?, auto?, req? }]`, `cta`, `done` (message shown after submit).
+- `areas` (area list with a map placeholder): `groups: [[heading, [areas]]]`, `map` (placeholder text).
+
+Example: `glass.js`.
+
 ## Writing rules
 - Plain Indian English, short sentences. No em dashes or en dashes; use commas, "to" or "and". No: AI, seamless, cutting-edge, state-of-the-art, world-class, elevate, unleash, revolutionise, synergy, leverage, empower.
 - Use the brand, city, services and segments from `src/industries/<slug>.js` so it reads as that business. Prices in ₹ with Indian commas, realistic for that city and trade.

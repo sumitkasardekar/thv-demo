@@ -1,7 +1,11 @@
 // node src/sig-validate.js [slug...]  -> checks src/sig/<slug>.js against src/sig/README.md
 const fs = require('fs'), path = require('path');
 const D = require('./data.js');
-const icons = new Set(Object.keys(JSON.parse(fs.readFileSync('/tmp/claude-0/s/634776756075/scratchpad/demo/icons.json', 'utf8'))));
+// Icon names come from the bundled Bootstrap Icons stylesheet (src/assets/bi), so this runs from a fresh checkout.
+const icons = new Set([...fs.readFileSync(path.join(__dirname,'assets','bi','bootstrap-icons.min.css'),'utf8').matchAll(/\.bi-([a-z0-9-]+)::?before/g)].map(m=>m[1]));
+// Samples are spread across India, so Gujarat places are refused, except for industries listed here.
+// glass: the owner asked for an Ahmedabad sample for a local prospect.
+const GUJ_OK = ['glass'];
 const MOT = 'dots grid lines waves hex plus rings tri leaf spark chevron arcs bubbles stripes'.split(' ');
 const SHP = 'sharp soft round pill'.split(' '), DIV = 'none wave slant curve zigzag'.split(' ');
 const FAM = 'shop care menu estate editorial campus studio industrial service'.split(' ');
@@ -71,9 +75,30 @@ for (const x of D.industries) {
     if (!Array.isArray(S.items) || S.items.length < 8 || S.items.length > 12) e('gallery needs 8 to 12 items');
     (S.items || []).forEach((it, n) => { if (!str(it[0]) || !Number.isInteger(it[1]) || it[1] < 0 || it[1] >= S.filters.length || !icons.has(String(it[2]).replace(/^bi-/, ''))) e('gallery item ' + n); });
   } else e('unknown sig.type ' + t);
+  // optional extra sections (sig.extra)
+  if (S.extra !== undefined) {
+    if (!Array.isArray(S.extra)) e('sig.extra must be a list');
+    (Array.isArray(S.extra) ? S.extra : []).forEach((X, n) => {
+      const w = m => e('extra ' + n + ' (' + X.type + '): ' + m);
+      for (const k of ['kick', 'title']) if (!str(X[k])) w(k);
+      if (X.type === 'photos') {
+        if (!Array.isArray(X.filters) || X.filters.length < 2 || X.filters.length > 5) w('filters');
+        if (!Array.isArray(X.items) || X.items.length < 4 || X.items.length > 12) w('needs 4 to 12 items');
+        (X.items || []).forEach((it, i) => { if (!str(it[0]) || !Number.isInteger(it[1]) || it[1] < 0 || it[1] >= (X.filters || []).length || !fs.existsSync(path.join(__dirname, 'ph', x.slug, it[2] + '.webp')) || !fs.existsSync(path.join(__dirname, 'ph', x.slug, it[2] + '-s.webp'))) w('item ' + i); });
+        (X.filters || []).forEach((_, i) => { if (!(X.items || []).some(it => it[1] === i)) w('filter unused ' + i); });
+      } else if (X.type === 'guide') {
+        if (!Array.isArray(X.cols) || X.cols.length < 2) w('cols');
+        if (!Array.isArray(X.rows) || X.rows.length < 2 || !X.rows.every(r => Array.isArray(r) && r.length === (X.cols || []).length + 1 && r.every(str))) w('rows');
+      } else if (X.type === 'leadform') {
+        if (!Array.isArray(X.fields) || X.fields.length < 2 || !X.fields.every(f => /^[a-z]+$/.test(f.name || '') && str(f.label) && (!f.options || (Array.isArray(f.options) && f.options.every(str))))) w('fields');
+      } else if (X.type === 'areas') {
+        if (!Array.isArray(X.groups) || !X.groups.length || !X.groups.every(g => str(g[0]) && Array.isArray(g[1]) && g[1].length && g[1].every(str))) w('groups');
+      } else w('unknown type');
+    });
+  }
   const txt = JSON.stringify(C);
   for (const w of ['AI', 'artificial intelligence', 'cutting-edge', 'state-of-the-art', 'seamless', 'revolutioni', 'unleash', 'elevate', 'world-class', 'synerg', 'leverage', 'empower', '—', '–']) if (new RegExp(w === 'AI' ? '\\bAI\\b' : w, 'i').test(txt)) e('avoid: ' + w);
-  if (/Ahmedabad|Gujarat|Gandhinagar|Surat|Vadodara|Rajkot/.test(txt)) e('mentions Gujarat');
+  if (!GUJ_OK.includes(x.slug) && /Ahmedabad|Gujarat|Gandhinagar|Surat|Vadodara|Rajkot/.test(txt)) e('mentions Gujarat');
   const key = [x.group, L.motif, L.shape, L.divider, t].join('|'); (combos[key] = combos[key] || []).push(x.slug);
 }
 for (const [k, v] of Object.entries(combos)) if (v.length > 1) bad.push('same look+type in one group: ' + v.join(', ') + ' (' + k + ')');
