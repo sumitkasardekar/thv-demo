@@ -70,14 +70,10 @@ ${ROWS.map(([t, a, b, c, na, nb, nc], i) => `<tr style="--d:${i * 70}ms"><th sco
     ['bi-hand-thumbs-up', 'Honest about results', 'We show examples, not promises. Rankings and enquiries depend on your market and how you use the website.']
   ];
 
+  // Sources are cited as plain text with no links and no names: THV never sends readers to, or names, other providers.
   const SOURCES = [
-    ['Hostinger: How much does a website cost in India in 2026', 'https://www.hostinger.com/in/tutorials/website-cost'],
-    ['Intersmart: Cost to build a small business website in 2026', 'https://www.intersmartsolution.com/?p=5787'],
-    ['Devlofox: Small business website development cost in India (2026)', 'https://blog.devlofox.com/?p=1930'],
-    ['Abbacus Technologies: Website development cost in India', 'https://www.abbacustechnologies.com/?p=10484'],
-    ['All About Cookies: pricing review of a popular AI app builder (2026)', 'https://allaboutcookies.org/lovable-pricing'],
-    ['All About Cookies: pricing review of another popular AI app builder (2026)', 'https://allaboutcookies.org/replit-pricing'],
-    ['HostAdvice: three popular AI app builders compared (2026)', 'https://hostadvice.com/ai-app-builders/lovable-vs-bolt-vs-replit/']
+    'Four published 2026 guides to website costs in India, written by hosting companies, web agencies and developers',
+    'Three published 2026 pricing reviews of popular AI app builders, on their entry plans'
   ];
 
   const body = `<script>document.documentElement.classList.add('cm-js')</script><section class="cm-hero"><div class="w"><p class="kick">How we compare</p><h1>Three ways to get a website. <em>Here is the honest picture.</em></h1>
@@ -94,8 +90,8 @@ ${ROWS.map(([t, a, b, c, na, nb, nc], i) => `<tr style="--d:${i * 70}ms"><th sco
 <section class="cm-sec dark"><div class="w"><h2>What THV is great at</h2>${counters}<div class="cm-can">${CAN.map(([ic, t, d], i) => `<div class="cm-cc" style="--d:${i * 80}ms"><i class="bi ${ic}" aria-hidden="true"></i><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('')}</div>
 <div class="cm-cta"><a class="hb gold" href="/pricing#help"><i class="bi bi-signpost-split" aria-hidden="true"></i> Find my plan in 4 questions</a><a class="hb line" href="/#samples">See live samples</a><a class="hb line" href="${waLink('Hi THV, I compared the options and want to talk about my website.')}" target="_blank" rel="noopener"><i class="bi bi-whatsapp" aria-hidden="true"></i> Ask on WhatsApp</a></div></div></section>
 
-<section class="cm-sec"><div class="w cm-src"><h2>Where these numbers come from</h2><p>Market ranges are approximate and compiled from published 2026 pricing guides and reviews of popular AI app builders. US dollar prices are converted at about ₹85 to ₹88. Every provider is different, so always ask for a written quote. THV prices are our published prices, plus 18% GST. We have no connection with the companies below and mean no disrespect to any developer, agency or tool.</p>
-<ol>${SOURCES.map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener nofollow">${esc(t)}</a></li>`).join('')}</ol></div></section>`;
+<section class="cm-sec"><div class="w cm-src"><h2>Where these numbers come from</h2><p>Market ranges are approximate and compiled from published 2026 pricing guides and reviews of popular AI app builders. US dollar prices are converted at about ₹85 to ₹88. Every provider is different, so always ask for a written quote. THV prices are our published prices, plus 18% GST. We have no connection with the authors of these guides and mean no disrespect to any developer, agency or tool.</p>
+<ol>${SOURCES.map(t => `<li>${esc(t)}</li>`).join('')}</ol></div></section>`;
 
   const script = `<script>(()=>{const els=document.querySelectorAll('[data-anim]');const go=el=>{el.classList.add('on');el.querySelectorAll('[data-count]').forEach(b=>{const n=+b.dataset.count;if(matchMedia('(prefers-reduced-motion: reduce)').matches||n<2){b.textContent=n;return}const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1100);b.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};b.textContent=0;requestAnimationFrame(f)})};
 if(!('IntersectionObserver' in window)){els.forEach(go);return}const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){go(e.target);io.unobserve(e.target)}}),{threshold:.2});els.forEach(e=>io.observe(e));})()</script>`;
