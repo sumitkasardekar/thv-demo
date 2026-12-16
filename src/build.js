@@ -3,6 +3,18 @@ const fs = require('fs'), path = require('path');
 const D = require('./data.js');
 const OG = require('./og.js');
 const OUT = process.env.THV_OUT || path.join(__dirname, '..', 'dist');
+// Bold style is dark: its accent is lifted towards white until it reads at 4.5:1 or more as text on the darkest
+// and lightest Bold surfaces (page #0c0f14 to tinted cards about #30303a). Text sitting on the accent turns dark.
+const boldAccent = hex => {
+  const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const lum = c => c.map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }).reduce((a, v, i) => a + v * [.2126, .7152, .0722][i], 0);
+  const ref = lum([48, 48, 58]), c0 = rgb(hex);
+  for (let k = 0; k <= 100; k += 2) {
+    const c = c0.map(v => Math.round(v + (255 - v) * k / 100));
+    if ((lum(c) + .05) / (ref + .05) >= 4.6) return '#' + c.map(v => v.toString(16).padStart(2, '0')).join('');
+  }
+  return '#ffffff';
+};
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const wr = (f, s) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, safeGuard(f, s)); };
 // ---------- insurance safe mode (see D.safeMode in data.js) ----------
@@ -139,7 +151,7 @@ function demoPage(I, lv, k) {
 <link href="https://fonts.googleapis.com/css2?family=${encodeURIComponent(I.font)}:wght@500;700;800&family=Inter:wght@400;500;600&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Archivo:wght@700;800;900${ent ? '&family=Noto+Sans+Devanagari:wght@500;700' : ''}&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/demo.css"><link rel="stylesheet" href="../../assets/arch.css"><link rel="stylesheet" href="../../assets/sig.css"><link rel="stylesheet" href="../../assets/prem.css"><link rel="stylesheet" href="../../assets/levels.css">${ent ? '<link rel="stylesheet" href="../../assets/chat.css">' : ''}
-<style>:root{--p:${I.p};--s:${I.s};--a:${I.a};--ink:${I.ink};--hf:'${I.font}'}</style><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script><script defer src="/_vercel/insights/script.js"></script></head>
+<style>:root{--p:${I.p};--s:${I.s};--a:${I.a};--ink:${I.ink};--hf:'${I.font}'}html[data-style=bold]{--a:${boldAccent(I.a)};--pt:${boldAccent(I.p)}}</style><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script><script defer src="/_vercel/insights/script.js"></script></head>
 <body class="lv-${lv} pg-${k}${PR.has(I) ? ' has-ph' : ''} arch-${A.famOf(I)} v${A.varOf(I)}${I.look && I.look.shape ? ' shape-' + I.look.shape : ''}">
 <div class="thvbar"><div class="wrap tb"><a class="tback" href="../../index.html#${I.slug}"><i class="bi bi-arrow-left"></i> All samples</a><nav class="lvsw" aria-label="Website level">${sw}</nav><button type="button" class="tcmp" data-cmp aria-expanded="false" aria-controls="cmp"><i class="bi bi-layout-three-columns"></i><span class="tl"> Compare levels</span><span class="ts" aria-hidden="true"> Compare</span></button><div class="stsw" role="group" aria-label="Design style">${STY.map(([k, n]) => `<button type="button" data-style="${k}">${n}</button>`).join('')}</div>${ent ? `<a class="tdash" data-dash href="../../dashboard.html?i=${I.slug}"><i class="bi bi-speedometer2"></i><span class="tl"> Owner dashboard</span><span class="ts" aria-hidden="true"> Dashboard</span></a>` : ''}<button type="button" class="tme" data-me aria-expanded="false"><i class="bi bi-pencil-square"></i><span class="tl"> Your name on it</span><span class="ts" aria-hidden="true"> Your name</span></button><a class="twant" href="${want}" target="_blank" rel="noopener">I want this website</a></div></div>
 <dialog class="tpop" data-pop aria-labelledby="tpoph"><div class="tpopb"><span class="tpopi"><i class="bi bi-info-circle" aria-hidden="true"></i></span><h2 id="tpoph">This is a demo website</h2><p>${esc(I.brand)} is a made-up business, shown only to give you ideas. Your own website will be designed for your business, so its look, pages, text, photos and features can be different from this demo.</p><p class="tpops">Reviews, numbers and names here are examples. Forms on this demo do not send or store anything.</p><div class="tpopa"><button type="button" class="tpopok" data-popok>Got it, show me the demo</button><a href="../../disclaimer.html">Read the disclaimer</a></div></div></dialog>
@@ -199,6 +211,16 @@ function cleanSite(dir) {
       const t = s.replace(/\b(href|src|action|data-src|poster)="([^"]*)"/g, (all, a, u) => `${a}="${cleanUrl(u.replace(/&amp;/g, '&'), rel).replace(/&/g, '&amp;')}"`)
         .replace(/(<meta property="og:url" content=")([^"]*)"/g, (all, a, u) => a + cleanUrl(u, rel) + '"');
       if (t !== s) { fs.writeFileSync(f, t); n++; }
+      // Skip link: the first thing a keyboard user reaches on every page, visible on focus, jumps to <main>.
+      const mm = t.match(/<main\b[^>]*>/);
+      if (mm && !t.includes('class="skip"')) {
+        const id = (mm[0].match(/\bid="([^"]+)"/) || [])[1] || 'main';
+        const lang = (t.match(/<html[^>]*\blang="([^"]+)"/) || [])[1] || 'en';
+        const main = /\bid="/.test(mm[0]) ? mm[0] : mm[0].replace(/^<main/, '<main id="main"');
+        const u = t.replace(/(<body\b[^>]*>)/, `$1<a class="skip" href="#${id}"${lang === 'en' ? '' : ' lang="en"'}>Skip to content</a>`)
+          .replace(mm[0], /tabindex=/.test(main) ? main : main.replace(/^<main/, '<main tabindex="-1"'));
+        fs.writeFileSync(f, u);
+      }
     } else if (rel === 'sitemap.xml') {
       fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace(/<loc>([^<]+)<\/loc>/g, (all, u) => `<loc>${cleanUrl(u.replace(/&amp;/g, '&'), '').replace(/&/g, '&amp;')}</loc>`));
     }

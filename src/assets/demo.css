@@ -51,11 +51,12 @@ img,svg{max-width:100%}
 .btn.sm{min-height:40px;padding:0 16px;font-size:14px}
 .btn.wide{width:100%}
 .btn.pri{background:var(--p);color:#fff}
-html[data-style=bold] .btn.pri{background:var(--a);color:#fff}
+html[data-style=bold] .btn.pri{background:var(--a);color:#0c0f14}
 .btn.sec{border-color:var(--line);color:var(--fg);background:var(--card)}
 .btn.light{background:#fff;color:var(--p)}
 .btn.ghost{border-color:rgba(255,255,255,.45);color:#fff}
-:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+/* Focus ring: a dark ring between two white bands, so one edge is at least 3:1 on any background (light, dark or brand colour). */
+:focus-visible{outline:3px solid #0B1F3A;outline-offset:2px;box-shadow:0 0 0 7px #fff!important}
 
 /* hero */
 .hero{padding:clamp(40px,6vw,88px) 0}
@@ -147,7 +148,7 @@ html[data-style=bold] .phead{background:radial-gradient(900px 300px at 90% 0,col
 .cta{background:var(--p);color:#fff}
 html[data-style=bold] .cta{background:linear-gradient(120deg,var(--p),color-mix(in srgb,var(--p) 60%,#000))}
 .ctaw{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
-.cta p{color:rgba(255,255,255,.82);margin:0}
+.cta p{color:#fff;margin:0}
 .cta h2{margin-bottom:8px}
 .foot{border-top:1px solid var(--line);padding:48px 0 0;font-size:15px}
 .fg{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}
@@ -237,7 +238,7 @@ html.isme .tme{border-color:#C89930;color:#E2B85A}html.isme .tme:hover{color:#0B
 .meh{grid-column:1/-1;margin:0;display:grid;gap:2px}.meh b{font-size:16px}.meh span{color:#9fb0c4;font-size:13px}
 .mef label{display:grid;gap:5px;color:#cfd8e3;font-size:13px}
 .mef input:not([type=radio]){min-height:44px;padding:0 12px;border-radius:8px;border:1px solid #33475f;background:#132a4a;color:#fff;font:inherit;font-size:15px}
-.mef input:focus-visible,.mef button:focus-visible{outline:3px solid #E2B85A;outline-offset:2px}
+.mef input:focus-visible,.mef button:focus-visible{outline:3px solid #E2B85A;outline-offset:2px;box-shadow:0 0 0 7px #0B1F3A!important}
 .mef fieldset{border:0;padding:0;margin:0;grid-column:1/3}.mef legend{color:#cfd8e3;font-size:13px;margin-bottom:6px;padding:0}
 .mesw{display:flex;flex-wrap:wrap;gap:8px}.mesw label{position:relative;display:block}
 .mesw input{position:absolute;opacity:0}
@@ -268,7 +269,7 @@ html.isme .tme{border-color:#C89930;color:#E2B85A}html.isme .tme:hover{color:#0B
 .cmpi li{color:#cfd8e3;font-size:13px}.cmpi li i{color:#E2B85A}
 .cmpbtn{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid #4a5d77;color:#fff;font-weight:700;text-decoration:none;text-align:center}
 .cmpbtn.pri{background:#C89930;border-color:#C89930;color:#0B1F3A}
-.cmppanel a:focus-visible,.cmppanel button:focus-visible,.tdisc a:focus-visible,.tdisc button:focus-visible{outline:3px solid #E2B85A;outline-offset:2px}
+.cmppanel a:focus-visible,.cmppanel button:focus-visible{outline:3px solid #E2B85A;outline-offset:2px;box-shadow:0 0 0 7px #0B1F3A!important}
 @media (max-width:860px){.cmpg3{grid-template-columns:1fr}}
 .tdisc{background:#FFF7E6;color:#4a3a12;border-bottom:1px solid #f0dfb6;font:500 13px/1.45 Inter,sans-serif}
 .tdisc[hidden]{display:none}
@@ -310,10 +311,10 @@ html[data-style=modern] .nav a[aria-current]{background:color-mix(in srgb,var(--
 .tpopa{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:18px}
 .tpopok{min-height:46px;padding:0 20px;border:0;border-radius:999px;background:#0B1F3A;color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
 .tpopok:hover{background:#13305a;color:#fff}.tpopa a{color:#0053C5;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
-.tpopok:focus-visible,.tpopa a:focus-visible{outline:3px solid #E2B85A;outline-offset:2px}
+.tpopok:focus-visible,.tpopa a:focus-visible{outline:3px solid #0B1F3A;outline-offset:2px;box-shadow:0 0 0 7px #fff}
 @media (max-width:420px){.tpopok{width:100%}}
 @media (min-width:2200px){.tpop{max-width:640px;font-size:19px}.tpop h2{font-size:30px}.tpopok{min-height:56px;font-size:18px}}
-@media (prefers-color-scheme:dark){.tpop{background:#131a26;color:#dfe5ee}.tpop h2{color:#fff}.tpop .tpops{color:#9aa6b8}.tpopok{background:#E2B85A;color:#0B1F3A}.tpopok:hover{background:#f0cb78;color:#0B1F3A}.tpopa a{color:#8cb8ff}}
+@media (prefers-color-scheme:dark){.tpop{background:#131a26;color:#dfe5ee}.tpop h2{color:#fff}.tpop .tpops{color:#9aa6b8}.tpopok{background:#E2B85A;color:#0B1F3A}.tpopok:hover{background:#f0cb78;color:#0B1F3A}.tpopa a{color:#8cb8ff}.tpopok:focus-visible,.tpopa a:focus-visible{outline-color:#E2B85A;box-shadow:0 0 0 7px #131a26!important}}
 /* THV bar on one line from 1024 up: short labels, no wrapping (full labels stay for screen readers) */
 .thvbar .ts{display:none}
 @media (min-width:1024px){
@@ -323,3 +324,14 @@ html[data-style=modern] .nav a[aria-current]{background:color-mix(in srgb,var(--
 }
 @media (min-width:1700px){.thvbar .tl{position:static;width:auto;height:auto;margin:0;overflow:visible;clip:auto}.thvbar .ts{display:none}}
 @media (min-width:1024px) and (max-width:1199px){.tb{gap:6px}.lvsw a,.stsw button{padding:5px 8px}.twant{padding:7px 11px}.tcmp,.tme,.tdash{padding-inline:9px}}
+
+/* skip link (added to every page by build.js): hidden until a keyboard user tabs to it */
+.skip{position:absolute;left:8px;top:-200px;z-index:1000;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:#0B1F3A;color:#fff;font:600 16px/1.2 system-ui,sans-serif;text-decoration:none}
+.skip:focus{top:8px}
+main[tabindex="-1"]:focus{outline:none;box-shadow:none}
+
+/* marquee pause control (WCAG 2.2.2): button, hover and keyboard focus all pause it */
+.marq{position:relative}
+.marq:hover>div,.marq:focus-within>div,.marq.paused>div{animation-play-state:paused}
+.mqp{position:absolute;right:10px;top:50%;transform:translateY(-50%);z-index:2;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--fg);font-size:18px;cursor:pointer;box-shadow:0 6px 18px -8px rgba(0,0,0,.35)}
+@media (prefers-reduced-motion:reduce){.mqp{display:none}}

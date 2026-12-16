@@ -29,15 +29,22 @@
     '.thvai-f{display:flex;gap:8px;flex-wrap:wrap}' +
     '.thvai-f label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}' +
     '.thvai-f input{flex:1 1 170px;min-width:0;height:44px;padding:0 12px;border:1px solid rgba(20,33,61,.25);border-radius:10px;font:inherit;font-size:16px;color:inherit;background:transparent}' +
-    '.thvai-f input:focus{outline:2px solid #1d4ed8;outline-offset:1px}' +
+    '.thvai-f input::placeholder{color:#6b7280}' +
+    '.thvai-f input:focus{outline:3px solid #1d4ed8;outline-offset:1px}' +
+    '.thvai-x:focus-visible,.thvai-f button:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}' +
     '.thvai-f button{flex:1 0 auto;height:44px;padding:0 16px;border:0;border-radius:10px;background:#1d4ed8;color:#fff;font:inherit;font-weight:700;cursor:pointer}' +
     '.thvai-f button:hover{background:#1e40af}' +
     '.thvai-e{margin:6px 0 0;color:#b42318;font-size:13px}' +
     '.thvai-n{margin:8px 0 0;font-size:12px;color:#5b6780}' +
     '@media (prefers-color-scheme:dark){.thvai{background:#111a2e;color:#e8edf7;border-color:rgba(255,255,255,.14)}' +
     '.thvai-p{color:#c3cbdb}.thvai-n{color:#9aa6bd}.thvai-e{color:#fda29b}.thvai-f input{border-color:rgba(255,255,255,.28)}' +
+    '.thvai-f input::placeholder{color:#9aa6bd}.thvai-f input:focus{outline-color:#8cb8ff}' +
+    '.thvai-x:focus-visible,.thvai-f button:focus-visible{outline-color:#8cb8ff}' +
     '.thvai-x:hover,.thvai-x:focus-visible{background:rgba(255,255,255,.1)}.thvai-h img{background:#fff;border-radius:6px;padding:2px 4px}}' +
     '@media (max-width:600px){.thvai{left:12px;right:12px;bottom:74px;width:auto;max-width:none;padding:14px 14px 12px}}' +
+    // one corner card at a time: the card sits above the chat button, and steps aside while the level tip or chat is open
+    '@media (min-width:601px){.thvai.up{bottom:86px}}' +
+    'body:has(.tnudge:not([hidden])) .thvai,body:has(.chatpanel:not([hidden])) .thvai{display:none}' +
     '@media (prefers-reduced-motion:reduce){.thvai{transition:none}}' +
     '@media print{.thvai{display:none}}';
 
@@ -80,7 +87,10 @@
       '<button type="submit">Check my website</button></form>' +
       '<p class="thvai-e" role="alert" hidden>Please enter a website address, like yourbusiness.com</p>' +
       '<p class="thvai-n">Free. Opens on theharsmitventures.com</p>';
-    document.body.appendChild(c);
+    if (document.querySelector('.chatbub')) c.classList.add('up');
+    // placed after the site header, so keyboard users reach it near the top of the page instead of after the footer
+    var hdr = document.querySelector('header.top');
+    if (hdr && hdr.parentNode === document.body) hdr.after(c); else document.body.appendChild(c);
     requestAnimationFrame(function () { requestAnimationFrame(function () { c.classList.add('on'); }); });
     try { sessionStorage.setItem(KEY, 'seen'); } catch (e) {}
 

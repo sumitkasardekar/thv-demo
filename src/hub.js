@@ -92,6 +92,7 @@ ${require('./og.js').ogTags(esc, { title, desc, url: canonical })}
 </div></section>`;
 
   const homeScript = `<script>{
+document.querySelectorAll('.mqp').forEach(b=>b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));b.closest('.marq').classList.toggle('paused',on);b.setAttribute('aria-label',on?'Play the moving list':'Pause the moving list');b.innerHTML='<i class="bi bi-'+(on?'play':'pause')+'-fill" aria-hidden="true"></i>'}));
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 // Old links to sections that moved to /pricing still land in the right place.
 const MOVED={'#quote':'#quote','#pricing':'','#kits':'#bundles','#details':'#details'};if(location.hash in MOVED)location.replace('/pricing'+MOVED[location.hash]);if(location.hash==='#roi')history.replaceState(null,'','#why');
@@ -151,7 +152,7 @@ ${header('')}
 <section class="prom" aria-label="Our promise"><div class="w"><ul class="promu"><li><i class="bi bi-brush" aria-hidden="true"></i><b>Hand-crafted, no AI-template feel</b></li><li><i class="bi bi-shield-check" aria-hidden="true"></i><b>Secure by default</b></li><li><i class="bi bi-phone" aria-hidden="true"></i><b>Easy on every phone</b></li><li><i class="bi bi-tag" aria-hidden="true"></i><b>One fixed price, GST upfront</b></li><li><i class="bi bi-key" aria-hidden="true"></i><b>Your domain, in your name</b></li></ul>
 <p class="promc"><a href="/compare">Developer vs AI app builder vs THV: see how we compare <i class="bi bi-arrow-right" aria-hidden="true"></i></a><a href="/guides">Free guides: Google Maps, WhatsApp, reviews <i class="bi bi-arrow-right" aria-hidden="true"></i></a></p></div></section>
 </section>
-<div class="marq" aria-label="Industries with sample websites"><div>${[...list, ...list].map(x => `<span><i class="bi ${ready[x.slug].icon}"></i>${esc(x.name)}</span>`).join('')}</div></div>
+<div class="marq" role="group" aria-label="Industries with sample websites"><div>${[...list, ...list].map((x, i) => `<span${i >= list.length ? ' aria-hidden="true"' : ''}><i class="bi ${ready[x.slug].icon}" aria-hidden="true"></i>${esc(x.name)}</span>`).join('')}</div><button type="button" class="mqp" aria-pressed="false" aria-label="Pause the moving list"><i class="bi bi-pause-fill" aria-hidden="true"></i></button></div>
 <div class="w" id="samples">${panels}</div>
 ${realWork}${videos}${why}${teaser}
 </main>
