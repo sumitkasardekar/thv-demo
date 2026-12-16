@@ -64,6 +64,9 @@ html.mine-c[data-style=bold] .madd{border-color:var(--mine-pl)}
 .mgold{background:#fff;color:#0B1F3A;border-color:#fff}.mgold:hover{background:#eef2f7}
 .mwa{border-color:#25D366}
 .mmore[hidden]{display:none}
+.mget{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:12px;border-top:1px solid var(--mline)}
+.mget .mfine{flex-basis:100%}
+@media (max-width:420px){.mget .mbtn{flex:1 1 100%}}
 .mmore .mmsg,.mfine{flex-basis:100%}
 .mfine{margin:0;font-size:12.5px;color:var(--mmut)}
 .mlink{width:100%;min-height:40px;margin-top:6px;padding:6px 10px;border-radius:8px;border:1px solid var(--mline);font:500 13px Inter,system-ui,sans-serif}
@@ -122,3 +125,7 @@ html[data-theme=dark] .mseg input:checked+span{background:#E2B85A;border-color:#
 .mdev.phone{max-width:min(100%,calc(var(--dw) * 1px + 28px))}
 @media (max-width:979px){.mdev.phone{max-width:min(100%,360px)}}
 .mcap{text-align:center;font-size:13px;color:var(--mut);margin:0}
+
+/* site header on the studio page stays white in dark mode, so its menu text stays dark (4.5:1 or better) */
+html[data-theme=dark] .hh .hnav a:not([aria-current]){color:#14213a}
+html[data-theme=dark] .hh .hnav a:not([aria-current]):hover{color:#8a6516}

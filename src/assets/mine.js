@@ -116,6 +116,8 @@ window.THV_MINE = 1;
       a.setAttribute('href', wa ? a.dataset.mo.replace(/^https:\/\/wa\.me\/\d+/, 'https://wa.me/' + wa) : a.dataset.mo);
     });
     root.classList.toggle('mine-logo', !!logo);
+    // a longer name or a logo can push the menu: let demo.js re-check whether it fits or needs the menu button
+    requestAnimationFrame(() => dispatchEvent(new Event('resize')));
   }
   function apply() { if (window.thvApplyMe) window.thvApplyMe(); else window.thvMineColors(getMe()); extras(); }
 
@@ -130,7 +132,7 @@ window.THV_MINE = 1;
   const WA = '919712188122';
   function getLinks(ind, slug, lv, style) {
     const me = getMe();
-    const text = `Hi THV, I tried "Make it mine" on your sample websites. I would like a ${ind} website at the ${LVN[lv]} level in the ${STN[style] || 'Classic'} style.` + (me ? ` My business: ${me.name}.` : '');
+    const text = `Hi THV, I tried "Make it mine" on your sample websites. I would like a ${ind} website at the ${LVN[lv]} level in the ${STN[style] || 'Classic'} style.` + (me ? ` My business: ${me.name}.` : '') + (me && hexOk(me.color) ? ` My colours: ${me.color}${hexOk(me.color2) ? ' and ' + me.color2 : ''}.` : '');
     return { quote: `/pricing?plan=${LVP[lv]}&i=${encodeURIComponent(slug)}#quote`, wa: `https://wa.me/${WA}?text=${encodeURIComponent(text)}` };
   }
   async function picture(doc) {
@@ -228,8 +230,9 @@ window.THV_MINE = 1;
 <button type="button" class="mbtn ml" data-fromlogo disabled><i class="bi bi-magic" aria-hidden="true"></i> From my logo</button><button type="button" class="mbtn ml" data-orig>Sample colours</button></div>
 <p class="mmsg" data-cmsg role="status">${hexOk(me.color) ? 'Your colours are on. Text is kept easy to read.' : 'The sample colours are on. Pick yours or take them from your logo.'}</p></fieldset>
 <div class="mact"><button type="submit" class="mbtn mpri"><i class="bi bi-stars" aria-hidden="true"></i> See my future website</button><button type="button" class="mbtn ml" data-clear><i class="bi bi-trash3" aria-hidden="true"></i> Clear my details</button></div>
-<div class="mmore" data-more hidden><button type="button" class="mbtn ml" data-png><i class="bi bi-download" aria-hidden="true"></i> Download a picture</button><button type="button" class="mbtn ml" data-share><i class="bi bi-link-45deg" aria-hidden="true"></i> Copy share link</button><a class="mbtn mgold" data-get href="/pricing#quote" target="_blank" rel="noopener">Get this built by THV <i class="bi bi-arrow-right" aria-hidden="true"></i></a><a class="mbtn mwa" data-getwa href="https://wa.me/${WA}" target="_blank" rel="noopener"><i class="bi bi-whatsapp" aria-hidden="true"></i> Ask THV on WhatsApp</a>
-<p class="mmsg" data-smsg role="status"></p><p class="mfine">A share link carries only your business name, colours, industry, level and style. Your logo and phone number stay with you. Get this built by THV opens THV's own enquiry form or WhatsApp; your contact details go only if you send them yourself.</p></div>
+<div class="mget"><a class="mbtn mgold" data-get href="/pricing#quote" target="_blank" rel="noopener">I want this website <i class="bi bi-arrow-right" aria-hidden="true"></i></a><a class="mbtn mwa" data-getwa href="https://wa.me/${WA}" target="_blank" rel="noopener"><i class="bi bi-whatsapp" aria-hidden="true"></i> Ask THV on WhatsApp</a><p class="mfine">Opens THV's own enquiry form or WhatsApp with your industry, level, style and colours. Your contact details go only if you type and send them yourself.</p></div>
+<div class="mmore" data-more hidden><button type="button" class="mbtn ml" data-png><i class="bi bi-download" aria-hidden="true"></i> Download a picture</button><button type="button" class="mbtn ml" data-share><i class="bi bi-link-45deg" aria-hidden="true"></i> Copy share link</button>
+<p class="mmsg" data-smsg role="status"></p><p class="mfine">A share link carries only your business name, colours, industry, level and style. Your logo and phone number stay with you.</p></div>
 </form>`;
     const f = host.querySelector('form'), el = n => f.elements[n];
     const q = s => f.querySelector(s);

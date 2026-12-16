@@ -44,7 +44,7 @@ function paint(){try{const w=fr.contentWindow;w.postMessage({thv:1,style:val('st
 function fit(){const d=val('dev')||'laptop',[w,h]=DEV[d];dev.className='mdev '+d;dev.style.setProperty('--dw',w);dev.style.setProperty('--dh',h);const k=Math.min(1,scr.clientWidth/w)||1;dev.style.setProperty('--k',k)}
 function load(){const u=src();if(fr.dataset.u!==u){fr.dataset.u=u;fr.classList.add('ld');fr.src=u+'?style='+val('st')}}
 fr.addEventListener('load',()=>{fr.classList.remove('ld');paint()});
-const F=M.form($('[data-mhost]'),{change:paint,done:()=>{if(innerWidth<980)$('[data-mstage]').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})},doc:()=>fr.contentDocument,share:()=>M.shareUrl(src(),val('st'))});
+const F=M.form($('[data-mhost]'),{change:()=>sync(),done:()=>{if(innerWidth<980)$('[data-mstage]').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})},doc:()=>fr.contentDocument,share:()=>M.shareUrl(src(),val('st'))});
 function sync(){if(langw)langw.hidden=ind.value!=='grocery';$('[data-seg=lv]').disabled=hi();load();paint();const lv=hi()?'basic':val('lv'),st=val('st');
  F.links(M.getLinks(NAMES[ind.value]||'business',ind.value,lv,st));$('[data-mwhat]').textContent=(NAMES[ind.value]||'')+', '+({basic:'Essential',mid:'Growth',enterprise:'Enterprise'})[lv]+', '+st[0].toUpperCase()+st.slice(1)+(hi()?', Hindi':'');
  try{localStorage.setItem('thvStyle',st)}catch(e){}const u=new URL(location.href);u.search='';u.searchParams.set('i',ind.value);u.searchParams.set('l',LU[val('lv')]);u.searchParams.set('s',st);if(hi())u.searchParams.set('lang','hi');history.replaceState(null,'',u.pathname+u.search)}
