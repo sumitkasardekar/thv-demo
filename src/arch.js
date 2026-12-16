@@ -2,6 +2,7 @@
 // and a second variant inside the group so neighbouring industries do not look alike.
 module.exports = ({ D, esc, waLink, scene, sec, head2, cards }) => {
   const FAM = { 'Retail': 'shop', 'Healthcare': 'care', 'Food & Hospitality': 'menu', 'Property': 'estate', 'Professional': 'editorial', 'Education': 'campus', 'Lifestyle': 'studio', 'Industry & B2B': 'industrial', 'Services': 'service' };
+  FAM['Online shops'] = 'shop'; // online-shop template, see src/shop.js
   const pos = {};
   D.industries.forEach(x => { pos[x.group] = (pos[x.group] || 0); x._v = pos[x.group]++ % 2; });
   const meta = slug => D.industries.find(x => x.slug === slug) || { group: 'Services', _v: 0 };

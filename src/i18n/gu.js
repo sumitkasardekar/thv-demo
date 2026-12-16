@@ -24,11 +24,13 @@ module.exports = {
     note: 'Sample websites English માં છે. તમારી પોતાની website ગુજરાતી, English કે બંને ભાષામાં બની શકે છે.'
   },
   groups: {
+    'Online shops': 'ઓનલાઇન દુકાનો',
     'Retail': 'દુકાન અને શોરૂમ', 'Healthcare': 'હેલ્થકેર અને ક્લિનિક', 'Food & Hospitality': 'ખાણીપીણી, હોટલ અને કૅફે',
     'Property': 'પ્રોપર્ટી અને કન્સ્ટ્રક્શન', 'Professional': 'પ્રોફેશનલ સર્વિસ', 'Education': 'શિક્ષણ અને ટ્રેનિંગ',
     'Lifestyle': 'લાઇફસ્ટાઇલ અને ફિટનેસ', 'Industry & B2B': 'ફેક્ટરી અને B2B', 'Services': 'સર્વિસ'
   },
   gloss: {
+    shopsarees: 'સાડી, ઓનલાઇન', shopspices: 'મસાલા, ઓનલાઇન', shophandicraft: 'હસ્તકલા, ઓનલાઇન', shopkids: 'બાળકોની વસ્તુઓ, ઓનલાઇન',
     appliances: 'AC, ROની દુકાન', electronics: 'મોબાઇલની દુકાન', grocery: 'કરિયાણું', fashion: 'કપડાં', jewellery: 'જ્વેલરી, સોની',
     furniture: 'ફર્નિચર', optical: 'ચશ્માંની દુકાન', pharmacy: 'મેડિકલ સ્ટોર', hardware: 'હાર્ડવેર', bakery: 'મીઠાઈ અને બેકરી',
     autodealer: 'કાર, બાઇક શોરૂમ', buildmat: 'ટાઇલ્સ, પ્લાય', autoparts: 'ઓટો પાર્ટ્સ, ટાયર', gifts: 'રમકડાં, સ્ટેશનરી',

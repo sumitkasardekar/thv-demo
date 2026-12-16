@@ -24,12 +24,14 @@ module.exports = {
     note: 'Sample websites English এ আছে। আপনার নিজের website বাংলা, English বা দুই ভাষাতেই বানানো যায়।'
   },
   groups: {
+    'Online shops': 'অনলাইন দোকান',
     'Retail': 'দোকান আর শোরুম', 'Healthcare': 'চিকিৎসা আর ক্লিনিক', 'Food & Hospitality': 'খাবার, হোটেল আর ক্যাফে',
     'Property': 'প্রপার্টি আর কনস্ট্রাকশন', 'Professional': 'প্রফেশনাল সার্ভিস', 'Education': 'পড়াশোনা আর ট্রেনিং',
     'Lifestyle': 'লাইফস্টাইল আর ফিটনেস', 'Industry & B2B': 'কারখানা আর B2B', 'Services': 'সার্ভিস'
   },
   // Short everyday word shown after the English industry name, only where it helps.
   gloss: {
+    shopsarees: 'শাড়ি, অনলাইন', shopspices: 'মশলা, অনলাইন', shophandicraft: 'হস্তশিল্প, অনলাইন', shopkids: 'শিশুদের জিনিস, অনলাইন',
     appliances: 'AC, RO এর দোকান', electronics: 'মোবাইলের দোকান', grocery: 'মুদির দোকান', fashion: 'জামাকাপড়', jewellery: 'গয়নার দোকান, স্যাকরা',
     furniture: 'ফার্নিচার', optical: 'চশমার দোকান', pharmacy: 'ওষুধের দোকান', hardware: 'হার্ডওয়্যার', bakery: 'মিষ্টির দোকান আর বেকারি',
     autodealer: 'গাড়ি, বাইকের শোরুম', buildmat: 'টাইলস, প্লাই', autoparts: 'গাড়ির পার্টস, টায়ার', gifts: 'খেলনা, স্টেশনারি',

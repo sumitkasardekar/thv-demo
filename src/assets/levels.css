@@ -88,9 +88,9 @@ html[data-style=bold] .ctit a{color:color-mix(in srgb,var(--a) 45%,#fff)}
 .qci fieldset{border:0;padding:0;margin:0}
 .qci legend{font-weight:600;font-size:15px;margin-bottom:6px}
 .qcalc .chip span{min-height:44px;display:inline-flex;align-items:center}
-.qstep{display:flex;gap:8px;max-width:220px}
-.qstep button{flex:none;width:44px;height:46px;border-radius:calc(var(--r) - 2px);border:1px solid var(--line);background:var(--bg);color:var(--fg);font:600 22px Inter,sans-serif;cursor:pointer}
-.qstep input{text-align:center}
+.qcalc .qstep{display:flex;gap:8px;max-width:220px}
+.qcalc .qstep button{flex:none;width:44px;height:46px;border-radius:calc(var(--r) - 2px);border:1px solid var(--line);background:var(--bg);color:var(--fg);font:600 22px Inter,sans-serif;cursor:pointer}
+.qcalc .qstep input{text-align:center}
 .qco{align-self:center;background:var(--s);color:var(--ink);border-radius:calc(var(--r) + 4px);padding:24px;display:grid;gap:8px}
 .qco>p:first-child{margin:0;font-weight:600;text-transform:uppercase;letter-spacing:.1em;font-size:12.5px}
 .qco output{font:800 clamp(24px,3vw,34px)/1.15 var(--hf),sans-serif}

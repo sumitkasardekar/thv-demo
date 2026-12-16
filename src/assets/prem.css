@@ -64,6 +64,8 @@ html[data-style=bold] .phbg img{filter:grayscale(.35) contrast(1.1)}
 .hero.ph .htext,.h-estate.ph .htext,.h-estate.ph.flip .htext{background:none}
 .hero.ph form,.hero.ph .qpanel,.hero.ph .tiles .tile{color:var(--fg)}
 .hero.ph .tiles .tile{background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(8px)}
+/* shop-family hero on a photo: the light banner card turns into dark glass so the white heading stays readable */
+.hero.ph .banner{background:rgba(8,12,20,.42);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(6px)}
 .hero.ph .pulse,.hero.ph svg.art{display:none}
 .hero.ph .specbar{background:rgba(0,0,0,.35);backdrop-filter:blur(6px)}
 .ph-mid{padding:clamp(56px,8vw,120px) 0 clamp(40px,5vw,72px)}

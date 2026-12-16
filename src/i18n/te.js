@@ -24,12 +24,14 @@ module.exports = {
     note: 'Sample websites English లో ఉన్నాయి. మీ సొంత website తెలుగు, English లేదా రెండు భాషల్లోనూ తయారు చేయవచ్చు.'
   },
   groups: {
+    'Online shops': 'ఆన్‌లైన్ షాపులు',
     'Retail': 'షాపులు మరియు షోరూమ్‌లు', 'Healthcare': 'హెల్త్‌కేర్ మరియు క్లినిక్‌లు', 'Food & Hospitality': 'భోజనం, హోటళ్లు మరియు కేఫ్‌లు',
     'Property': 'ప్రాపర్టీ మరియు కన్‌స్ట్రక్షన్', 'Professional': 'ప్రొఫెషనల్ సర్వీసులు', 'Education': 'చదువు మరియు ట్రైనింగ్',
     'Lifestyle': 'లైఫ్‌స్టైల్ మరియు ఫిట్‌నెస్', 'Industry & B2B': 'ఫ్యాక్టరీ మరియు B2B', 'Services': 'సర్వీసులు'
   },
   // Short everyday word shown after the English industry name, only where it helps.
   gloss: {
+    shopsarees: 'చీరలు, ఆన్‌లైన్', shopspices: 'మసాలాలు, ఆన్‌లైన్', shophandicraft: 'హస్తకళలు, ఆన్‌లైన్', shopkids: 'పిల్లల వస్తువులు, ఆన్‌లైన్',
     appliances: 'AC, RO షాపు', electronics: 'మొబైల్ షాపు', grocery: 'కిరాణా', fashion: 'బట్టలు', jewellery: 'నగలు, బంగారం షాపు',
     furniture: 'ఫర్నిచర్', optical: 'కళ్లద్దాల షాపు', pharmacy: 'మెడికల్ షాపు', hardware: 'హార్డ్‌వేర్', bakery: 'స్వీట్లు మరియు బేకరీ',
     autodealer: 'కార్, బైక్ షోరూమ్', buildmat: 'టైల్స్, ప్లైవుడ్', autoparts: 'ఆటో పార్ట్స్, టైర్లు', gifts: 'బొమ్మలు, స్టేషనరీ',
