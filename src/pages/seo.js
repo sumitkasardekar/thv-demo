@@ -134,7 +134,7 @@ ${D.plans.map(p => `<div class="s-pr${p.key === recKey ? ' s-rec' : ''}" role="r
     const sample = lv => `../${I.slug}/${lv}/index.html`;
 
     // FAQs: the industry's own questions reworded, then general ones.
-    const safeFaqs = I.faqs.filter(([q, a]) => !/guarant|promise|profit|returns|rank|win\b/i.test(q + ' ' + a));
+    const safeFaqs = I.faqs.filter(([q, a]) => !/guarant|promise|profit|returns|rank|win\b|fee|paid|commission|registered|licen[cs]ed|agent|distributor|irdai|rbi|sebi|brokerage/i.test(q + ' ' + a));
     const own = safeFaqs.slice(0, 2).map(([q, a]) => [`Will my website answer "${q}" for my ${who}?`, `Yes. Your FAQ section answers questions like this in your own words, so ${who} get the answer before they call. On the ${I.name} sample, the answer reads: "${a}" On your website we use your real answer.`]);
     const faqs = [
       ...(sig.title ? [[`Will my website have a tool like the "${sig.kick}" on the samples?`, `It can. The samples show "${sig.title}". ${(sig.sub || '').trim()} We can build a tool like this for your business and confirm the setup and any extra cost in your written quotation.`.replace(/\s+/g, ' ')]] : []),
