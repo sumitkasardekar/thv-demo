@@ -11,7 +11,7 @@ module.exports = ({ esc, waLink, sec, head2 }) => {
   const has = I => cnt(I.slug) >= 5;
   // up to 8 photos; a sample with fewer reuses them in turn
   const pk = (I, n) => { const c = cnt(I.slug); return n <= c ? n : ((n - 1) % c) + 1; };
-  const alt = (I, n) => { n = pk(I, n); const m = (MAN[I.slug] || [])[n - 1]; return esc(m && m.alt ? m.alt : `${I.name} photo`); };
+  const alt = (I, n) => { n = pk(I, n); const m = (MAN[I.slug] || [])[n - 1]; return esc(m && (m.desc || m.alt) ? (m.desc || m.alt) : `${I.name} photo`); }; // desc: neutral alt text; alt keeps the source title for the credits page
   // root-relative: pages sit at /<slug>/<level>/<page>.html, photos at /ph/<slug>/
   const src = (I, n) => `/ph/${I.slug}/${pk(I, n)}.webp`;
   const img = (I, n, cls = '', sizes = '(max-width:700px) 100vw, 50vw', eager = false) =>
