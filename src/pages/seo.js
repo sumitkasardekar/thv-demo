@@ -70,6 +70,7 @@ module.exports = ctx => {
     packers: ['book', 'gbp', 'reviews', 'crmlite', 'bill'], travel: ['crmlite', 'waauto', 'pay', 'bot', 'reviews'], events: ['crmlite', 'waauto', 'gbp', 'reviews', 'pay'],
     ngo: ['pay', 'lang', 'crm', 'waauto', 'seo'], temple: ['pay', 'lang', 'waauto', 'gbp', 'app'], courier: ['waauto', 'bot', 'bill', 'gbp', 'crm'], logistics: ['crmlite', 'bot', 'waauto', 'seo', 'dash'],
     security: ['crmlite', 'seo', 'gbp', 'bill', 'dash'], gems: ['wa', 'lang', 'pay', 'crmlite', 'seo'], exim: ['crmlite', 'lang', 'seo', 'bot', 'dash'],
+    dairy: ['wa', 'waauto', 'crmlite', 'gbp', 'lang'], oilmill: ['wa', 'shop', 'pay', 'crmlite', 'seo'], flourmill: ['wa', 'crmlite', 'bill', 'lang', 'seo'], masala: ['wa', 'shop', 'lang', 'crmlite', 'seo'],
     printing: ['wa', 'pay', 'bill', 'gbp', 'crm'], pumps: ['wa', 'gbp', 'crmlite', 'bill', 'lang'], lifts: ['crmlite', 'waauto', 'bill', 'gbp', 'dash'], solar: ['crmlite', 'gbp', 'reviews', 'waauto', 'lang'],
     loans: ['crmlite', 'waauto', 'bot', 'gbp', 'lang'], insurance: ['crmlite', 'waauto', 'gbp', 'reviews', 'lang'], recruitment: ['crmlite', 'bot', 'waauto', 'seo', 'dash'],
     studyabroad: ['crmlite', 'waauto', 'bot', 'gbp', 'reviews'], pharmacy: ['wa', 'waauto', 'pay', 'gbp', 'reviews'], grocery: ['wa', 'shop', 'pay', 'waauto', 'gbp']

@@ -42,7 +42,8 @@ module.exports = {
     salon: 'ସେଲୁନ, ପାର୍ଲର', gym: 'ଜିମ', photography: 'ଫଟୋ ଷ୍ଟୁଡିଓ', yoga: 'ଯୋଗ', textile: 'ଲୁଗା କାରଖାନା', solar: 'ସୋଲାର',
     gems: 'ହୀରା', security: 'ସିକ୍ୟୁରିଟି ଗାର୍ଡ', logistics: 'ଟ୍ରାନ୍ସପୋର୍ଟ', packers: 'ପ୍ୟାକର୍ସ ମୁଭର୍ସ', cleaning: 'ସଫେଇ',
     pestcontrol: 'ପେଷ୍ଟ କଣ୍ଟ୍ରୋଲ', travel: 'ଟ୍ରାଭେଲ ଏଜେନ୍ସି', auto: 'ଗ୍ୟାରେଜ', events: 'ବାହାଘର, ଇଭେଣ୍ଟ', ngo: 'NGO, ଟ୍ରଷ୍ଟ', temple: 'ମନ୍ଦିର ଟ୍ରଷ୍ଟ',
-    laundry: 'ଲଣ୍ଡ୍ରି, ଡ୍ରାଇ କ୍ଲିନ', cctv: 'CCTV', courier: 'କୁରିଅର', printing: 'ପ୍ରିଣ୍ଟିଂ', pumps: 'ପମ୍ପ, ବୋରୱେଲ', lifts: 'ଲିଫ୍ଟ'
+    laundry: 'ଲଣ୍ଡ୍ରି, ଡ୍ରାଇ କ୍ଲିନ', cctv: 'CCTV', courier: 'କୁରିଅର', printing: 'ପ୍ରିଣ୍ଟିଂ', pumps: 'ପମ୍ପ, ବୋରୱେଲ', lifts: 'ଲିଫ୍ଟ',
+    dairy: 'ଡେରି, କ୍ଷୀର', oilmill: 'ତେଲ ମିଲ', flourmill: 'ଅଟା, ଚାଉଳ, ଡାଲି ମିଲ', masala: 'ମସଲା'
   },
   sampleBox: {
     kick: 'ନୂଆ',
