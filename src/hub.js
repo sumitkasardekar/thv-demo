@@ -321,7 +321,7 @@ const qf=$('[data-qform]'),qerr=$('[data-qerr]'),qbtn=$('[data-qsubmit]'),qok=$(
 // Server-side bot check: the server signs the time the form was opened; it refuses requests sent too soon after.
 let qtok='',qtokAt=0;const getTok=()=>fetch(API,{method:'GET'}).then(r=>r.json()).then(j=>{if(j&&j.token){qtok=j.token;qtokAt=Date.now()}}).catch(()=>{});
 qf.addEventListener('focusin',()=>{if(!qtok)getTok()},{once:true});
-const mob=s=>{let d=String(s).replace(/\D/g,'');if(d.length>10&&d.startsWith('00'))d=d.slice(2);if(d.length>10&&d.startsWith('91'))d=d.slice(2);if(d.length>10&&d.startsWith('0'))d=d.slice(1);return /^[6-9]\d{9}$/.test(d)?d:''};
+const mob=s=>{let d=String(s).replace(/\\D/g,'');if(d.length>10&&d.startsWith('00'))d=d.slice(2);if(d.length>10&&d.startsWith('91'))d=d.slice(2);if(d.length>10&&d.startsWith('0'))d=d.slice(1);return /^[6-9]\\d{9}$/.test(d)?d:''};
 function bad(msg,el){qerr.textContent=msg;qerr.hidden=false;if(el){el.setAttribute('aria-invalid','true');el.focus()}}
 qf.addEventListener('submit',async e=>{e.preventDefault();qerr.hidden=true;qf.querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));
  const f=Object.fromEntries(new FormData(qf));for(const k in f)f[k]=String(f[k]).trim();
