@@ -96,7 +96,7 @@ ${require('./og.js').ogTags(esc, { title, desc, url: canonical })}
   ];
   const made = `<section class="made" id="not-generated" aria-labelledby="made-h"><div class="w"><div class="madeh"><p class="kick2">What you will never get from us: filler, fake photos or a chatbot</p><h2 id="made-h">What you get</h2></div>
 <ul class="mgrid">${proof.map(([ic, t, d]) => `<li><i class="bi ${ic}" aria-hidden="true"></i><h3>${t}</h3><p>${d}</p></li>`).join('')}</ul></div></section>`;
-  const S = ready.clinic || ready[first];
+  const S = ready.lifts || ready.clinic || ready[first];
   const sJob = (S.jobs || []).find(j => /Rs\s?[\d,]+/.test(j[2] || ''));
   const sPhoto = require('fs').existsSync(require('path').join(__dirname, 'ph', S.slug, '1.webp'));
   const versus = `<section class="vs" id="difference" aria-labelledby="vs-h"><div class="w"><div class="madeh"><p class="kick2">See the difference</p><h2 id="vs-h">A typical generated website, next to a THV website</h2><p class="lead">Two home pages, side by side. One could belong to any business. The other could only belong to one.</p></div>
@@ -106,9 +106,9 @@ ${require('./og.js').ogTags(esc, { title, desc, url: canonical })}
 <ul class="vsn"><li><i class="bi bi-dash-circle" aria-hidden="true"></i>Could be any business, in any city</li><li><i class="bi bi-dash-circle" aria-hidden="true"></i>No real services, prices or address</li><li><i class="bi bi-dash-circle" aria-hidden="true"></i>A photo of people who are not you</li></ul></figure>
 <figure class="vsc thv"><figcaption class="vsl"><i class="bi bi-person-check" aria-hidden="true"></i> A THV website <span class="vstag">Sample</span></figcaption>
 <div class="vsm"><div class="tb3"><i></i><i></i><i></i><span>${esc(S.short.toLowerCase().replace(/[^a-z]/g, ''))}.in</span></div><div class="vsb">${sPhoto ? `<img src="/ph/${S.slug}/1-s.webp" alt="Photo on the ${esc(S.brand)} sample website" width="560" height="373" loading="lazy" decoding="async">` : ''}<p class="vsh">${esc(S.brand)}</p><p class="vscity"><i class="bi bi-geo-alt" aria-hidden="true"></i> ${esc(S.city)}</p><p>${esc(S.tagline)}.</p>
-<ul class="vss">${S.services.slice(0, 3).map(x => `<li><b>${esc(x[0])}</b><span>${esc(x[1])}</span></li>`).join('')}</ul>${sJob ? `<p class="vsp"><span>${esc(sJob[0])} <small>(sample price)</small></span><b>${esc(sJob[2])}</b></p>` : ''}</div></div>
+<ul class="vss">${S.services.slice(0, 3).map(x => `<li><b>${esc(x[0])}</b><span>${esc(x[1])}</span></li>`).join('')}</ul>${sJob ? `<p class="vsp"><span>${esc(sJob[0])} <small>(sample price)</small></span><b>${esc(sJob[2].replace(/Rs\.?\s?/g, '₹'))}</b></p>` : ''}</div></div>
 <ul class="vsn yes"><li><i class="bi bi-check2-circle" aria-hidden="true"></i>Its own services, named and explained</li><li><i class="bi bi-check2-circle" aria-hidden="true"></i>${sJob ? 'A clear price and the city it serves' : 'The city it serves and how to reach it'}</li><li><i class="bi bi-check2-circle" aria-hidden="true"></i>Photos that match the business</li></ul>
-<a class="hb pri" href="/${S.slug}/mid">Open the ${esc(S.brand)} sample <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a></figure>
+<a class="hb pri" href="/${S.slug}/growth">Open the ${esc(S.brand)} sample <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a></figure>
 </div>
 <p class="rnote">Illustration only. The left side is a made-up page, not any real website. ${esc(S.brand)} is a made-up business used for our sample websites; its prices are examples.</p></div></section>`;
   const how = [
