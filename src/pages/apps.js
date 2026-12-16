@@ -9,7 +9,7 @@ module.exports = ctx => {
   for (const x of D.industries) {
     const I = ready[x.slug]; if (!I) continue;
     data[x.slug] = { n: x.name, g: x.group, b: I.brand, sh: I.short, c: I.city, i: I.icon, p: I.p, s: I.s, a: I.a, t: I.tagline, cta: I.cta, m: modeOf(I, x.group),
-      cat: /Retail|Food/.test(x.group) ? 'Catalogue' : 'Services', sv: I.services.slice(0, 6), of: (I.jobs || []).slice(0, 4), ot: I.extraTitle };
+      cat: /Retail|Food|Online shops/.test(x.group) ? 'Catalogue' : 'Services', sv: I.services.slice(0, 6), of: (I.jobs || []).slice(0, 4), ot: I.extraTitle };
   }
   const opts = Object.entries(groups).map(([g, list]) => `<optgroup label="${esc(g)}">${list.map(x => `<option value="${x.slug}"${x.slug === 'clinic' ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</optgroup>`).join('');
   const phone = (os, name) => `<figure class="phw"><div class="ph ${os}" data-phone="${os}"><div class="ph-scr"><div class="ph-sb" aria-hidden="true"><span>${os === 'ios' ? '9:41' : '10:24'}</span>${os === 'ios' ? '<i class="ph-isl"></i>' : '<i class="ph-cam"></i>'}<span class="ph-ic"><i class="bi bi-reception-4"></i><i class="bi bi-wifi"></i><i class="bi bi-battery-full"></i></span></div><div class="ph-toast" data-toast role="status" aria-live="polite" hidden></div><div class="ph-app" data-app></div><nav class="ph-tabs" role="tablist" aria-label="${name} app tabs" data-tabs></nav>${os === 'ios' ? '<i class="ph-home" aria-hidden="true"></i>' : ''}</div></div><figcaption><i class="bi ${os === 'ios' ? 'bi-apple' : 'bi-android2'}" aria-hidden="true"></i> ${name}</figcaption></figure>`;

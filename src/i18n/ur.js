@@ -25,12 +25,14 @@ module.exports = {
     note: 'Sample websites English میں ہیں۔ آپ کی اپنی website اردو، English یا دونوں زبانوں میں بن سکتی ہے۔'
   },
   groups: {
+    'Online shops': 'آن لائن دکانیں',
     'Retail': 'دکانیں اور شوروم', 'Healthcare': 'ہیلتھ کیئر اور کلینک', 'Food & Hospitality': 'کھانا، ہوٹل اور کیفے',
     'Property': 'پراپرٹی اور کنسٹرکشن', 'Professional': 'پروفیشنل سروسز', 'Education': 'پڑھائی اور ٹریننگ',
     'Lifestyle': 'لائف اسٹائل اور فٹنس', 'Industry & B2B': 'فیکٹری اور B2B', 'Services': 'سروسز'
   },
   // Short everyday word shown after the English industry name, only where it helps.
   gloss: {
+    shopsarees: 'ساڑیاں، آن لائن', shopspices: 'مسالے، آن لائن', shophandicraft: 'دستکاری، آن لائن', shopkids: 'بچوں کا سامان، آن لائن',
     appliances: 'AC، RO کی دکان', electronics: 'موبائل کی دکان', grocery: 'کرانہ، پرچون', fashion: 'کپڑے', jewellery: 'زیورات، سنار',
     furniture: 'فرنیچر', optical: 'چشمے کی دکان', pharmacy: 'میڈیکل اسٹور', hardware: 'ہارڈویئر', bakery: 'مٹھائی اور بیکری',
     autodealer: 'کار، بائیک شوروم', buildmat: 'ٹائلز، پلائی', autoparts: 'آٹو پارٹس، ٹائر', gifts: 'کھلونے، اسٹیشنری',
