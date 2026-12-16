@@ -2,6 +2,8 @@
 const fs=require('fs'),path=require('path');
 // icon names come from the bundled Bootstrap Icons stylesheet, so the check runs on any machine
 const icons=new Set([...fs.readFileSync(path.join(__dirname,'assets','bi','bootstrap-icons.min.css'),'utf8').matchAll(/\.bi-([a-z0-9-]+)::?before/g)].map(m=>m[1]));
+// glass: the owner asked for an Ahmedabad sample for a local prospect.
+const GUJ_OK=['glass'];
 const D=require('./data.js');const bad=[];
 const reserved=['index','about','services','contact','faq','blog','cases','locations'];
 const hex=/^#[0-9A-Fa-f]{6}$/;
@@ -26,6 +28,6 @@ for(const x of D.industries){ if(want.length&&!want.includes(x.slug))continue;
  if(!/^[a-z-]+$/.test(I.segPage||'')||!/^[a-z-]+$/.test(I.extraPage||''))e('page slug must be lowercase letters/hyphens');
  const txt=JSON.stringify(I);
  for(const w of ['AI','artificial intelligence','cutting-edge','state-of-the-art','seamless','revolutioni','unleash','elevate','world-class','synerg','leverage','empower','—'])if(new RegExp(w==='AI'?'\\bAI\\b':w,'i').test(txt))e('avoid word: '+w);
- if(/Ahmedabad|Gujarat|Gandhinagar|Surat|Vadodara|Rajkot/.test(txt))e('mentions Gujarat (spread across India instead)');
+ if(!GUJ_OK.includes(x.slug)&&/Ahmedabad|Gujarat|Gandhinagar|Surat|Vadodara|Rajkot/.test(txt))e('mentions Gujarat (spread across India instead)');
 }
 console.log(bad.length?bad.join('\n'):'all good');process.exitCode=bad.length?1:0;

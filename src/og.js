@@ -3,7 +3,7 @@
 // Cards: www.theharsmitventures.com/og/websites.png (made in the main site repo, scripts/og/generate.mjs) and one per
 // industry at demo.theharsmitventures.com/og/<slug>.jpg (scripts/og-cards.cjs in this repo).
 const WEBSITES_CARD = 'https://www.theharsmitventures.com/og/websites.png';
-const WEBSITES_ALT = 'The Harsmit Ventures: websites for 84 industries, fixed prices, live samples';
+const WEBSITES_ALT = `The Harsmit Ventures: websites for ${require('./data.js').industries.length} industries, fixed prices, live samples`;
 const industryCard = slug => `https://demo.theharsmitventures.com/og/${slug}.jpg`;
 
 function ogTags(esc, { title, desc = '', url = '', image = WEBSITES_CARD, alt = WEBSITES_ALT, locale = 'en_IN' }) {

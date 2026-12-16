@@ -36,13 +36,16 @@ module.exports = {
     clinic: 'ഡോക്ടറുടെ ക്ലിനിക്', dental: 'പല്ലിന്റെ ക്ലിനിക്', diagnostics: 'ലാബ്', hospital: 'ആശുപത്രി', physio: 'ഫിസിയോ',
     petcare: 'മൃഗാശുപത്രി', ayurveda: 'ആയുർവേദം', ivf: 'IVF, പ്രസവ ആശുപത്രി', eyehospital: 'കണ്ണാശുപത്രി', skinclinic: 'സ്കിൻ, ഹെയർ',
     homecare: 'ഹോം നഴ്സിങ്', restaurant: 'ഹോട്ടൽ, റെസ്റ്റോറന്റ്', hotel: 'ലോഡ്ജ്, ഓഡിറ്റോറിയം', catering: 'കാറ്ററിങ്', cloudkitchen: 'ടിഫിൻ സർവീസ്',
+    homeservices: 'പ്ലംബർ, ഇലക്ട്രീഷ്യൻ', florist: 'പൂക്കട', homeopathy: 'ഹോമിയോപ്പതി', dietician: 'ഡയറ്റീഷ്യൻ',
     resort: 'റിസോർട്ട്, ഹോംസ്റ്റേ', realestate: 'ബിൽഡർ', interiors: 'ഇന്റീരിയർ', construction: 'കോൺട്രാക്ടർ', architect: 'ആർക്കിടെക്റ്റ്',
     pg: 'ഹോസ്റ്റൽ, PG', ca: 'CA, ടാക്സ്', legal: 'വക്കീൽ', insurance: 'ഇൻഷുറൻസ്', loans: 'ലോൺ', recruitment: 'ജോലി, HR',
     coaching: 'ട്യൂഷൻ സെന്റർ', school: 'സ്കൂൾ', college: 'കോളേജ്', studyabroad: 'വിദേശ പഠനം', academy: 'സംഗീതം, ഡാൻസ്', driving: 'ഡ്രൈവിങ് സ്കൂൾ',
     salon: 'സലൂൺ, ബ്യൂട്ടി പാർലർ', gym: 'ജിം', photography: 'ഫോട്ടോ സ്റ്റുഡിയോ', yoga: 'യോഗ', textile: 'തുണി വ്യവസായം', solar: 'സോളാർ',
     gems: 'വജ്രം', security: 'സെക്യൂരിറ്റി ഗാർഡ്', logistics: 'ട്രാൻസ്പോർട്ട്', packers: 'പാക്കേഴ്സ് മൂവേഴ്സ്', cleaning: 'ക്ലീനിങ്',
     pestcontrol: 'പെസ്റ്റ് കൺട്രോൾ', travel: 'ട്രാവൽ ഏജൻസി', auto: 'വർക്ക്ഷോപ്പ്', events: 'കല്യാണം, ഇവന്റ്', ngo: 'NGO, ട്രസ്റ്റ്', temple: 'ക്ഷേത്ര ട്രസ്റ്റ്',
-    laundry: 'അലക്ക്, ഡ്രൈ ക്ലീനിങ്', cctv: 'CCTV', courier: 'കൊറിയർ', printing: 'പ്രിന്റിങ്', pumps: 'പമ്പ്, കുഴൽക്കിണർ', lifts: 'ലിഫ്റ്റ്'
+    laundry: 'അലക്ക്, ഡ്രൈ ക്ലീനിങ്', cctv: 'CCTV', courier: 'കൊറിയർ', printing: 'പ്രിന്റിങ്', pumps: 'പമ്പ്, കുഴൽക്കിണർ', lifts: 'ലിഫ്റ്റ്',
+    turf: 'ടർഫ്, ബോക്സ് ക്രിക്കറ്റ്', library: 'ലൈബ്രറി, സ്റ്റഡി റൂം', bridal: 'ബ്രൈഡൽ മേക്കപ്പ്, മൈലാഞ്ചി', taxi: 'ടാക്സി, വാടക കാർ',
+    ceramics: 'ടൈൽസ്, സാനിറ്ററിവെയർ', dyes: 'ഡൈ, കെമിക്കൽ', cnc: 'CNC ജോബ് വർക്ക്', brass: 'പിച്ചള പാർട്സ്', glass: 'ഗ്ലാസ്, അലുമിനിയം ജനൽ'
   },
   sampleBox: {
     kick: 'പുതിയത്',

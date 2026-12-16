@@ -36,13 +36,16 @@ module.exports = {
     clinic: 'ଡାକ୍ତରଙ୍କ କ୍ଲିନିକ', dental: 'ଦାନ୍ତ କ୍ଲିନିକ', diagnostics: 'ଲ୍ୟାବ', hospital: 'ଡାକ୍ତରଖାନା', physio: 'ଫିଜିଓ',
     petcare: 'ପଶୁ କ୍ଲିନିକ', ayurveda: 'ଆୟୁର୍ବେଦ', ivf: 'IVF, ମାଟର୍ନିଟି', eyehospital: 'ଆଖି ଡାକ୍ତରଖାନା', skinclinic: 'ସ୍କିନ, ହେୟାର',
     homecare: 'ହୋମ ନର୍ସିଂ', restaurant: 'ରେଷ୍ଟୁରାଣ୍ଟ', hotel: 'ହୋଟେଲ, ମଣ୍ଡପ', catering: 'କ୍ୟାଟରିଂ', cloudkitchen: 'ଟିଫିନ ସର୍ଭିସ',
+    homeservices: 'ପ୍ଲମ୍ବର, ଇଲେକ୍ଟ୍ରିସିଆନ', florist: 'ଫୁଲ ଦୋକାନ', homeopathy: 'ହୋମିଓପାଥି', dietician: 'ଡାଏଟିସିଆନ',
     resort: 'ରିସର୍ଟ, ହୋମଷ୍ଟେ', realestate: 'ବିଲଡର', interiors: 'ଇଣ୍ଟେରିୟର', construction: 'ଠିକାଦାର', architect: 'ଆର୍କିଟେକ୍ଟ',
     pg: 'ହଷ୍ଟେଲ, PG', ca: 'CA, ଟ୍ୟାକ୍ସ', legal: 'ଓକିଲ', insurance: 'ବୀମା', loans: 'ଲୋନ', recruitment: 'ଚାକିରି, HR',
     coaching: 'କୋଚିଂ କ୍ଲାସ', school: 'ସ୍କୁଲ', college: 'କଲେଜ', studyabroad: 'ବିଦେଶରେ ପଢ଼ା', academy: 'ସଙ୍ଗୀତ, ନାଚ', driving: 'ଡ୍ରାଇଭିଂ ସ୍କୁଲ',
     salon: 'ସେଲୁନ, ପାର୍ଲର', gym: 'ଜିମ', photography: 'ଫଟୋ ଷ୍ଟୁଡିଓ', yoga: 'ଯୋଗ', textile: 'ଲୁଗା କାରଖାନା', solar: 'ସୋଲାର',
     gems: 'ହୀରା', security: 'ସିକ୍ୟୁରିଟି ଗାର୍ଡ', logistics: 'ଟ୍ରାନ୍ସପୋର୍ଟ', packers: 'ପ୍ୟାକର୍ସ ମୁଭର୍ସ', cleaning: 'ସଫେଇ',
     pestcontrol: 'ପେଷ୍ଟ କଣ୍ଟ୍ରୋଲ', travel: 'ଟ୍ରାଭେଲ ଏଜେନ୍ସି', auto: 'ଗ୍ୟାରେଜ', events: 'ବାହାଘର, ଇଭେଣ୍ଟ', ngo: 'NGO, ଟ୍ରଷ୍ଟ', temple: 'ମନ୍ଦିର ଟ୍ରଷ୍ଟ',
-    laundry: 'ଲଣ୍ଡ୍ରି, ଡ୍ରାଇ କ୍ଲିନ', cctv: 'CCTV', courier: 'କୁରିଅର', printing: 'ପ୍ରିଣ୍ଟିଂ', pumps: 'ପମ୍ପ, ବୋରୱେଲ', lifts: 'ଲିଫ୍ଟ'
+    laundry: 'ଲଣ୍ଡ୍ରି, ଡ୍ରାଇ କ୍ଲିନ', cctv: 'CCTV', courier: 'କୁରିଅର', printing: 'ପ୍ରିଣ୍ଟିଂ', pumps: 'ପମ୍ପ, ବୋରୱେଲ', lifts: 'ଲିଫ୍ଟ',
+    turf: 'ଟର୍ଫ, ବକ୍ସ କ୍ରିକେଟ', library: 'ଲାଇବ୍ରେରୀ, ପଢ଼ା ଘର', bridal: 'ବ୍ରାଇଡାଲ ମେକଅପ, ମେହେନ୍ଦି', taxi: 'ଟ୍ୟାକ୍ସି, ଭଡ଼ା ଗାଡ଼ି',
+    ceramics: 'ଟାଇଲ୍ସ, ସାନିଟାରୀୱେର', dyes: 'ଡାଇ, କେମିକାଲ', cnc: 'CNC ଜବ ୱର୍କ', brass: 'ପିତ୍ତଳ ପାର୍ଟସ', glass: 'କାଚ, ଆଲୁମିନିୟମ ଝରକା'
   },
   sampleBox: {
     kick: 'ନୂଆ',

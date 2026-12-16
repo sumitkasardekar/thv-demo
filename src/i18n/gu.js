@@ -35,13 +35,16 @@ module.exports = {
     clinic: 'ડૉક્ટરનું દવાખાનું', dental: 'દાંતનું દવાખાનું', diagnostics: 'લેબ', hospital: 'હૉસ્પિટલ', physio: 'ફિઝિયો',
     petcare: 'પશુ દવાખાનું', ayurveda: 'આયુર્વેદ', ivf: 'IVF, મેટરનિટી', eyehospital: 'આંખની હૉસ્પિટલ', skinclinic: 'સ્કિન, હેર',
     homecare: 'હોમ નર્સિંગ', restaurant: 'રેસ્ટોરન્ટ', hotel: 'હોટલ, બેન્ક્વેટ', catering: 'કેટરિંગ', cloudkitchen: 'ટિફિન સર્વિસ',
+    homeservices: 'પ્લમ્બર, ઇલેક્ટ્રિશિયન', florist: 'ફૂલની દુકાન', homeopathy: 'હોમિયોપેથી', dietician: 'ડાયેટિશિયન',
     resort: 'રિસોર્ટ, હોમસ્ટે', realestate: 'બિલ્ડર', interiors: 'ઇન્ટિરિયર', construction: 'કૉન્ટ્રાક્ટર', architect: 'આર્કિટેક્ટ',
     pg: 'હોસ્ટેલ, PG', ca: 'CA, ટેક્સ', legal: 'વકીલ', insurance: 'વીમો', loans: 'લોન', recruitment: 'નોકરી, HR',
     coaching: 'ટ્યુશન ક્લાસ', school: 'શાળા', college: 'કૉલેજ', studyabroad: 'વિદેશમાં ભણતર', academy: 'સંગીત, ડાન્સ', driving: 'ડ્રાઇવિંગ સ્કૂલ',
     salon: 'સલૂન, પાર્લર', gym: 'જિમ', photography: 'ફોટો સ્ટુડિયો', yoga: 'યોગ', textile: 'કાપડ ઉદ્યોગ', solar: 'સોલાર',
     gems: 'હીરા', security: 'સિક્યોરિટી ગાર્ડ', logistics: 'ટ્રાન્સપોર્ટ', packers: 'પેકર્સ મૂવર્સ', cleaning: 'સાફસફાઈ',
     pestcontrol: 'પેસ્ટ કંટ્રોલ', travel: 'ટ્રાવેલ્સ', auto: 'ગેરેજ', events: 'લગ્ન, ઇવેન્ટ', ngo: 'NGO, ટ્રસ્ટ', temple: 'મંદિર ટ્રસ્ટ',
-    laundry: 'લોન્ડ્રી, ડ્રાય ક્લીન', cctv: 'CCTV', courier: 'કુરિયર', printing: 'પ્રિન્ટિંગ', pumps: 'પંપ, બોરવેલ', lifts: 'લિફ્ટ'
+    laundry: 'લોન્ડ્રી, ડ્રાય ક્લીન', cctv: 'CCTV', courier: 'કુરિયર', printing: 'પ્રિન્ટિંગ', pumps: 'પંપ, બોરવેલ', lifts: 'લિફ્ટ',
+    turf: 'ટર્ફ, બોક્સ ક્રિકેટ', library: 'લાઇબ્રેરી, સ્ટડી રૂમ', bridal: 'બ્રાઇડલ મેકઅપ, મહેંદી', taxi: 'ટેક્સી, ભાડાની ગાડી',
+    ceramics: 'ટાઇલ્સ, સેનિટરીવેર', dyes: 'ડાઇ, કેમિકલ', cnc: 'CNC જોબ વર્ક', brass: 'પિત્તળના પાર્ટ્સ', glass: 'કાચ, એલ્યુમિનિયમ બારી'
   },
   sampleBox: {
     kick: 'નવું',

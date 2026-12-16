@@ -36,13 +36,16 @@ module.exports = {
     clinic: 'ಡಾಕ್ಟರ್ ಕ್ಲಿನಿಕ್', dental: 'ಹಲ್ಲಿನ ಕ್ಲಿನಿಕ್', diagnostics: 'ಲ್ಯಾಬ್', hospital: 'ಆಸ್ಪತ್ರೆ', physio: 'ಫಿಸಿಯೋ',
     petcare: 'ಪಶು ಕ್ಲಿನಿಕ್', ayurveda: 'ಆಯುರ್ವೇದ', ivf: 'IVF, ಹೆರಿಗೆ ಆಸ್ಪತ್ರೆ', eyehospital: 'ಕಣ್ಣಿನ ಆಸ್ಪತ್ರೆ', skinclinic: 'ಸ್ಕಿನ್, ಹೇರ್',
     homecare: 'ಹೋಮ್ ನರ್ಸಿಂಗ್', restaurant: 'ಹೋಟೆಲ್, ರೆಸ್ಟೋರೆಂಟ್', hotel: 'ಲಾಡ್ಜ್, ಕಲ್ಯಾಣ ಮಂಟಪ', catering: 'ಕೇಟರಿಂಗ್', cloudkitchen: 'ಟಿಫಿನ್ ಸರ್ವೀಸ್',
+    homeservices: 'ಪ್ಲಂಬರ್, ಎಲೆಕ್ಟ್ರಿಷಿಯನ್', florist: 'ಹೂವಿನ ಅಂಗಡಿ', homeopathy: 'ಹೋಮಿಯೋಪತಿ', dietician: 'ಡಯಟೀಷಿಯನ್',
     resort: 'ರೆಸಾರ್ಟ್, ಹೋಮ್‌ಸ್ಟೇ', realestate: 'ಬಿಲ್ಡರ್', interiors: 'ಇಂಟೀರಿಯರ್', construction: 'ಕಾಂಟ್ರಾಕ್ಟರ್', architect: 'ಆರ್ಕಿಟೆಕ್ಟ್',
     pg: 'ಹಾಸ್ಟೆಲ್, PG', ca: 'CA, ಟ್ಯಾಕ್ಸ್', legal: 'ವಕೀಲರು', insurance: 'ವಿಮೆ', loans: 'ಸಾಲ', recruitment: 'ಉದ್ಯೋಗ, HR',
     coaching: 'ಕೋಚಿಂಗ್ ಕ್ಲಾಸ್', school: 'ಶಾಲೆ', college: 'ಕಾಲೇಜು', studyabroad: 'ವಿದೇಶದಲ್ಲಿ ಓದು', academy: 'ಸಂಗೀತ, ಡ್ಯಾನ್ಸ್', driving: 'ಡ್ರೈವಿಂಗ್ ಸ್ಕೂಲ್',
     salon: 'ಸಲೂನ್, ಪಾರ್ಲರ್', gym: 'ಜಿಮ್', photography: 'ಫೋಟೋ ಸ್ಟುಡಿಯೋ', yoga: 'ಯೋಗ', textile: 'ಬಟ್ಟೆ ಉದ್ಯಮ', solar: 'ಸೋಲಾರ್',
     gems: 'ವಜ್ರ', security: 'ಸೆಕ್ಯೂರಿಟಿ ಗಾರ್ಡ್', logistics: 'ಟ್ರಾನ್ಸ್‌ಪೋರ್ಟ್', packers: 'ಪ್ಯಾಕರ್ಸ್ ಮೂವರ್ಸ್', cleaning: 'ಕ್ಲೀನಿಂಗ್',
     pestcontrol: 'ಪೆಸ್ಟ್ ಕಂಟ್ರೋಲ್', travel: 'ಟ್ರಾವೆಲ್ ಏಜೆನ್ಸಿ', auto: 'ಗ್ಯಾರೇಜ್', events: 'ಮದುವೆ, ಇವೆಂಟ್', ngo: 'NGO, ಟ್ರಸ್ಟ್', temple: 'ದೇವಸ್ಥಾನ ಟ್ರಸ್ಟ್',
-    laundry: 'ಲಾಂಡ್ರಿ, ಡ್ರೈ ಕ್ಲೀನ್', cctv: 'CCTV', courier: 'ಕೊರಿಯರ್', printing: 'ಪ್ರಿಂಟಿಂಗ್', pumps: 'ಪಂಪ್, ಬೋರ್‌ವೆಲ್', lifts: 'ಲಿಫ್ಟ್'
+    laundry: 'ಲಾಂಡ್ರಿ, ಡ್ರೈ ಕ್ಲೀನ್', cctv: 'CCTV', courier: 'ಕೊರಿಯರ್', printing: 'ಪ್ರಿಂಟಿಂಗ್', pumps: 'ಪಂಪ್, ಬೋರ್‌ವೆಲ್', lifts: 'ಲಿಫ್ಟ್',
+    turf: 'ಟರ್ಫ್, ಬಾಕ್ಸ್ ಕ್ರಿಕೆಟ್', library: 'ಲೈಬ್ರರಿ, ಸ್ಟಡಿ ರೂಮ್', bridal: 'ಮದುವೆ ಮೇಕಪ್, ಮೆಹಂದಿ', taxi: 'ಟ್ಯಾಕ್ಸಿ, ಬಾಡಿಗೆ ಕಾರು',
+    ceramics: 'ಟೈಲ್ಸ್, ಸ್ಯಾನಿಟರಿವೇರ್', dyes: 'ಡೈ, ಕೆಮಿಕಲ್', cnc: 'CNC ಜಾಬ್ ವರ್ಕ್', brass: 'ಹಿತ್ತಾಳೆ ಪಾರ್ಟ್ಸ್', glass: 'ಗಾಜು, ಅಲ್ಯೂಮಿನಿಯಂ ಕಿಟಕಿ'
   },
   sampleBox: {
     kick: 'ಹೊಸದು',
