@@ -4,7 +4,7 @@ module.exports = {
   code: 'kn',
   name: 'ಕನ್ನಡ',
   title: 'Sample websites ಮತ್ತು ಬೆಲೆಗಳು · The Harsmit Ventures',
-  desc: n => `${n} ಬಗೆಯ ಬಿಸಿನೆಸ್‌ಗಳ sample websites ನೋಡಿ. ಫಿಕ್ಸ್ ಬೆಲೆ, ₹4,999 + GST ಇಂದ. Domain, hosting, payment gateway ಮುಂತಾದ add-ons ಬೆಲೆಗಳನ್ನೂ ಸ್ಪಷ್ಟವಾಗಿ ಬರೆದಿದ್ದೇವೆ.`,
+  desc: n => `${n} ಬಗೆಯ ಬಿಸಿನೆಸ್‌ಗಳ sample websites ನೋಡಿ. ಫಿಕ್ಸ್ ಬೆಲೆ, ₹4,999 + GST ಇಂದ. Domain, hosting ಮುಂತಾದ add-ons ಬೆಲೆಗಳೂ ಸ್ಪಷ್ಟವಾಗಿವೆ.`,
   langLabel: 'ಭಾಷೆ',
   nav: [['#samples', 'Samples'], ['#prices', 'ಬೆಲೆ'], ['#addons', 'Add-ons'], ['#terms', 'ಪೇಮೆಂಟ್'], ['index.html#quote', 'Quote ಪಡೆಯಿರಿ']],
   talk: 'ಮಾತನಾಡಿ',
@@ -15,7 +15,7 @@ module.exports = {
     kick: (n, from) => `${n} ಬಗೆಯ ಬಿಸಿನೆಸ್ · 3 ಡಿಸೈನ್ ಸ್ಟೈಲ್ · ${from} ಇಂದ`,
     h1: 'ನಿಮ್ಮ ಬಿಸಿನೆಸ್‌ಗಾಗಿ ಮಾಡಿದ website. Generate ಮಾಡಿದ್ದಲ್ಲ.',
     line: 'ನಿಮ್ಮ ಮಾತುಗಳು, ನಿಮ್ಮ ಫೋಟೋಗಳು, ನಿಮ್ಮ ಬಿಸಿನೆಸ್. ಮನುಷ್ಯರೇ ಬರೆಯುತ್ತಾರೆ, ಡಿಸೈನ್ ಮಾಡುತ್ತಾರೆ ಮತ್ತು ಪರಿಶೀಲಿಸುತ್ತಾರೆ.',
-    p: from => `ನಿಮ್ಮ ಬಿಸಿನೆಸ್ ಮತ್ತು ಲೆವೆಲ್ ಆರಿಸಿ, ನಂತರ sample website ತೆರೆದು ಅದನ್ನು ನಿಜವಾದ website ತರಹ ಬಳಸಿ ನೋಡಿ. ಬೆಲೆಗಳು ಫಿಕ್ಸ್, ಮೊದಲೇ ಸ್ಪಷ್ಟವಾಗಿ ಬರೆದಿವೆ, ${from} + GST ಇಂದ.`,
+    p: from => `THV ಭಾರತದಾದ್ಯಂತ ಸಣ್ಣ ಮತ್ತು ಬೆಳೆಯುತ್ತಿರುವ ಬಿಸಿನೆಸ್‌ಗಳಿಗೆ website ಮಾಡುತ್ತದೆ, ಅಂಗಡಿ ಮತ್ತು ಕ್ಲಿನಿಕ್‌ಗಳಿಂದ ಶಾಲೆ ಮತ್ತು ಫ್ಯಾಕ್ಟರಿಗಳವರೆಗೆ. ಫಿಕ್ಸ್ ಬೆಲೆಗಳು, ${from} + GST ಇಂದ. ನಿಮ್ಮ ಬಿಸಿನೆಸ್ ಆರಿಸಿ live sample ತೆರೆಯಿರಿ.`,
     prices: 'ಬೆಲೆಗಳನ್ನು ನೋಡಿ'
   },
   pick: {
@@ -176,6 +176,19 @@ module.exports = {
       'Work starts when we have your text and photos': 'ನಿಮ್ಮ text ಮತ್ತು ಫೋಟೋ ಸಿಕ್ಕ ನಂತರ ಕೆಲಸ ಶುರು ಆಗುತ್ತದೆ',
       'Changes after go-live are charged separately': 'Website live ಆದ ನಂತರದ ಬದಲಾವಣೆಗಳಿಗೆ ಬೇರೆ ಚಾರ್ಜ್'
     }
+  },
+  // Visible FAQ and the FAQPage JSON-LD (src/websites-seo.js fills in prices and days from data.js). Only what is true.
+  faq: {
+    h: 'Website ಬಗ್ಗೆ ಪ್ರಶ್ನೆಗಳು',
+    items: [
+      ['ಅಹಮದಾಬಾದ್‌ನಲ್ಲಿ website ಮಾಡಿಸಲು ಎಷ್ಟು ಖರ್ಚಾಗುತ್ತದೆ?', (s, e, g, n) => `ನಮ್ಮ ಬೆಲೆಗಳು ಫಿಕ್ಸ್, ಪ್ರತಿ ಗ್ರಾಹಕರಿಗೂ ಒಂದೇ, ಅಹಮದಾಬಾದ್‌ನಲ್ಲಾಗಲಿ ಭಾರತದ ಎಲ್ಲಾದರೂ ಆಗಲಿ. Starter plans ${s} ಇಂದ ಶುರು. ಮೂರು business ಲೆವೆಲ್‌ಗಳು: Essential ${e}, Growth ${g} ಮತ್ತು Enterprise ${n}. ಎಲ್ಲಾ ಬೆಲೆಗಳು + 18% GST.`],
+      ['ತಯಾರಾಗಲು ಎಷ್ಟು ಸಮಯ ಬೇಕು?', (a, b, c) => `Starter plans ಗೆ ${a} ರಿಂದ ${b} working days, Essential ಮತ್ತು Growth ಗೆ ${c} working days ಬೇಕು, ನಿಮ್ಮ advance, text ಮತ್ತು ಫೋಟೋಗಳು ಸಿಕ್ಕ ದಿನದಿಂದ. Enterprise ಸಮಯವನ್ನು ನಿಮ್ಮ quotation ನಲ್ಲಿ ನಿರ್ಧರಿಸಲಾಗುತ್ತದೆ.`],
+      ['Domain ಮತ್ತು hosting ಸಿಗುತ್ತದೆಯೇ?', (d, hs, hb, em) => `ಇವುಗಳ ಬೆಲೆ ಬೇರೆ, ಹಾಗಾಗಿ ನಿಮಗೆ ಬೇಕಾದದ್ದಕ್ಕೆ ಮಾತ್ರ ಹಣ ಕೊಡುತ್ತೀರಿ. Domain ವರ್ಷಕ್ಕೆ ${d} ಇಂದ, ನಿಮ್ಮ ಹೆಸರಿನಲ್ಲಿ ಖರೀದಿಸಲಾಗುತ್ತದೆ. SSL ಜೊತೆ hosting Starter plans ಗೆ ವರ್ಷಕ್ಕೆ ${hs}, business plans ಗೆ ವರ್ಷಕ್ಕೆ ${hb}. ನಿಮ್ಮ ಬಳಿ ಈಗಾಗಲೇ domain ಅಥವಾ hosting ಇದ್ದರೆ, ಅದೇ ಮುಂದುವರಿಯುತ್ತದೆ. Business email setup ${em}; mailbox ಬಿಲ್ ಅನ್ನು email provider ಕೊಡುತ್ತಾರೆ.`],
+      ['ನಾನೇ website ಬದಲಾಯಿಸಬಹುದೇ?', (r1, r2, amc, k) => `ಬದಲಾವಣೆಗಳನ್ನು ನಮ್ಮ ಟೀಮ್ ಮಾಡುತ್ತದೆ, ಹಾಗಾಗಿ ನೀವು ಯಾವುದೇ software ಕಲಿಯಬೇಕಿಲ್ಲ. Live ಆಗುವ ಮೊದಲು ನಿಮ್ಮ plan ನಲ್ಲಿ ${r1} ರಿಂದ ${r2} ಸುತ್ತು ಬದಲಾವಣೆಗಳಿವೆ. ನಂತರ yearly maintenance, ವರ್ಷಕ್ಕೆ ${amc} ಇಂದ, ನಲ್ಲಿ updates, backup ಮತ್ತು ವರ್ಷಕ್ಕೆ ${k} ವರೆಗೆ ಸಣ್ಣ ಬದಲಾವಣೆಗಳಿವೆ. Live ಆದ ನಂತರದ ಇತರ ಬದಲಾವಣೆಗಳಿಗೆ ಬೇರೆಯಾಗಿ quote ಕೊಡುತ್ತೇವೆ.`],
+      ['ಫೋನ್‌ನಲ್ಲಿ ಸರಿಯಾಗಿ ಕೆಲಸ ಮಾಡುತ್ತದೆಯೇ?', 'ಹೌದು. ಪ್ರತಿ website ಪ್ರತಿ ಫೋನ್‌ನಲ್ಲೂ ಕೆಲಸ ಮಾಡುತ್ತದೆ, call ಮತ್ತು WhatsApp ಬಟನ್‌ಗಳ ಜೊತೆ. Live ಆಗುವ ಮೊದಲು ಒಬ್ಬ ವ್ಯಕ್ತಿ ಪ್ರತಿ ಪೇಜ್ ಅನ್ನು ಸಣ್ಣ ಫೋನ್, ಟ್ಯಾಬ್ಲೆಟ್, ಲ್ಯಾಪ್‌ಟಾಪ್ ಮತ್ತು ದೊಡ್ಡ ಸ್ಕ್ರೀನ್‌ನಲ್ಲಿ ಪರಿಶೀಲಿಸುತ್ತಾರೆ.'],
+      ['Website ನನ್ನ ಬಿಸಿನೆಸ್‌ಗಾಗಿ ಮಾಡಲಾಗುತ್ತದೆಯೇ, ಅಥವಾ template ಆ?', 'Starter plans ನಲ್ಲಿ ನಮ್ಮ sample library ಯ ಡಿಸೈನ್ ಅನ್ನು ನಿಮ್ಮ ಬಣ್ಣಗಳು, ನಿಮ್ಮ text ಮತ್ತು ಫೋಟೋಗಳೊಂದಿಗೆ ಹೊಂದಿಸಲಾಗುತ್ತದೆ. Essential ಮತ್ತು ಅದಕ್ಕಿಂತ ಮೇಲಿನ plans ನಲ್ಲಿ ಡಿಸೈನ್ ನಿಮ್ಮ ಬಿಸಿನೆಸ್‌ಗಾಗಿ ಮಾಡಲಾಗುತ್ತದೆ. ಎರಡರಲ್ಲೂ website ಕೈಯಿಂದ ಮಾಡಲಾಗುತ್ತದೆ ಮತ್ತು ಪ್ರತಿ ಪೇಜ್ ನಿಮ್ಮ ಬಿಸಿನೆಸ್ ಬಗ್ಗೆ ಇರುತ್ತದೆ.'],
+      ['Essential, Growth ಮತ್ತು Enterprise ಎಂದರೇನು?', (e, g, n, s) => `ಇವು ಮೂರು ಲೆವೆಲ್‌ಗಳು, ಇವುಗಳ live sample ಗಳನ್ನು ಈ ಪೇಜ್‌ನಲ್ಲಿ ತೆರೆಯಬಹುದು, ಸರಳದಿಂದ premium ವರೆಗೆ: Essential ${e}, Growth ${g} ಮತ್ತು Enterprise ${n}, ಪ್ರತಿಯೊಂದೂ + 18% GST. ${s} ಇಂದ ಶುರುವಾಗುವ Starter plans ನಲ್ಲಿ Essential ಡಿಸೈನ್ ಕಡಿಮೆ ಪೇಜ್‌ಗಳೊಂದಿಗೆ ಇರುತ್ತದೆ.`]
+    ]
   },
   cta: {
     h: 'ನಿಮ್ಮ website ಬಗ್ಗೆ ಮಾತನಾಡಿ',

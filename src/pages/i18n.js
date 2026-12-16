@@ -116,11 +116,12 @@ function fill(){const g=cat.value,keep=ind.value;ind.innerHTML='';[...new Set(al
 cat.addEventListener('change',fill);ind.addEventListener('change',upd);lvl.addEventListener('change',upd);$('[data-ipick]').addEventListener('submit',e=>e.preventDefault());upd()}</script>`;
 
   const site = D.site.replace(/\/$/, '');
-  const head = `<link rel="stylesheet" href="/assets/i18n.css">${C.alternates(site)}`;
+  const SEO = require('../websites-seo.js'), FAQ = SEO.faq(D, L.faq);
+  const head = `<link rel="stylesheet" href="/assets/i18n.css">${C.alternates(site)}${SEO.jsonld(D, { lang: L.code, url: `${SEO.WWW}/websites/${L.code}`, crumb: L.name, items: FAQ })}`;
   const html = shell.page({
     title: L.title, desc: L.desc(list.length), depth: 1, lang: L.code, dir: L.dir, nav: L.nav, canonical: `${site}/${L.code}`, head,
     talk: L.talk, talkHref: waLink(L.waTalk),
-    body: hero + made + sampleBox + levels + pricing + kits + addons + cta, script
+    body: hero + made + sampleBox + levels + pricing + kits + addons + SEO.faqSection(esc, L.faq.h, FAQ) + cta, script
   });
   return html;
 }

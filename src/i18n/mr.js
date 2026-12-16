@@ -4,7 +4,7 @@ module.exports = {
   code: 'mr',
   name: 'मराठी',
   title: 'Sample websites आणि किंमती · The Harsmit Ventures',
-  desc: n => `${n} प्रकारच्या बिझनेसच्या sample websites बघा. फिक्स किंमत, ₹4,999 + GST पासून. Domain, hosting, payment gateway सारख्या add-ons च्या किंमतीही स्पष्ट लिहिल्या आहेत.`,
+  desc: n => `${n} प्रकारच्या बिझनेसच्या sample websites बघा. फिक्स किंमत, ₹4,999 + GST पासून. Domain, hosting सारख्या add-ons च्या किंमतीही स्पष्ट आहेत.`,
   langLabel: 'भाषा',
   nav: [['#samples', 'Samples'], ['#prices', 'किंमती'], ['#addons', 'Add-ons'], ['#terms', 'पेमेंट'], ['index.html#quote', 'Quote घ्या']],
   talk: 'बोला',
@@ -15,7 +15,7 @@ module.exports = {
     kick: (n, from) => `${n} प्रकारचे बिझनेस · 3 डिझाइन स्टाइल · ${from} पासून`,
     h1: 'तुमच्या बिझनेससाठी बनवलेली website. Generate केलेली नाही.',
     line: 'तुमचे शब्द, तुमचे फोटो, तुमचा बिझनेस. माणसे लिहितात, डिझाइन करतात आणि तपासतात.',
-    p: from => `तुमचा बिझनेस आणि लेव्हल निवडा, मग sample website उघडून ती खऱ्या website सारखी वापरून बघा. किंमती फिक्स आहेत आणि आधीच स्पष्ट लिहिल्या आहेत, ${from} + GST पासून.`,
+    p: from => `THV संपूर्ण भारतातील लहान आणि वाढणाऱ्या बिझनेससाठी website बनवते, दुकाने आणि क्लिनिकपासून शाळा आणि कारखान्यांपर्यंत. फिक्स किंमती, ${from} + GST पासून. तुमचा बिझनेस निवडा आणि live sample उघडा.`,
     prices: 'किंमती बघा'
   },
   pick: {
@@ -176,6 +176,19 @@ module.exports = {
       'Work starts when we have your text and photos': 'तुमचा text आणि फोटो मिळाल्यावर काम सुरू होतं',
       'Changes after go-live are charged separately': 'Website live झाल्यानंतरच्या बदलांचा चार्ज वेगळा आहे'
     }
+  },
+  // Visible FAQ and the FAQPage JSON-LD (src/websites-seo.js fills in prices and days from data.js). Only what is true.
+  faq: {
+    h: 'Website बद्दल प्रश्न',
+    items: [
+      ['अहमदाबादमध्ये website बनवायला किती खर्च येतो?', (s, e, g, n) => `आमच्या किंमती फिक्स आहेत आणि प्रत्येक ग्राहकासाठी सारख्याच, अहमदाबादमध्ये किंवा भारतात कुठेही. Starter plans ${s} पासून सुरू होतात. तीन business लेव्हल आहेत: Essential ${e}, Growth ${g} आणि Enterprise ${n}. सर्व किंमती + 18% GST आहेत.`],
+      ['Website बनायला किती वेळ लागतो?', (a, b, c) => `Starter plans ला ${a} ते ${b} working days आणि Essential व Growth ला ${c} working days लागतात, तुमचा advance, text आणि फोटो मिळाल्यापासून. Enterprise ची वेळ तुमच्या quotation मध्ये ठरते.`],
+      ['Domain आणि hosting मिळते का?', (d, hs, hb, em) => `यांच्या किंमती वेगळ्या आहेत, म्हणजे तुम्ही फक्त गरजेच्या गोष्टींचे पैसे देता. Domain वर्षाला ${d} पासून, तुमच्या नावावर घेतले जाते. SSL सह hosting Starter plans वर वर्षाला ${hs} आणि business plans वर वर्षाला ${hb} आहे. तुमच्याकडे आधीच domain किंवा hosting असेल तर तेच चालू राहील. Business email setup ${em} आहे; mailbox चे बिल email provider देतो.`],
+      ['मी स्वतः website बदलू शकतो का?', (r1, r2, amc, k) => `बदल आमची टीम करते, त्यामुळे तुम्हाला कोणतेही software शिकावे लागत नाही. Live होण्याआधी तुमच्या plan मध्ये ${r1} ते ${r2} राउंड बदल असतात. त्यानंतर yearly maintenance, वर्षाला ${amc} पासून, मध्ये updates, backup आणि वर्षाला ${k} पर्यंत छोटे बदल असतात. Live झाल्यानंतरच्या इतर बदलांचे quote वेगळे दिले जाते.`],
+      ['Website फोनवर नीट चालेल का?', 'हो. प्रत्येक website प्रत्येक फोनवर चालते, call आणि WhatsApp बटणांसह. Live होण्याआधी एक माणूस प्रत्येक पेज लहान फोन, टॅबलेट, लॅपटॉप आणि मोठ्या स्क्रीनवर तपासतो.'],
+      ['Website माझ्या बिझनेससाठी बनते की template असते?', 'Starter plans मध्ये आमच्या sample library मधले डिझाइन तुमचे रंग, तुमचा text आणि फोटो वापरून लावले जाते. Essential आणि त्यावरच्या plans मध्ये डिझाइन तुमच्या बिझनेससाठी बनवले जाते. दोन्हीमध्ये website हाताने बनते आणि प्रत्येक पेज तुमच्या बिझनेसबद्दल असते.'],
+      ['Essential, Growth आणि Enterprise म्हणजे काय?', (e, g, n, s) => `हे तीन लेव्हल आहेत ज्यांचे live sample तुम्ही या पेजवर उघडू शकता, साध्यापासून premium पर्यंत: Essential ${e}, Growth ${g} आणि Enterprise ${n}, प्रत्येकी + 18% GST. ${s} पासून सुरू होणाऱ्या Starter plans मध्ये Essential डिझाइन कमी पेजसह असते.`]
+    ]
   },
   cta: {
     h: 'तुमच्या website बद्दल बोलूया',

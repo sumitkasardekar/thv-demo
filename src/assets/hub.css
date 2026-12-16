@@ -687,3 +687,8 @@ html[data-theme=dark] .vsn.yes i{color:#5fd08f}
 @media (max-width:860px){.vsg{grid-template-columns:1fr}}
 @media (max-width:760px){.mgrid,.mstep{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:480px){.mgrid,.mstep{grid-template-columns:1fr}.vsc .hb{width:100%}}
+/* FAQ on the showroom home and language homes (search and answer engines read the same words from JSON-LD) */
+.hfaq{padding:clamp(48px,6vw,80px) 0}
+.hfaq .pfaq{max-width:860px}
+.hfaq .pfaq summary{padding:6px 0}
+.hfaq .pfaq p{font-size:16px}

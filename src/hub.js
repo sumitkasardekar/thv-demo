@@ -24,7 +24,7 @@ module.exports = function hubPages(ctx, ready) {
   const ext = 'target="_blank" rel="noopener"';
 
   const head = (title, desc, canonical, extra = '') => `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title>
-<meta name="description" content="${esc(desc)}"><link rel="canonical" href="${canonical}">${C.alternates(site)}
+<meta name="description" content="${esc(desc)}"><meta name="robots" content="index,follow"><link rel="canonical" href="${canonical}">${C.alternates(site)}
 ${require('./og.js').ogTags(esc, { title, desc, url: canonical })}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -168,10 +168,11 @@ setSty(['classic','modern','bold'].includes(st)?st:'classic');
 const h=location.hash.slice(1);if(h&&document.getElementById(h)&&document.getElementById(h).classList.contains('panel'))show(h,true);else sync();
 }</script>`;
 
-  const home = head('Sample Websites and Prices · The Harsmit Ventures', `See working sample websites for ${list.length} industries, see why every business needs a website today, and get fixed website prices from ${inr(fromSmall)} plus GST.`, site + '/') + `<body>
+  const SEO = require('./websites-seo.js'), FAQ = SEO.faq(D);
+  const home = head('Websites made for your business · The Harsmit Ventures', `Websites made for your business, not generated. Live samples for ${list.length} industries and fixed prices from ${inr(fromSmall)} plus GST, shown upfront.`, site + '/', SEO.jsonld(D, { url: SEO.WWW + '/websites', items: FAQ })) + `<body>
 ${header('')}
 <main>
-<section class="intro"><div class="w ig"><div><p class="kick">${list.length} industries · 3 design styles · from ${inr(fromSmall)}</p><h1>Made for your business. <em>Not generated.</em></h1><p class="hline">Your words, your photos, your business. Written, designed and checked by people.</p><p>Choose your industry, a design style and a level. Open the sample and click around like a real website. Prices are fixed and shown upfront, from ${inr(fromSmall)} plus GST.</p></div>
+<section class="intro"><div class="w ig"><div><p class="kick">${list.length} industries · 3 design styles · from ${inr(fromSmall)}</p><h1>Made for your business. <em>Not generated.</em></h1><p class="hline">Your words, your photos, your business. Written, designed and checked by people.</p><p>The Harsmit Ventures (THV) builds websites for small and growing businesses across India, from shops and clinics to schools and factories. Fixed prices from ${inr(fromSmall)} plus GST. Pick your industry and open a live sample.</p></div>
 <form class="finder" data-finder aria-label="Find a sample website">
 <label class="fd"><span>Category</span><select data-cat><option value="">All categories</option>${groups.map(g => `<option>${esc(g)}</option>`).join('')}</select></label>
 <label class="fd"><span>Industry</span><select data-ind>${opts(first)}</select></label>
@@ -191,6 +192,7 @@ ${made}
 <div class="marq" aria-label="Industries with sample websites"><div>${[...list, ...list].map(x => `<span><i class="bi ${ready[x.slug].icon}"></i>${esc(x.name)}</span>`).join('')}</div></div>
 <div class="w" id="samples">${panels}</div>
 ${versus}${build}${realWork}${videos}${why}${teaser}
+${SEO.faqSection(esc, SEO.EN_FAQ.h, FAQ)}
 </main>
 ${LEGAL.footer()}
 ${homeScript}</body></html>`;

@@ -15,7 +15,7 @@ module.exports = {
     kick: (n, from) => `${n} রকমের ব্যবসা · 3টি ডিজাইন স্টাইল · ${from} থেকে`,
     h1: 'আপনার ব্যবসার জন্য তৈরি website। Generate করা নয়।',
     line: 'আপনার কথা, আপনার ছবি, আপনার ব্যবসা। মানুষ লেখেন, ডিজাইন করেন আর যাচাই করেন।',
-    p: from => `আপনার ব্যবসা আর লেভেল বেছে নিন, তারপর sample website খুলে আসল website এর মতো চালিয়ে দেখুন। দাম ফিক্সড এবং আগে থেকেই পরিষ্কার লেখা আছে, ${from} + GST থেকে।`,
+    p: from => `THV সারা ভারতে ছোট ও বাড়তে থাকা ব্যবসার জন্য website বানায়, দোকান আর ক্লিনিক থেকে স্কুল আর কারখানা পর্যন্ত। ফিক্সড দাম, ${from} + GST থেকে। আপনার ব্যবসা বেছে live sample খুলুন।`,
     prices: 'দাম দেখুন'
   },
   pick: {
@@ -176,6 +176,19 @@ module.exports = {
       'Work starts when we have your text and photos': 'আপনার text আর ছবি পেলে তবেই কাজ শুরু হয়',
       'Changes after go-live are charged separately': 'Website live হওয়ার পরের বদলের চার্জ আলাদা'
     }
+  },
+  // Visible FAQ and the FAQPage JSON-LD (src/websites-seo.js fills in prices and days from data.js). Only what is true.
+  faq: {
+    h: 'Website নিয়ে প্রশ্ন',
+    items: [
+      ['আহমেদাবাদে একটি website বানাতে কত খরচ?', (s, e, g, n) => `আমাদের দাম ফিক্সড এবং সব ক্রেতার জন্য একই, আহমেদাবাদে বা ভারতের যেকোনো জায়গায়। Starter plan শুরু ${s} থেকে। তিনটি business লেভেল: Essential ${e}, Growth ${g} আর Enterprise ${n}। সব দাম + 18% GST।`],
+      ['তৈরি হতে কত সময় লাগে?', (a, b, c) => `Starter plan এ ${a} থেকে ${b} working day আর Essential ও Growth এ ${c} working day লাগে, আপনার advance, text আর ছবি পাওয়ার দিন থেকে। Enterprise এর সময় আপনার quotation এ ঠিক হয়।`],
+      ['Domain আর hosting কি পাওয়া যায়?', (d, hs, hb, em) => `এগুলোর দাম আলাদা, যাতে আপনি শুধু দরকারি জিনিসের দাম দেন। Domain বছরে ${d} থেকে, আপনার নামে কেনা হয়। SSL সহ hosting Starter plan এ বছরে ${hs} আর business plan এ বছরে ${hb}। আপনার আগে থেকে domain বা hosting থাকলে সেটাই চলবে। Business email setup ${em}; mailbox এর বিল দেয় email provider।`],
+      ['আমি কি নিজে website বদলাতে পারব?', (r1, r2, amc, k) => `বদল করে আমাদের টিম, তাই কোনো software শিখতে হবে না। Live হওয়ার আগে আপনার plan এ ${r1} থেকে ${r2} রাউন্ড বদল থাকে। তারপর yearly maintenance, বছরে ${amc} থেকে, এ থাকে update, backup আর বছরে ${k}টি পর্যন্ত ছোট বদল। Live হওয়ার পরে অন্য বদলের quote আলাদা দেওয়া হয়।`],
+      ['ফোনে কি ঠিকমতো চলবে?', 'হ্যাঁ। প্রতিটি website সব ফোনে চলে, call আর WhatsApp বোতাম সহ। Live হওয়ার আগে একজন মানুষ প্রতিটি পেজ ছোট ফোন, ট্যাবলেট, ল্যাপটপ আর বড় স্ক্রিনে যাচাই করেন।'],
+      ['Website কি আমার ব্যবসার জন্য তৈরি, না template?', 'Starter plan এ আমাদের sample library র একটি ডিজাইন আপনার রং, আপনার text আর ছবি দিয়ে সাজানো হয়। Essential আর তার ওপরের plan এ ডিজাইন আপনার ব্যবসার জন্য তৈরি হয়। দুটোতেই website হাতে তৈরি, আর প্রতিটি পেজ আপনার ব্যবসা নিয়ে।'],
+      ['Essential, Growth আর Enterprise কী?', (e, g, n, s) => `এগুলো তিনটি লেভেল, যাদের live sample আপনি এই পেজে খুলতে পারেন, সাধারণ থেকে premium: Essential ${e}, Growth ${g} আর Enterprise ${n}, প্রতিটি + 18% GST। ${s} থেকে শুরু Starter plan এ Essential ডিজাইন কম পেজ সহ থাকে।`]
+    ]
   },
   cta: {
     h: 'আপনার website নিয়ে কথা বলুন',
