@@ -67,6 +67,7 @@ module.exports = ctx => {
     pg: ['gbp', 'reviews', 'book', 'pay', 'waauto'], coworking: ['book', 'pay', 'crmlite', 'gbp', 'reviews'],
     driving: ['book', 'gbp', 'reviews', 'pay', 'waauto'], college: ['waauto', 'crmpro', 'lang', 'bot', 'app'],
     photography: ['book', 'gbp', 'reviews', 'pay', 'crmlite'], gym: ['book', 'pay', 'waauto', 'gbp', 'app'],
+    turf: ['book', 'pay', 'waauto', 'gbp', 'reviews'], bridal: ['book', 'wa', 'gbp', 'reviews', 'pay'], library: ['book', 'pay', 'gbp', 'reviews', 'waauto'], taxi: ['book', 'waauto', 'pay', 'gbp', 'reviews'],
     packers: ['book', 'gbp', 'reviews', 'crmlite', 'bill'], travel: ['crmlite', 'waauto', 'pay', 'bot', 'reviews'], events: ['crmlite', 'waauto', 'gbp', 'reviews', 'pay'],
     ngo: ['pay', 'lang', 'crm', 'waauto', 'seo'], temple: ['pay', 'lang', 'waauto', 'gbp', 'app'], courier: ['waauto', 'bot', 'bill', 'gbp', 'crm'], logistics: ['crmlite', 'bot', 'waauto', 'seo', 'dash'],
     security: ['crmlite', 'seo', 'gbp', 'bill', 'dash'], gems: ['wa', 'lang', 'pay', 'crmlite', 'seo'], exim: ['crmlite', 'lang', 'seo', 'bot', 'dash'],

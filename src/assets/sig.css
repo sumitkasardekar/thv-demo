@@ -24,7 +24,7 @@ html[data-style=bold] .sigpts i{color:var(--a)}
 .sigsplit{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,64px);align-items:center}
 .sigw{background:var(--card);border:1px solid var(--line);border-radius:calc(var(--r) + 6px);padding:clamp(18px,3vw,30px);box-shadow:0 30px 70px -40px color-mix(in srgb,var(--p) 60%,transparent)}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
-.tabs button{border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:999px;padding:8px 16px;font:600 14px Inter,sans-serif;cursor:pointer;min-height:40px}
+.tabs button{border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:999px;padding:8px 16px;font:600 14px Inter,sans-serif;cursor:pointer;min-height:44px}
 .tabs button[aria-selected=true]{background:var(--p);border-color:var(--p);color:#fff}
 html[data-style=bold] .tabs button[aria-selected=true]{background:var(--a);border-color:var(--a)}
 
