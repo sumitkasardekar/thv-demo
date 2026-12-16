@@ -32,12 +32,12 @@ module.exports = {
  catIcons: ["bi-emoji-smile", "bi-person-arms-up", "bi-puzzle", "bi-book", "bi-droplet", "bi-moon-stars"],
  // The first 8 products are featured on the home page.
  products: [
-  { name: "Muslin swaddle set of 3", cat: "Baby Care", price: 1199, mrp: 1399, desc: "Soft cotton muslin, 100 x 100 cm, in three prints.", badge: "Popular", ph: 3 },
+  { name: "Muslin swaddle set of 3", cat: "Baby Care", price: 1199, mrp: 1399, desc: "Soft cotton muslin, 100 x 100 cm, in three prints.", badge: "Popular" },
   { name: "Cotton jhabla set of 5, 0 to 6 months", cat: "Baby Clothing", price: 699, desc: "Front-tie jhablas in soft cotton with no tags to scratch.", ph: 4 },
-  { name: "Channapatna stacking toy", cat: "Wooden Toys", price: 549, desc: "Turned wood with lacquer colours, made in Karnataka.", badge: "Handmade", ph: 5 },
-  { name: "Kids kurta pyjama, 2 to 8 years", cat: "Kids Clothing", price: 899, mrp: 1099, desc: "Cotton kurta with a soft pyjama, ready for festivals.", ph: 6 },
-  { name: "Picture book set, Hindi and English", cat: "Books & Learning", price: 499, desc: "Five board books on animals, fruits, colours and shapes.", badge: "New", ph: 7 },
-  { name: "Cotton dohar, cot size", cat: "Nursery & Bedding", price: 1499, desc: "Light Jaipuri print dohar for all seasons.", ph: 8 },
+  { name: "Channapatna stacking toy", cat: "Wooden Toys", price: 549, desc: "Turned wood with lacquer colours, made in Karnataka.", badge: "Handmade", ph: 3 },
+  { name: "Kids kurta pyjama, 2 to 8 years", cat: "Kids Clothing", price: 899, mrp: 1099, desc: "Cotton kurta with a soft pyjama, ready for festivals." },
+  { name: "Picture book set, Hindi and English", cat: "Books & Learning", price: 499, desc: "Five board books on animals, fruits, colours and shapes.", badge: "New" },
+  { name: "Cotton dohar, cot size", cat: "Nursery & Bedding", price: 1499, desc: "Light Jaipuri print dohar for all seasons." },
   { name: "Hand-knitted baby booties", cat: "Baby Clothing", price: 349, desc: "Knitted by women's groups in Ludhiana. 0 to 12 months." },
   { name: "Alphabet wooden puzzle", cat: "Books & Learning", price: 649, desc: "Raised letters A to Z in a wooden tray." },
   { name: "Wooden pull-along duck", cat: "Wooden Toys", price: 799, desc: "Wheels that turn and a cotton string to pull." },

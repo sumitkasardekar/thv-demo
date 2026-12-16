@@ -21,6 +21,9 @@ html[data-style=bold] .shb:hover{border-color:var(--a);color:#fff}
 .is-shop.navfit .burger{margin-left:auto}
 @media (max-width:520px){.shbtns .shsearch{display:none}.shbtns{margin-left:4px;gap:2px}.is-shop .hd{gap:8px}}
 @media (max-width:360px){.is-shop.lv-enterprise .langsw{display:none}}
+/* small phones: the wishlist opens from the cart drawer, so the header keeps room for the logo */
+@media (max-width:420px){.shbtns [data-wishopen]{display:none}}
+.sdrwh .sdw{margin-left:auto}
 
 /* ---------- product cards ---------- */
 .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:18px}
