@@ -222,3 +222,5 @@ html.framed .tnudge{display:none}
 .hero.ph .banner .lead{color:rgba(255,255,255,.9)}
 .hero.ph .banner .btn.sec{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.55);color:#fff;backdrop-filter:blur(6px)}
 .hero.ph .lead,.hero.ph h1{text-shadow:0 2px 18px rgba(0,0,0,.28)}
+/* Hero and page headings never split a word in the middle; demo.js steps the font size down instead until the longest word fits */
+main h1{overflow-wrap:normal;word-break:normal;hyphens:manual}

@@ -323,3 +323,9 @@ n.querySelector('[data-nudgex]').addEventListener('click',()=>{n.hidden=true;try
     if (l0 === 'hi') set('hi', true);
   }
 }
+// Long single words in a page heading (a long brand name, an uppercase Bold heading) never break mid-word or overflow:
+// the heading steps its font size down until its longest word fits the column.
+(function(){if(window.thvH1Fit)return;window.thvH1Fit=1;const hs=[...document.querySelectorAll('main h1')];if(!hs.length)return;
+function fit(){hs.forEach(h=>{h.style.fontSize='';let n=0;while(h.scrollWidth>h.clientWidth&&n++<40){const f=parseFloat(getComputedStyle(h).fontSize);if(f<=20)break;h.style.fontSize=(f*0.95)+'px';}});}
+fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);
+new MutationObserver(fit).observe(document.documentElement,{attributes:true,attributeFilter:['data-style']});})();
