@@ -46,15 +46,15 @@ html[data-style=bold] .phmain{box-shadow:-14px 14px 0 var(--a)}
 .hero.ph{position:relative;isolation:isolate;overflow:hidden;color:#fff;background:#0b1018}
 .hero.ph>.phbg{position:absolute;inset:0;z-index:-1}
 .phbg{position:absolute;inset:0;overflow:hidden}
-.phov{position:absolute;inset:0;background:linear-gradient(100deg,color-mix(in srgb,var(--ink) 92%,transparent) 0%,color-mix(in srgb,var(--ink) 74%,transparent) 45%,color-mix(in srgb,var(--ink) 30%,transparent) 100%)}
-html[data-style=modern] .phov{background:linear-gradient(110deg,color-mix(in srgb,var(--p) 88%,#000) 0%,color-mix(in srgb,var(--p) 62%,transparent) 50%,color-mix(in srgb,var(--p) 18%,transparent) 100%)}
+.phov{position:absolute;inset:0;background:linear-gradient(100deg,color-mix(in srgb,var(--ink) 92%,transparent) 0%,color-mix(in srgb,var(--ink) 74%,transparent) 45%,color-mix(in srgb,var(--ink) 52%,transparent) 100%)}
+html[data-style=modern] .phov{background:linear-gradient(110deg,color-mix(in srgb,var(--p) 70%,#000) 0%,color-mix(in srgb,color-mix(in srgb,var(--p) 65%,#000) 78%,transparent) 50%,color-mix(in srgb,color-mix(in srgb,var(--p) 60%,#000) 55%,transparent) 100%)}
 html[data-style=bold] .phov{background:linear-gradient(180deg,rgba(6,8,12,.55),rgba(6,8,12,.86)),linear-gradient(90deg,color-mix(in srgb,var(--a) 35%,transparent),transparent 60%)}
 html[data-style=classic] .phbg img{filter:saturate(.85)}
 html[data-style=bold] .phbg img{filter:grayscale(.35) contrast(1.1)}
 .hero.ph .motif,.hero.ph .art,.hero.ph .hdiv{display:none}
 .hero.ph .htext,.hero.ph .htext h1,.hero.ph>.wrap>h1,.hero.ph h1{color:#fff}
 .hero.ph .lead,.hero.ph .htext p,.hero.ph .badges li,.hero.ph .ticks li{color:rgba(255,255,255,.88)}
-.hero.ph .kick{color:color-mix(in srgb,var(--a) 22%,#fff);text-shadow:0 1px 10px rgba(0,0,0,.45)}
+.hero.ph .kick{color:color-mix(in srgb,var(--a) 22%,#fff);text-shadow:0 1px 12px rgba(0,0,0,.55)}
 .hero.ph .kick span{color:inherit}
 .hero.ph .stats{border-color:rgba(255,255,255,.22)}
 .hero.ph .stats b{color:#fff}.hero.ph .stats span{color:rgba(255,255,255,.75)}
@@ -62,8 +62,9 @@ html[data-style=bold] .phbg img{filter:grayscale(.35) contrast(1.1)}
 .hero.ph .btn.sec{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.4);color:#fff;backdrop-filter:blur(6px)}
 .hero.ph .btn.ghost{border-color:rgba(255,255,255,.5);color:#fff}
 .hero.ph .htext,.h-estate.ph .htext,.h-estate.ph.flip .htext{background:none}
-.hero.ph form,.hero.ph .qpanel,.hero.ph .tiles .tile{color:var(--fg)}
-.hero.ph .tiles .tile{background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(8px)}
+.hero.ph form,.hero.ph .qpanel{color:var(--fg)}
+.hero.ph .banner{background:none;padding:clamp(8px,2vw,24px) 0;border-radius:0;overflow:visible}
+.hero.ph .tiles .tile{box-shadow:0 24px 50px -24px rgba(0,0,0,.6)}
 .hero.ph .pulse,.hero.ph svg.art{display:none}
 .hero.ph .specbar{background:rgba(0,0,0,.35);backdrop-filter:blur(6px)}
 .ph-mid{padding:clamp(56px,8vw,120px) 0 clamp(40px,5vw,72px)}
@@ -217,3 +218,6 @@ html.framed .tnudge{display:none}
 .lv-enterprise.has-ph.pg-home .top:not(.solid) .nav a[aria-current]{background:rgba(255,255,255,.16);color:#fff}
 /* touch targets: menu add buttons and range sliders */
 @media (pointer:coarse){.madd{width:44px;height:44px}.sgr input[type=range]{min-height:44px}}
+.hero.ph .banner .lead{color:rgba(255,255,255,.9)}
+.hero.ph .banner .btn.sec{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.55);color:#fff;backdrop-filter:blur(6px)}
+.hero.ph .lead,.hero.ph h1{text-shadow:0 2px 18px rgba(0,0,0,.28)}
