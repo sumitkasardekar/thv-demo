@@ -171,3 +171,50 @@ html[data-style=bold] .langsw button[aria-pressed=true]{background:var(--a)}
  .chip span{min-height:44px;display:inline-flex;align-items:center}
  .tdisc [data-discx]{min-width:44px;min-height:44px}
 }
+
+/* ---------- Night Patrol fixes (16 Dec 2026) ---------- */
+/* #9 food and hospitality menus: the open burger menu keeps its dark panel at every width, with white links */
+.arch-menu .top .nav.open{background:var(--ink)!important;border-color:transparent}
+.arch-menu .top .nav.open a,.arch-menu.lv-enterprise.has-ph.pg-home .top:not(.solid) .nav.open a{color:#fff}
+.arch-menu .top .nav.open a[aria-current]{box-shadow:inset 3px 0 0 var(--a);background:rgba(255,255,255,.1)}
+/* #35 open burger menu links are full 44px rows */
+.nav.open a{display:flex;align-items:center;min-height:44px}
+/* #21 header call-to-action is a 44px target everywhere */
+.top .hcta{min-height:44px}
+/* #21 touch targets in the sample footer, legal note and sample note */
+@media (pointer:coarse){
+ .foot .fg>div:nth-child(2) a{min-height:44px;display:flex;align-items:center;padding:0}
+ .foot .logo{min-height:44px}
+ .legalnote a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;justify-content:center}
+ .tdisc p a{display:inline-flex;align-items:center;min-height:44px}
+ .tdisc [data-discx]{width:44px;height:44px}
+}
+/* #13 the sample note is light, so its focus ring is dark */
+.tdisc a:focus-visible,.tdisc button:focus-visible{outline:3px solid #0B1F3A;outline-offset:2px;box-shadow:0 0 0 7px #fff}
+/* #19 Bold style: the accent is lifted for dark pages (build.js boldAccent), so text placed on the accent is dark */
+html[data-style=bold] :is(.tile.t1,.avatar:nth-child(2) .av,.mh span,.h-campus .kick span,.arch-menu .steps b,.arch-shop .steps b,.tabs button[aria-selected=true],.mcard em,.sig-cmp thead em,.lg.s1 b,.ctb button[aria-pressed=true],.langsw button[aria-pressed=true],.chatbub,.cmsg.me,.ccall button,.csend){color:#0c0f14}
+html[data-style=bold] .sig-cmp thead th span,html[data-style=bold] .arch-estate .steps b{color:var(--pt,#fff)}
+html[data-style=bold] .arch-estate .steps b{border-color:var(--pt,#fff)}
+/* #20 Enterprise desktop menu: a wider header row from 1280px, tighter link spacing, and a "More" list (demo.js)
+   for links that still do not fit; the burger stays as the last fallback */
+@media (min-width:1241px){
+ .lv-enterprise .top .hd{width:min(1360px,100% - 40px);gap:16px}
+ .lv-enterprise .nav{gap:2px}
+ .lv-enterprise .nav a{padding:8px 9px}
+}
+.nmore{position:relative;flex:none;display:flex}
+.nmoreb{display:inline-flex;align-items:center;gap:5px;min-height:40px;padding:8px 9px;border:0;border-radius:6px;background:none;color:var(--mut);font:inherit;font-size:15px;cursor:pointer;white-space:nowrap}
+.nmoreb:hover,.nmoreb[aria-expanded=true]{color:var(--fg)}
+.nmoreb i{font-size:12px}
+.arch-menu .top .nmoreb,.lv-enterprise.has-ph.pg-home .top:not(.solid) .nmoreb{color:#fff}
+.nmorel{position:absolute;right:0;top:calc(100% + 8px);z-index:40;min-width:220px;display:grid;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 24px 48px -20px rgba(16,24,40,.35)}
+.nmorel[hidden]{display:none}
+.top .nav .nmorel a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:8px;color:var(--fg)!important;background:none!important;box-shadow:none!important;font-weight:500}
+.top .nav .nmorel a:hover{background:var(--band)!important}
+@media (pointer:coarse){.nmoreb{min-height:44px}}
+/* sample form hint when a required detail is missing (nothing is sent on samples) */
+.ferr{background:#fff4f2;color:#8a1c12;border:1px solid #f3c7c0;padding:10px 12px;border-radius:6px;font-size:14px;margin:0}
+.ferr[hidden]{display:none}
+.rbar .ferr,.ebar .ferr{grid-column:1/-1}.pbar .ferr{flex-basis:100%;border-radius:16px}
+
+.bro .skip{position:absolute;left:8px;top:-200px;z-index:1000;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:#0B1F3A;color:#fff;font:600 16px/1.2 system-ui,sans-serif;text-decoration:none}.bro .skip:focus{top:8px}
