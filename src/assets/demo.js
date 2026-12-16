@@ -394,12 +394,13 @@ n.querySelector('[data-nudgex]').addEventListener('click',()=>{n.hidden=true;try
   };
   // wait for the browser's own scroll-into-view (smooth scrolling) to settle, then check
   document.addEventListener('focusin', e => {
-    const el = e.target; let moved = false, done = false;
+    const el = e.target; let moved = false;
     const onScroll = () => { moved = true; };
-    const run = () => { if (done) return; done = true; removeEventListener('scroll', onScroll); removeEventListener('scrollend', run); if (document.activeElement === el) clear(el); };
+    const run = () => { if (document.activeElement === el) clear(el); };
     addEventListener('scroll', onScroll, { passive: true }); addEventListener('scrollend', run);
     setTimeout(() => { if (!moved || !('onscrollend' in window)) run(); }, 120);
-    setTimeout(run, 2500);
+    // a slow smooth scroll ends later: keep checking at each scroll end for a few seconds
+    setTimeout(() => { removeEventListener('scroll', onScroll); removeEventListener('scrollend', run); run(); }, 4000);
   });
 })();
 // Moving client list: a pause button (also pauses on hover and keyboard focus, and never moves under reduced motion)
