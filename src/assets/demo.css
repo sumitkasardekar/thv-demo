@@ -195,13 +195,7 @@ html[data-style=bold] .cta{background:linear-gradient(120deg,var(--p),color-mix(
 .nav{flex-wrap:nowrap}
 .nav a{white-space:nowrap}
 .tnote{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media (max-width:1360px){
- .lv-enterprise .burger{display:block}
- .lv-enterprise .nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;padding:10px 20px 16px}
- .lv-enterprise .nav.open{display:flex}
- .lv-enterprise .top .hd{position:relative}
- .lv-enterprise .hcta{margin-left:0}
-}
+/* Enterprise keeps its menu on one line down to 1241px; if a long menu does not fit, demo.js adds .navfit and the burger takes over. */
 @media (max-width:1100px){
  .lv-mid .burger{display:block}
  .lv-mid .nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;padding:10px 20px 16px}

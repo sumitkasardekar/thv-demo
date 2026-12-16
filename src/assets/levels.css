@@ -77,6 +77,7 @@ html[data-style=bold] .ctb button[aria-pressed=true]{background:var(--a);border-
 .ctit a{margin-top:auto;font-weight:600;color:var(--p);text-decoration:none;display:inline-flex;gap:6px;align-items:center;min-height:44px}
 html[data-style=bold] .ctit a{color:color-mix(in srgb,var(--a) 45%,#fff)}
 .cttag{align-self:flex-start;font-size:12px;font-weight:600;background:var(--s);color:var(--ink);padding:3px 10px;border-radius:999px}
+.ctit[hidden]{display:none}
 .ctempty{padding:24px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:var(--r)}
 @media (max-width:600px){.cts{flex:1 1 100%}}
 
@@ -104,19 +105,20 @@ html[data-style=bold] .ctit a{color:color-mix(in srgb,var(--a) 45%,#fff)}
 html[data-style=bold] .more-c>i,html[data-style=bold] .more-c .more{color:color-mix(in srgb,var(--a) 45%,#fff)}
 @media (max-width:700px){.more2{grid-template-columns:1fr}}
 .langsw{display:flex;border:1px solid var(--line);border-radius:999px;padding:2px;flex:none}
-.langsw button{min-height:44px;min-width:44px;padding:0 10px;border:0;border-radius:999px;background:none;color:var(--fg);font:600 13px Inter,'Noto Sans Devanagari',sans-serif;cursor:pointer}
+.langsw button{min-height:36px;min-width:36px;padding:0 8px;border:0;border-radius:999px;background:none;color:var(--fg);font:600 13px Inter,'Noto Sans Devanagari',sans-serif;cursor:pointer}
 .langsw button[aria-pressed=true]{background:var(--p);color:#fff}
 html[data-style=bold] .langsw button[aria-pressed=true]{background:var(--a)}
 .lv-enterprise.has-ph.pg-home .top:not(.solid) .langsw{border-color:rgba(255,255,255,.4)}
 .lv-enterprise.has-ph.pg-home .top:not(.solid) .langsw button[aria-pressed=false]{color:#fff}
 .lv-enterprise .hd{gap:12px}
+@media (min-width:1241px){.lv-enterprise .nav a{padding-inline:9px}.lv-enterprise .top .wrap{width:min(1400px,100% - 40px)}}
 .lv-enterprise .langsw{margin-left:auto}
 .lv-enterprise .nav+.langsw{margin-left:8px}
 [lang=hi]{font-family:'Noto Sans Devanagari',var(--hf),Inter,sans-serif}
 
 /* ---------- Enterprise: richer motion, only when the visitor has not asked for less ---------- */
 @media (prefers-reduced-motion:no-preference){
-  .lv-enterprise .rv{transform:translateY(30px) scale(.97);filter:blur(5px);transition:opacity .8s cubic-bezier(.2,.7,.2,1) var(--d,0ms),transform .8s cubic-bezier(.2,.7,.2,1) var(--d,0ms),filter .8s ease var(--d,0ms)}
+  .lv-enterprise .rv{transform:translateY(30px);filter:blur(5px);transition:opacity .8s cubic-bezier(.2,.7,.2,1) var(--d,0ms),transform .8s cubic-bezier(.2,.7,.2,1) var(--d,0ms),filter .8s ease var(--d,0ms)}
   .lv-enterprise .rv.in{filter:none}
   .lv-enterprise .sh h2::after{content:"";display:block;height:3px;width:0;margin-top:14px;background:var(--a);border-radius:3px;transition:width .9s ease .2s}
   .lv-enterprise .sh.in h2::after{width:64px}
@@ -128,7 +130,7 @@ html[data-style=bold] .langsw button[aria-pressed=true]{background:var(--a)}
   .lv-enterprise .qco output{transition:color .3s}
 }
 @keyframes lvrise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-@keyframes lvpop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+@keyframes lvpop{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.rv{filter:none!important}}
 
 /* ---------- printable brochure ---------- */
@@ -164,7 +166,8 @@ html[data-style=bold] .langsw button[aria-pressed=true]{background:var(--a)}
 
 /* ---------- touch targets on phones and tablets (the THV bar already does this in prem.css) ---------- */
 @media (pointer:coarse){
- .btn.sm,.tabs button{min-height:44px}
+ .btn.sm,.tabs button,.langsw button{min-height:44px}
+ .langsw button{min-width:44px}
  .chip span{min-height:44px;display:inline-flex;align-items:center}
  .tdisc [data-discx]{min-width:44px;min-height:44px}
 }

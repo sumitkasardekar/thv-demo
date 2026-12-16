@@ -130,7 +130,7 @@ ${ph}<p class="bintro">${esc(I.intro)}</p>
   const hiOf = (t, I) => HI[t] || (t === 'About ' + I.short ? `${I.short} के बारे में` : t === 'Inside ' + I.short ? `${I.short} की एक झलक` : t.startsWith('Trusted by businesses across ') ? `${I.city} के कारोबारों का भरोसा` : '');
   const addHi = (html, I) => html.replace(/<(h1|h2|h3)((?: [a-z-]+="[^"]*")*)>([^<]+)<\/\1>/g, (m, tag, at, t) => { const h = hiOf(t, I); return h && !/data-hi=/.test(at) ? `<${tag}${at} data-hi="${esc(h)}">${t}</${tag}>` : m; });
   const navHi = (k, I, text) => { const h = hiOf(text, I) || HI[{ cases: 'Case studies', locations: 'Locations', careers: 'Careers', catalogue: 'Catalogue' }[k]] || ''; return h ? ` data-hi="${esc(h)}"` : ''; };
-  const langSwitch = `<div class="langsw" role="group" aria-label="Language" data-langsw><button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button><button type="button" data-lang="hi" aria-pressed="false" lang="hi" aria-label="हिन्दी (Hindi)">हिन्दी</button></div>`;
+  const langSwitch = `<div class="langsw" role="group" aria-label="Language" data-langsw><button type="button" data-lang="en" aria-pressed="true" lang="en" aria-label="English">EN</button><button type="button" data-lang="hi" aria-pressed="false" lang="hi" aria-label="हिन्दी (Hindi)">हि</button></div>`;
 
-  return { strip, nudge, sampleList, gallery, mapBlock, mapsHref, enquiry, blogTeaser, logos, catalogue, calculator, careers, careersTitle, careersLike, more, brochure, addHi, navHi, langSwitch, LVURL };
+  return { FOOTONLY: ['catalogue', 'careers'], strip, nudge, sampleList, gallery, mapBlock, mapsHref, enquiry, blogTeaser, logos, catalogue, calculator, careers, careersTitle, careersLike, more, brochure, addHi, navHi, langSwitch, LVURL };
 };
