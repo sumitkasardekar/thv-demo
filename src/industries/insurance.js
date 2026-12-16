@@ -7,13 +7,13 @@ module.exports = {
  p: "#0B5D52", s: "#E6F3F1", a: "#C4501C", ink: "#0E2421",
  font: "Manrope",
  intro: "A family-run insurance and financial advisory office in Naupada helping households and small businesses across Thane choose the right health, life, motor and business cover, and helping them when it is time to claim.",
- cta: "Get a free review",
- stats: [["2,400+", "Families advised"], ["16", "Years in Thane"], ["12", "Insurers compared"], ["1", "Call for claim help"]],
+ cta: "Talk to an advisor",
+ stats: [["2,400+", "Families advised"], ["16", "Years in Thane"], ["2", "Offices in Thane"], ["1", "Point of contact"]],
  services: [
   ["Health Insurance", "Family floater and senior citizen plans, compared side by side."],
   ["Term Life Insurance", "Plain term cover sized to your loans and family needs."],
   ["Motor Insurance", "Car and two-wheeler renewals with fair add-ons."],
-  ["Mutual Fund SIPs", "Simple, regular investing through registered mutual fund distribution."],
+  ["Mutual Fund SIPs", "Simple, regular investing, with the market risks explained first."],
   ["Business & Shop Insurance", "Fire, burglary and stock cover for shops and small units."],
   ["Claim Assistance", "We help with forms, hospital desks and follow-ups with the insurer."]
  ],
@@ -27,13 +27,13 @@ module.exports = {
   ["Housing Societies", "Building and common area insurance."]
  ],
  steps: [
-  ["Free review", "We look at the policies you already have."],
+  ["Policy check", "We look at the policies you already have."],
   ["Compare options", "Plans from several insurers, explained simply."],
   ["Buy with care", "We check the forms so nothing is missed."],
   ["Stay with you", "Renewal reminders and help at claim time."]
  ],
  reviews: [
-  ["When my father was admitted, they handled the cashless approval from their phone. Huge relief.", "Policyholder, Vartak Nagar"],
+  ["When my father was admitted, they explained the hospital paperwork step by step. Huge relief.", "Policyholder, Vartak Nagar"],
   ["They told me to drop a policy I did not need. Rare to get that advice.", "Salaried client, Ghodbunder Road"],
   ["Shop insurance sorted in one visit, and they explained the exclusions clearly.", "Shop owner, Jambli Naka"]
  ],
@@ -41,19 +41,19 @@ module.exports = {
   ["Do you charge a fee for advice?", "No. We are paid by insurers as registered agents and distributors. We tell you this upfront."],
   ["Will you help me with a claim?", "Yes. We help with paperwork and follow-ups. The final decision on a claim is made by the insurer."],
   ["Can you promise returns on investments?", "No. Mutual fund investments are subject to market risks. We explain risks and past performance honestly."],
-  ["Can you review my existing policies?", "Yes, free of charge. Bring your policy papers or send photos on WhatsApp."]
+  ["Can you look at my existing policies?", "Yes. Bring your policy papers to our office and we explain what each one covers."]
  ],
  extraTitle: "Join our team", extraPage: "careers",
  jobs: [
-  ["Insurance Advisor", "Freelance or full time, training and licensing support", "Flexible"],
+  ["Insurance Advisor", "Freelance or full time, training support", "Flexible"],
   ["Claims Coordinator", "Hospital and insurer follow-ups, Naupada office", "Full time"],
   ["Office Assistant", "Renewals, records and client calls", "Full time"],
   ["Relationship Executive", "Visits to clients across Thane and Mulund", "Full time"]
  ],
  cases: [
-  ["Family of four, Kolshet", "Replaced old endowment plans with term and health cover", "Higher cover at a lower yearly premium"],
-  ["Senior couple, Panchpakhadi", "Found a health plan with a short waiting period", "Covered for a knee surgery the following year"],
-  ["Hardware shop, Wagle Estate", "Fire and stock insurance after a review", "Claim settled after a monsoon water damage"]
+  ["Family of four, Kolshet", "Reviewed old endowment plans against the family's needs", "Clear picture of what each policy covers"],
+  ["Senior couple, Panchpakhadi", "Compared health plans for seniors side by side", "Understood waiting periods before choosing"],
+  ["Hardware shop, Wagle Estate", "Reviewed fire and stock cover for the shop", "Knew what to keep ready for a claim"]
  ],
  locations: [["Head office", "Gokhale Road, Naupada, Thane West"], ["Branch", "Hiranandani Estate, Ghodbunder Road"]],
  posts: [

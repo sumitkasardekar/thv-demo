@@ -3,6 +3,12 @@ module.exports = {
   wa: '919712188122',
   thvPhone: '+91 97121 88122',
   thvEmail: 'support@theharsmitventures.com',
+  // Insurance safe mode (owner's standing rule): until written broker approval, insurance samples take no enquiries.
+  // build.js builds these samples with no forms, no chat call-back, no free-review offer, and a clearly fake phone
+  // number in place of THV's line. The build fails if THV's number or a form slips into one of these pages.
+  safeMode: { industries: ['insurance'], phone: '+91 00000 00000', tel: '+910000000000', email: 'hello@example.com' },
+  // Finance samples never show money figures for the advisor's own work (no fee hints): no sample estimate calculator.
+  noPriceEstimate: ['insurance', 'loans'],
   // Legal details shown on privacy.html, terms.html and disclaimer.html. Fill the empty ones before going live; empty fields are left out.
   legal: { entity: 'The Harsmit Ventures', entityType: 'A business carried on by a Hindu Undivided Family (HUF)', address: '', city: 'Ahmedabad, Gujarat, India', gstin: '24ABOHS0995R1Z1', grievanceName: 'Sumit Kasardekar', grievanceEmail: 'support@theharsmitventures.com', jurisdiction: 'Ahmedabad, Gujarat', updated: '8 December 2026' },
   // Sample levels (the three sample websites per industry). Names match the business plans below.

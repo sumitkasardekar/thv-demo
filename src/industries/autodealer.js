@@ -3,16 +3,16 @@ module.exports = {
  icon: "bi-car-front",
  brand: "Tricity Wheels",
  short: "Tricity Wheels",
- tagline: "New and certified used cars and bikes, sold honestly",
+ tagline: "New and inspected used cars and bikes, sold honestly",
  p: "#8B1A1A", s: "#FBEDED", a: "#B45309", ink: "#1F0C0C",
  font: "Sora",
- intro: "New cars and bikes, certified pre-owned vehicles, easy loans and a full service workshop. Visit our showroom in Industrial Area Phase 1 or our bike store in Sector 35.",
+ intro: "New cars and bikes, inspected pre-owned vehicles, easy loans and a full service workshop. Visit our showroom in Industrial Area Phase 1 or our bike store in Sector 35.",
  cta: "Book a test drive",
  stats: [["19 years", "In the tricity"], ["9,000+", "Vehicles delivered"], ["120-point", "Used car check"], ["2", "Showrooms"]],
  services: [
   ["New Cars", "Hatchbacks, sedans and SUVs, with on-road prices explained line by line."],
   ["Two-Wheelers", "Scooters and motorcycles for daily rides and long trips."],
-  ["Certified Used Cars", "Every car checked on 120 points, with clear papers and a warranty."],
+  ["Inspected Used Cars", "Every car checked on 120 points, with clear papers and a warranty."],
   ["Car & Bike Loans", "Loans from several banks, with quick approval and fair rates."],
   ["Exchange", "Get a fair price for your old car or bike, valued in 30 minutes."],
   ["Service Workshop", "Regular service, repairs and insurance claims under one roof."]
@@ -36,11 +36,11 @@ module.exports = {
  reviews: [
   ["They gave me the full on-road price on paper before I even asked. No surprises at delivery.", "Customer, Sector 21"],
   ["Bought a used car here two years ago. Still running perfectly and the papers were clean.", "Customer, Mohali Phase 7"],
-  ["Loan approved in a day and they did all the RTO work. Very smooth for a first bike.", "Student, Sector 15"]
+  ["They helped with the loan papers and did all the RTO work. Very smooth for a first bike.", "Student, Sector 15"]
  ],
  faqs: [
   ["Can I get a test drive at home?", "Yes, within Chandigarh, Mohali and Panchkula. Book a day ahead."],
-  ["What does certified used car mean?", "The car passes our 120-point check, has clean papers and comes with a warranty of up to 1 year."],
+  ["What does an inspected used car mean?", "The car passes our 120-point check, has clean papers and comes with a warranty of up to 1 year."],
   ["Do you help with loans?", "Yes. We work with several banks and finance companies and handle the paperwork."],
   ["Do you take my old vehicle in exchange?", "Yes. We value it in about 30 minutes and adjust the amount in your new purchase."]
  ],
@@ -50,7 +50,7 @@ module.exports = {
   ["Year end benefits", "Cash discount and free accessories on selected cars", "Till 31 December"],
   ["Exchange bonus", "Extra value on your old car when you buy new", "This month"],
   ["First bike offer", "Low down payment for students and first jobs", "All year"],
-  ["Free first service", "On all certified used cars", "All year"]
+  ["Free first service", "On all inspected used cars", "All year"]
  ],
  cases: [
   ["Travel company, Zirakpur", "Fleet of 8 sedans with loans and insurance", "All cars delivered together in under three weeks"],

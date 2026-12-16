@@ -74,6 +74,7 @@ module.exports = ({ D, esc, waLink, sec, head2, PR, pagesOf, file, label }) => {
   // Sample estimate: base figures come from the industry group's typical sale (D.roi), scaled per service.
   const FACT = [0.6, 0.8, 1, 1.2, 1.5, 2];
   function calculator(I) {
+    if ((D.noPriceEstimate || []).includes(I.slug)) return '';
     const sale = (D.roi[group(I)] || { sale: 4000 }).sale;
     const base = I.services.map((s, i) => Math.max(100, Math.round(sale * FACT[i % FACT.length] / 100) * 100));
     const chip = (name, list) => `<div class="chips">${list.map(([l, v], i) => `<label class="chip"><input type="radio" name="${name}" value="${v}"${i === 1 ? ' checked' : ''}><span>${esc(l)}</span></label>`).join('')}</div>`;

@@ -4,7 +4,35 @@ const D = require('./data.js');
 const OG = require('./og.js');
 const OUT = process.env.THV_OUT || path.join(__dirname, '..', 'dist');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const wr = (f, s) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s); };
+const wr = (f, s) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, safeGuard(f, s)); };
+// ---------- insurance safe mode (see D.safeMode in data.js) ----------
+const SAFE = I => D.safeMode.industries.includes(I.slug);
+const SAFE_NOTE = 'Enquiries are switched off on this sample. It is a made-up insurance office shown only for its design, and the phone number on it is not real.';
+const THV_TEL = 'tel:+' + D.wa;
+function safeMode(html) {
+  return html
+    // Every form becomes a short note (keeps the card's class so the layout holds).
+    .replace(/<form class="([^"]*)"[^>]*>[\s\S]*?<\/form>/g, (m, c) => `<div class="${c} safeoff"><p>${SAFE_NOTE}</p></div>`)
+    // No website chat (it offers a call-back form) and no free-audit card on these pages.
+    .replace(/<script type="application\/json" id="chatdata">[\s\S]*?<\/script><script src="[^"]*chat\.js" defer><\/script>/g, '')
+    .replace(/<link rel="stylesheet" href="[^"]*chat\.css">/g, '')
+    .replace(/<script src="[^"]*audit-invite\.js" defer><\/script>/g, '')
+    .split('https://wa.me/' + D.wa).join('https://wa.me/' + D.safeMode.tel.slice(1))
+    .split(THV_TEL).join('tel:' + D.safeMode.tel)
+    .split(D.thvPhone).join(D.safeMode.phone)
+    .split(D.thvEmail).join(D.safeMode.email)
+    .replace('Contact details on this sample reach The Harsmit Ventures.', 'Contact details on this sample are not real.')
+    .replace('Contact details reach The Harsmit Ventures.', 'Contact details are not real.');
+}
+const SAFE_DIRS = D.safeMode.industries.map(s => s + '/');
+function safeGuard(f, s) {
+  const rel = path.relative(OUT, f).split(path.sep).join('/');
+  if (!f.endsWith('.html') || !SAFE_DIRS.some(d => rel.startsWith(d))) return s;
+  s = safeMode(s);
+  const left = ['<form', D.wa, THV_TEL, D.thvPhone, 'free review'].filter(x => s.toLowerCase().includes(x.toLowerCase()));
+  if (left.length) throw new Error(`Insurance safe mode: ${rel} still has ${left.join(', ')}`);
+  return s;
+}
 const LEGAL = require('./legal.js')(D, s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])));
 const waLink = t => `https://wa.me/${D.wa}?text=${encodeURIComponent(t)}`;
 
@@ -64,11 +92,11 @@ function body(I, lv, k) {
     case 'home':
       if (lv === 'basic') return PR.hero(SG.decorate(A.hero(I, lv), I), I, lv) + SG.section(I) + A.services(I, lv, svc) + (PR.has(I) ? PR.about(I, lv) : sec('alt', head2('Why choose us') + cards(I.stats.slice(0, 3).map(([n, l]) => [n, l]), null, 'three'))) + ctaBand(I);
       if (lv === 'mid') return PR.hero(SG.decorate(A.hero(I, lv), I), I, lv) + SG.section(I) + PR.featured(I, lv) + A.services(I, lv, svc) +
-        PR.about(I, lv) + LVL.gallery(I) + A.segments(I) + steps(I) + A.reviews(I, lv) + LVL.enquiry(I) + sec('', head2('Common questions') + faq(I, 3)) + LVL.blogTeaser(I) + ctaBand(I);
+        PR.about(I, lv) + LVL.gallery(I) + A.segments(I) + steps(I) + A.reviews(I, lv) + (SAFE(I) ? '' : LVL.enquiry(I)) + sec('', head2('Common questions') + faq(I, 3)) + LVL.blogTeaser(I) + ctaBand(I);
       // Enterprise: everything in Growth, with the catalogue in place of the plain service list, plus the premium pieces
       return PR.hero(SG.decorate(A.hero(I, lv), I), I, lv) + LVL.logos(I) + SG.section(I) + PR.featured(I, lv) + LVL.catalogue(I) + LVL.calculator(I) +
         PR.about(I, lv) + (PR.has(I) ? PR.gallery(I, lv) : LVL.gallery(I)) + A.segments(I) + steps(I) + cases(I, true) +
-        PR.statement(I, lv) + A.reviews(I, lv) + LVL.enquiry(I) + sec('', head2('Common questions') + faq(I, 3)) + LVL.blogTeaser(I) + LVL.more(I) + ctaBand(I);
+        PR.statement(I, lv) + A.reviews(I, lv) + (SAFE(I) ? '' : LVL.enquiry(I)) + sec('', head2('Common questions') + faq(I, 3)) + LVL.blogTeaser(I) + LVL.more(I) + ctaBand(I);
     case 'about':
       return pageHead('About ' + I.short, I.intro) + sec('', `<div class="two"><div class="rv"><h2>Who we are</h2><p>${esc(I.brand)} started with one promise: ${esc(I.tagline.toLowerCase())}. Today our team serves homes and businesses across ${esc(I.city)} with honest prices, trained people and quick replies.</p><p>Every customer gets one point of contact, clear pricing and work that is checked before we leave.</p></div><div class="stats big rv">${I.stats.map(([n, l]) => `<div><b class="num">${esc(n)}</b><span>${esc(l)}</span></div>`).join('')}</div></div>`) + (lv === 'basic' ? '' : steps(I)) + ctaBand(I);
     case 'services':
@@ -102,7 +130,8 @@ function demoPage(I, lv, k) {
   const nav = pages.map(link).join(''), headNav = pages.filter(p => !LVL.FOOTONLY.includes(p) || p === k).map(link).join('');
   const sw = LV.map(l => { const target = pagesOf(I, l).includes(k) ? file(I, k) : 'index.html'; return `<a href="../${l}/${target}"${l === lv ? ' aria-current="true"' : ''}>${D.levels[l].name}</a>`; }).join('');
   const title = k === 'home' ? `${I.brand} · ${I.tagline}` : `${label(I, k)} · ${I.brand}`;
-  const want = waLink(`Hi THV, I saw the ${I.name} ${L.name} sample website and want a website like this for my business.`);
+  // In safe mode the THV 'I want this website' button opens the THV quote page instead of WhatsApp (so no wa.me link to THV's number sits on the page).
+  const want = SAFE(I) ? `../../pricing.html?plan=${LVPLAN[lv]}&i=${I.slug}#quote` : waLink(`Hi THV, I saw the ${I.name} ${L.name} sample website and want a website like this for my business.`);
   const ent = lv === 'enterprise';
   const chat = ent ? `<script type="application/json" id="chatdata">${JSON.stringify({ brand: I.brand, short: I.short, city: I.city, icon: I.icon, phone: D.thvPhone, site: D.site, slug: I.slug, wa: waLink(`Hi ${I.short}, I have a question from your website chat`), faqs: I.faqs, services: I.services.slice(0, 6) }).replace(/</g, '\\u003c')}</script><script src="../../assets/chat.js" defer></script>` : '';
   return `<!DOCTYPE html><html lang="en" data-style="classic" data-brand="${esc(I.brand)}" data-short="${esc(I.short)}" data-city="${esc(I.city)}" data-phone="${esc(D.thvPhone)}" data-ind="${esc(I.name)}"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title>${OG.ogTags(esc, { title: `Sample website for ${I.name} · The Harsmit Ventures`, desc: `A working ${L.name} sample website by The Harsmit Ventures. Click around like a real site, then get yours designed for your business.`, url: `${SITE}/${I.slug}/${lv}/${file(I, k)}`, image: OG.industryCard(I.slug), alt: `Website for ${I.name}: a live sample by The Harsmit Ventures` })}<script>try{const r=document.documentElement,q=new URLSearchParams(location.search).get("style");if(/^(classic|modern|bold)$/.test(q||""))localStorage.setItem("thvStyle",q);const v=localStorage.getItem("thvStyle");if(v)r.dataset.style=v;if(self!==top)r.classList.add("framed")}catch(e){}</script>
