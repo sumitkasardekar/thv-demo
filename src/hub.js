@@ -317,19 +317,24 @@ sty.addEventListener('change',()=>{try{localStorage.setItem('thvStyle',sty.value
 $$('input[name=plan]').forEach(r=>r.addEventListener('change',()=>setPlan(r.value)));
 $$('[data-add]').forEach(c=>c.addEventListener('change',sync));
 $$('[data-qty]').forEach(q=>q.addEventListener('input',()=>{const c=q.closest('[data-ad]').querySelector('[data-add]');if(!c.checked&&!c.disabled)c.checked=true;sync()}));
-const qf=$('[data-qform]'),qerr=$('[data-qerr]'),qbtn=$('[data-qsubmit]'),qok=$('[data-qok]'),t0=Date.now();
+const qf=$('[data-qform]'),qerr=$('[data-qerr]'),qbtn=$('[data-qsubmit]'),qok=$('[data-qok]');
+// Server-side bot check: the server signs the time the form was opened; it refuses requests sent too soon after.
+let qtok='',qtokAt=0;const getTok=()=>fetch(API,{method:'GET'}).then(r=>r.json()).then(j=>{if(j&&j.token){qtok=j.token;qtokAt=Date.now()}}).catch(()=>{});
+qf.addEventListener('focusin',()=>{if(!qtok)getTok()},{once:true});
+const mob=s=>{let d=String(s).replace(/\D/g,'');if(d.length>10&&d.startsWith('00'))d=d.slice(2);if(d.length>10&&d.startsWith('91'))d=d.slice(2);if(d.length>10&&d.startsWith('0'))d=d.slice(1);return /^[6-9]\d{9}$/.test(d)?d:''};
 function bad(msg,el){qerr.textContent=msg;qerr.hidden=false;if(el){el.setAttribute('aria-invalid','true');el.focus()}}
 qf.addEventListener('submit',async e=>{e.preventDefault();qerr.hidden=true;qf.querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));
  const f=Object.fromEntries(new FormData(qf));for(const k in f)f[k]=String(f[k]).trim();
  for(const [k,m] of [['name','Please enter your name.'],['business','Please enter your business name.'],['phone','Please enter your mobile number.'],['email','Please enter your email.'],['city','Please enter your city.']])if(!f[k])return bad(m,qf.elements[k]);
- if(f.phone.replace(/\\D/g,'').replace(/^(91|0)/,'').length!==10)return bad('Please enter a 10-digit mobile number.',qf.elements.phone);
+ if(!mob(f.phone))return bad('Please enter a 10-digit mobile number.',qf.elements.phone);
  if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(f.email))return bad('Please check your email address.',qf.elements.email);
  if(!f.consent)return bad('Please tick the box to agree to how we use your details.',qf.elements.consent);
- Object.assign(f,{intent:f.intent==='accept'?'accept':'call',quoteLink:quoteLink(),industry:indName(),style:styName(),ref:REF,level:kit?KT[kit].n+' ('+inr(KT[kit].price)+') on '+PL[plan].n:PL[plan].n+' ('+inr(PL[plan].price)+')',addons:lines.slice(1).map(([n,a,t])=>n+': '+inr(a)+(t?' '+t:'')),estimate:[...$$('[data-est] tr')].slice(lines.length).map(r=>r.cells[0].textContent+': '+r.cells[1].textContent).join('; '),page:location.href.split('#')[0],elapsed:Date.now()-t0,consent:f.consent==='yes',marketing:f.marketing==='yes',noticeVersion:'${L.updated}'});
+ Object.assign(f,{intent:f.intent==='accept'?'accept':'call',quoteLink:quoteLink(),industry:indName(),style:styName(),ref:REF,level:kit?KT[kit].n+' ('+inr(KT[kit].price)+') on '+PL[plan].n:PL[plan].n+' ('+inr(PL[plan].price)+')',addons:lines.slice(1).map(([n,a,t])=>n+': '+inr(a)+(t?' '+t:'')),estimate:[...$$('[data-est] tr')].slice(lines.length).map(r=>r.cells[0].textContent+': '+r.cells[1].textContent).join('; '),page:location.href.split('#')[0],consent:f.consent==='yes',marketing:f.marketing==='yes',noticeVersion:'${L.updated}'});
  qbtn.disabled=true;qbtn.textContent='Sending...';
- try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(f)});const j=await r.json().catch(()=>({}));
+ try{if(!qtok||Date.now()-qtokAt>9e6)await getTok();const w=qtokAt+3300-Date.now();if(w>0)await new Promise(r=>setTimeout(r,w));f.token=qtok;
+  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(f)});const j=await r.json().catch(()=>({}));
   if(!r.ok||!j.ok)throw new Error(j.error||'send');
-  qf.querySelectorAll('fieldset,.small,[data-qsubmit],.consent').forEach(x=>x.hidden=true);if(f.intent==='accept'){qok.querySelector('h3').textContent='Thank you, your acceptance is with us';qok.querySelector('p').textContent='We have sent a copy to your email. We will call you within 2 working hours on working days to confirm, then send the 70% advance request. Your proposal number is '+REF+'.'}qok.hidden=false;qok.focus();track('quote_sent',{intent:f.intent,plan:kit||plan})}
+  qf.querySelectorAll('fieldset,.small,[data-qsubmit],.consent').forEach(x=>x.hidden=true);if(f.intent==='accept'){qok.querySelector('h3').textContent='Thank you, your acceptance is with us';qok.querySelector('p').textContent='We will call you within 2 working hours on working days to confirm, then send the 70% advance request. Your proposal number is '+REF+'.'}qok.hidden=false;qok.focus();track('quote_sent',{intent:f.intent,plan:kit||plan})}
  catch(err){bad(err.message&&err.message!=='send'&&!/fetch|network|load/i.test(err.message)?err.message:'Sorry, we could not send your request just now. Please email ${D.thvEmail} or call ${D.thvPhone}.');qbtn.disabled=false;qbtn.innerHTML='Send my details <i class="bi bi-send"></i>'}
 });
 // Plan finder: 4 answers to a plan or bundle, using the same price list.
@@ -443,7 +448,7 @@ ${finderHtml}
 <p class="qerr" data-qerr role="alert" hidden></p>
 <button class="hb pri qbtn" type="submit" data-qsubmit>Send my details <i class="bi bi-send"></i></button>
 <p class="small">We reply within 2 working hours on working days. No payment or commitment at this stage.</p>
-<div class="qok" data-qok tabindex="-1" hidden><i class="bi bi-check-circle-fill" aria-hidden="true"></i><div><h3>Thank you, we have your request</h3><p>We have sent a copy to your email. Someone from The Harsmit Ventures will call you within 2 working hours on working days.</p><button type="button" class="hb line" data-pdf><i class="bi bi-file-earmark-pdf"></i> Download your proposal (PDF)</button></div></div>
+<div class="qok" data-qok tabindex="-1" hidden><i class="bi bi-check-circle-fill" aria-hidden="true"></i><div><h3>Thank you, we have your request</h3><p>Someone from The Harsmit Ventures will call you within 2 working hours on working days.</p><button type="button" class="hb line" data-pdf><i class="bi bi-file-earmark-pdf"></i> Download your proposal (PDF)</button></div></div>
 </form></div>
 <aside class="sum" aria-live="polite"><h3>Your estimate</h3><dl><dt>Business type</dt><dd data-s-ind></dd><dt>Design style</dt><dd data-s-sty></dd></dl>
 <table class="est"><tbody data-est></tbody></table>
