@@ -1,16 +1,19 @@
 // "Make it mine": the visitor sees a sample (or the studio at /make-it-mine) as their own website.
-// PRIVACY: everything stays in this browser. The logo is read with FileReader and kept in localStorage
-// (thvMeLogo); the details are kept in localStorage (thvMe). Nothing is uploaded, sent or tracked.
+// PRIVACY: everything stays on the visitor's device. The logo is read with FileReader and kept in sessionStorage
+// (thvMeLogo), the details in sessionStorage (thvMe): both go when the tab closes, or at once with Erase my details.
+// Nothing is uploaded, sent or tracked.
 // A share link carries only the business name, colours, industry, level and style: never the logo or phone.
 // Loaded before demo.js, which swaps the name, city and phone in the page text (window.thvApplyMe).
 window.THV_MINE = 1;
 (function () {
   const root = document.documentElement, ds = root.dataset, KEY = 'thvMe', LOGO = 'thvMeLogo';
   const LS = {
-    get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
-    set: (k, v) => { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } },
-    del: k => { try { localStorage.removeItem(k); } catch (e) {} }
+    get: k => { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
+    set: (k, v) => { try { sessionStorage.setItem(k, v); return true; } catch (e) { return false; } },
+    del: k => { try { sessionStorage.removeItem(k); } catch (e) {} }
   };
+  // Earlier versions kept these in localStorage, which outlives the visit: remove any copy left on this device.
+  try { localStorage.removeItem(KEY); localStorage.removeItem(LOGO); } catch (e) {}
   let memLogo = '';   // used when the browser will not store the logo (private window, full storage)
   const getMe = () => { try { const v = JSON.parse(LS.get(KEY) || 'null'); return v && v.name ? v : null; } catch (e) { return null; } };
   const getRaw = () => { try { return JSON.parse(LS.get(KEY) || 'null') || {}; } catch (e) { return {}; } };
@@ -218,7 +221,7 @@ window.THV_MINE = 1;
   function form(host, opt) {
     const me = getRaw();
     host.innerHTML = `<form class="mform" novalidate>
-<p class="mpriv"><i class="bi bi-shield-lock" aria-hidden="true"></i><span>Private: your details and logo stay in this browser. Nothing is uploaded or sent.</span></p>
+<div class="mpriv"><i class="bi bi-shield-lock" aria-hidden="true"></i><span>Your logo and details never leave your device. Nothing is uploaded or saved by us. Close this page or tap Erase and they are gone.</span><button type="button" class="mbtn ml merase" data-clear><i class="bi bi-eraser" aria-hidden="true"></i> Erase my details</button></div>
 <label class="mf">Business name<input name="name" maxlength="40" required autocomplete="organization" placeholder="For example, Patil Dental Care" value="${e2(me.name)}"></label>
 <label class="mf">Tagline <small>(optional)</small><input name="tag" maxlength="60" placeholder="For example, Gentle care for the whole family" value="${e2(me.tag)}"></label>
 <div class="mrow"><label class="mf">City<input name="city" maxlength="30" autocomplete="address-level2" value="${e2(me.city)}"></label>
@@ -229,7 +232,7 @@ window.THV_MINE = 1;
 <label class="mcp"><input type="color" name="color2" value="${hexOk(me.color2) ? me.color2 : (hexOk(me.color) ? me.color : '#c89930')}"><span>Accent</span></label>
 <button type="button" class="mbtn ml" data-fromlogo disabled><i class="bi bi-magic" aria-hidden="true"></i> From my logo</button><button type="button" class="mbtn ml" data-orig>Sample colours</button></div>
 <p class="mmsg" data-cmsg role="status">${hexOk(me.color) ? 'Your colours are on. Text is kept easy to read.' : 'The sample colours are on. Pick yours or take them from your logo.'}</p></fieldset>
-<div class="mact"><button type="submit" class="mbtn mpri"><i class="bi bi-stars" aria-hidden="true"></i> See my future website</button><button type="button" class="mbtn ml" data-clear><i class="bi bi-trash3" aria-hidden="true"></i> Clear my details</button></div>
+<div class="mact"><button type="submit" class="mbtn mpri"><i class="bi bi-stars" aria-hidden="true"></i> See my future website</button></div>
 <div class="mget"><a class="mbtn mgold" data-get href="/pricing#quote" target="_blank" rel="noopener">I want this website <i class="bi bi-arrow-right" aria-hidden="true"></i></a><a class="mbtn mwa" data-getwa href="https://wa.me/${WA}" target="_blank" rel="noopener"><i class="bi bi-whatsapp" aria-hidden="true"></i> Ask THV on WhatsApp</a><p class="mfine">Opens THV's own enquiry form or WhatsApp with your industry, level, style and colours. Your contact details go only if you type and send them yourself.</p></div>
 <div class="mmore" data-more hidden><button type="button" class="mbtn ml" data-png><i class="bi bi-download" aria-hidden="true"></i> Download a picture</button><button type="button" class="mbtn ml" data-share><i class="bi bi-link-45deg" aria-hidden="true"></i> Copy share link</button>
 <p class="mmsg" data-smsg role="status"></p><p class="mfine">A share link carries only your business name, colours, industry, level and style. Your logo and phone number stay with you.</p></div>
@@ -264,7 +267,7 @@ window.THV_MINE = 1;
         memLogo = r.src; const kept = LS.set(LOGO, r.src);
         logoCols = r.colours; q('[data-fromlogo]').disabled = !logoCols;
         if (logoCols) { el('color').value = logoCols[0]; el('color2').value = logoCols[1]; colourSet = true; colourMsg(); }
-        msg.textContent = (kept ? 'Logo added. It stays in this browser only.' : 'Logo added for this visit. This browser would not keep it, so it goes when you close the page.') + (logoCols ? ' Colours taken from your logo.' : '');
+        msg.textContent = (kept ? 'Logo added. It stays on your device until you close this page or tap Erase.' : 'Logo added for now. It goes when you close this page or tap Erase.') + (logoCols ? ' Colours taken from your logo.' : '');
         lprev(); save();
       } catch (err) { msg.textContent = typeof err === 'string' && err !== 'none' ? err : 'This file could not be read. Please try another one.'; }
       e.target.value = '';
@@ -276,7 +279,7 @@ window.THV_MINE = 1;
       LS.del(KEY); LS.del(LOGO); memLogo = ''; logoCols = null; colourSet = false; f.reset();
       ['name', 'tag', 'city', 'phone'].forEach(k => { el(k).value = ''; }); el('color').value = '#0b5394'; el('color2').value = '#c89930';
       q('[data-fromlogo]').disabled = true; q('[data-lmsg]').textContent = ''; q('[data-smsg]').textContent = ''; colourMsg(); lprev(); more();
-      q('[data-cmsg]').textContent = 'Your details are cleared from this browser.';
+      q('[data-cmsg]').textContent = 'Erased. Your name, logo, details and colours are gone from this page.';
       if (opt && opt.change) opt.change(); else apply();
       el('name').focus();
     });

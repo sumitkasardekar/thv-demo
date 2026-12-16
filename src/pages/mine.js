@@ -1,6 +1,6 @@
 // /make-it-mine: the "Make it mine" studio. The visitor types their business name, adds a logo and colours, then
 // switches industry, level, style and device and sees the same personalised sample. Stays on the demo site, so the
-// preview frame is the same origin and reads the details from this browser's storage. Logic: assets/mine.js.
+// preview frame is the same origin and reads the details from this tab's sessionStorage. Logic: assets/mine.js.
 module.exports = ctx => {
   const { D, esc, ready, shell } = ctx;
   const list = D.industries.filter(x => ready[x.slug]);
@@ -14,7 +14,7 @@ module.exports = ctx => {
 
   const body = `<section class="mst"><div class="w">
 <h1>Make it mine</h1>
-<p class="mlead">Type your business name, add your logo and see our sample websites as your own. Switch the industry, level, style and screen to compare. Everything stays in your browser.</p>
+<p class="mlead">Type your business name, add your logo and see our sample websites as your own. Switch the industry, level, style and screen to compare. Everything stays on your device and is erased when you close the page.</p>
 <div class="msg2">
 <div class="msside">
 <div class="mpick">

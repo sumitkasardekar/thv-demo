@@ -125,7 +125,7 @@
 function fit(){b.classList.remove('navfit');if(getComputedStyle(n).display==='none')return;const hd=n.parentNode;if(n.scrollWidth>n.clientWidth+1||hd.scrollWidth>hd.clientWidth+1)b.classList.add('navfit')}
 fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);})();
 // ---------- "Your name on it": shows this sample with the visitor's own business details ----------
-// Kept only in this browser (localStorage). Nothing is sent anywhere.
+// Kept only on this device, for this tab (sessionStorage). Nothing is sent anywhere.
 {
   const root = document.documentElement, KEY = 'thvMe', ds = root.dataset;
   // The THV website (another domain) passes the visitor's choices in the link (?style=&me=) or, for the live preview,
@@ -136,7 +136,7 @@ fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then
     const o = { name: t(v.name, 40), city: t(v.city, 30), phone: String(v.phone || '').replace(/[^\d+ ]/g, '').slice(0, 16), color: /^#[0-9a-f]{6}$/i.test(v.color || '') ? v.color : '', color2: /^#[0-9a-f]{6}$/i.test(v.color2 || '') ? v.color2 : '', tag: t(v.tag, 60) };
     return o.name ? o : null;
   };
-  const store = v => { try { const c = clean(v); if (c) localStorage.setItem(KEY, JSON.stringify(c)); else localStorage.removeItem(KEY); } catch (e) {} };
+  const store = v => { try { const c = clean(v); if (c) sessionStorage.setItem(KEY, JSON.stringify(c)); else sessionStorage.removeItem(KEY); } catch (e) {} };
   try {
     const q = new URLSearchParams(location.search);
     if (q.has('me') || q.has('style')) {
@@ -156,7 +156,7 @@ fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then
   });
   if (ds.brand) {
     const COLORS = [['', 'Original'], ['#0B5394', 'Blue'], ['#0F766E', 'Teal'], ['#15803D', 'Green'], ['#B91C1C', 'Red'], ['#9D174D', 'Rose'], ['#6D28D9', 'Purple'], ['#B45309', 'Amber'], ['#1F2937', 'Charcoal']];
-    const get = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || 'null'); return v && v.name ? v : null; } catch (e) { return null; } };
+    const get = () => { try { const v = JSON.parse(sessionStorage.getItem(KEY) || 'null'); return v && v.name ? v : null; } catch (e) { return null; } };
     const rx = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const orig = new WeakMap(), origAttr = new WeakMap(), t0 = document.title;
     const shortOf = n => n.length <= 22 ? n : n.split(/\s+/).slice(0, 2).join(' ');
@@ -220,11 +220,11 @@ fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then
       pan.querySelector('form').addEventListener('submit', e => {
         e.preventDefault(); const f = Object.fromEntries(new FormData(e.target)); for (const k in f) f[k] = String(f[k]).trim().slice(0, 40);
         if (!f.name) return e.target.elements.name.focus();
-        try { localStorage.setItem(KEY, JSON.stringify(f)); } catch (x) {}
+        try { sessionStorage.setItem(KEY, JSON.stringify(f)); } catch (x) {}
         apply(); open(false); btn.focus();
         window.va && window.va('event', { name: 'sample_personalised', data: { industry: ds.ind } });
       });
-      pan.querySelector('[data-meoff]').addEventListener('click', () => { try { localStorage.removeItem(KEY); } catch (x) {} pan.querySelector('form').reset(); pan.querySelectorAll('input:not([type=radio])').forEach(i => { i.value = ''; }); apply(); open(false); btn.focus(); });
+      pan.querySelector('[data-meoff]').addEventListener('click', () => { try { sessionStorage.removeItem(KEY); } catch (x) {} pan.querySelector('form').reset(); pan.querySelectorAll('input:not([type=radio])').forEach(i => { i.value = ''; }); apply(); open(false); btn.focus(); });
       document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pan.hidden) { open(false); btn.focus(); } });
     }
   }
