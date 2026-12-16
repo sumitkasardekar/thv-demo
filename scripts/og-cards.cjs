@@ -68,6 +68,7 @@ h1{margin:14px 0 0;font-size:${name.length > 28 ? 40 : 46}px;line-height:1.08;fo
   const srv = await serve(), base = `http://localhost:${srv.address().port}`;
   const b = await chromium.launch();
   const site = await b.newPage({ viewport: { width: 1280, height: 760 } });
+  await site.addInitScript(() => { try { sessionStorage.setItem('thvPop', 'x'); } catch (e) {} });
   const pic = await b.newPage({ viewport: { width: 1200, height: 630 } });
   let total = 0;
   for (const x of list) {
