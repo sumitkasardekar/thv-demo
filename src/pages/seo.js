@@ -66,7 +66,7 @@ module.exports = ctx => {
     'Lifestyle': ['book', 'gbp', 'reviews', 'wa', 'pay'], 'Industry & B2B': ['crmlite', 'wa', 'seo', 'lang', 'dash'], 'Services': ['book', 'gbp', 'reviews', 'waauto', 'crm']
   };
   const ADD_SLUG = {
-    autodealer: ['crmlite', 'gbp', 'reviews', 'waauto', 'bot'], buildmat: ['wa', 'gbp', 'crm', 'bill', 'reviews'], hardware: ['wa', 'gbp', 'bill', 'reviews', 'crm'],
+    autodealer: ['crmlite', 'gbp', 'reviews', 'waauto', 'bot'], buildmat: ['wa', 'gbp', 'crm', 'bill', 'reviews'], glass: ['wa', 'gbp', 'crmlite', 'reviews', 'waauto'], hardware: ['wa', 'gbp', 'bill', 'reviews', 'crm'],
     jewellery: ['wa', 'gbp', 'reviews', 'book', 'lang'], furniture: ['wa', 'gbp', 'reviews', 'book', 'pay'],
     homeopathy: ['book', 'waauto', 'gbp', 'reviews', 'lang'], dietician: ['book', 'pay', 'waauto', 'gbp', 'reviews'], florist: ['wa', 'shop', 'pay', 'gbp', 'reviews'], homeservices: ['book', 'waauto', 'gbp', 'reviews', 'bill'],
     hospital: ['book', 'bot', 'lang', 'crmlite', 'dash'], homecare: ['book', 'waauto', 'crmlite', 'gbp', 'reviews'], diagnostics: ['book', 'pay', 'waauto', 'gbp', 'reviews'],
@@ -79,6 +79,7 @@ module.exports = ctx => {
     ngo: ['pay', 'lang', 'crm', 'waauto', 'seo'], temple: ['pay', 'lang', 'waauto', 'gbp', 'app'], courier: ['waauto', 'bot', 'bill', 'gbp', 'crm'], logistics: ['crmlite', 'bot', 'waauto', 'seo', 'dash'],
     security: ['crmlite', 'seo', 'gbp', 'bill', 'dash'], gems: ['wa', 'lang', 'pay', 'crmlite', 'seo'], exim: ['crmlite', 'lang', 'seo', 'bot', 'dash'],
     ceramics: ['crmlite', 'wa', 'lang', 'seo', 'gbp'], dyes: ['crmlite', 'lang', 'seo', 'bot', 'dash'], cnc: ['crmlite', 'wa', 'seo', 'bill', 'dash'], brass: ['crmlite', 'lang', 'wa', 'seo', 'bot'],
+    dairy: ['wa', 'waauto', 'crmlite', 'gbp', 'lang'], oilmill: ['wa', 'shop', 'pay', 'crmlite', 'seo'], flourmill: ['wa', 'crmlite', 'bill', 'lang', 'seo'], masala: ['wa', 'shop', 'lang', 'crmlite', 'seo'],
     printing: ['wa', 'pay', 'bill', 'gbp', 'crm'], pumps: ['wa', 'gbp', 'crmlite', 'bill', 'lang'], lifts: ['crmlite', 'waauto', 'bill', 'gbp', 'dash'], solar: ['crmlite', 'gbp', 'reviews', 'waauto', 'lang'],
     loans: ['crmlite', 'waauto', 'bot', 'gbp', 'lang'], insurance: ['crmlite', 'waauto', 'gbp', 'reviews', 'lang'], recruitment: ['crmlite', 'bot', 'waauto', 'seo', 'dash'],
     studyabroad: ['crmlite', 'waauto', 'bot', 'gbp', 'reviews'], pharmacy: ['wa', 'waauto', 'pay', 'gbp', 'reviews'], grocery: ['wa', 'shop', 'pay', 'waauto', 'gbp']
@@ -121,8 +122,8 @@ module.exports = ctx => {
   const planIdx = k => D.plans.findIndex(p => p.key === k);
 
   const pricingTable = (recKey) => `<div class="s-ptab" role="table" aria-label="Website plans and prices">
-<div class="s-pr s-phd" role="row"><span role="columnheader">Plan</span><span role="columnheader">Price</span><span role="columnheader">Pages</span><span role="columnheader">Ready in</span><span role="columnheader">Best for</span></div>
-${D.plans.map(p => `<div class="s-pr${p.key === recKey ? ' s-rec' : ''}" role="row"><span role="cell" class="s-pn"><b>${esc(p.name)}</b>${p.key === recKey ? '<em>Recommended</em>' : ''}</span><span role="cell" class="s-pp" data-l="Price"><b>${inr(p.price)}</b> plus 18% GST</span><span role="cell" data-l="Pages">${esc(p.pages)}</span><span role="cell" data-l="Ready in">${esc(p.days)}</span><span role="cell" data-l="Best for">${esc(p.best)}</span></div>`).join('')}
+<div class="s-pr s-phd" role="row"><span role="columnheader">Plan</span><span role="columnheader">Price</span><span role="columnheader">Pages</span><span role="columnheader">Ready in</span><span role="columnheader">Good for</span></div>
+${D.plans.map(p => `<div class="s-pr${p.key === recKey ? ' s-rec' : ''}" role="row"><span role="cell" class="s-pn"><b>${esc(p.name)}</b>${p.key === recKey ? '<em>Recommended</em>' : ''}</span><span role="cell" class="s-pp" data-l="Price"><b>${inr(p.price)}</b> plus 18% GST</span><span role="cell" data-l="Pages">${esc(p.pages)}</span><span role="cell" data-l="Ready in">${esc(p.days)}</span><span role="cell" data-l="Good for">${esc(p.best)}</span></div>`).join('')}
 </div>
 <p class="s-fine">All prices are plus 18% GST. Plan prices do not include hosting, domain, business email or add-ons. ${esc(D.terms[0])}. The exact scope and price are in your written quotation.</p>`;
 
@@ -145,7 +146,7 @@ ${D.plans.map(p => `<div class="s-pr${p.key === recKey ? ' s-rec' : ''}" role="r
     const sample = lv => `../${I.slug}/${lv}/index.html`;
 
     // FAQs: the industry's own questions reworded, then general ones.
-    const safeFaqs = I.faqs.filter(([q, a]) => !/guarant|promise|profit|returns|rank|win\b/i.test(q + ' ' + a));
+    const safeFaqs = I.faqs.filter(([q, a]) => !/guarant|promise|profit|returns|rank|win\b|fee|paid|commission|registered|licen[cs]ed|agent|distributor|irdai|rbi|sebi|brokerage/i.test(q + ' ' + a));
     const own = safeFaqs.slice(0, 2).map(([q, a]) => [`Will my website answer "${q}" for my ${who}?`, `Yes. Your FAQ section answers questions like this in your own words, so ${who} get the answer before they call. On the ${I.name} sample, the answer reads: "${a}" On your website we use your real answer.`]);
     const faqs = [
       ...(sig.title ? [[`Will my website have a tool like the "${sig.kick}" on the samples?`, `It can. The samples show "${sig.title}". ${(sig.sub || '').trim()} We can build a tool like this for your business and confirm the setup and any extra cost in your written quotation.`.replace(/\s+/g, ' ')]] : []),
@@ -199,7 +200,7 @@ ${sig.title ? `<div class="s-sig"><span class="s-sigi"><i class="bi bi-stars"></
 <div class="s-rg">
 <div class="s-plan"><p class="s-tagx">${esc(rec.tag || 'Recommended')}</p><h3>${esc(rec.name)}</h3><p class="s-big">${inr(rec.price)} <small>plus 18% GST</small></p><p class="s-meta">${esc(rec.pages)} · ${esc(rec.days)} · ${rec.rounds} round${rec.rounds > 1 ? 's' : ''} of changes</p>
 <ul>${rec.features.map(f => `<li><i class="bi bi-check-lg"></i>${esc(f)}</li>`).join('')}</ul>
-<p class="s-meta">Want more? ${esc(alt.name)} is ${inr(alt.price)} plus GST, ${esc(lc(alt.pages))}, best for ${esc(lc(alt.best))}.</p>
+<p class="s-meta">Want more? ${esc(alt.name)} is ${inr(alt.price)} plus GST, ${esc(lc(alt.pages))}, good for ${esc(lc(alt.best))}.</p>
 <a class="hb pri" href="/pricing?plan=${rec.key}&i=${I.slug}#quote">Get a quote for ${esc(rec.name)}</a></div>
 ${K ? `<div class="s-plan s-kit"><p class="s-tagx">Bundle</p><h3><i class="bi ${esc(K.icon)}"></i> ${esc(K.name)}</h3><p class="s-big">${inr(K.price)} <small>plus 18% GST</small></p><p class="s-meta">${esc(K.best)}</p>
 <ul><li><i class="bi bi-check-lg"></i>${esc(plan(K.plan).name)} website</li>${K.adds.map(k => `<li><i class="bi bi-check-lg"></i>${esc(addon(k).name)}</li>`).join('')}</ul>

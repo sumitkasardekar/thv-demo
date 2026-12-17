@@ -11,9 +11,9 @@ module.exports = {
  a: "#B45309",
  ink: "#0B1F12",
  font: "IBM Plex Sans",
- intro: "We help families and small businesses in Vijayawada compare loan options, prepare documents and apply through our banks and NBFC partners. Clear advice on what you can afford, and no fees for the first meeting.",
+ intro: "We help families and small businesses in Vijayawada compare loan options, prepare documents and apply to banks and NBFCs. Clear advice on what you can afford before you sign anything.",
  cta: "Talk to an advisor",
- stats: [["4,500+", "Customers helped"], ["20+", "Banks and NBFC partners"], ["12 yrs", "Advising"], ["2", "Offices"]],
+ stats: [["4,500+", "Customers helped"], ["5", "Loan types covered"], ["12 yrs", "Advising"], ["2", "Offices"]],
  services: [
   ["Home Loans", "For buying a flat or house, building on your plot or balance transfer."],
   ["Loan Against Property", "Funds against a house or shop you own, for business or family needs."],
@@ -30,10 +30,10 @@ module.exports = {
   ["Shop Owners", "Working capital and overdraft options."],
   ["Plot Owners", "Construction loans paid in stages."],
   ["Balance Transfer", "Move an existing loan to another lender."],
-  ["Gold & Vehicle Loans", "Short-term options through partners."]
+  ["Gold & Vehicle Loans", "Short-term options, explained simply."]
  ],
  steps: [
-  ["Free first meeting", "Tell us what you need and your income details."],
+  ["First meeting", "Tell us what you need and your income details."],
   ["Compare options", "We explain which lenders may suit your profile."],
   ["Prepare the file", "Documents checked and submitted to the lender."],
   ["Lender decides", "We follow up with the lender until a decision is made."]
@@ -45,7 +45,7 @@ module.exports = {
  ],
  faqs: [
   ["Can you guarantee my loan approval?", "No. Approval, loan amount and interest rate are decided by the bank or NBFC after their own checks. We help you apply with a complete file."],
-  ["Do you charge a fee?", "The first meeting is free. Any service fee is told to you in writing before we start work."],
+  ["What do I need for the first meeting?", "Your ID, address proof and recent income papers. We check which options fit you and explain each one in plain words before you decide."],
   ["What documents do I need for a home loan?", "Usually ID and address proof, income proof, bank statements and property papers. We give you a full list for your case."],
   ["Will checking options affect my credit score?", "Talking to us does not. A lender may check your credit report when you formally apply."]
  ],
@@ -58,9 +58,9 @@ module.exports = {
   ["Document checklist", "Papers needed for each loan type", "Free download"]
  ],
  cases: [
-  ["Salaried couple, Moghalrajpuram", "Home loan file for their first flat", "File accepted by a bank partner after document review"],
+  ["Salaried couple, Moghalrajpuram", "Home loan file for their first flat", "Complete file ready before the bank's own review"],
   ["Electrical shop, Labbipet", "Working capital application with cleaned-up records", "Better organised books for future lending"],
-  ["Transport owner, Auto Nagar", "Commercial vehicle loan for a second truck", "Application handled with an NBFC partner"]
+  ["Transport owner, Auto Nagar", "Commercial vehicle loan for a second truck", "Papers checked before the application"]
  ],
  locations: [["Main office", "Benz Circle, Vijayawada"], ["Branch", "Governorpet, Vijayawada"]],
  posts: [

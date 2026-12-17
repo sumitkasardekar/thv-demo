@@ -122,3 +122,47 @@ html[data-style=bold] .qres h3{color:var(--a)}
 .price{white-space:normal;text-align:right;max-width:150px;line-height:1.3}
 .sig-track{align-self:start}
 .gtile figcaption b{overflow-wrap:anywhere}
+/* #23 gallery tiles grow with their caption: icon on top, caption below on a solid scrim, words never split */
+.ggrid{grid-auto-rows:minmax(170px,auto)}
+.gtile{display:flex;flex-direction:column;align-items:stretch}
+.gtile>i{flex:1 0 auto;display:grid;place-items:center;padding:14px 0 6px}
+.gtile figcaption{position:static;background:rgba(0,0,0,.62)}
+.gtile figcaption b{overflow-wrap:break-word;hyphens:manual}
+@media (max-width:600px){.ggrid{grid-auto-rows:minmax(130px,auto)}.gtile>i{font-size:36px}}
+@media (max-width:420px){.ggrid{grid-template-columns:1fr;grid-auto-rows:minmax(120px,auto)}}
+/* #41 stacked timetable on phones: timings wrap inside their card, labels never split mid-word */
+@media (max-width:600px){.sig-sched td:first-child{white-space:normal}.tpanel td::before{overflow-wrap:normal;word-break:normal}}
+@media (max-width:400px){.tpanel td{grid-template-columns:1fr!important;gap:2px!important}}
+
+/* Optional extra home page sections (sig.extra in src/sig/<slug>.js, see src/sig/README.md) and the
+   optional per-industry hero form (I.qform). Only industries that set them are affected (glass for now). */
+.lv-basic .sigx{display:none}
+.sigx.alt{background:var(--band)}
+.sigx .tabs button{min-height:44px}
+.sigx .sigk{color:color-mix(in srgb,var(--a) 80%,#000)}
+.sig-photos .ggrid{grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));grid-auto-rows:220px}
+.gtile.xph{background:var(--ink)}
+.gtile.xph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.gtile.xph:hover img{transform:scale(1.04)}
+.gtile.xph figcaption{z-index:1;background:linear-gradient(transparent,rgba(0,0,0,.78));padding-top:28px}
+.sig-guide table{font-size:14.5px}
+.sig-guide tbody th{font:700 16px var(--hf),sans-serif;color:var(--fg);vertical-align:top}
+.sig-guide td{vertical-align:top}
+.sig-guide td:last-child{font-weight:700;color:var(--fg)}
+.sig-guide .btn{margin-top:20px}
+.xareas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:20px 32px}
+.xareas h3{font-size:17px;margin:0 0 10px}
+.xareas ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px 14px}
+.xareas li{display:flex;gap:8px;align-items:baseline;font-size:15px}
+.xareas li i{color:var(--a)}
+@media (max-width:760px){
+.sig-guide thead{display:none}
+.sig-guide table,.sig-guide tbody,.sig-guide tr,.sig-guide th,.sig-guide td{display:block}
+.sig-guide tr{border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:4px 16px 8px;margin-bottom:12px}
+.sig-guide tbody th{border:0;padding:12px 0 6px}
+.sig-guide td{border:0;border-top:1px solid var(--line);padding:9px 0}
+.sig-guide td::before{content:attr(data-l);display:block;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin-bottom:2px}
+}
+@media (max-width:600px){.sig-photos .ggrid{grid-auto-rows:190px}}
+@media (min-width:1101px){.ebar.q4{grid-template-columns:1.3fr .9fr 1fr 1fr auto}}
+@media (min-width:601px) and (max-width:1100px){.ebar.q4{grid-template-columns:1fr 1fr}.ebar.q4 .btn{grid-column:1/-1}}

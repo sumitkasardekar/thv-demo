@@ -66,5 +66,5 @@ module.exports = {
   ["Car AC not cooling? Check these first", "Simple causes before you spend on repairs."],
   ["Cashless insurance claim: step by step", "What to do after a small accident."]
  ],
- clients: ["Nawab Cabs", "Sunbeam School Transport", "Gomti Realty", "Lucknow Medicos", "Riverside Hotel", "Avadh Builders"]
+ clients: ["Nawab Cabs", "Sunray School Transport", "Gomti Realty", "Lucknow Medicos", "Riverside Hotel", "Avadh Builders"]
 };

@@ -24,7 +24,7 @@ module.exports = function hubPages(ctx, ready) {
   const ext = 'target="_blank" rel="noopener"';
 
   const head = (title, desc, canonical, extra = '') => `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title>
-<meta name="description" content="${esc(desc)}"><link rel="canonical" href="${canonical}">${C.alternates(site)}
+<meta name="description" content="${esc(desc)}"><meta name="robots" content="index,follow"><link rel="canonical" href="${canonical}">${C.alternates(site)}
 ${require('./og.js').ogTags(esc, { title, desc, url: canonical })}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -85,6 +85,42 @@ ${require('./og.js').ogTags(esc, { title, desc, url: canonical })}
 <div class="whycta"><a class="hb pri" href="#samples">Find a sample for your business <i class="bi bi-arrow-up"></i></a><a class="hb line" href="/pricing">See prices</a></div>
 </div></section>`;
 
+  // Not generated: what every website gets, the difference from a typical generated page, and how we build.
+  // Say only what is true of the result and the people. No promises about results or rankings.
+  const proof = [
+    ['bi-file-earmark-text', 'No filler text', 'Every line is about your business, your services and your city.'],
+    ['bi-camera', 'No fake photos', 'Your own photos or real licensed photography. Never AI-made faces or products.'],
+    ['bi-tools', 'Built by hand', 'Not a drag-and-drop template, so it is fast and clean.'],
+    ['bi-phone', 'Checked by a person', 'On every screen, from a small phone to a TV, before it goes live.'],
+    ['bi-people', 'A real team you can call', 'You talk to THV, not a chatbot.']
+  ];
+  const made = `<section class="made" id="not-generated" aria-labelledby="made-h"><div class="w"><div class="madeh"><p class="kick2">What you will never get from us: filler, fake photos or a chatbot</p><h2 id="made-h">What you get</h2></div>
+<ul class="mgrid">${proof.map(([ic, t, d]) => `<li><i class="bi ${ic}" aria-hidden="true"></i><h3>${t}</h3><p>${d}</p></li>`).join('')}</ul></div></section>`;
+  const S = ready.lifts || ready.clinic || ready[first];
+  const sJob = (S.jobs || []).find(j => /Rs\s?[\d,]+/.test(j[2] || ''));
+  const sPhoto = require('fs').existsSync(require('path').join(__dirname, 'ph', S.slug, '1.webp'));
+  const versus = `<section class="vs" id="difference" aria-labelledby="vs-h"><div class="w"><div class="madeh"><p class="kick2">See the difference</p><h2 id="vs-h">A typical generated website, next to a THV website</h2><p class="lead">Two home pages, side by side. One could belong to any business. The other could only belong to one.</p></div>
+<div class="vsg">
+<figure class="vsc gen"><figcaption class="vsl"><i class="bi bi-copy" aria-hidden="true"></i> A typical generated website</figcaption>
+<div class="vsm" aria-hidden="true"><div class="tb3"><i></i><i></i><i></i><span>yourbusiness.example</span></div><div class="vsb"><p class="vsh">We are committed to excellence</p><p>We provide innovative solutions tailored to your unique needs. Our dedicated team delivers quality you can trust, every time.</p><div class="vsimg"><i class="bi bi-image"></i><span>Stock photo goes here</span></div><div class="vst"><span>Quality</span><span>Innovation</span><span>Excellence</span></div></div></div>
+<ul class="vsn"><li><i class="bi bi-dash-circle" aria-hidden="true"></i>Could be any business, in any city</li><li><i class="bi bi-dash-circle" aria-hidden="true"></i>No real services, prices or address</li><li><i class="bi bi-dash-circle" aria-hidden="true"></i>A photo of people who are not you</li></ul></figure>
+<figure class="vsc thv"><figcaption class="vsl"><i class="bi bi-person-check" aria-hidden="true"></i> A THV website <span class="vstag">Sample</span></figcaption>
+<div class="vsm"><div class="tb3"><i></i><i></i><i></i><span>${esc(S.short.toLowerCase().replace(/[^a-z]/g, ''))}.in</span></div><div class="vsb">${sPhoto ? `<img src="/ph/${S.slug}/1-s.webp" alt="Photo on the ${esc(S.brand)} sample website" width="560" height="373" loading="lazy" decoding="async">` : ''}<p class="vsh">${esc(S.brand)}</p><p class="vscity"><i class="bi bi-geo-alt" aria-hidden="true"></i> ${esc(S.city)}</p><p>${esc(S.tagline)}.</p>
+<ul class="vss">${S.services.slice(0, 3).map(x => `<li><b>${esc(x[0])}</b><span>${esc(x[1])}</span></li>`).join('')}</ul>${sJob ? `<p class="vsp"><span>${esc(sJob[0])} <small>(sample price)</small></span><b>${esc(sJob[2].replace(/Rs\.?\s?/g, '₹'))}</b></p>` : ''}</div></div>
+<ul class="vsn yes"><li><i class="bi bi-check2-circle" aria-hidden="true"></i>Its own services, named and explained</li><li><i class="bi bi-check2-circle" aria-hidden="true"></i>${sJob ? 'A clear price and the city it serves' : 'The city it serves and how to reach it'}</li><li><i class="bi bi-check2-circle" aria-hidden="true"></i>Photos that match the business</li></ul>
+<a class="hb pri" href="/${S.slug}/growth">Open the ${esc(S.brand)} sample <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a></figure>
+</div>
+<p class="rnote">Illustration only. The left side is a made-up page, not any real website. ${esc(S.brand)} is a made-up business used for our sample websites; its prices are examples.</p></div></section>`;
+  const how = [
+    ['bi-ear', 'We listen to your business', 'A call about your services, customers, prices and city.'],
+    ['bi-pencil', 'We write your words', 'Clear, simple text from what you tell us, checked with you.'],
+    ['bi-brush', 'We design and build', 'By hand, around your own photos, colours and brand.'],
+    ['bi-display', 'We check on every screen', 'Small phones, tablets, laptops and big TVs, one by one.'],
+    ['bi-hand-thumbs-up', 'You approve before it goes live', 'You see the whole website first and ask for changes.']
+  ];
+  const build = `<section class="mhow" id="how-we-build" aria-labelledby="mhow-h"><div class="w"><div class="madeh"><p class="kick2">People, not a generator</p><h2 id="mhow-h">How we build your website</h2></div>
+<ol class="mstep">${how.map(([ic, t, d], i) => `<li><span class="msn">${i + 1}</span><i class="bi ${ic}" aria-hidden="true"></i><h3>${t}.</h3><p>${d}</p></li>`).join('')}</ol></div></section>`;
+
   const teaser = `<section class="ptz" id="prices"><div class="w">
 <div class="ptzh"><div><p class="kick">Fixed prices</p><h2>Clear prices, shown upfront</h2><p>Every customer pays the same. GST is shown on every price. Pick what you need and get your proposal instantly.</p></div><a class="hb gold" href="/pricing">See all prices <i class="bi bi-arrow-right"></i></a></div>
 <div class="ptzc"><a class="ptzi" href="/pricing#plans"><small>Small business plans</small><b>from ${inr(fromSmall)}</b><span>Up to 12 pages · live in 7 to 10 working days</span></a><a class="ptzi" href="/pricing?group=business#plans"><small>Business plans</small><b>from ${inr(fromBig)}</b><span>20 to 80+ pages · custom design</span></a><a class="ptzi" href="/pricing#bundles"><small>Bundles</small><b>from ${inr(fromKit)}</b><span>A website plus the add-ons you need, for one price</span></a></div>
@@ -92,6 +128,7 @@ ${require('./og.js').ogTags(esc, { title, desc, url: canonical })}
 </div></section>`;
 
   const homeScript = `<script>{
+document.querySelectorAll('.mqp').forEach(b=>b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));b.closest('.marq').classList.toggle('paused',on);b.setAttribute('aria-label',on?'Play the moving list':'Pause the moving list');b.innerHTML='<i class="bi bi-'+(on?'play':'pause')+'-fill" aria-hidden="true"></i>'}));
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 // Old links to sections that moved to /pricing still land in the right place.
 const MOVED={'#quote':'#quote','#pricing':'','#kits':'#bundles','#details':'#details'};if(location.hash in MOVED)location.replace('/pricing'+MOVED[location.hash]);if(location.hash==='#roi')history.replaceState(null,'','#why');
@@ -105,9 +142,11 @@ const ro=new ResizeObserver(es=>es.forEach(e=>fit(e.target)));
 function fit(b){b.style.setProperty('--k',b.clientWidth/+b.dataset.w)}
 // Samples may live on another domain, so the preview is told the style and name by postMessage, and links carry them.
 const SB='__SAMPLES__';
-function getMe(){try{const m=JSON.parse(localStorage.getItem('thvMe')||'null');return m&&m.name?m:null}catch(e){return null}}
+function getMe(){try{const m=JSON.parse(sessionStorage.getItem('thvMe')||'null');return m&&m.name?m:null}catch(e){return null}}
 function paint(f){try{f.contentWindow.postMessage({thv:1,style:sty.value,me:getMe()},new URL(f.src,location.href).origin)}catch(e){}}
-const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\\+/g,'-').replace(/\\//g,'_').replace(/=+$/,'');
+const enc=o=>(o={name:o.name,color:o.color,color2:o.color2},btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\\+/g,'-').replace(/\\//g,'_').replace(/=+$/,''));
+// Make it mine studio: opens with the industry, level and style picked here (no personal details in the link)
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-mine]');if(a)a.href=a.href.split('?')[0]+'?i='+cur+'&l='+LU[lvl.value]+'&s='+sty.value},true);
 function tag(a){try{const u=new URL(a.href,location.href);if(!/^\\/[a-z0-9-]+\\/(essential|growth|enterprise)(\\/|$)/.test(u.pathname))return;u.searchParams.set('style',sty.value);const m=getMe();if(m)u.searchParams.set('me',enc(m));else u.searchParams.delete('me');a.href=u.href}catch(e){}}
 ['click','auxclick','contextmenu'].forEach(t=>document.addEventListener(t,e=>{const a=e.target.closest&&e.target.closest('a[href]');if(a)tag(a)},true));
 // Previews below the top are made only when scrolled near (each one is a whole website), and fade in once loaded.
@@ -116,9 +155,9 @@ function frame(b,src,now){let f=b.querySelector('iframe');if(!f&&!now&&near&&!b.
 function sync(){const p=document.getElementById(cur),l=lvl.value;$$('[data-hero]').forEach(b=>frame(b,SB+'/'+cur+'/'+LU[l]));const u=$('[data-url]');if(u)u.textContent=p.querySelector('.shot span').textContent;p.querySelectorAll('.vp[data-src]').forEach(b=>frame(b,b.dataset.src));
  p.querySelectorAll('.lv').forEach(c=>c.classList.toggle('on',c.dataset.lv===l));go.href=p.querySelector('[data-open="'+l+'"]').getAttribute('href')}
 // Your business name in the live preview: stored only in this browser, read by the sample pages.
-(function(){const mn=$('[data-myname]');if(!mn)return;let me=null;try{me=JSON.parse(localStorage.getItem('thvMe')||'null')}catch(e){}if(me&&me.name)mn.value=me.name;let t;
- mn.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(()=>{let m={};try{m=JSON.parse(localStorage.getItem('thvMe')||'{}')||{}}catch(e){}const v=mn.value.trim().slice(0,40);
-  try{if(v){m.name=v;localStorage.setItem('thvMe',JSON.stringify(m))}else localStorage.removeItem('thvMe')}catch(e){}
+(function(){const mn=$('[data-myname]');if(!mn)return;let me=null;try{me=JSON.parse(sessionStorage.getItem('thvMe')||'null')}catch(e){}if(me&&me.name)mn.value=me.name;let t;
+ mn.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(()=>{let m={};try{m=JSON.parse(sessionStorage.getItem('thvMe')||'{}')||{}}catch(e){}const v=mn.value.trim().slice(0,40);
+  try{if(v){m.name=v;sessionStorage.setItem('thvMe',JSON.stringify(m))}else sessionStorage.removeItem('thvMe')}catch(e){}
   $$('iframe').forEach(paint)},350)})})();
 function setSty(v){sty.value=v;try{localStorage.setItem('thvStyle',v)}catch(e){}$$('iframe').forEach(paint)}
 cat.addEventListener('change',fill);
@@ -132,17 +171,18 @@ setSty(['classic','modern','bold'].includes(st)?st:'classic');
 const h=location.hash.slice(1);if(h&&document.getElementById(h)&&document.getElementById(h).classList.contains('panel'))show(h,true);else sync();
 }</script>`;
 
-  const home = head('Sample Websites and Prices · The Harsmit Ventures', `See working sample websites for ${list.length} industries, see why every business needs a website today, and get fixed website prices from ${inr(fromSmall)} plus GST.`, site + '/') + `<body>
+  const SEO = require('./websites-seo.js'), FAQ = SEO.faq(D);
+  const home = head('Websites made for your business · The Harsmit Ventures', `Websites made for your business, not generated. Live samples for ${list.length} industries and fixed prices from ${inr(fromSmall)} plus GST, shown upfront.`, site + '/', SEO.jsonld(D, { url: SEO.WWW + '/websites', items: FAQ })) + `<body>
 ${header('')}
 <main>
-<section class="intro"><div class="w ig"><div><p class="kick">${list.length} industries · 3 design styles · from ${inr(fromSmall)}</p><h1>See the website <em>your business could have.</em></h1><p>Choose your industry, a design style and a level. Open the sample and click around like a real website. Prices are fixed and shown upfront, from ${inr(fromSmall)} plus GST.</p></div>
+<section class="intro"><div class="w ig"><div><p class="kick">${list.length} industries · 3 design styles · from ${inr(fromSmall)}</p><h1>Made for your business. <em>Not generated.</em></h1><p class="hline">Your words, your photos, your business. Written, designed and checked by people.</p><p>The Harsmit Ventures (THV) builds websites for small and growing businesses across India, from shops and clinics to schools and factories. Fixed prices from ${inr(fromSmall)} plus GST. Pick your industry and open a live sample.</p></div>
 <form class="finder" data-finder aria-label="Find a sample website">
 <label class="fd"><span>Category</span><select data-cat><option value="">All categories</option>${groups.map(g => `<option>${esc(g)}</option>`).join('')}</select></label>
 <label class="fd"><span>Industry</span><select data-ind>${opts(first)}</select></label>
 <label class="fd"><span>Design style</span><select data-sty>${STY.map(([k, n]) => `<option value="${k}">${n} (${styleNote[k]})</option>`).join('')}</select></label>
 <label class="fd"><span>Level</span><select data-lvl>${LV.map(l => `<option value="${l}"${l === 'mid' ? ' selected' : ''}>${D.levels[l].name} (${D.levels[l].pages.toLowerCase()})</option>`).join('')}</select></label>
 <label class="fd fme"><span>Your business name <small>(optional, to see the sample with your name)</small></span><input data-myname maxlength="40" autocomplete="organization" placeholder="For example, Patil Dental Care"></label>
-<div class="fbtn"><a class="hb gold" data-go href="/${first}/mid">Open live sample <i class="bi bi-arrow-right"></i></a><a class="hb line" href="/pricing">See prices</a></div>
+<div class="fbtn"><a class="hb gold" data-go href="/${first}/mid">Open live sample <i class="bi bi-arrow-right"></i></a><a class="hb line" href="/pricing">See prices</a><a class="hb line" data-mine href="/make-it-mine"><i class="bi bi-stars"></i> Make it mine</a></div>
 </form></div>
 <div class="w stage" aria-hidden="true"><div class="laptop"><div class="lbar"><i></i><i></i><i></i><span data-url></span></div><div class="vp" data-w="1440" data-h="900" data-hero></div></div><div class="lbase"></div>
 <div class="phone"><div class="vp" data-w="390" data-h="844" data-hero></div></div>
@@ -151,9 +191,11 @@ ${header('')}
 <section class="prom" aria-label="Our promise"><div class="w"><ul class="promu"><li><i class="bi bi-brush" aria-hidden="true"></i><b>Hand-crafted, no AI-template feel</b></li><li><i class="bi bi-shield-check" aria-hidden="true"></i><b>Secure by default</b></li><li><i class="bi bi-phone" aria-hidden="true"></i><b>Easy on every phone</b></li><li><i class="bi bi-tag" aria-hidden="true"></i><b>One fixed price, GST upfront</b></li><li><i class="bi bi-key" aria-hidden="true"></i><b>Your domain, in your name</b></li></ul>
 <p class="promc"><a href="/compare">Developer vs AI app builder vs THV: see how we compare <i class="bi bi-arrow-right" aria-hidden="true"></i></a><a href="/guides">Free guides: Google Maps, WhatsApp, reviews <i class="bi bi-arrow-right" aria-hidden="true"></i></a></p></div></section>
 </section>
-<div class="marq" aria-label="Industries with sample websites"><div>${[...list, ...list].map(x => `<span><i class="bi ${ready[x.slug].icon}"></i>${esc(x.name)}</span>`).join('')}</div></div>
+${made}
+<div class="marq" role="group" aria-label="Industries with sample websites"><div>${[...list, ...list].map((x, i) => `<span${i >= list.length ? ' aria-hidden="true"' : ''}><i class="bi ${ready[x.slug].icon}" aria-hidden="true"></i>${esc(x.name)}</span>`).join('')}</div><button type="button" class="mqp" aria-pressed="false" aria-label="Pause the moving list"><i class="bi bi-pause-fill" aria-hidden="true"></i></button></div>
 <div class="w" id="samples">${panels}</div>
-${realWork}${videos}${why}${teaser}
+${versus}${build}${realWork}${videos}${why}${teaser}
+${SEO.faqSection(esc, SEO.EN_FAQ.h, FAQ)}
 </main>
 ${LEGAL.footer()}
 ${homeScript}</body></html>`;
@@ -317,19 +359,24 @@ sty.addEventListener('change',()=>{try{localStorage.setItem('thvStyle',sty.value
 $$('input[name=plan]').forEach(r=>r.addEventListener('change',()=>setPlan(r.value)));
 $$('[data-add]').forEach(c=>c.addEventListener('change',sync));
 $$('[data-qty]').forEach(q=>q.addEventListener('input',()=>{const c=q.closest('[data-ad]').querySelector('[data-add]');if(!c.checked&&!c.disabled)c.checked=true;sync()}));
-const qf=$('[data-qform]'),qerr=$('[data-qerr]'),qbtn=$('[data-qsubmit]'),qok=$('[data-qok]'),t0=Date.now();
+const qf=$('[data-qform]'),qerr=$('[data-qerr]'),qbtn=$('[data-qsubmit]'),qok=$('[data-qok]');
+// Server-side bot check: the server signs the time the form was opened; it refuses requests sent too soon after.
+let qtok='',qtokAt=0;const getTok=()=>fetch(API,{method:'GET'}).then(r=>r.json()).then(j=>{if(j&&j.token){qtok=j.token;qtokAt=Date.now()}}).catch(()=>{});
+qf.addEventListener('focusin',()=>{if(!qtok)getTok()},{once:true});
+const mob=s=>{let d=String(s).replace(/\\D/g,'');if(d.length>10&&d.startsWith('00'))d=d.slice(2);if(d.length>10&&d.startsWith('91'))d=d.slice(2);if(d.length>10&&d.startsWith('0'))d=d.slice(1);return /^[6-9]\\d{9}$/.test(d)?d:''};
 function bad(msg,el){qerr.textContent=msg;qerr.hidden=false;if(el){el.setAttribute('aria-invalid','true');el.focus()}}
 qf.addEventListener('submit',async e=>{e.preventDefault();qerr.hidden=true;qf.querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));
  const f=Object.fromEntries(new FormData(qf));for(const k in f)f[k]=String(f[k]).trim();
  for(const [k,m] of [['name','Please enter your name.'],['business','Please enter your business name.'],['phone','Please enter your mobile number.'],['email','Please enter your email.'],['city','Please enter your city.']])if(!f[k])return bad(m,qf.elements[k]);
- if(f.phone.replace(/\\D/g,'').replace(/^(91|0)/,'').length!==10)return bad('Please enter a 10-digit mobile number.',qf.elements.phone);
+ if(!mob(f.phone))return bad('Please enter a 10-digit mobile number.',qf.elements.phone);
  if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(f.email))return bad('Please check your email address.',qf.elements.email);
  if(!f.consent)return bad('Please tick the box to agree to how we use your details.',qf.elements.consent);
- Object.assign(f,{intent:f.intent==='accept'?'accept':'call',quoteLink:quoteLink(),industry:indName(),style:styName(),ref:REF,level:kit?KT[kit].n+' ('+inr(KT[kit].price)+') on '+PL[plan].n:PL[plan].n+' ('+inr(PL[plan].price)+')',addons:lines.slice(1).map(([n,a,t])=>n+': '+inr(a)+(t?' '+t:'')),estimate:[...$$('[data-est] tr')].slice(lines.length).map(r=>r.cells[0].textContent+': '+r.cells[1].textContent).join('; '),page:location.href.split('#')[0],elapsed:Date.now()-t0,consent:f.consent==='yes',marketing:f.marketing==='yes',noticeVersion:'${L.updated}'});
+ Object.assign(f,{intent:f.intent==='accept'?'accept':'call',quoteLink:quoteLink(),industry:indName(),style:styName(),ref:REF,level:kit?KT[kit].n+' ('+inr(KT[kit].price)+') on '+PL[plan].n:PL[plan].n+' ('+inr(PL[plan].price)+')',addons:lines.slice(1).map(([n,a,t])=>n+': '+inr(a)+(t?' '+t:'')),estimate:[...$$('[data-est] tr')].slice(lines.length).map(r=>r.cells[0].textContent+': '+r.cells[1].textContent).join('; '),page:location.href.split('#')[0],consent:f.consent==='yes',marketing:f.marketing==='yes',noticeVersion:'${L.updated}'});
  qbtn.disabled=true;qbtn.textContent='Sending...';
- try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(f)});const j=await r.json().catch(()=>({}));
+ try{if(!qtok||Date.now()-qtokAt>9e6)await getTok();const w=qtokAt+3300-Date.now();if(w>0)await new Promise(r=>setTimeout(r,w));f.token=qtok;
+  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(f)});const j=await r.json().catch(()=>({}));
   if(!r.ok||!j.ok)throw new Error(j.error||'send');
-  qf.querySelectorAll('fieldset,.small,[data-qsubmit],.consent').forEach(x=>x.hidden=true);if(f.intent==='accept'){qok.querySelector('h3').textContent='Thank you, your acceptance is with us';qok.querySelector('p').textContent='We have sent a copy to your email. We will call you within 2 working hours on working days to confirm, then send the 70% advance request. Your proposal number is '+REF+'.'}qok.hidden=false;qok.focus();track('quote_sent',{intent:f.intent,plan:kit||plan})}
+  qf.querySelectorAll('fieldset,.small,[data-qsubmit],.consent').forEach(x=>x.hidden=true);if(f.intent==='accept'){qok.querySelector('h3').textContent='Thank you, your acceptance is with us';qok.querySelector('p').textContent='We will call you within 2 working hours on working days to confirm, then send the 70% advance request. Your proposal number is '+REF+'.'}qok.hidden=false;qok.focus();track('quote_sent',{intent:f.intent,plan:kit||plan})}
  catch(err){bad(err.message&&err.message!=='send'&&!/fetch|network|load/i.test(err.message)?err.message:'Sorry, we could not send your request just now. Please email ${D.thvEmail} or call ${D.thvPhone}.');qbtn.disabled=false;qbtn.innerHTML='Send my details <i class="bi bi-send"></i>'}
 });
 // Plan finder: 4 answers to a plan or bundle, using the same price list.
@@ -346,7 +393,7 @@ const track=(n,d)=>{try{window.va&&window.va('event',{name:n,data:d||{}})}catch(
   if(b>=50)return{plan:'growth',adds:['gbp','seo'],why:'A richer website with more pages, animation, SEO and your Google profile.'};
   if(g==='book')return b>10?{plan:'starterplus',adds:['book','gbp'],why:'Customers book a slot on your website, and you are on Google Maps.'}:{plan:'starter',adds:['gbp'],why:'Within your budget: a website with tap-to-call and WhatsApp, plus your Google profile. Online booking can be added later.'};
   if(g==='manage')return b>10?{plan:'essential',adds:['crmlite','gbp'],why:'Every enquiry goes into one pipeline with follow-up reminders, and you are on Google Maps.'}:{plan:'starterplus',adds:['crm'],why:'Within your budget: every enquiry saved to a Google Sheet so nothing is missed.'};
-  return{kit:'godigital',why:'The quickest way to get found and contacted: a website, your Google profile and a WhatsApp catalogue.'}}
+  return{kit:'godigital',why:'The quickest way to get online: a website, your Google profile and a WhatsApp catalogue.'}}
  function result(){const r=pick(A);const items=r.kit?[PL[KT[r.kit].plan].n+' plan'].concat(KT[r.kit].adds.map(x=>AD[x].n)):[PL[r.plan].n+' plan'].concat(r.adds.map(x=>AD[x].n));
   const extra=A.now==='ok'?'<p class="small">You already have a website: we can rebuild it on your current domain, so untick hosting or domain if you have them.</p>':'';
   res.innerHTML='<p class="kick">Our suggestion</p><h3>'+(r.kit?E(KT[r.kit].n):E(PL[r.plan].n)+' plan'+(r.adds.length?' with '+r.adds.length+' add-on'+(r.adds.length>1?'s':''):''))+'</h3><p>'+E(r.why)+'</p><ul>'+items.map(x=>'<li><i class="bi bi-check2" aria-hidden="true"></i>'+E(x)+'</li>').join('')+'</ul><p class="fndt"><b>'+inr(price(r))+'</b> + GST <small>('+inr(price(r)*1.18)+' with GST)</small></p>'+extra+'<div class="fndbt"><button type="button" class="hb gold" data-quse>Use this in my quote <i class="bi bi-arrow-down"></i></button><button type="button" class="hb line" data-qagain>Start again</button></div>';
@@ -443,7 +490,7 @@ ${finderHtml}
 <p class="qerr" data-qerr role="alert" hidden></p>
 <button class="hb pri qbtn" type="submit" data-qsubmit>Send my details <i class="bi bi-send"></i></button>
 <p class="small">We reply within 2 working hours on working days. No payment or commitment at this stage.</p>
-<div class="qok" data-qok tabindex="-1" hidden><i class="bi bi-check-circle-fill" aria-hidden="true"></i><div><h3>Thank you, we have your request</h3><p>We have sent a copy to your email. Someone from The Harsmit Ventures will call you within 2 working hours on working days.</p><button type="button" class="hb line" data-pdf><i class="bi bi-file-earmark-pdf"></i> Download your proposal (PDF)</button></div></div>
+<div class="qok" data-qok tabindex="-1" hidden><i class="bi bi-check-circle-fill" aria-hidden="true"></i><div><h3>Thank you, we have your request</h3><p>Someone from The Harsmit Ventures will call you within 2 working hours on working days.</p><button type="button" class="hb line" data-pdf><i class="bi bi-file-earmark-pdf"></i> Download your proposal (PDF)</button></div></div>
 </form></div>
 <aside class="sum" aria-live="polite"><h3>Your estimate</h3><dl><dt>Business type</dt><dd data-s-ind></dd><dt>Design style</dt><dd data-s-sty></dd></dl>
 <table class="est"><tbody data-est></tbody></table>

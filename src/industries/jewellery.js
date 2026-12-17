@@ -12,7 +12,7 @@ module.exports = {
  services: [
   ["Gold Jewellery", "Necklaces, bangles, chains and earrings in 22 and 18 karat, all hallmarked."],
   ["Kundan & Polki", "Traditional Jaipur pieces made by karigars who have worked with us for years."],
-  ["Diamond Jewellery", "Certified diamonds in rings, pendants and earrings for every day."],
+  ["Diamond Jewellery", "Diamonds with lab reports in rings, pendants and earrings for every day."],
   ["Silver & Gifts", "Silver anklets, coins, pooja items and baby gifts."],
   ["Custom Designs", "Bring a sketch or a photo and we make it in your budget."],
   ["Old Gold Exchange", "Your old gold tested in front of you and valued at the day's rate."]
@@ -50,7 +50,7 @@ module.exports = {
  jobs: [
   ["Making charge offer", "Up to 25% off on making charges for gold jewellery", "Till Dhanteras"],
   ["Gold savings scheme", "Pay 10 monthly instalments, we add the 11th", "All year"],
-  ["Free silver coin", "With every purchase above Rs 50,000", "This month"],
+  ["Free silver coin", "With every purchase above â¹50,000", "This month"],
   ["Bridal booking benefit", "Lock today's gold rate with a small advance", "Wedding season"]
  ],
  cases: [

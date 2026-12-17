@@ -51,7 +51,7 @@ module.exports = {
   ["Exchange bonus", "Extra value on your old phone when you buy a new one", "This month"],
   ["Student laptop deal", "Free bag and mouse with laptops for college students", "Till 31 January"],
   ["TV and soundbar combo", "Special price when you buy both together", "Till stocks last"],
-  ["Free screen guard", "Tempered glass fitted free with every phone above Rs 15,000", "All year"]
+  ["Free screen guard", "Tempered glass fitted free with every phone above â¹15,000", "All year"]
  ],
  cases: [
   ["Chartered accountant firm, Dadar", "12 laptops supplied, set up and loaded with software", "Whole team working on new machines in two days"],
@@ -60,9 +60,9 @@ module.exports = {
  ],
  locations: [["Main store", "Lokhandwala, Andheri West, Mumbai"], ["Branch", "Ranade Road, Dadar West"], ["Branch", "S.V. Road, Borivali West"]],
  posts: [
-  ["How to pick a phone under Rs 20,000", "Camera, battery and updates matter more than the spec sheet."],
+  ["How to pick a phone under â¹20,000", "Camera, battery and updates matter more than the spec sheet."],
   ["No-cost EMI explained simply", "What you really pay and what to read before you sign."],
-  ["Getting the best price for your old phone", "Five small things that raise its value at the counter."]
+  ["Getting a fair price for your old phone", "Five small things that raise its value at the counter."]
  ],
  clients: ["Shreeji Classes", "Mehta & Associates", "Sea Breeze CHS", "Kinara Cafe", "Orbit Travels", "Navkar Diagnostics"]
 };

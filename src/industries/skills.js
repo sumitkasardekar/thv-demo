@@ -48,7 +48,7 @@ module.exports = {
   ["CNC Operator", "Morning batch, Ganapathy workshop", "Starts 5th"],
   ["Domestic Electrician", "Evening batch, Ganapathy", "Starts 12th"],
   ["Tally with GST", "Weekend batch, Gandhipuram centre", "Starts 19th"],
-  ["MIG & TIG Welding", "Morning batch, limited seats", "Few seats left"]
+  ["MIG & TIG Welding", "Morning batch", "Admissions open"]
  ],
  cases: [
   ["Pump manufacturer, Peelamedu", "Custom CNC batch for 20 new recruits", "Trainees started on the shop floor within a month"],

@@ -54,7 +54,7 @@ module.exports = {
  jobs: [
   ["Dermatologist (MD / DNB)", "OPD and procedures, Zoo Road", "Full time"],
   ["Clinic Nurse", "Procedure room assistance", "Full time"],
-  ["Laser Technician", "Certified, 1+ years experience", "Full time"],
+  ["Laser Technician", "Trained, 1+ years experience", "Full time"],
   ["Front Desk Executive", "Appointments, Assamese and English", "Full time"]
  ],
  cases: [

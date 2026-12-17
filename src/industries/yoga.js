@@ -11,9 +11,9 @@ module.exports = {
  a: "#C05621",
  ink: "#1E1530",
  font: "Outfit",
- intro: "Hatha, prenatal and therapy yoga in small groups at our studio in Kadri, Mangaluru. Morning and evening batches, certified teachers, and classes that start where you are.",
+ intro: "Hatha, prenatal and therapy yoga in small groups at our studio in Kadri, Mangaluru. Morning and evening batches, trained teachers, and classes that start where you are.",
  cta: "Book a free trial class",
- stats: [["9 years", "Teaching in Mangaluru"], ["8", "Certified teachers"], ["30+", "Classes a week"], ["15", "Students per batch, max"]],
+ stats: [["9 years", "Teaching in Mangaluru"], ["8", "Trained teachers"], ["30+", "Classes a week"], ["15", "Students per batch, max"]],
  services: [
   ["Hatha Yoga", "Asanas, breathing and relaxation for daily practice."],
   ["Beginners' Batch", "A four-week course for people new to yoga."],
@@ -52,7 +52,7 @@ module.exports = {
  extraTitle: "Teacher training",
  extraPage: "teacher-training",
  jobs: [
-  ["Yoga Teacher", "Morning batches, certified 200-hour course", "Part time"],
+  ["Yoga Teacher", "Morning batches, 200-hour course done", "Part time"],
   ["Prenatal Yoga Teacher", "Weekday evening classes", "Part time"],
   ["Studio Manager", "Bookings, accounts and student calls", "Full time"],
   ["Corporate Yoga Trainer", "Office visits across Mangaluru", "Contract"]

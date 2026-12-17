@@ -33,12 +33,12 @@ module.exports = {
   ["Aftercare tips", "Simple advice to keep the look at home."]
  ],
  reviews: [
-  ["Best haircut I have had in years, and they listened to what I wanted.", "Client, Sector 22"],
+  ["A really good haircut, and they listened to what I wanted.", "Client, Sector 22"],
   ["My bridal makeup lasted the whole night. The trial helped a lot.", "Bride, Mohali Phase 7"],
   ["Clean, calm and no pushing extra services. My go-to for a massage.", "Client, Panchkula Sector 11"]
  ],
  faqs: [
-  ["Do I need an appointment?", "Walk-ins are welcome, but booking ahead is best on weekends and before festivals."],
+  ["Do I need an appointment?", "Walk-ins are welcome, but booking ahead helps on weekends and before festivals."],
   ["Which products do you use?", "We use well-known professional brands and are happy to tell you exactly what goes on your hair or skin."],
   ["Do you do bridal makeup at the venue?", "Yes, across Chandigarh, Mohali and Panchkula. Travel charges depend on the location."],
   ["How do you keep things hygienic?", "Tools are sanitised after every client, and towels and disposables are fresh each time."]

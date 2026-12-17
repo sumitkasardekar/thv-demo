@@ -3,7 +3,7 @@ module.exports = {
  sig: {
   type: 'compare', kick: 'Rooms and halls', title: 'Pick the room or hall that fits your trip',
   sub: 'All rooms are in our restored haveli near Lake Pichola. Rates shown are for December weekdays.',
-  rows: ['Bed or capacity', 'View', 'Size', 'Breakfast', 'Rooftop dinner', 'Best for', 'Price'],
+  rows: ['Bed or capacity', 'View', 'Size', 'Breakfast', 'Rooftop dinner', 'Good for', 'Price'],
   cols: [
    { name: 'Deluxe room', price: '₹4,800 a night', vals: ['Queen bed, 2 guests', 'Garden', '220 sq ft', 'yes', 'no', 'Couples on a short trip', '₹4,800 a night'] },
    { name: 'Lake view room', price: '₹7,200 a night', tag: 'Most chosen', vals: ['King bed, 2 guests', 'Lake and hills', '260 sq ft', 'yes', 'no', 'Sunset from your window seat', '₹7,200 a night'] },

@@ -34,7 +34,7 @@ module.exports = {
   ["Pick up or delivery", "Across south Kolkata and Salt Lake."]
  ],
  reviews: [
-  ["Their nolen gur sandesh in winter is the best I have had outside my grandmother's house.", "Customer, Gariahat"],
+  ["Their nolen gur sandesh in winter tastes just like my grandmother's house.", "Customer, Gariahat"],
   ["Ordered an eggless cake for my son's birthday. It looked lovely and tasted even better.", "Parent, Salt Lake Sector 1"],
   ["We take sweets from here for every puja in our para. Always fresh, always on time.", "Puja Committee Member, Behala"]
  ],
@@ -42,7 +42,7 @@ module.exports = {
   ["How early should I order a custom cake?", "At least 24 hours ahead. Theme cakes need 2 to 3 days."],
   ["Do you make eggless cakes?", "Yes. All our cakes can be made eggless at no extra charge."],
   ["Do you deliver?", "Yes, across south Kolkata and Salt Lake. Delivery charges depend on distance."],
-  ["How long do the sweets stay fresh?", "Rosogolla and sandesh are best within 2 days. Keep mishti doi in the fridge."]
+  ["How long do the sweets stay fresh?", "Rosogolla and sandesh taste freshest within 2 days. Keep mishti doi in the fridge."]
  ],
  extraTitle: "Offers",
  extraPage: "offers",
