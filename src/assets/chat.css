@@ -62,3 +62,6 @@ html.framed .chatbub,html.framed .chatpanel{display:none!important}
 }
 @media (max-height:520px){.chatpanel{height:calc(100vh - 84px);height:calc(100dvh - 84px);bottom:74px}}
 @media (prefers-reduced-motion:reduce){.chatbub,.chatpanel,.ctip,.ctyping i{animation:none!important;transition:none!important}}
+/* the "Questions? Ask us 24x7" pill keeps a fixed high-contrast pair on every sample (navy on white, or light on dark in Bold) */
+.chatbub .ctip{background:#fff;color:#0B1F3A;border-color:rgba(11,31,58,.18)}
+html[data-style=bold] .chatbub .ctip{background:#151a22;color:#eef1f5;border-color:#262d38}

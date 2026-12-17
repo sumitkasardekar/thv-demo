@@ -56,7 +56,7 @@ module.exports = ({ D, esc, waLink, sec, head2, PR, pagesOf, file, label }) => {
 
   // ---------- Enterprise ----------
   const initials = c => c.replace(/[^A-Za-z0-9 ]/g, '').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
-  const logos = I => `<section class="logos" aria-labelledby="logos-h"><div class="wrap"><h2 class="logoh" id="logos-h">Trusted by businesses across ${esc(I.city)}</h2></div><div class="marq lgmarq"><div>${[...I.clients, ...I.clients].map((c, i) => `<span class="lg s${i % 4}"${i >= I.clients.length ? ' aria-hidden="true"' : ''}><b aria-hidden="true">${esc(initials(c))}</b>${esc(c)}</span>`).join('')}</div></div><p class="wrap note">Sample client names for this demo website.</p></section>`;
+  const logos = I => `<section class="logos" aria-labelledby="logos-h"><div class="wrap"><h2 class="logoh" id="logos-h">Trusted by businesses across ${esc(I.city)}</h2></div><div class="marq lgmarq"><div>${[...I.clients, ...I.clients].map((c, i) => `<span class="lg s${i % 4}"${i >= I.clients.length ? ' aria-hidden="true"' : ''}><b aria-hidden="true">${esc(initials(c))}</b>${esc(c)}</span>`).join('')}</div><button type="button" class="mqp" aria-pressed="false" aria-label="Pause the moving list"><i class="bi bi-pause-fill" aria-hidden="true"></i></button></div><p class="wrap note">Sample client names for this demo website.</p></section>`;
 
   const careersLike = I => I.extraPage === 'careers';
   const NOTCAT = /career|join our team|opening|guide|calculator|notice|teacher training|get involved/i;
@@ -74,6 +74,7 @@ module.exports = ({ D, esc, waLink, sec, head2, PR, pagesOf, file, label }) => {
   // Sample estimate: base figures come from the industry group's typical sale (D.roi), scaled per service.
   const FACT = [0.6, 0.8, 1, 1.2, 1.5, 2];
   function calculator(I) {
+    if ((D.noPriceEstimate || []).includes(I.slug)) return '';
     const sale = (D.roi[group(I)] || { sale: 4000 }).sale;
     const base = I.services.map((s, i) => Math.max(100, Math.round(sale * FACT[i % FACT.length] / 100) * 100));
     const chip = (name, list) => `<div class="chips">${list.map(([l, v], i) => `<label class="chip"><input type="radio" name="${name}" value="${v}"${i === 1 ? ' checked' : ''}><span>${esc(l)}</span></label>`).join('')}</div>`;

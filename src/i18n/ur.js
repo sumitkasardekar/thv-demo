@@ -68,6 +68,7 @@ module.exports = {
       ['ہم ہر اسکرین پر جانچتے ہیں', 'چھوٹے فون، ٹیبلٹ، لیپ ٹاپ اور بڑے TV، ایک ایک کر کے۔'],
       ['Live ہونے سے پہلے آپ منظوری دیتے ہیں', 'پہلے آپ پوری website دیکھتے ہیں اور تبدیلیاں بتاتے ہیں۔']
     ],
+    dairy: 'ڈیری، دودھ', oilmill: 'تیل مل', flourmill: 'آٹا، چاول، دال مل', masala: 'مسالے',
     fasteners: 'نٹ بولٹ', valves: 'والو، پائپ فٹنگ', panels: 'الیکٹرک پینل', peb: 'اسٹیل شیڈ، گودام'
   },
   sampleBox: {
@@ -106,13 +107,13 @@ module.exports = {
   plans: {
     starter: { best: 'کیفے، سیلون، ٹفن سروس، ٹیوشن اور چھوٹی دکانیں', pages: '6 پیج تک', days: '7 کام کے دن',
       features: ['ہماری sample library کا ڈیزائن، آپ کے رنگوں میں', 'ہر فون پر ٹھیک چلتی ہے', 'WhatsApp، کال اور enquiry بٹن', 'Google Maps اور دکان کھلنے کا وقت', 'آپ text اور فوٹو بھیجیے، ہم لگا دیں گے', 'تبدیلی کا 1 راؤنڈ'] },
-    starterplus: { tag: 'سب سے زیادہ پسند', best: 'ریسٹورنٹ، کلینک، بوتیک اور لوکل سروسز', pages: '8 پیج تک', days: '7 کام کے دن',
+    starterplus: { tag: 'تجویز کردہ', best: 'ریسٹورنٹ، کلینک، بوتیک اور لوکل سروسز', pages: '8 پیج تک', days: '7 کام کے دن',
       features: ['Starter کی ساری چیزیں', '3 میں سے کوئی بھی ڈیزائن اسٹائل', 'مینیو، ریٹ لسٹ یا گیلری پیج', 'ہوم پیج کا text ہم لکھیں گے', 'Google search کا بنیادی setup', 'تبدیلی کے 2 راؤنڈ'] },
     starterpro: { best: 'زیادہ سروس یا 2 برانچ والے چھوٹے کاروبار', pages: '12 پیج تک', days: '10 کام کے دن',
       features: ['Starter Plus کی ساری چیزیں', 'ہر پیج کا text ہم لکھیں گے', 'Scroll animation', 'Offers، FAQ اور reviews سیکشن', 'Google Analytics setup', 'تبدیلی کے 3 راؤنڈ'] },
     essential: { best: 'جمے ہوئے کاروبار اور سروس فرم', pages: '20 پیج تک', days: '15 کام کے دن',
       features: ['Starter Pro کی ساری چیزیں', 'آپ کے کاروبار کے لیے بنا ڈیزائن', 'ہر اہم سروس کا الگ پیج', 'Search کے لیے تیار page titles اور sitemap', 'تبدیلی کے 3 راؤنڈ'] },
-    growth: { tag: 'سب سے فائدہ مند', best: 'مینوفیکچرر، اسپتال، اسکول اور کئی سروس والی فرم', pages: '50 پیج تک', days: '15 کام کے دن',
+    growth: { tag: 'زیادہ پیج', best: 'مینوفیکچرر، اسپتال، اسکول اور کئی سروس والی فرم', pages: '50 پیج تک', days: '15 کام کے دن',
       features: ['Essential کی ساری چیزیں', 'Industry یا product کے الگ پیج', 'Blog، FAQ اور reviews', 'Careers یا offers پیج', 'تصویروں والے سیکشن اور scroll animation'] },
     enterprise: { best: 'بڑے برانڈ، گروپ اور کئی جگہ پھیلے کاروبار', pages: '80+ پیج', days: 'Quotation میں طے ہوگا',
       features: ['Growth کی ساری چیزیں', 'Premium animated ڈیزائن', 'Case studies اور branch locations', 'Job openings کے ساتھ careers پیج', 'کئی شہروں کی search کو دھیان میں رکھ کر بنی'] }

@@ -66,5 +66,5 @@ module.exports = {
   ["Why a bicycle keeps a girl in school", "Stories from Class 9 students in Phanda."],
   ["Five ways to help without donating money", "Time, books, skills and more."]
  ],
- clients: ["Narmada Steel CSR", "Lakeview Rotary Group", "Shiv Pharma Foundation", "Bhoj Bank Staff Club", "City Hospital Doctors", "Upper Lake Runners"]
+ clients: ["Narmada Steel CSR", "Lakeview Service Group", "Shiv Pharma Foundation", "Bhoj Office Staff Club", "City Hospital Doctors", "Upper Lake Runners"]
 };

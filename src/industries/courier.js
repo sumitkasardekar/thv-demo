@@ -52,10 +52,10 @@ module.exports = {
  extraTitle: "Rates",
  extraPage: "rates",
  jobs: [
-  ["Within Kanpur", "Up to 500 g, same-day delivery", "From Rs 60"],
-  ["Within Uttar Pradesh", "Up to 500 g, next day", "From Rs 80"],
-  ["Metro cities", "Up to 500 g, next day express", "From Rs 120"],
-  ["Surface cargo", "Minimum 5 kg, 3 to 6 days", "From Rs 28 per kg"]
+  ["Within Kanpur", "Up to 500 g, same-day delivery", "From â¹60"],
+  ["Within Uttar Pradesh", "Up to 500 g, next day", "From â¹80"],
+  ["Metro cities", "Up to 500 g, next day express", "From â¹120"],
+  ["Surface cargo", "Minimum 5 kg, 3 to 6 days", "From â¹28 per kg"]
  ],
  cases: [
   ["Footwear exporter, Jajmau", "Daily pickup of samples and shipping documents", "No missed dispatch in two years"],

@@ -52,9 +52,9 @@ module.exports = {
  extraTitle: "Maintenance plans",
  extraPage: "maintenance",
  jobs: [
-  ["Basic plan", "Monthly preventive visit and breakdown calls", "From Rs 2,500 per month"],
-  ["Comprehensive plan", "Visits, breakdowns and most spare parts covered", "From Rs 4,800 per month"],
-  ["Home lift plan", "Quarterly visits for residential lifts", "From Rs 9,000 per year"],
+  ["Basic plan", "Monthly preventive visit and breakdown calls", "From â¹2,500 per month"],
+  ["Comprehensive plan", "Visits, breakdowns and most spare parts covered", "From â¹4,800 per month"],
+  ["Home lift plan", "Quarterly visits for residential lifts", "From â¹9,000 per year"],
   ["Modernisation survey", "Condition report for lifts over 12 years old", "Free"]
  ],
  cases: [

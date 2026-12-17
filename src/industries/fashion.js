@@ -48,7 +48,7 @@ module.exports = {
  extraPage: "offers",
  jobs: [
   ["Festive suit sale", "Flat 20% off on selected party wear suits", "Till Diwali"],
-  ["Free blouse stitching", "On sarees above Rs 8,000", "This month"],
+  ["Free blouse stitching", "On sarees above â¹8,000", "This month"],
   ["Bridal consultation", "Free first session with our designer", "All year"],
   ["End of season sale", "Up to 40% off on last season's pieces", "January"]
  ],

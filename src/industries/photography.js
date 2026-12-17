@@ -9,7 +9,7 @@ module.exports = {
  a: "#C2410C",
  ink: "#24150E",
  font: "Urbanist",
- intro: "Photos and films for weddings, families and businesses, shot by a small team based in C-Scheme. We know the city's forts, havelis and gardens and the best light at each.",
+ intro: "Photos and films for weddings, families and businesses, shot by a small team based in C-Scheme. We know the city's forts, havelis and gardens and the right light at each.",
  cta: "Check dates",
  stats: [["600+", "Weddings shot"], ["12 years", "In Jaipur"], ["4 weeks", "Album delivery"], ["8", "Photographers and editors"]],
  services: [
@@ -62,7 +62,7 @@ module.exports = {
  ],
  locations: [["Studio", "C-Scheme, Jaipur"], ["Product studio", "Malviya Nagar, Jaipur"]],
  posts: [
-  ["Best pre-wedding locations in Jaipur", "Six spots, the right time of day and the permits you need."],
+  ["Six pre-wedding locations in Jaipur", "Six spots, the right time of day and the permits you need."],
   ["How many photographers does a wedding need?", "A simple guide based on guest count and number of events."],
   ["Product photos for online stores", "What marketplaces ask for and how to get it right the first time."]
  ],

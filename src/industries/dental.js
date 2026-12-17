@@ -42,7 +42,7 @@ module.exports = {
   ["Clear prices before treatment, no surprises at the counter.", "Patient, Domlur"]
  ],
  faqs: [
-  ["Do I need an appointment?", "Appointments are best, but we keep slots free every day for tooth pain."],
+  ["Do I need an appointment?", "Appointments help, but we keep slots free every day for tooth pain."],
   ["Is a root canal painful?", "It is done under local anaesthesia, so most patients feel only pressure. The dentist will talk you through it."],
   ["Do you treat children?", "Yes. We see children from about one year old for check-ups and simple treatments."],
   ["Can I pay in parts?", "For braces, implants and larger treatments we offer stage-wise payment. Ask at the front desk."],

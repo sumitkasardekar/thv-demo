@@ -3,7 +3,7 @@ module.exports = {
  sig: {
   type: 'calc', kick: 'Car loan EMI', title: 'What will your monthly EMI be?',
   sub: 'Set the on-road price, your down payment and tenure. We show the EMI and the interest you pay.',
-  points: ['Loans from 6 banks at our Industrial Area showroom', 'Approval in about 24 hours for salaried buyers', 'Exchange value can count as down payment'],
+  points: ['Loan paperwork help at our Industrial Area showroom', 'The bank decides on your loan, we help with the papers', 'Exchange value can count as down payment'],
   inputs: [
    { id: 'price', label: 'On-road price', kind: 'range', min: 400000, max: 2500000, step: 10000, value: 900000, pre: '₹' },
    { id: 'down', label: 'Down payment', kind: 'range', min: 0, max: 1000000, step: 10000, value: 200000, pre: '₹' },

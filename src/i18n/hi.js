@@ -67,6 +67,7 @@ module.exports = {
       ['हम हर स्क्रीन पर जाँचते हैं', 'छोटे फ़ोन, टैबलेट, लैपटॉप और बड़े TV, एक एक करके।'],
       ['Live होने से पहले आप मंज़ूरी देते हैं', 'पहले आप पूरी website देखते हैं और बदलाव बताते हैं।']
     ],
+    dairy: 'डेयरी, दूध', oilmill: 'तेल मिल', flourmill: 'आटा, चावल, दाल मिल', masala: 'मसाले',
     fasteners: 'नट बोल्ट', valves: 'वाल्व, पाइप फिटिंग', panels: 'इलेक्ट्रिक पैनल', peb: 'स्टील शेड, गोदाम'
   },
   sampleBox: {
@@ -105,13 +106,13 @@ module.exports = {
   plans: {
     starter: { best: 'कैफ़े, सैलून, टिफ़िन सर्विस, ट्यूशन और छोटी दुकानें', pages: '6 पेज तक', days: '7 कामकाजी दिन',
       features: ['हमारी sample library का डिज़ाइन, आपके रंगों में', 'हर फ़ोन पर ठीक चलती है', 'WhatsApp, कॉल और enquiry बटन', 'Google Maps और दुकान खुलने का समय', 'आप text और फ़ोटो भेजिए, हम लगा देंगे', 'बदलाव का 1 राउंड'] },
-    starterplus: { tag: 'सबसे ज़्यादा पसंद', best: 'रेस्टोरेंट, क्लिनिक, बुटीक और लोकल सर्विसेज़', pages: '8 पेज तक', days: '7 कामकाजी दिन',
+    starterplus: { tag: 'सुझाया गया', best: 'रेस्टोरेंट, क्लिनिक, बुटीक और लोकल सर्विसेज़', pages: '8 पेज तक', days: '7 कामकाजी दिन',
       features: ['Starter की सारी चीज़ें', '3 में से कोई भी डिज़ाइन स्टाइल', 'मेन्यू, रेट लिस्ट या गैलरी पेज', 'होम पेज का text हम लिखेंगे', 'Google search का बेसिक setup', 'बदलाव के 2 राउंड'] },
     starterpro: { best: 'ज़्यादा सर्विस या 2 ब्रांच वाले छोटे बिज़नेस', pages: '12 पेज तक', days: '10 कामकाजी दिन',
       features: ['Starter Plus की सारी चीज़ें', 'हर पेज का text हम लिखेंगे', 'Scroll animation', 'Offers, FAQ और reviews सेक्शन', 'Google Analytics setup', 'बदलाव के 3 राउंड'] },
     essential: { best: 'जमे हुए बिज़नेस और सर्विस फ़र्म', pages: '20 पेज तक', days: '15 कामकाजी दिन',
       features: ['Starter Pro की सारी चीज़ें', 'आपके बिज़नेस के लिए बना डिज़ाइन', 'हर मुख्य सर्विस का अलग पेज', 'Search के लिए तैयार page titles और sitemap', 'बदलाव के 3 राउंड'] },
-    growth: { tag: 'सबसे फ़ायदेमंद', best: 'मैन्युफ़ैक्चरर, अस्पताल, स्कूल और कई सर्विस वाली फ़र्म', pages: '50 पेज तक', days: '15 कामकाजी दिन',
+    growth: { tag: 'ज़्यादा पेज', best: 'मैन्युफ़ैक्चरर, अस्पताल, स्कूल और कई सर्विस वाली फ़र्म', pages: '50 पेज तक', days: '15 कामकाजी दिन',
       features: ['Essential की सारी चीज़ें', 'Industry या product के अलग पेज', 'Blog, FAQ और reviews', 'Careers या offers पेज', 'चित्रों वाले सेक्शन और scroll animation'] },
     enterprise: { best: 'बड़े ब्रांड, ग्रुप और कई जगह फैले बिज़नेस', pages: '80+ पेज', days: 'Quotation में तय होगा',
       features: ['Growth की सारी चीज़ें', 'Premium animated डिज़ाइन', 'Case studies और branch locations', 'Job openings के साथ careers पेज', 'कई शहरों के search को ध्यान में रखकर बनी'] }

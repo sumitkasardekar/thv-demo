@@ -44,7 +44,7 @@ module.exports = {
  faqs: [
   ["What is your minimum order?", "500 pieces per style, split across up to four colours. Online sellers can start at 300 for basic styles."],
   ["How long does bulk production take?", "Usually 35 to 45 days after sample approval, depending on fabric and print."],
-  ["Do you use organic cotton?", "Yes, on request. We source organic and recycled yarn through certified spinners and share their documents."],
+  ["Do you use organic cotton?", "Yes, on request. We source organic and recycled yarn through spinners who can show their documents, and share their documents."],
   ["Can you ship directly to our warehouse?", "Yes. We handle courier for samples and work with your forwarder for sea or air freight."]
  ],
  extraTitle: "Careers",

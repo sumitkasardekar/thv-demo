@@ -2,7 +2,7 @@ module.exports = {
  look: { motif: 'arcs', shape: 'round', divider: 'curve', v: 1 },
  sig: {
   type: 'calc', kick: 'Diamond estimate', title: 'What would a diamond like this cost?',
-  sub: 'Move the carat slider and pick colour, clarity and cut. We show an indicative price for a natural, certified round diamond.',
+  sub: 'Move the carat slider and pick colour, clarity and cut. We show an indicative price for a natural round diamond with a lab report.',
   points: ['Based on current Johari Bazaar trade rates', 'IGI or GIA certificate available on request', 'See the stone at our trading office before you buy'],
   inputs: [
    { id: 'ct', label: 'Carat weight', kind: 'range', min: 0.1, max: 5, step: 0.05, value: 1, unit: 'ct' },

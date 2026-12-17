@@ -25,7 +25,8 @@ p{margin:0 0 1em}
 .hb.gold:hover{background:var(--g2)}
 .hb.line{border-color:var(--line);color:var(--tx);background:var(--card)}
 .hb.wa{background:#1a7f4b;color:#fff;width:100%}
-.hb:focus-visible,a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+/* focus ring: navy ring with a white halo (light) or gold ring with a navy halo (dark), at least 3:1 on every background */
+.hb:focus-visible,a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid #0B1F3A;outline-offset:2px;box-shadow:0 0 0 7px #fff!important}
 .intro{padding:clamp(40px,6vw,76px) 0;background:var(--n);color:#fff}
 .intro h1{color:#fff}
 .intro p{color:#c9d3e0;font-size:18px;max-width:50ch}
@@ -252,7 +253,7 @@ td:first-child{color:var(--mut)}
 .hfl i{color:var(--g)}
 .f1{left:-10px;top:18%}.f2{left:6%;bottom:12%;animation-delay:-2s}.f3{right:2%;top:6%;animation-delay:-4s}
 @keyframes bob{50%{transform:translateY(-8px)}}
-.stagecap{position:relative;margin-top:52px!important;text-align:center;font-size:14px!important;color:#9fb0c4!important;max-width:none!important}
+.stagecap{position:relative;margin-top:52px!important;text-align:center;font-size:14px!important;color:var(--mut)!important;max-width:none!important}
 .marq{overflow:hidden;background:var(--card);border-bottom:1px solid var(--line);padding:16px 0}
 .marq>div{display:flex;gap:14px;width:max-content;animation:mq 90s linear infinite}
 .marq:hover>div{animation-play-state:paused}
@@ -586,7 +587,7 @@ html[data-theme=dark] a:not([class]):not(.thvc a){color:#9cc3ff}
 .promu li:nth-child(2){animation-delay:.08s}.promu li:nth-child(3){animation-delay:.16s}.promu li:nth-child(4){animation-delay:.24s}.promu li:nth-child(5){animation-delay:.32s}
 .promu i{color:var(--g);font-size:18px}.promu b{color:var(--tx);font-size:14.5px}
 .promc{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 26px;margin:16px 0 0}
-.promc a{color:#fff;font-weight:700;text-decoration:underline;text-decoration-color:var(--g);text-underline-offset:4px;text-decoration-thickness:2px}
+.promc a{color:var(--tx);font-weight:700;text-decoration:underline;text-decoration-color:var(--g);text-underline-offset:4px;text-decoration-thickness:2px}
 @keyframes promIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.promu li{animation:none}}
 @media (max-width:560px){.promu{justify-content:flex-start}.promu li{width:100%;border-radius:12px}.promc{justify-content:flex-start}}
@@ -595,7 +596,7 @@ html[data-theme=dark] a:not([class]):not(.thvc a){color:#9cc3ff}
 @media (max-width:700px){.pph .ppfind+.ppcmp{margin-left:0;display:flex}}
 @media (max-width:700px){.pph .ppfind{white-space:normal;text-align:center;line-height:1.3;padding:10px 16px;max-width:100%}}
 html[data-theme=dark] .hh a:not([class]){color:var(--tx)}
-html[data-theme=dark] .hh .hnav a[aria-current=page]{color:#8a6516}
+html[data-theme=dark] .hh .hnav a[aria-current=page]{color:var(--g2)}
 html[data-theme=dark] .hf a:not([class]){color:#fff}
 html[data-theme=dark] .intro .hfl{color:#0B1F3A!important}
 
@@ -637,6 +638,30 @@ html[data-theme=dark] .wh .hsub .hnav a[aria-current=page]{color:var(--g2)}
 @media (max-width:760px){.wfg{grid-template-columns:1fr 1fr}.wfg>div:first-child{grid-column:1/-1}}
 @media (max-width:420px){.wfg{grid-template-columns:1fr}}
 
+/* skip link (added to every page by build.js): hidden until a keyboard user tabs to it */
+.skip{position:absolute;left:8px;top:-200px;z-index:1000;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:#0B1F3A;color:#fff;font:600 16px/1.2 system-ui,sans-serif;text-decoration:none}
+.skip:focus{top:8px}
+main[tabindex="-1"]:focus{outline:none;box-shadow:none}
+
+/* marquee pause control (WCAG 2.2.2): button, hover and keyboard focus all pause it */
+.marq{position:relative}
+.marq:hover>div,.marq:focus-within>div,.marq.paused>div{animation-play-state:paused}
+.mqp{position:absolute;right:10px;top:50%;transform:translateY(-50%);z-index:2;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--tx);font-size:18px;cursor:pointer;box-shadow:0 6px 18px -8px rgba(0,0,0,.35)}
+@media (prefers-reduced-motion:reduce){.mqp{display:none}}
+
+/* Night Patrol fixes (16 Dec 2026): hub contrast */
+html[data-theme=dark] :is(.hb,a,button,select,input,summary,textarea,[tabindex]):focus-visible{outline-color:#E2B85A;box-shadow:0 0 0 7px #0B1F3A!important}
+/* #29 journey step numbers: dark gold on light pages */
+.journey .jn{color:#86641A}
+html[data-theme=dark] .journey .jn{color:var(--g2)}
+/* #27 "Fixed prices" kicker inside the navy price band */
+.ptz .kick{color:var(--g2)!important}
+/* #28 dark theme: gold and green labels that were set for the light theme */
+html[data-theme=dark] :is(.pg,.kick2,.need,.adgh,.grow .gs,.bdlab,.s-eyb,.iad .ineed){color:var(--g2)}
+html[data-theme=dark] :is(.kworth,.kworth b,.bdsave,.ad .free,.ad.isfree .ap,.ad .inkit,.sv-free,.feat i,.ok,.pcfeat i,.fndr li i,.howpay2 i){color:#7ddca6!important}
+html[data-theme=dark] .m-b{color:#14213a}
+/* guide tips box: body text, not green */
+.gl-box.ok,.gl-box.no{color:var(--ink)}
 /* ---------- Not generated: hero line, "What you get", side by side, "How we build" (home and language pages) ---------- */
 .intro .ig p.hline{color:inherit;font-weight:700;font-size:clamp(18px,1.8vw,21px);max-width:46ch}
 .made,.mhow{padding:clamp(40px,5vw,64px) 0;background:var(--soft);border-block:1px solid var(--line)}

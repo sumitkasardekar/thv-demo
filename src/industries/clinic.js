@@ -47,10 +47,10 @@ module.exports = {
  extraTitle: "Health packages",
  extraPage: "packages",
  jobs: [
-  ["Basic health check", "Sugar, cholesterol, thyroid, CBC and doctor review", "Rs 1,499"],
-  ["Senior citizen check", "Full blood work, ECG, kidney and liver tests with consultation", "Rs 2,999"],
-  ["Diabetes review", "HbA1c, fasting sugar, kidney test and diet advice", "Rs 999"],
-  ["Child wellness visit", "Growth check, development review and vaccine plan", "Rs 699"]
+  ["Basic health check", "Sugar, cholesterol, thyroid, CBC and doctor review", "â¹1,499"],
+  ["Senior citizen check", "Full blood work, ECG, kidney and liver tests with consultation", "â¹2,999"],
+  ["Diabetes review", "HbA1c, fasting sugar, kidney test and diet advice", "â¹999"],
+  ["Child wellness visit", "Growth check, development review and vaccine plan", "â¹699"]
  ],
  cases: [
   ["Software company, Velachery", "Yearly health checks for 150 employees", "All checks done at their office over three days"],
