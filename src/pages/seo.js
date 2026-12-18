@@ -43,6 +43,7 @@ module.exports = ctx => {
     realestate: ['essential', 'growth'], construction: ['essential', 'growth'], pg: ['starterplus', 'starterpro'],
     college: ['growth', 'essential'], school: ['essential', 'growth'], driving: ['starterplus', 'starterpro'],
     manufacturing: ['growth', 'essential'], pharma: ['growth', 'essential'], engineering: ['growth', 'essential'], textile: ['growth', 'essential'], steel: ['growth', 'essential'], dyes: ['growth', 'essential'], cnc: ['essential', 'growth'],
+    manufacturing: ['growth', 'essential'], pharma: ['growth', 'essential'], engineering: ['growth', 'essential'], textile: ['growth', 'essential'], steel: ['growth', 'essential'], fasteners: ['growth', 'essential'], valves: ['growth', 'essential'], panels: ['growth', 'essential'], peb: ['growth', 'essential'],
     logistics: ['essential', 'growth'], security: ['essential', 'growth'], autodealer: ['starterpro', 'essential']
   };
   // Relevant ready-made kit per industry.
@@ -75,6 +76,7 @@ module.exports = ctx => {
     ceramics: ['crmlite', 'wa', 'lang', 'seo', 'gbp'], dyes: ['crmlite', 'lang', 'seo', 'bot', 'dash'], cnc: ['crmlite', 'wa', 'seo', 'bill', 'dash'], brass: ['crmlite', 'lang', 'wa', 'seo', 'bot'],
     dairy: ['wa', 'waauto', 'crmlite', 'gbp', 'lang'], oilmill: ['wa', 'shop', 'pay', 'crmlite', 'seo'], flourmill: ['wa', 'crmlite', 'bill', 'lang', 'seo'], masala: ['wa', 'shop', 'lang', 'crmlite', 'seo'],
     printing: ['wa', 'pay', 'bill', 'gbp', 'crm'], pumps: ['wa', 'gbp', 'crmlite', 'bill', 'lang'], lifts: ['crmlite', 'waauto', 'bill', 'gbp', 'dash'], solar: ['crmlite', 'gbp', 'reviews', 'waauto', 'lang'],
+    printing: ['wa', 'pay', 'bill', 'gbp', 'crm'], pumps: ['wa', 'gbp', 'crmlite', 'bill', 'lang'], lifts: ['crmlite', 'waauto', 'bill', 'gbp', 'dash'], fasteners: ['crmlite', 'wa', 'lang', 'seo', 'bill'], valves: ['crmlite', 'seo', 'lang', 'bot', 'dash'], panels: ['crmlite', 'seo', 'bill', 'waauto', 'dash'], peb: ['crmlite', 'seo', 'gbp', 'reviews', 'waauto'], solar: ['crmlite', 'gbp', 'reviews', 'waauto', 'lang'],
     loans: ['crmlite', 'waauto', 'bot', 'gbp', 'lang'], insurance: ['crmlite', 'waauto', 'gbp', 'reviews', 'lang'], recruitment: ['crmlite', 'bot', 'waauto', 'seo', 'dash'],
     studyabroad: ['crmlite', 'waauto', 'bot', 'gbp', 'reviews'], pharmacy: ['wa', 'waauto', 'pay', 'gbp', 'reviews'], grocery: ['wa', 'shop', 'pay', 'waauto', 'gbp']
   };
