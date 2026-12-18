@@ -35,6 +35,10 @@ module.exports = ctx => {
     'Services': 'Customers want to know what you do, which areas you cover and how to book. Your website answers that and puts call and WhatsApp buttons on every page.'
   };
 
+  // Online shops (src/shop.js): shoppers browse, add to cart and order; a real shop needs the shop and payment add-ons.
+  WHO['Online shops'] = 'shoppers';
+  GROUP_LINE['Online shops'] = 'Shoppers browse products, compare prices and order from their phone. An online shop website shows your range with clear prices and takes orders on WhatsApp or through a cart and checkout.';
+
   // Recommended plan (and an alternative) per industry. Group default first, then specific cases.
   const PLAN_GROUP = { 'Retail': ['starterplus', 'starterpro'], 'Healthcare': ['starterplus', 'starterpro'], 'Food & Hospitality': ['starterplus', 'starterpro'], 'Property': ['starterpro', 'essential'], 'Professional': ['essential', 'growth'], 'Education': ['starterpro', 'essential'], 'Lifestyle': ['starterplus', 'starterpro'], 'Industry & B2B': ['essential', 'growth'], 'Services': ['starterplus', 'starterpro'] };
   const PLAN_SLUG = {
@@ -43,8 +47,10 @@ module.exports = ctx => {
     realestate: ['essential', 'growth'], construction: ['essential', 'growth'], pg: ['starterplus', 'starterpro'],
     college: ['growth', 'essential'], school: ['essential', 'growth'], driving: ['starterplus', 'starterpro'],
     manufacturing: ['growth', 'essential'], pharma: ['growth', 'essential'], engineering: ['growth', 'essential'], textile: ['growth', 'essential'], steel: ['growth', 'essential'], dyes: ['growth', 'essential'], cnc: ['essential', 'growth'],
+    manufacturing: ['growth', 'essential'], pharma: ['growth', 'essential'], engineering: ['growth', 'essential'], textile: ['growth', 'essential'], steel: ['growth', 'essential'], fasteners: ['growth', 'essential'], valves: ['growth', 'essential'], panels: ['growth', 'essential'], peb: ['growth', 'essential'],
     logistics: ['essential', 'growth'], security: ['essential', 'growth'], autodealer: ['starterpro', 'essential']
   };
+  PLAN_GROUP['Online shops'] = ['starterpro', 'essential'];
   // Relevant ready-made kit per industry.
   const KIT = {
     clinic: 'clinickit', dental: 'clinickit', diagnostics: 'clinickit', physio: 'clinickit', ayurveda: 'clinickit', skinclinic: 'clinickit', petcare: 'clinickit', homecare: 'clinickit', ivf: 'clinickit', eyehospital: 'clinickit',
@@ -53,6 +59,7 @@ module.exports = ctx => {
     grocery: 'shoponline', fashion: 'shoponline', gifts: 'shoponline', electronics: 'shoponline', pharmacy: 'shoponline', autoparts: 'shoponline', optical: 'shoponline'
   };
   const KIT_GROUP = { 'Retail': 'godigital', 'Lifestyle': 'godigital', 'Services': 'godigital', 'Food & Hospitality': 'godigital' };
+  KIT_GROUP['Online shops'] = 'shoponline';
   // Relevant add-ons per group, then per industry.
   const ADD_GROUP = {
     'Retail': ['wa', 'gbp', 'shop', 'reviews', 'pay'], 'Healthcare': ['book', 'gbp', 'reviews', 'waauto', 'lang'], 'Food & Hospitality': ['book', 'wa', 'gbp', 'reviews', 'pay'],
@@ -73,10 +80,14 @@ module.exports = ctx => {
     ngo: ['pay', 'lang', 'crm', 'waauto', 'seo'], temple: ['pay', 'lang', 'waauto', 'gbp', 'app'], courier: ['waauto', 'bot', 'bill', 'gbp', 'crm'], logistics: ['crmlite', 'bot', 'waauto', 'seo', 'dash'],
     security: ['crmlite', 'seo', 'gbp', 'bill', 'dash'], gems: ['wa', 'lang', 'pay', 'crmlite', 'seo'], exim: ['crmlite', 'lang', 'seo', 'bot', 'dash'],
     ceramics: ['crmlite', 'wa', 'lang', 'seo', 'gbp'], dyes: ['crmlite', 'lang', 'seo', 'bot', 'dash'], cnc: ['crmlite', 'wa', 'seo', 'bill', 'dash'], brass: ['crmlite', 'lang', 'wa', 'seo', 'bot'],
+    dairy: ['wa', 'waauto', 'crmlite', 'gbp', 'lang'], oilmill: ['wa', 'shop', 'pay', 'crmlite', 'seo'], flourmill: ['wa', 'crmlite', 'bill', 'lang', 'seo'], masala: ['wa', 'shop', 'lang', 'crmlite', 'seo'],
     printing: ['wa', 'pay', 'bill', 'gbp', 'crm'], pumps: ['wa', 'gbp', 'crmlite', 'bill', 'lang'], lifts: ['crmlite', 'waauto', 'bill', 'gbp', 'dash'], solar: ['crmlite', 'gbp', 'reviews', 'waauto', 'lang'],
+    printing: ['wa', 'pay', 'bill', 'gbp', 'crm'], pumps: ['wa', 'gbp', 'crmlite', 'bill', 'lang'], lifts: ['crmlite', 'waauto', 'bill', 'gbp', 'dash'], fasteners: ['crmlite', 'wa', 'lang', 'seo', 'bill'], valves: ['crmlite', 'seo', 'lang', 'bot', 'dash'], panels: ['crmlite', 'seo', 'bill', 'waauto', 'dash'], peb: ['crmlite', 'seo', 'gbp', 'reviews', 'waauto'], solar: ['crmlite', 'gbp', 'reviews', 'waauto', 'lang'],
     loans: ['crmlite', 'waauto', 'bot', 'gbp', 'lang'], insurance: ['crmlite', 'waauto', 'gbp', 'reviews', 'lang'], recruitment: ['crmlite', 'bot', 'waauto', 'seo', 'dash'],
     studyabroad: ['crmlite', 'waauto', 'bot', 'gbp', 'reviews'], pharmacy: ['wa', 'waauto', 'pay', 'gbp', 'reviews'], grocery: ['wa', 'shop', 'pay', 'waauto', 'gbp']
   };
+  ADD_GROUP['Online shops'] = ['shop', 'pay', 'wa', 'waauto', 'reviews'];
+  Object.assign(ADD_SLUG, { shopsarees: ['shop', 'pay', 'wa', 'lang', 'reviews'], shopspices: ['shop', 'pay', 'wa', 'waauto', 'bill'], shophandicraft: ['shop', 'pay', 'wa', 'lang', 'seo'], shopkids: ['shop', 'pay', 'wa', 'waauto', 'reviews'] });
   // Why each add-on helps, written for the people who visit that kind of business.
   const WHY = {
     pay: w => `Let ${w} pay advances, fees or orders by UPI or card on your website.`,
@@ -113,8 +124,8 @@ module.exports = ctx => {
   const planIdx = k => D.plans.findIndex(p => p.key === k);
 
   const pricingTable = (recKey) => `<div class="s-ptab" role="table" aria-label="Website plans and prices">
-<div class="s-pr s-phd" role="row"><span role="columnheader">Plan</span><span role="columnheader">Price</span><span role="columnheader">Pages</span><span role="columnheader">Ready in</span><span role="columnheader">Best for</span></div>
-${D.plans.map(p => `<div class="s-pr${p.key === recKey ? ' s-rec' : ''}" role="row"><span role="cell" class="s-pn"><b>${esc(p.name)}</b>${p.key === recKey ? '<em>Recommended</em>' : ''}</span><span role="cell" class="s-pp" data-l="Price"><b>${inr(p.price)}</b> plus 18% GST</span><span role="cell" data-l="Pages">${esc(p.pages)}</span><span role="cell" data-l="Ready in">${esc(p.days)}</span><span role="cell" data-l="Best for">${esc(p.best)}</span></div>`).join('')}
+<div class="s-pr s-phd" role="row"><span role="columnheader">Plan</span><span role="columnheader">Price</span><span role="columnheader">Pages</span><span role="columnheader">Ready in</span><span role="columnheader">Good for</span></div>
+${D.plans.map(p => `<div class="s-pr${p.key === recKey ? ' s-rec' : ''}" role="row"><span role="cell" class="s-pn"><b>${esc(p.name)}</b>${p.key === recKey ? '<em>Recommended</em>' : ''}</span><span role="cell" class="s-pp" data-l="Price"><b>${inr(p.price)}</b> plus 18% GST</span><span role="cell" data-l="Pages">${esc(p.pages)}</span><span role="cell" data-l="Ready in">${esc(p.days)}</span><span role="cell" data-l="Good for">${esc(p.best)}</span></div>`).join('')}
 </div>
 <p class="s-fine">All prices are plus 18% GST. Plan prices do not include hosting, domain, business email or add-ons. ${esc(D.terms[0])}. The exact scope and price are in your written quotation.</p>`;
 
@@ -191,7 +202,7 @@ ${sig.title ? `<div class="s-sig"><span class="s-sigi"><i class="bi bi-stars"></
 <div class="s-rg">
 <div class="s-plan"><p class="s-tagx">${esc(rec.tag || 'Recommended')}</p><h3>${esc(rec.name)}</h3><p class="s-big">${inr(rec.price)} <small>plus 18% GST</small></p><p class="s-meta">${esc(rec.pages)} · ${esc(rec.days)} · ${rec.rounds} round${rec.rounds > 1 ? 's' : ''} of changes</p>
 <ul>${rec.features.map(f => `<li><i class="bi bi-check-lg"></i>${esc(f)}</li>`).join('')}</ul>
-<p class="s-meta">Want more? ${esc(alt.name)} is ${inr(alt.price)} plus GST, ${esc(lc(alt.pages))}, best for ${esc(lc(alt.best))}.</p>
+<p class="s-meta">Want more? ${esc(alt.name)} is ${inr(alt.price)} plus GST, ${esc(lc(alt.pages))}, good for ${esc(lc(alt.best))}.</p>
 <a class="hb pri" href="/pricing?plan=${rec.key}&i=${I.slug}#quote">Get a quote for ${esc(rec.name)}</a></div>
 ${K ? `<div class="s-plan s-kit"><p class="s-tagx">Bundle</p><h3><i class="bi ${esc(K.icon)}"></i> ${esc(K.name)}</h3><p class="s-big">${inr(K.price)} <small>plus 18% GST</small></p><p class="s-meta">${esc(K.best)}</p>
 <ul><li><i class="bi bi-check-lg"></i>${esc(plan(K.plan).name)} website</li>${K.adds.map(k => `<li><i class="bi bi-check-lg"></i>${esc(addon(k).name)}</li>`).join('')}</ul>

@@ -2,6 +2,7 @@
 // and a second variant inside the group so neighbouring industries do not look alike.
 module.exports = ({ D, esc, waLink, scene, sec, head2, cards }) => {
   const FAM = { 'Retail': 'shop', 'Healthcare': 'care', 'Food & Hospitality': 'menu', 'Property': 'estate', 'Professional': 'editorial', 'Education': 'campus', 'Lifestyle': 'studio', 'Industry & B2B': 'industrial', 'Services': 'service' };
+  FAM['Online shops'] = 'shop'; // online-shop template, see src/shop.js
   const pos = {};
   D.industries.forEach(x => { pos[x.group] = (pos[x.group] || 0); x._v = pos[x.group]++ % 2; });
   const meta = slug => D.industries.find(x => x.slug === slug) || { group: 'Services', _v: 0 };
@@ -73,7 +74,7 @@ ${lv !== 'basic' ? stats(I, 'stats line') : ''}</div></section>`;
 
   const editorialHero = (I, lv) => `<section class="hero h-ed"><div class="wrap edgrid ${varOf(I) ? 'flip' : ''}">
 <div class="htext"><p class="kick">${esc(I.tagline)}</p><h1>${esc(I.brand)}</h1><p class="lead">${esc(I.intro)}</p><div class="btns">${cta(I)}${wa(I)}</div></div>
-<form class="consult" data-form novalidate><p class="ctag">${native(I, 'editorial') ? 'Free first consultation' : 'Quick enquiry'}</p><label>Your name<input name="n" autocomplete="name"></label><label>${native(I, 'editorial') ? 'Matter' : 'Looking for'}<select name="s">${opts(I)}</select></label><label>Phone<input name="p" type="tel" required autocomplete="tel"></label><button class="btn pri wide" type="submit">${esc(I.cta)}</button>${MSG}</form></div>
+<form class="consult" data-form novalidate><p class="ctag">${native(I, 'editorial') ? ((D.noPriceEstimate || []).includes(I.slug) ? 'Book a first meeting' : 'Free first consultation') : 'Quick enquiry'}</p><label>Your name<input name="n" autocomplete="name"></label><label>${native(I, 'editorial') ? 'Matter' : 'Looking for'}<select name="s">${opts(I)}</select></label><label>Phone<input name="p" type="tel" required autocomplete="tel"></label><button class="btn pri wide" type="submit">${esc(I.cta)}</button>${MSG}</form></div>
 ${lv !== 'basic' ? `<div class="wrap">${stats(I, 'stats rule')}</div>` : ''}</section>`;
 
   const campusHero = (I, lv) => `<section class="hero h-campus"><div class="wrap hgrid ${varOf(I) ? 'flip' : ''}">

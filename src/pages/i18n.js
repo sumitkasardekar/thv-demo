@@ -34,7 +34,7 @@ function hubPage(ctx, L) {
   const opts = groups.map(g => `<optgroup label="${esc(t(L.groups, g, g))}" data-g="${esc(g)}">${list.filter(x => x.group === g).map(x => `<option value="${x.slug}"${x.slug === first ? ' selected' : ''}>${indName(x)}</option>`).join('')}</optgroup>`).join('');
   const lvName = l => `${D.levels[l].name} (${esc(L.levels.items[l].pages)})`;
   const hero = `<section class="intro i-hero" id="samples"><div class="w ig">
-<div><p class="kick">${esc(L.hero.kick(list.length, from))}</p><h1>${esc(L.hero.h1)}</h1><p>${esc(L.hero.p(from))}</p>
+<div><p class="kick">${esc(L.hero.kick(list.length, from))}</p><h1>${esc(L.hero.h1)}</h1><p class="hline">${esc(L.hero.line)}</p><p>${esc(L.hero.p(from))}</p>
 <div class="ibtns"><a class="hb wa2" href="${waLink(L.waMain)}" ${extA}><i class="bi bi-whatsapp"></i> ${esc(L.cta.wa)}</a><a class="hb line" href="#prices">${esc(L.hero.prices)}</a></div></div>
 <form class="finder ipick" data-ipick aria-label="${esc(L.pick.h)}"><p class="ipick-h">${esc(L.pick.h)}</p>
 <label class="fd"><span>${esc(L.pick.cat)}</span><select data-cat><option value="">${esc(L.pick.all)}</option>${groups.map(g => `<option value="${esc(g)}">${esc(t(L.groups, g, g))}</option>`).join('')}</select></label>
@@ -43,6 +43,13 @@ function hubPage(ctx, L) {
 <a class="hb gold" data-go href="../${first}/basic/index.html">${esc(L.pick.go)} <i class="bi bi-box-arrow-up-right"></i></a>
 <p class="ipnote"><i class="bi bi-info-circle"></i> ${esc(L.pick.note)}</p>
 </form></div></section>`;
+
+  // Made for your business, not generated: the same proof points and steps as the English home page.
+  const M = L.made, MI = ['bi-file-earmark-text', 'bi-camera', 'bi-tools', 'bi-phone', 'bi-people'], HI = ['bi-ear', 'bi-pencil', 'bi-brush', 'bi-display', 'bi-hand-thumbs-up'];
+  const made = `<section class="made" id="not-generated" aria-labelledby="made-h"><div class="w"><div class="madeh"><p class="kick2">${esc(M.kick)}</p><h2 id="made-h">${esc(M.h)}</h2></div>
+<ul class="mgrid">${M.items.map(([h, d], i) => `<li><i class="bi ${MI[i]}" aria-hidden="true"></i><h3>${esc(h)}</h3><p>${esc(d)}</p></li>`).join('')}</ul></div></section>
+<section class="mhow" id="how-we-build" aria-labelledby="mhow-h"><div class="w"><div class="madeh"><h2 id="mhow-h">${esc(M.stepsH)}</h2></div>
+<ol class="mstep">${M.steps.map(([h, d], i) => `<li><span class="msn">${i + 1}</span><i class="bi ${HI[i]}" aria-hidden="true"></i><h3>${esc(h)}</h3><p>${esc(d)}</p></li>`).join('')}</ol></div></section>`;
 
   const sampleBox = `<section class="isample"><div class="w"><div class="isbox"><span class="isicon" aria-hidden="true"><i class="bi bi-basket"></i></span><div><p class="iskick">${esc(L.sampleBox.kick)}</p><h2>${esc(L.sampleBox.h)}</h2><p>${esc(L.sampleBox.p)}</p></div><a class="hb pri" href="${sampleHref}" lang="hi">${esc(L.sampleBox.btn)} <i class="bi bi-arrow-right"></i></a></div></div></section>`;
 
@@ -109,11 +116,12 @@ function fill(){const g=cat.value,keep=ind.value;ind.innerHTML='';[...new Set(al
 cat.addEventListener('change',fill);ind.addEventListener('change',upd);lvl.addEventListener('change',upd);$('[data-ipick]').addEventListener('submit',e=>e.preventDefault());upd()}</script>`;
 
   const site = D.site.replace(/\/$/, '');
-  const head = `<link rel="stylesheet" href="/assets/i18n.css">${C.alternates(site)}`;
+  const SEO = require('../websites-seo.js'), FAQ = SEO.faq(D, L.faq);
+  const head = `<link rel="stylesheet" href="/assets/i18n.css">${C.alternates(site)}${SEO.jsonld(D, { lang: L.code, url: `${SEO.WWW}/websites/${L.code}`, crumb: L.name, items: FAQ })}`;
   const html = shell.page({
     title: L.title, desc: L.desc(list.length), depth: 1, lang: L.code, dir: L.dir, nav: L.nav, canonical: `${site}/${L.code}`, head,
     talk: L.talk, talkHref: waLink(L.waTalk),
-    body: hero + sampleBox + levels + pricing + kits + addons + cta, script
+    body: hero + made + sampleBox + levels + pricing + kits + addons + SEO.faqSection(esc, L.faq.h, FAQ) + cta, script
   });
   return html;
 }
@@ -164,7 +172,10 @@ function groceryHi(ctx) {
   swap('</i> WhatsApp us</a>', '</i> WhatsApp कीजिए</a>', true);
   swap('<h2>Our services</h2>', '<h2>हमारी सेवाएँ</h2>');
   swap('>Ask price <i', '>भाव पूछें <i', true);
-  swap('<h2>Why choose us</h2>', '<h2>हमें क्यों चुनें</h2>');
+  // The photo 'About' block (premium.js) replaces 'Why choose us' when the sample has photos.
+  if (h.includes('<h2>Why choose us</h2>')) swap('<h2>Why choose us</h2>', '<h2>हमें क्यों चुनें</h2>');
+  // premium.js links 'Our story' to about.html next to the page; there is no Hindi About page, so open the English one.
+  if (h.includes('href="about.html">Our story<')) swap('href="about.html">Our story<', `href="${EN}about.html" hreflang="en">हमारी कहानी<`);
   swap('aria-selected="true">All<', 'aria-selected="true">सभी<');
   swap('<b data-count>0</b> selected', '<b data-count>0</b> चुने गए');
   swap(/aria-label="Add ([^"]+)"/g, 'aria-label="$1 जोड़ें"');

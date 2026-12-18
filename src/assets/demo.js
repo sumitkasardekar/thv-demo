@@ -12,10 +12,17 @@
 
   // mobile menu
   const burger = document.querySelector('[data-burger]'), nav = document.querySelector('[data-nav]');
-  if (burger) burger.addEventListener('click', () => {
-    const open = nav.classList.toggle('open');
-    burger.setAttribute('aria-expanded', String(open));
-  });
+  if (burger) {
+    burger.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      burger.setAttribute('aria-expanded', String(open));
+    });
+    // Escape closes the open menu and puts focus back on the menu button
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Escape' || !nav.classList.contains('open')) return;
+      nav.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); burger.focus();
+    });
+  }
 
 
   // preview bundle: all pages live in one file, switched by #name
@@ -62,10 +69,24 @@
     car.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
   });
 
-  // sample forms: nothing is sent
+  // sample forms: nothing is sent. Like a real site, an empty or incomplete form asks for the missing detail first.
+  const nameOf = el => { const l = el.closest('label') || (el.id && document.querySelector('label[for="' + el.id + '"]')); const t = l ? [...l.childNodes].filter(n => n.nodeType === 3).map(n => n.nodeValue).join(' ').trim() : ''; return (t || el.getAttribute('aria-label') || el.placeholder || 'your details').replace(/\s*\(optional\)$/i, ''); };
   document.querySelectorAll('[data-form]').forEach(f => f.addEventListener('submit', e => {
     e.preventDefault();
     const msg = f.querySelector('.fmsg');
+    const fields = [...f.querySelectorAll('input:not([type=hidden]):not([type=radio]):not([type=checkbox]):not([type=range]),textarea')].filter(x => !x.closest('[hidden],.hp'));
+    let bad = fields.find(x => !x.checkValidity());
+    if (!bad && fields.length && fields.every(x => !x.value.trim())) bad = fields.find(x => x.type === 'tel') || fields[0];
+    let err = f.querySelector('.ferr');
+    fields.forEach(x => x.removeAttribute('aria-invalid'));
+    if (bad) {
+      if (!err) { err = document.createElement('p'); err.className = 'ferr'; err.setAttribute('role', 'alert'); (msg || f.lastElementChild).before(err); }
+      err.textContent = 'Please enter ' + (bad.type === 'tel' ? 'your phone number' : (t => t[0].toLowerCase() + t.slice(1))(nameOf(bad))) + ' first. This is a demo, so nothing is sent.';
+      err.hidden = false; bad.setAttribute('aria-invalid', 'true'); bad.focus();
+      if (msg) msg.hidden = true;
+      return;
+    }
+    if (err) err.hidden = true;
     if (msg) msg.hidden = false;
   }));
 }
@@ -121,11 +142,38 @@
   }));
 }
 // Collapse the menu into the burger when its links would not fit.
+// Enterprise menus first move their last links into a "More" list (no page is hidden); only if that is not enough
+// does the burger take over.
 (function(){const b=document.body,n=document.querySelector('.top .nav');if(!n)return;
-function fit(){b.classList.remove('navfit');if(getComputedStyle(n).display==='none')return;const hd=n.parentNode;if(n.scrollWidth>n.clientWidth+1||hd.scrollWidth>hd.clientWidth+1)b.classList.add('navfit')}
-fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);})();
+const links=[...n.querySelectorAll(':scope>a')],ent=b.classList.contains('lv-enterprise');let more=null;
+const over=()=>{const hd=n.parentNode;return n.scrollWidth>n.clientWidth+1||hd.scrollWidth>hd.clientWidth+1};
+function restore(){if(more){more.remove();more=null}links.forEach(a=>n.appendChild(a))}
+function build(){more=document.createElement('div');more.className='nmore';
+ more.innerHTML='<button type="button" class="nmoreb" aria-expanded="false" aria-controls="nmorel">More <i class="bi bi-chevron-down" aria-hidden="true"></i></button><div class="nmorel" id="nmorel" hidden></div>';
+ const btn=more.firstChild,list=more.lastChild,set=v=>{list.hidden=!v;btn.setAttribute('aria-expanded',String(v))};
+ btn.addEventListener('click',()=>set(list.hidden));
+ more.addEventListener('keydown',e=>{if(e.key==='Escape'&&!list.hidden){set(false);btn.focus();e.stopPropagation()}});
+ more.addEventListener('focusout',e=>{if(!more.contains(e.relatedTarget))set(false)});
+ document.addEventListener('click',e=>{if(more&&!more.contains(e.target))set(false)});
+ return list;}
+function fit(){restore();b.classList.remove('navfit');if(getComputedStyle(n).display==='none'||!over())return;
+ if(ent){const list=build(),last=links[links.length-1];n.insertBefore(more,last);
+  // move links into More from the end, keeping Home, the current page and the last link (Contact) in the bar
+  const cand=links.slice(1,-1).filter(a=>!a.hasAttribute('aria-current')).reverse();
+  for(const a of cand){if(!over())break;list.prepend(a)}
+  if(over()&&!last.hasAttribute('aria-current')){list.append(last)}
+  if(!over()&&list.children.length)return;
+  restore();}
+ b.classList.add('navfit')}
+window.thvNavFit=fit;fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);})();
+// Long single words in a hero heading (for example an uppercase temple name in the Bold style) never overflow:
+// the heading steps its font size down until its longest word fits the column.
+(function(){const hs=[...document.querySelectorAll('main h1')];if(!hs.length)return;
+function fit(){hs.forEach(h=>{h.style.fontSize='';let n=0;while(h.scrollWidth>h.clientWidth&&n++<40){const f=parseFloat(getComputedStyle(h).fontSize);if(f<=20)break;h.style.fontSize=(f*0.95)+'px';}});}
+fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);
+new MutationObserver(fit).observe(document.documentElement,{attributes:true,attributeFilter:['data-style']});})();
 // ---------- "Your name on it": shows this sample with the visitor's own business details ----------
-// Kept only in this browser (localStorage). Nothing is sent anywhere.
+// Kept only on this device, for this tab (sessionStorage). Nothing is sent anywhere.
 {
   const root = document.documentElement, KEY = 'thvMe', ds = root.dataset;
   // The THV website (another domain) passes the visitor's choices in the link (?style=&me=) or, for the live preview,
@@ -133,15 +181,16 @@ fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then
   const clean = v => {
     if (!v || typeof v !== 'object') return null;
     const t = (x, n) => String(x || '').replace(/[<>]/g, '').trim().slice(0, n);
-    const o = { name: t(v.name, 40), city: t(v.city, 30), phone: String(v.phone || '').replace(/[^\d+ ]/g, '').slice(0, 16), color: /^#[0-9a-f]{6}$/i.test(v.color || '') ? v.color : '' };
+    const o = { name: t(v.name, 40), city: t(v.city, 30), phone: String(v.phone || '').replace(/[^\d+ ]/g, '').slice(0, 16), color: /^#[0-9a-f]{6}$/i.test(v.color || '') ? v.color : '', color2: /^#[0-9a-f]{6}$/i.test(v.color2 || '') ? v.color2 : '', tag: t(v.tag, 60) };
     return o.name ? o : null;
   };
-  const store = v => { try { const c = clean(v); if (c) localStorage.setItem(KEY, JSON.stringify(c)); else localStorage.removeItem(KEY); } catch (e) {} };
+  const store = v => { try { const c = clean(v); if (c) sessionStorage.setItem(KEY, JSON.stringify(c)); else sessionStorage.removeItem(KEY); } catch (e) {} };
   try {
     const q = new URLSearchParams(location.search);
     if (q.has('me') || q.has('style')) {
       const m = q.get('me');
-      if (m !== null) store(m ? JSON.parse(decodeURIComponent(escape(atob(m.replace(/-/g, '+').replace(/_/g, '/'))))) : null);
+      // a link carries only the name and colours, never a phone number or logo
+      if (m !== null) { const v = m ? JSON.parse(decodeURIComponent(escape(atob(m.replace(/-/g, '+').replace(/_/g, '/'))))) : null; store(v && { name: v.name, color: v.color, color2: v.color2 }); }
       q.delete('me'); q.delete('style');
       history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash);
     }
@@ -155,7 +204,7 @@ fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then
   });
   if (ds.brand) {
     const COLORS = [['', 'Original'], ['#0B5394', 'Blue'], ['#0F766E', 'Teal'], ['#15803D', 'Green'], ['#B91C1C', 'Red'], ['#9D174D', 'Rose'], ['#6D28D9', 'Purple'], ['#B45309', 'Amber'], ['#1F2937', 'Charcoal']];
-    const get = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || 'null'); return v && v.name ? v : null; } catch (e) { return null; } };
+    const get = () => { try { const v = JSON.parse(sessionStorage.getItem(KEY) || 'null'); return v && v.name ? v : null; } catch (e) { return null; } };
     const rx = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const orig = new WeakMap(), origAttr = new WeakMap(), t0 = document.title;
     const shortOf = n => n.length <= 22 ? n : n.split(/\s+/).slice(0, 2).join(' ');
@@ -166,6 +215,7 @@ fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then
       let t = text;
       const pairs = [[ds.brand, me.name], [ds.short, shortOf(me.name)]];
       if (me.city) pairs.push([ds.city, me.city]);
+      if (me.tag && ds.tag) pairs.push([ds.tag, me.tag]);
       const ph = fmtPhone(me.phone); if (ph) pairs.push([ds.phone, ph]);
       pairs.forEach(([a, b]) => { if (a && b && a !== b) t = t.replace(new RegExp('(^|[^\\w])' + rx(a) + '(?![\\w])', 'g'), (m, pre) => pre + b); });
       return t;
@@ -180,14 +230,15 @@ fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then
       }
       document.querySelectorAll('[alt],[aria-label],[placeholder],a[href^="tel:"]').forEach(el => {
         if (skip(el)) return;
-        let o = origAttr.get(el); if (!o) { o = {}; ['alt', 'aria-label', 'placeholder', 'href'].forEach(a => { if (el.hasAttribute(a)) o[a] = el.getAttribute(a); }); origAttr.set(el, o); }
+        let o = origAttr.get(el); if (!o) { o = {}; ['alt', 'aria-label', 'placeholder'].concat(el.matches('a[href^="tel:"]') ? ['href'] : []).forEach(a => { if (el.hasAttribute(a)) o[a] = el.getAttribute(a); }); origAttr.set(el, o); }
         for (const a in o) {
           if (a === 'href') { const ph = me && fmtPhone(me.phone); el.setAttribute('href', ph ? 'tel:' + ph.replace(/\s/g, '') : o.href); }
           else el.setAttribute(a, swap(o[a], me));
         }
       });
       document.title = swap(t0, me);
-      if (me && me.color) { root.style.setProperty('--p', me.color); root.style.setProperty('--s', 'color-mix(in srgb, ' + me.color + ' 9%, #fff)'); }
+      if (window.thvMineColors) window.thvMineColors(me);
+      else if (me && me.color) { root.style.setProperty('--p', me.color); root.style.setProperty('--s', 'color-mix(in srgb, ' + me.color + ' 9%, #fff)'); }
       else { root.style.removeProperty('--p'); root.style.removeProperty('--s'); }
       const cd = document.getElementById('chatdata');
       if (cd) { try { if (!cd.dataset.o) cd.dataset.o = cd.textContent; const j = JSON.parse(cd.dataset.o); if (me) { j.brand = me.name; j.short = shortOf(me.name); if (me.city) j.city = me.city; } cd.textContent = JSON.stringify(j).replace(/</g, '\\u003c'); } catch (e) {} }
@@ -195,13 +246,14 @@ fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then
       if (want) { if (!want.dataset.o) want.dataset.o = want.href; const u = new URL(want.dataset.o); want.href = me ? u.origin + u.pathname + '?text=' + encodeURIComponent(u.searchParams.get('text') + ' My business: ' + me.name + (me.city ? ', ' + me.city : '') + '.') : want.dataset.o; }
       root.classList.toggle('isme', !!me);
       if (window.thvLangRe) window.thvLangRe();
+      if (window.thvNavFit) window.thvNavFit();
     }
     window.thvApplyMe = apply;
     apply();
     addEventListener('storage', e => { if (e.key === KEY) apply(); });
 
     const btn = document.querySelector('[data-me]');
-    if (btn) {
+    if (btn && !window.THV_MINE) {
       const me0 = get() || {};
       const pan = document.createElement('div');
       pan.className = 'mepanel'; pan.hidden = true; pan.setAttribute('role', 'dialog'); pan.setAttribute('aria-label', 'See this sample with your business name');
@@ -218,11 +270,11 @@ fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then
       pan.querySelector('form').addEventListener('submit', e => {
         e.preventDefault(); const f = Object.fromEntries(new FormData(e.target)); for (const k in f) f[k] = String(f[k]).trim().slice(0, 40);
         if (!f.name) return e.target.elements.name.focus();
-        try { localStorage.setItem(KEY, JSON.stringify(f)); } catch (x) {}
+        try { sessionStorage.setItem(KEY, JSON.stringify(f)); } catch (x) {}
         apply(); open(false); btn.focus();
         window.va && window.va('event', { name: 'sample_personalised', data: { industry: ds.ind } });
       });
-      pan.querySelector('[data-meoff]').addEventListener('click', () => { try { localStorage.removeItem(KEY); } catch (x) {} pan.querySelector('form').reset(); pan.querySelectorAll('input:not([type=radio])').forEach(i => { i.value = ''; }); apply(); open(false); btn.focus(); });
+      pan.querySelector('[data-meoff]').addEventListener('click', () => { try { sessionStorage.removeItem(KEY); } catch (x) {} pan.querySelector('form').reset(); pan.querySelectorAll('input:not([type=radio])').forEach(i => { i.value = ''; }); apply(); open(false); btn.focus(); });
       document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pan.hidden) { open(false); btn.focus(); } });
     }
   }
@@ -313,6 +365,7 @@ n.querySelector('[data-nudgex]').addEventListener('click',()=>{n.hidden=true;try
       document.documentElement.classList.toggle('lang-hi', l === 'hi');
       try { sessionStorage.setItem('thvLang', l); } catch (e) {}
       if (l === 'en' && !quiet && window.thvApplyMe) window.thvApplyMe();
+      if (window.thvNavFit) window.thvNavFit();
     };
     window.thvLangRe = () => { if (cur === 'hi') { els.forEach(e => { if (e.textContent !== e.dataset.hi) e.dataset.en = e.textContent; }); set('hi', true); } };
     g.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => set(b.dataset.lang)));
@@ -320,3 +373,49 @@ n.querySelector('[data-nudgex]').addEventListener('click',()=>{n.hidden=true;try
     if (l0 === 'hi') set('hi', true);
   }
 }
+// Long single words in a page heading (a long brand name, an uppercase Bold heading) never break mid-word or overflow:
+// the heading steps its font size down until its longest word fits the column.
+(function(){if(window.thvH1Fit)return;window.thvH1Fit=1;const hs=[...document.querySelectorAll('main h1')];if(!hs.length)return;
+function fit(){hs.forEach(h=>{h.style.fontSize='';let n=0;while(h.scrollWidth>h.clientWidth&&n++<40){const f=parseFloat(getComputedStyle(h).fontSize);if(f<=20)break;h.style.fontSize=(f*0.95)+'px';}});}
+fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);
+new MutationObserver(fit).observe(document.documentElement,{attributes:true,attributeFilter:['data-style']});})();
+// Keyboard focus is never left hidden under the sticky header or the floating corner items (invite card, level tip,
+// chat and WhatsApp buttons): the page scrolls the focused control clear of them, adding room at the end if needed.
+(function(){
+  const SEL = '.top,.thvai,.tnudge,.wafloat,.chatbub,.chatpanel';
+  const shown = el => { if (!el.getClientRects().length) return false; const s = getComputedStyle(el); return s.visibility !== 'hidden' && (s.position === 'fixed' || s.position === 'sticky'); };
+  let extra = 0;
+  const clear = el => {
+    if (!el || el === document.body || el === document.documentElement || el.matches('main')) return;
+    const r = el.getBoundingClientRect(); if (!r.width && !r.height) return;
+    let dy = 0;
+    document.querySelectorAll(SEL).forEach(o => {
+      if (o.contains(el) || !shown(o)) return;
+      const q = o.getBoundingClientRect();
+      if (r.left >= q.right || r.right <= q.left || r.top >= q.bottom || r.bottom <= q.top) return;
+      if (q.top > innerHeight / 2) dy = Math.max(dy, r.bottom - q.top + 12); // item near the bottom: scroll the page up
+      else if (dy <= 0) dy = Math.min(dy, r.top - q.bottom - 12);             // sticky header: scroll the page down
+    });
+    if (!dy) return;
+    const room = document.documentElement.scrollHeight - innerHeight - scrollY;
+    if (dy > room) { extra += Math.ceil(dy - room); document.body.style.paddingBottom = extra + 'px'; }
+    scrollBy({ top: dy, behavior: 'instant' });
+  };
+  // wait for the browser's own scroll-into-view (smooth scrolling) to settle, then check
+  document.addEventListener('focusin', e => {
+    const el = e.target; let moved = false;
+    const onScroll = () => { moved = true; };
+    const run = () => { if (document.activeElement === el) clear(el); };
+    addEventListener('scroll', onScroll, { passive: true }); addEventListener('scrollend', run);
+    setTimeout(() => { if (!moved || !('onscrollend' in window)) run(); }, 120);
+    // a slow smooth scroll ends later: keep checking at each scroll end for a few seconds
+    setTimeout(() => { removeEventListener('scroll', onScroll); removeEventListener('scrollend', run); run(); }, 4000);
+  });
+})();
+// Moving client list: a pause button (also pauses on hover and keyboard focus, and never moves under reduced motion)
+document.querySelectorAll('.mqp').forEach(b => b.addEventListener('click', () => {
+  const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(on));
+  b.closest('.marq').classList.toggle('paused', on);
+  b.setAttribute('aria-label', on ? 'Play the moving list' : 'Pause the moving list');
+  b.innerHTML = '<i class="bi bi-' + (on ? 'play' : 'pause') + '-fill" aria-hidden="true"></i>';
+}));

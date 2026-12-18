@@ -66,5 +66,5 @@ module.exports = {
   ["Fasting before a blood test: what is allowed?", "Water, medicines and tea, explained simply."],
   ["Dengue season: when to get tested", "Signs to watch and which test your doctor may ask for."]
  ],
- clients: ["Ganga Public School", "Shree Clinic", "Patliputra Steel Works", "Sunrise Nursing Home", "City Bank Staff", "Ashiana Apartments"]
+ clients: ["Ganga Public School", "Shree Clinic", "Patliputra Steel Works", "Sunrise Nursing Home", "City Office Staff Club", "Ashiana Apartments"]
 };

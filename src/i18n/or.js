@@ -13,8 +13,9 @@ module.exports = {
 
   hero: {
     kick: (n, from) => `${n} ପ୍ରକାରର ବ୍ୟବସାୟ · 3ଟି ଡିଜାଇନ ଷ୍ଟାଇଲ · ${from}ରୁ`,
-    h1: 'ଦେଖନ୍ତୁ, ଆପଣଙ୍କ ବ୍ୟବସାୟର website କେମିତି ଦେଖାଯାଇପାରେ',
-    p: from => `ଆପଣଙ୍କ ବ୍ୟବସାୟ ଓ ଲେଭେଲ ବାଛନ୍ତୁ, ତାପରେ sample website ଖୋଲି ସେଥିକୁ ପ୍ରକୃତ website ପରି ଚଳାଇ ଦେଖନ୍ତୁ। ଦାମ ଫିକ୍ସ ଏବଂ ଆଗରୁ ସ୍ପଷ୍ଟ ଲେଖାଅଛି, ${from} + GSTରୁ।`,
+    h1: 'ଆପଣଙ୍କ ବ୍ୟବସାୟ ପାଇଁ ତିଆରି website। Generate କରାଯାଇଥିବା ନୁହେଁ।',
+    line: 'ଆପଣଙ୍କ କଥା, ଆପଣଙ୍କ ଫଟୋ, ଆପଣଙ୍କ ବ୍ୟବସାୟ। ମଣିଷ ଲେଖନ୍ତି, ଡିଜାଇନ କରନ୍ତି ଓ ଯାଞ୍ଚ କରନ୍ତି।',
+    p: from => `THV ସାରା ଭାରତରେ ଛୋଟ ଓ ବଢ଼ୁଥିବା ବ୍ୟବସାୟ ପାଇଁ website ତିଆରି କରେ, ଦୋକାନ ଓ କ୍ଲିନିକରୁ ସ୍କୁଲ ଓ କାରଖାନା ପର୍ଯ୍ୟନ୍ତ। ଫିକ୍ସ ଦାମ, ${from} + GSTରୁ। ଆପଣଙ୍କ ବ୍ୟବସାୟ ବାଛି live sample ଖୋଲନ୍ତୁ।`,
     prices: 'ଦାମ ଦେଖନ୍ତୁ'
   },
   pick: {
@@ -24,12 +25,14 @@ module.exports = {
     note: 'Sample websites Englishରେ ଅଛି। ଆପଣଙ୍କ ନିଜ website ଓଡ଼ିଆ, English କିମ୍ବା ଦୁଇ ଭାଷାରେ ତିଆରି ହୋଇପାରିବ।'
   },
   groups: {
+    'Online shops': 'ଅନଲାଇନ ଦୋକାନ',
     'Retail': 'ଦୋକାନ ଓ ଶୋରୁମ', 'Healthcare': 'ସ୍ୱାସ୍ଥ୍ୟ ଓ କ୍ଲିନିକ', 'Food & Hospitality': 'ଖାଦ୍ୟ, ହୋଟେଲ ଓ କାଫେ',
     'Property': 'ପ୍ରପର୍ଟି ଓ କନଷ୍ଟ୍ରକସନ', 'Professional': 'ପ୍ରଫେସନାଲ ସେବା', 'Education': 'ପଢ଼ାପଢ଼ି ଓ ଟ୍ରେନିଂ',
     'Lifestyle': 'ଲାଇଫଷ୍ଟାଇଲ ଓ ଫିଟନେସ', 'Industry & B2B': 'କାରଖାନା ଓ B2B', 'Services': 'ସେବା'
   },
   // Short everyday word shown after the English industry name, only where it helps.
   gloss: {
+    shopsarees: 'ଶାଢ଼ୀ, ଅନଲାଇନ', shopspices: 'ମସଲା, ଅନଲାଇନ', shophandicraft: 'ହସ୍ତଶିଳ୍ପ, ଅନଲାଇନ', shopkids: 'ପିଲାଙ୍କ ଜିନିଷ, ଅନଲାଇନ',
     appliances: 'AC, RO ଦୋକାନ', electronics: 'ମୋବାଇଲ ଦୋକାନ', grocery: 'ମୁଦି ଦୋକାନ', fashion: 'ଲୁଗାପଟା', jewellery: 'ଗହଣା ଦୋକାନ',
     furniture: 'ଫର୍ଣ୍ଣିଚର', optical: 'ଚଷମା ଦୋକାନ', pharmacy: 'ଔଷଧ ଦୋକାନ', hardware: 'ହାର୍ଡୱେର', bakery: 'ମିଠା ଓ ବେକେରୀ',
     autodealer: 'କାର, ବାଇକ ଶୋରୁମ', buildmat: 'ଟାଇଲ୍ସ, ପ୍ଲାଇ', autoparts: 'ଅଟୋ ପାର୍ଟସ, ଟାୟାର', gifts: 'ଖେଳନା, ଷ୍ଟେସନାରୀ',
@@ -46,6 +49,28 @@ module.exports = {
     laundry: 'ଲଣ୍ଡ୍ରି, ଡ୍ରାଇ କ୍ଲିନ', cctv: 'CCTV', courier: 'କୁରିଅର', printing: 'ପ୍ରିଣ୍ଟିଂ', pumps: 'ପମ୍ପ, ବୋରୱେଲ', lifts: 'ଲିଫ୍ଟ',
     turf: 'ଟର୍ଫ, ବକ୍ସ କ୍ରିକେଟ', library: 'ଲାଇବ୍ରେରୀ, ପଢ଼ା ଘର', bridal: 'ବ୍ରାଇଡାଲ ମେକଅପ, ମେହେନ୍ଦି', taxi: 'ଟ୍ୟାକ୍ସି, ଭଡ଼ା ଗାଡ଼ି',
     ceramics: 'ଟାଇଲ୍ସ, ସାନିଟାରୀୱେର', dyes: 'ଡାଇ, କେମିକାଲ', cnc: 'CNC ଜବ ୱର୍କ', brass: 'ପିତ୍ତଳ ପାର୍ଟସ', glass: 'କାଚ, ଆଲୁମିନିୟମ ଝରକା'
+  },
+  // Made for your business, not generated. Say only what is true of the result and the people.
+  made: {
+    kick: 'ଆମଠାରୁ ଆପଣ କେବେ ପାଇବେ ନାହିଁ: ଅର୍ଥହୀନ text, ନକଲି ଫଟୋ କିମ୍ବା chatbot',
+    h: 'ଆପଣ କଣ ପାଇବେ',
+    items: [
+      ['ଅର୍ଥହୀନ text ନାହିଁ', 'ପ୍ରତ୍ୟେକ ଲାଇନ ଆପଣଙ୍କ ବ୍ୟବସାୟ, ଆପଣଙ୍କ ସେବା ଓ ଆପଣଙ୍କ ସହର ବିଷୟରେ।'],
+      ['ନକଲି ଫଟୋ ନାହିଁ', 'ଆପଣଙ୍କ ନିଜ ଫଟୋ ବା ପ୍ରକୃତ licensed ଫଟୋ। AI ତିଆରି ଚେହେରା ବା ପ୍ରଡକ୍ଟ କେବେ ନୁହେଁ।'],
+      ['ହାତରେ ତିଆରି', 'Drag-and-drop template ନୁହେଁ, ତେଣୁ ଶୀଘ୍ର ଓ ସଫା।'],
+      ['ଜଣେ ମଣିଷ ଯାଞ୍ଚ କରନ୍ତି', 'ଛୋଟ ଫୋନରୁ TV ପର୍ଯ୍ୟନ୍ତ, ପ୍ରତ୍ୟେକ ସ୍କ୍ରିନରେ, live ହେବା ପୂର୍ବରୁ।'],
+      ['ପ୍ରକୃତ ଟିମ, ଯାହାଙ୍କୁ ଆପଣ ଫୋନ କରିପାରିବେ', 'ଆପଣ THV ସହ କଥା ହୁଅନ୍ତି, chatbot ସହ ନୁହେଁ।']
+    ],
+    stepsH: 'ଆମେ ଆପଣଙ୍କ website କିପରି ତିଆରି କରୁ',
+    steps: [
+      ['ଆମେ ଆପଣଙ୍କ ବ୍ୟବସାୟ ବିଷୟରେ ଶୁଣୁ', 'ଆପଣଙ୍କ ସେବା, ଗ୍ରାହକ, ଦାମ ଓ ସହର ବିଷୟରେ ଗୋଟିଏ କଲ।'],
+      ['ଆମେ ଆପଣଙ୍କ କଥା ଲେଖୁ', 'ଆପଣ ଯାହା କହନ୍ତି ସେଥିରୁ ସ୍ପଷ୍ଟ, ସରଳ text, ଆପଣଙ୍କ ସହ ଯାଞ୍ଚ କରି।'],
+      ['ଆମେ ଡିଜାଇନ କରି ତିଆରି କରୁ', 'ହାତରେ, ଆପଣଙ୍କ ଫଟୋ, ରଙ୍ଗ ଓ ବ୍ରାଣ୍ଡ ଅନୁସାରେ।'],
+      ['ଆମେ ପ୍ରତ୍ୟେକ ସ୍କ୍ରିନରେ ଯାଞ୍ଚ କରୁ', 'ଛୋଟ ଫୋନ, ଟାବଲେଟ, ଲାପଟପ ଓ ବଡ TV, ଗୋଟିଏ ଗୋଟିଏ କରି।'],
+      ['Live ହେବା ପୂର୍ବରୁ ଆପଣ ଅନୁମୋଦନ ଦିଅନ୍ତି', 'ପ୍ରଥମେ ଆପଣ ପୂରା website ଦେଖନ୍ତି ଓ ପରିବର୍ତ୍ତନ କହନ୍ତି।']
+    ],
+    dairy: 'ଡେରି, କ୍ଷୀର', oilmill: 'ତେଲ ମିଲ', flourmill: 'ଅଟା, ଚାଉଳ, ଡାଲି ମିଲ', masala: 'ମସଲା',
+    fasteners: 'ନଟ୍ ବୋଲ୍ଟ', valves: 'ଭାଲଭ, ପାଇପ ଫିଟିଂ', panels: 'ଇଲେକ୍ଟ୍ରିକ ପ୍ୟାନେଲ', peb: 'ଷ୍ଟିଲ ସେଡ, ଗୋଦାମ'
   },
   sampleBox: {
     kick: 'ନୂଆ',
@@ -83,13 +108,13 @@ module.exports = {
   plans: {
     starter: { best: 'କାଫେ, ସେଲୁନ, ଟିଫିନ ସର୍ଭିସ, ଟ୍ୟୁସନ ଓ ଛୋଟ ଦୋକାନ', pages: '6 ପେଜ ପର୍ଯ୍ୟନ୍ତ', days: '7 କାମ ଦିନ',
       features: ['ଆମ sample libraryର ଡିଜାଇନ, ଆପଣଙ୍କ ରଙ୍ଗରେ', 'ସବୁ ଫୋନରେ ଠିକ ଚାଲେ', 'WhatsApp, କଲ ଓ enquiry ବଟନ', 'Google Maps ଓ ଦୋକାନ ଖୋଲା ରହିବା ସମୟ', 'ଆପଣ text ଓ ଫଟୋ ପଠାନ୍ତୁ, ଆମେ ଲଗାଇଦେବୁ', 'ବଦଳର 1 ରାଉଣ୍ଡ'] },
-    starterplus: { tag: 'ସବୁଠୁ ଅଧିକ ପସନ୍ଦ', best: 'ରେଷ୍ଟୁରାଣ୍ଟ, କ୍ଲିନିକ, ବୁଟିକ ଓ ସ୍ଥାନୀୟ ସେବା', pages: '8 ପେଜ ପର୍ଯ୍ୟନ୍ତ', days: '7 କାମ ଦିନ',
+    starterplus: { tag: 'ସୁପାରିଶ କରାଯାଇଥିବା', best: 'ରେଷ୍ଟୁରାଣ୍ଟ, କ୍ଲିନିକ, ବୁଟିକ ଓ ସ୍ଥାନୀୟ ସେବା', pages: '8 ପେଜ ପର୍ଯ୍ୟନ୍ତ', days: '7 କାମ ଦିନ',
       features: ['Starterର ସବୁ ଜିନିଷ', '3ଟି ଡିଜାଇନ ଷ୍ଟାଇଲରୁ ଯେକୌଣସି ଗୋଟିଏ', 'ମେନୁ, ରେଟ ଲିଷ୍ଟ କିମ୍ବା ଗ୍ୟାଲେରୀ ପେଜ', 'ହୋମ ପେଜର text ଆମେ ଲେଖିବୁ', 'Google searchର ମୂଳ setup', 'ବଦଳର 2 ରାଉଣ୍ଡ'] },
     starterpro: { best: 'ଅଧିକ ସେବା କିମ୍ବା 2ଟି ବ୍ରାଞ୍ଚ ଥିବା ଛୋଟ ବ୍ୟବସାୟ', pages: '12 ପେଜ ପର୍ଯ୍ୟନ୍ତ', days: '10 କାମ ଦିନ',
       features: ['Starter Plusର ସବୁ ଜିନିଷ', 'ପ୍ରତ୍ୟେକ ପେଜର text ଆମେ ଲେଖିବୁ', 'Scroll animation', 'Offers, FAQ ଓ reviews ସେକ୍ସନ', 'Google Analytics setup', 'ବଦଳର 3 ରାଉଣ୍ଡ'] },
     essential: { best: 'ପ୍ରତିଷ୍ଠିତ ବ୍ୟବସାୟ ଓ ସର୍ଭିସ ଫାର୍ମ', pages: '20 ପେଜ ପର୍ଯ୍ୟନ୍ତ', days: '15 କାମ ଦିନ',
       features: ['Starter Proର ସବୁ ଜିନିଷ', 'ଆପଣଙ୍କ ବ୍ୟବସାୟ ପାଇଁ ତିଆରି ଡିଜାଇନ', 'ପ୍ରତ୍ୟେକ ମୁଖ୍ୟ ସେବାର ଅଲଗା ପେଜ', 'Search ପାଇଁ ପ୍ରସ୍ତୁତ page titles ଓ sitemap', 'ବଦଳର 3 ରାଉଣ୍ଡ'] },
-    growth: { tag: 'ସବୁଠୁ ଲାଭଦାୟକ', best: 'ମାନୁଫାକଚରିଂ କମ୍ପାନୀ, ଡାକ୍ତରଖାନା, ସ୍କୁଲ ଓ ଅନେକ ସେବା ଥିବା ଫାର୍ମ', pages: '50 ପେଜ ପର୍ଯ୍ୟନ୍ତ', days: '15 କାମ ଦିନ',
+    growth: { tag: 'ଅଧିକ ପେଜ', best: 'ମାନୁଫାକଚରିଂ କମ୍ପାନୀ, ଡାକ୍ତରଖାନା, ସ୍କୁଲ ଓ ଅନେକ ସେବା ଥିବା ଫାର୍ମ', pages: '50 ପେଜ ପର୍ଯ୍ୟନ୍ତ', days: '15 କାମ ଦିନ',
       features: ['Essentialର ସବୁ ଜିନିଷ', 'Industry କିମ୍ବା productର ଅଲଗା ପେଜ', 'Blog, FAQ ଓ reviews', 'Careers କିମ୍ବା offers ପେଜ', 'ଚିତ୍ର ଥିବା ସେକ୍ସନ ଓ scroll animation'] },
     enterprise: { best: 'ବଡ଼ ବ୍ରାଣ୍ଡ, ଗ୍ରୁପ ଓ ଅନେକ ଜାଗାରେ ବ୍ୟାପିଥିବା ବ୍ୟବସାୟ', pages: '80+ ପେଜ', days: 'Quotationରେ ସ୍ଥିର ହେବ',
       features: ['Growthର ସବୁ ଜିନିଷ', 'Premium animated ଡିଜାଇନ', 'Case studies ଓ branch locations', 'Job openings ସହିତ careers ପେଜ', 'ଅନେକ ସହରର searchକୁ ଧ୍ୟାନରେ ରଖି ତିଆରି'] }
@@ -158,6 +183,19 @@ module.exports = {
       'Work starts when we have your text and photos': 'ଆପଣଙ୍କ text ଓ ଫଟୋ ମିଳିଲେ କାମ ଆରମ୍ଭ ହୁଏ',
       'Changes after go-live are charged separately': 'Website live ହେବା ପରେ ବଦଳର ଚାର୍ଜ ଅଲଗା'
     }
+  },
+  // Visible FAQ and the FAQPage JSON-LD (src/websites-seo.js fills in prices and days from data.js). Only what is true.
+  faq: {
+    h: 'Website ବିଷୟରେ ପ୍ରଶ୍ନ',
+    items: [
+      ['ଅହମଦାବାଦରେ website ତିଆରି କରିବାକୁ କେତେ ଖର୍ଚ୍ଚ ହୁଏ?', (s, e, g, n) => `ଆମ ଦାମ ଫିକ୍ସ ଏବଂ ସବୁ ଗ୍ରାହକଙ୍କ ପାଇଁ ସମାନ, ଅହମଦାବାଦରେ ହେଉ କି ଭାରତର ଯେକୌଣସି ସ୍ଥାନରେ। Starter plans ${s}ରୁ ଆରମ୍ଭ। ତିନୋଟି business ଲେଭେଲ: Essential ${e}, Growth ${g} ଓ Enterprise ${n}। ସବୁ ଦାମ + 18% GST।`],
+      ['ତିଆରି ହେବାକୁ କେତେ ସମୟ ଲାଗେ?', (a, b, c) => `Starter plansରେ ${a}ରୁ ${b} working days ଏବଂ Essential ଓ Growthରେ ${c} working days ଲାଗେ, ଆପଣଙ୍କ advance, text ଓ ଫଟୋ ମିଳିବା ଦିନଠାରୁ। Enterpriseର ସମୟ ଆପଣଙ୍କ quotationରେ ସ୍ଥିର ହୁଏ।`],
+      ['Domain ଓ hosting ମିଳେ କି?', (d, hs, hb, em) => `ଏଗୁଡ଼ିକର ଦାମ ଅଲଗା, ଯାହାଫଳରେ ଆପଣ କେବଳ ଦରକାରୀ ଜିନିଷ ପାଇଁ ଦେବେ। Domain ବର୍ଷକୁ ${d}ରୁ, ଆପଣଙ୍କ ନାମରେ କିଣାଯାଏ। SSL ସହ hosting Starter plansରେ ବର୍ଷକୁ ${hs} ଏବଂ business plansରେ ବର୍ଷକୁ ${hb}। ଆପଣଙ୍କ ପାଖରେ ଆଗରୁ domain ବା hosting ଥିଲେ, ସେହିଟି ଚାଲିବ। Business email setup ${em}; mailboxର ବିଲ email provider ଦିଅନ୍ତି।`],
+      ['ମୁଁ ନିଜେ website ବଦଳାଇପାରିବି କି?', (r1, r2, amc, k) => `ବଦଳ ଆମ ଟିମ କରେ, ତେଣୁ ଆପଣଙ୍କୁ କୌଣସି software ଶିଖିବାକୁ ପଡ଼ିବ ନାହିଁ। Live ହେବା ପୂର୍ବରୁ ଆପଣଙ୍କ planରେ ${r1}ରୁ ${r2} ରାଉଣ୍ଡ ବଦଳ ଅଛି। ତା ପରେ yearly maintenance, ବର୍ଷକୁ ${amc}ରୁ, ରେ updates, backup ଓ ବର୍ଷକୁ ${k} ପର୍ଯ୍ୟନ୍ତ ଛୋଟ ବଦଳ ଅଛି। Live ପରେ ଅନ୍ୟ ବଦଳ ପାଇଁ ଅଲଗା quote ଦିଆଯାଏ।`],
+      ['ଫୋନରେ ଠିକ ଚାଲିବ କି?', 'ହଁ। ପ୍ରତ୍ୟେକ website ପ୍ରତ୍ୟେକ ଫୋନରେ ଚାଲେ, call ଓ WhatsApp ବଟନ ସହ। Live ହେବା ପୂର୍ବରୁ ଜଣେ ମଣିଷ ପ୍ରତ୍ୟେକ ପେଜକୁ ଛୋଟ ଫୋନ, ଟାବଲେଟ, ଲାପଟପ ଓ ବଡ ସ୍କ୍ରିନରେ ଯାଞ୍ଚ କରନ୍ତି।'],
+      ['Website ମୋ ବ୍ୟବସାୟ ପାଇଁ ତିଆରି ହୁଏ, ନା template?', 'Starter plansରେ ଆମ sample libraryର ଡିଜାଇନକୁ ଆପଣଙ୍କ ରଙ୍ଗ, ଆପଣଙ୍କ text ଓ ଫଟୋ ସହ ସଜାଯାଏ। Essential ଓ ତା ଉପରର plansରେ ଡିଜାଇନ ଆପଣଙ୍କ ବ୍ୟବସାୟ ପାଇଁ ତିଆରି ହୁଏ। ଦୁଇଟିରେ website ହାତରେ ତିଆରି ହୁଏ ଏବଂ ପ୍ରତ୍ୟେକ ପେଜ ଆପଣଙ୍କ ବ୍ୟବସାୟ ବିଷୟରେ।'],
+      ['Essential, Growth ଓ Enterprise କଣ?', (e, g, n, s) => `ଏଗୁଡ଼ିକ ତିନୋଟି ଲେଭେଲ, ଯାହାର live sample ଆପଣ ଏହି ପେଜରେ ଖୋଲିପାରିବେ, ସାଧାରଣରୁ premium ପର୍ଯ୍ୟନ୍ତ: Essential ${e}, Growth ${g} ଓ Enterprise ${n}, ପ୍ରତ୍ୟେକ + 18% GST। ${s}ରୁ ଆରମ୍ଭ Starter plansରେ Essential ଡିଜାଇନ କମ ପେଜ ସହ ଆସେ।`]
+    ]
   },
   cta: {
     h: 'ଆପଣଙ୍କ website ବିଷୟରେ କଥା ହୁଅନ୍ତୁ',

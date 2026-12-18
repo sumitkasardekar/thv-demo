@@ -11,7 +11,7 @@ module.exports = {
  font: "Barlow",
  intro: "Pressed components, sheet metal parts and welded assemblies for auto, tractor and appliance makers. Two plants in Sector 24 and IMT Faridabad, supplying across north India since 1998.",
  cta: "Request a quote",
- stats: [["27 years", "In manufacturing"], ["60,000 sq ft", "Across two plants"], ["150+", "Active part numbers"], ["ISO 9001", "Certified quality system"]],
+ stats: [["27 years", "In manufacturing"], ["60,000 sq ft", "Across two plants"], ["150+", "Active part numbers"], ["ISO 9001", "Quality system"]],
  services: [
   ["Press Shop", "Mechanical and hydraulic presses from 20 to 400 tonnes for blanking, piercing and forming."],
   ["Sheet Metal Fabrication", "Laser cutting, CNC bending and welding for brackets, panels and enclosures."],

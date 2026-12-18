@@ -128,7 +128,7 @@ main .hb{white-space:normal;text-align:center;line-height:1.25;padding-block:10p
 .gl-sec{padding:clamp(28px,5vw,56px) 0}
 .gl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
 .gl-card{display:grid;gap:6px;align-content:start;padding:20px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
-.gl-card:hover{border-color:var(--tx);transform:translateY(-2px)}.gl-card>i{font-size:26px;color:var(--g)}.gl-card h3{margin:4px 0 0;color:var(--tx)}.gl-card p{margin:0;color:var(--mut)}.gl-card span{font-weight:700;color:var(--tx);display:inline-flex;gap:6px;align-items:center;margin-top:6px}
+.gl-card:hover{border-color:var(--tx);transform:translateY(-2px)}.gl-card>i{font-size:26px;color:var(--g)}.gl-card h3,.gl-card h2{margin:4px 0 0;color:var(--tx);font-size:18px;font-weight:800}.gl-card p{margin:0;color:var(--mut)}.gl-card span{font-weight:700;color:var(--tx);display:inline-flex;gap:6px;align-items:center;margin-top:6px}
 .gl-two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
 @media (max-width:860px){.gl-two{grid-template-columns:1fr}}
 .gl-steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:12px}

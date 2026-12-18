@@ -45,9 +45,9 @@ module.exports = {
  ],
  extraTitle: "Admissions", extraPage: "admissions",
  jobs: [
-  ["Playgroup & Nursery", "Session starts April, limited seats", "Admissions open"],
+  ["Playgroup & Nursery", "Session starts April", "Admissions open"],
   ["LKG & UKG", "Session starts April", "Admissions open"],
-  ["Class 1 to 5", "Seats subject to availability", "Few seats left"],
+  ["Class 1 to 5", "Seats subject to availability", "Admissions open"],
   ["Class 6 to 8", "Interaction on Saturdays", "Admissions open"]
  ],
  cases: [

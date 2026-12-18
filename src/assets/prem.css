@@ -179,7 +179,7 @@ html[data-style=bold] .phstate blockquote{font-family:'Archivo',sans-serif;font-
 /* ENTERPRISE home: see-through header over the cinematic photo, solid once you scroll */
 .lv-enterprise.has-ph.pg-home .top:not(.solid){background:transparent;border-color:transparent;backdrop-filter:none}
 .lv-enterprise.has-ph.pg-home .top:not(.solid) .logo,.lv-enterprise.has-ph.pg-home .top:not(.solid) .nav a,.lv-enterprise.has-ph.pg-home .top:not(.solid) .burger{color:#fff;border-color:rgba(255,255,255,.4)}
-.lv-enterprise.has-ph.pg-home .top:not(.solid) .nav a[aria-current]{box-shadow:inset 0 -2px 0 #fff}
+.lv-enterprise.has-ph.pg-home .top:not(.solid) .nav:not(.open) a[aria-current]{box-shadow:inset 0 -2px 0 #fff}
 .lv-enterprise.has-ph.pg-home .top{transition:background .3s,border-color .3s}
 .lv-enterprise.has-ph.pg-home main>.hero.ph-ent:first-child{margin-top:-69px;padding-top:calc(69px + clamp(60px,9vw,140px))}
 .lv-enterprise.has-ph.pg-home .top:not(.solid) .nav.open{background:var(--bg)}.lv-enterprise.has-ph.pg-home .top:not(.solid) .nav.open a{color:var(--fg)}
@@ -190,7 +190,7 @@ html[data-style] .hero.ph.ph.ph h1,html[data-style] .phead.ph-head.ph-head.ph-he
 .tnudge[hidden]{display:none}.tnudge p{margin:0 0 10px}.tnudge b{color:#E2B85A}
 .tnudge a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border-radius:999px;background:#C89930;color:#0B1F3A;font-weight:700;text-decoration:none}
 .tnudge button{position:absolute;top:6px;right:6px;width:36px;height:36px;border:0;background:none;color:#cfd8e3;cursor:pointer;border-radius:8px}
-.tnudge a:focus-visible,.tnudge button:focus-visible{outline:3px solid #E2B85A;outline-offset:2px}
+.tnudge a:focus-visible,.tnudge button:focus-visible{outline:3px solid #E2B85A;outline-offset:2px;box-shadow:0 0 0 7px #0B1F3A!important}
 @keyframes tnin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @media (pointer:coarse){.tnudge button{width:44px;height:44px;top:2px;right:2px}.tnudge a{min-height:44px}}
 @media (min-width:2200px){.tnudge{width:440px;font-size:17px;padding:20px 52px 20px 22px}}
@@ -216,9 +216,11 @@ html.framed .tnudge{display:none}
  .tpanel td::before{content:attr(data-l);font-size:12.5px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;padding-top:2px}
 }
 @media (pointer:coarse){.top .logo{min-height:44px}}
-.lv-enterprise.has-ph.pg-home .top:not(.solid) .nav a[aria-current]{background:rgba(255,255,255,.16);color:#fff}
+.lv-enterprise.has-ph.pg-home .top:not(.solid) .nav:not(.open) a[aria-current]{background:rgba(255,255,255,.16);color:#fff}
 /* touch targets: menu add buttons and range sliders */
 @media (pointer:coarse){.madd{width:44px;height:44px}.sgr input[type=range]{min-height:44px}}
 .hero.ph .banner .lead{color:rgba(255,255,255,.9)}
 .hero.ph .banner .btn.sec{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.55);color:#fff;backdrop-filter:blur(6px)}
 .hero.ph .lead,.hero.ph h1{text-shadow:0 2px 18px rgba(0,0,0,.28)}
+/* Hero and page headings never split a word in the middle; demo.js steps the font size down instead until the longest word fits */
+main h1{overflow-wrap:normal;word-break:normal;hyphens:manual}

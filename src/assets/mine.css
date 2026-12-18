@@ -1,0 +1,143 @@
+/* "Make it mine": the visitor's own name, logo and colours on a sample, plus the studio at /make-it-mine. See assets/mine.js. */
+
+/* ---------- visitor colours in the Bold style: text on dark cards uses a lighter shade so it stays at 4.5:1 or better ---------- */
+html.mine-c[data-style=bold] :is(.kick,.card>i,.qi,.trust i,.case .res i,.post .more,.astrip i,.badges i,.ctag,.h-menu .kick,.center .kick,.ptile a,.srow a){color:var(--mine-al)}
+html.mine-c[data-style=bold] :is(.clist i,.map i,.phticks i,.phcard .more,.sigpts i,.sgo.big output,.sig-sched td:first-child,.qres h3,.sig-cmp thead th span,.madd,.tile.t2 i,.cic,.cat span){color:var(--mine-pl)}
+html.mine-c[data-style=bold] summary::after{color:var(--mine-pl)}
+html.mine-c[data-style=bold] .madd{border-color:var(--mine-pl)}
+
+/* ---------- visitor logo in the header and footer ---------- */
+.logo.haslogo span{width:auto;min-width:36px;max-width:128px;padding:3px 5px;background:#fff;box-shadow:0 0 0 1px rgba(16,24,40,.12)}
+.logo.haslogo span>i{display:none}
+.logo.haslogo span img.mlogo{display:block;height:100%;width:auto;max-width:100%;object-fit:contain}
+@media (max-width:380px){.logo.haslogo span{max-width:84px}}
+
+/* ---------- the panel on every sample (THV chrome, not part of the sample) ---------- */
+.thvbar .tme i{color:#E2B85A}.thvbar .tme:hover i,.thvbar .tme[aria-expanded=true] i{color:#9a6b00}
+.mpanel{--mbg:#0B1F3A;--mfg:#fff;--mmut:#c3cede;--mline:rgba(255,255,255,.16);--mfield:#fff;--mfieldfg:#14213a;--mlink:#9cc3ff;
+ background:var(--mbg);color:var(--mfg);font:500 14px/1.45 Inter,system-ui,sans-serif;border-top:1px solid var(--mline);padding:16px max(16px,calc((100% - 1180px)/2)) 20px;position:relative;z-index:60}
+.mpanel[hidden]{display:none}
+.mph{display:flex;align-items:flex-start;gap:12px;margin-bottom:10px}
+.mph h2{font:800 20px/1.2 Inter,system-ui,sans-serif;margin:0;color:#fff;letter-spacing:0}
+.mph p{margin:2px 0 0;color:var(--mmut);flex:1}
+.mph h2+p{flex:1}
+.mph>div{flex:1}
+.mx{flex:none;margin-left:auto;width:44px;height:44px;border-radius:50%;border:1px solid var(--mline);background:none;color:inherit;cursor:pointer;font-size:16px;order:3}
+.mx:hover{background:rgba(255,255,255,.1)}
+.mstudio{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:10px;color:var(--mlink);font-weight:600}
+@media (min-width:1100px){
+ .mpanel{position:fixed;top:0;right:0;bottom:0;width:400px;overflow:auto;overscroll-behavior:contain;padding:18px 20px 24px;border-top:0;border-left:1px solid var(--mline);z-index:90;box-shadow:-20px 0 40px -20px rgba(0,0,0,.4)}
+ html.mine-open body{margin-right:400px}
+ html.mine-open :is(.wafloat,.chatbub,.tnudge,.stip){right:420px!important}
+ html.mine-open .chatpanel{right:420px!important}
+}
+
+/* ---------- the form (panel and studio) ---------- */
+.mform{display:grid;gap:12px;max-width:760px}
+.mform label,.mform legend,.mform .mf>span{color:var(--mfg)}
+.mform legend,.mseg legend{font:600 13.5px/1.4 inherit;color:var(--mfg)}
+.mseg:disabled span{opacity:.5;cursor:not-allowed}
+.mpriv{display:flex;gap:8px;align-items:flex-start;margin:0;padding:9px 12px;border-radius:10px;background:rgba(34,197,94,.14);color:var(--mfg);font-size:13.5px}
+.mpriv i{color:#4ade80;font-size:16px;line-height:1.3}
+.mpriv{flex-wrap:wrap;align-items:center}.mpriv span{flex:1 1 220px}.mpriv i{align-self:flex-start;margin-top:2px}
+.merase{flex:none;border-color:currentColor}
+.mf{display:grid;gap:5px;font-weight:600;font-size:13.5px;margin:0;border:0;padding:0;min-width:0}
+.mf small{font-weight:500;color:var(--mmut)}
+.mf input:not([type=file]):not([type=color]){width:100%;min-height:44px;padding:9px 12px;border-radius:9px;border:1px solid var(--mline);background:var(--mfield);color:var(--mfieldfg);font:500 15px Inter,system-ui,sans-serif}
+.mf input:focus-visible,.mbtn:focus-visible,.mcp input:focus-visible+span{outline:3px solid #E2B85A;outline-offset:2px}
+.mrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px}
+.mlrow,.mcrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mlprev{width:56px;height:44px;border-radius:9px;background:#fff;display:grid;place-items:center;color:#8a94a6;font-size:20px;overflow:hidden;box-shadow:0 0 0 1px var(--mline)}
+.mlprev img{max-width:50px;max-height:38px;object-fit:contain}
+.mbtn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:9px 14px;border-radius:999px;border:1px solid var(--mline);background:none;color:inherit;font:600 14px Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none;text-align:center}
+.mbtn:hover{background:rgba(127,127,127,.14)}
+.mbtn:disabled{opacity:.55;cursor:not-allowed}
+.mfile{position:relative;overflow:hidden}
+.mfile input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.mfile:focus-within{outline:3px solid #E2B85A;outline-offset:2px}
+.mcol legend{padding:0;margin-bottom:5px}
+.mcp{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 12px 4px 4px;border-radius:999px;border:1px solid var(--mline);cursor:pointer;font-weight:600}
+.mcp input{width:36px;height:36px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer}
+.mcp input::-webkit-color-swatch-wrapper{padding:0}.mcp input::-webkit-color-swatch{border:2px solid #fff;border-radius:50%}.mcp input::-moz-color-swatch{border:2px solid #fff;border-radius:50%}
+.mmsg{margin:0;font-size:13px;color:var(--mmut);min-height:0}
+.mmsg:empty{display:none}
+.mact,.mmore{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mpri{background:#E2B85A;border-color:#E2B85A;color:#0B1F3A}.mpri:hover{background:#f0cb74}
+.mgold{background:#fff;color:#0B1F3A;border-color:#fff}.mgold:hover{background:#eef2f7}
+.mwa{border-color:#25D366}
+.mmore[hidden]{display:none}
+.mget{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:12px;border-top:1px solid var(--mline)}
+.mget .mfine{flex-basis:100%}
+@media (max-width:420px){.mget .mbtn{flex:1 1 100%}}
+.mmore .mmsg,.mfine{flex-basis:100%}
+.mfine{margin:0;font-size:12.5px;color:var(--mmut)}
+.mlink{width:100%;min-height:40px;margin-top:6px;padding:6px 10px;border-radius:8px;border:1px solid var(--mline);font:500 13px Inter,system-ui,sans-serif}
+@media (max-width:420px){.mact .mbtn,.mmore .mbtn{flex:1 1 100%}}
+
+/* ---------- "Your website is ready" ---------- */
+.mreveal{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:2147483000;width:max-content;max-width:calc(100vw - 32px);pointer-events:none;animation:mrin .45s cubic-bezier(.2,.9,.3,1.3)}
+.mreveal.out{opacity:0;transition:opacity .3s}
+.mrcard{pointer-events:auto;display:flex;align-items:center;gap:12px;padding:10px 8px 10px 14px;border-radius:16px;background:#fff;color:#0B1F3A;box-shadow:0 20px 50px -12px rgba(11,31,58,.45),0 0 0 1px rgba(11,31,58,.08);font:500 14px/1.35 Inter,system-ui,sans-serif}
+.mrcard>img{height:40px;max-width:90px;object-fit:contain}
+.mrcard>i{font-size:26px;color:#C89930}
+.mrcard p{margin:0;min-width:0}.mrcard b{display:block;font-size:17px}.mrcard span{display:block;color:#4c5563;overflow-wrap:anywhere}
+.mrcard button{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:none;color:#4c5563;cursor:pointer;font-size:15px}
+.mconf{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:2147482999}
+@keyframes mrin{from{opacity:0;transform:translate(-50%,-20px) scale(.92)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+@media (prefers-reduced-motion:reduce){.mreveal{animation:none}.mreveal.out{transition:none}}
+
+/* ---------- studio page: /make-it-mine (uses hub.css colours, light and dark) ---------- */
+.mst{padding:clamp(20px,3vw,40px) 0 clamp(40px,5vw,72px)}
+.mst .w{width:min(1560px,100% - 32px)}
+.mst h1{font-size:clamp(28px,3.4vw,44px);line-height:1.1;margin:0 0 8px;color:var(--tx)}
+.mst .mlead{margin:0 0 20px;color:var(--mut);max-width:70ch}
+.msg2{display:grid;gap:clamp(16px,2vw,28px);grid-template-columns:1fr}
+@media (min-width:980px){.msg2{grid-template-columns:minmax(340px,420px) 1fr;align-items:start}
+ /* the form grows to its full height; the preview and its buttons stay in view beside it */
+ .mstage{position:sticky;top:12px}
+}
+@media (min-width:2200px){.msg2{grid-template-columns:480px 1fr}}
+.msside{--mbg:var(--card);--mfg:var(--tx);--mmut:var(--mut);--mline:var(--line);--mfield:var(--card);--mfieldfg:var(--tx);--mlink:var(--p,#0B5394);
+ background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:18px;padding:clamp(14px,1.6vw,22px);display:grid;gap:14px}
+.msside .mpriv{background:color-mix(in srgb,#22c55e 13%,var(--card))}.msside .mpriv i{color:#15803d}
+html[data-theme=dark] .msside .mpriv i{color:#4ade80}
+.msside .mpri{background:#0B1F3A;border-color:#0B1F3A;color:#fff}.msside .mpri:hover{background:#16325a}
+html[data-theme=dark] .msside .mpri{background:#E2B85A;border-color:#E2B85A;color:#0B1F3A}
+.msside .mgold{background:#C89930;border-color:#C89930;color:#0B1F3A}
+.msside .mcp input::-webkit-color-swatch{border-color:var(--line)}
+.mpick{display:grid;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.mpick select{width:100%;min-height:44px;padding:8px 12px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--tx);font:500 15px inherit}
+.mseg{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;border:0;min-width:0}
+.mseg legend{font-weight:600;font-size:13.5px;margin-bottom:5px;padding:0}
+.mseg label{flex:1 1 auto}
+.mseg input{position:absolute;opacity:0;width:1px;height:1px}
+.mseg span{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap}
+.mseg input:checked+span{background:#0B1F3A;border-color:#0B1F3A;color:#fff}
+html[data-theme=dark] .mseg input:checked+span{background:#E2B85A;border-color:#E2B85A;color:#0B1F3A}
+.mseg input:focus-visible+span{outline:3px solid #C89930;outline-offset:2px}
+.mstage{min-width:0;display:grid;gap:12px}
+.mbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.mbar .mseg{flex:0 1 auto}
+.mnote{margin:0;font-size:13px;color:var(--mut)}
+.mdev{--k:1;margin-inline:auto;width:100%;max-width:calc(var(--dw) * 1px + 28px);transition:max-width .3s}
+.mscreen{position:relative;width:100%;height:calc(var(--dh) * var(--k) * 1px);overflow:hidden;background:#fff;border-radius:6px}
+.mscreen iframe{position:absolute;left:0;top:0;border:0;width:calc(var(--dw) * 1px);height:calc(var(--dh) * 1px);transform:scale(var(--k));transform-origin:0 0;background:#fff;transition:opacity .25s}
+.mscreen iframe.ld{opacity:.35}
+.mdev .mframe{padding:14px;border-radius:30px;background:#111827;box-shadow:0 30px 60px -30px rgba(11,31,58,.55),inset 0 0 0 2px #2b3445}
+.mdev.tablet .mframe{border-radius:26px;padding:16px}
+.mdev.laptop .mframe{border-radius:14px 14px 4px 4px;padding:12px 12px 14px}
+.mdev.laptop::after{content:"";display:block;height:14px;margin:0 -2.5%;border-radius:0 0 14px 14px;background:linear-gradient(#cfd5de,#9aa3b1)}
+.mdev.phone{max-width:min(100%,calc(var(--dw) * 1px + 28px))}
+@media (max-width:979px){.mdev.phone{max-width:min(100%,360px)}}
+.mcta{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;align-self:flex-end}
+.mcta .mbtn{border-color:var(--line);color:var(--tx)}
+.mcta .mgold{background:#C89930;border-color:#C89930;color:#0B1F3A}
+.mcta .mwa{border-color:#25D366}
+@media (max-width:420px){.mcta .mbtn{flex:1 1 100%}}
+.mcap{text-align:center;font-size:13px;color:var(--mut);margin:0}
+
+/* site header on the studio page stays white in dark mode, so its menu text stays dark (4.5:1 or better) */
+html[data-theme=dark] .hh .hnav a:not([aria-current]){color:#14213a}
+html[data-theme=dark] .hh .hnav a:not([aria-current]):hover{color:#8a6516}
+/* on laptop and desktop the device frame is sized to fit the screen height, so the preview and its buttons are always in view */
+@media (min-width:980px){.mdev,.mdev.phone{max-width:min(100%,calc(var(--dw) * 1px + 28px),calc((100vh - 250px) * var(--dw) / var(--dh) + 28px))}}

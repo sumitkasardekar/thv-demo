@@ -3,8 +3,54 @@ const fs = require('fs'), path = require('path');
 const D = require('./data.js');
 const OG = require('./og.js');
 const OUT = process.env.THV_OUT || path.join(__dirname, '..', 'dist');
+// Bold style is dark: its accent is lifted towards white until it reads at 4.5:1 or more as text on the darkest
+// and lightest Bold surfaces (page #0c0f14 to tinted cards about #30303a). Text sitting on the accent turns dark.
+const boldAccent = hex => {
+  const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const lum = c => c.map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }).reduce((a, v, i) => a + v * [.2126, .7152, .0722][i], 0);
+  const ref = lum([48, 48, 58]), c0 = rgb(hex);
+  for (let k = 0; k <= 100; k += 2) {
+    const c = c0.map(v => Math.round(v + (255 - v) * k / 100));
+    if ((lum(c) + .05) / (ref + .05) >= 4.6) return '#' + c.map(v => v.toString(16).padStart(2, '0')).join('');
+  }
+  return '#ffffff';
+};
+// Bold buttons, active tabs and chips keep the industry accent with white text when that pair reads at 4.5:1 or more;
+// only where it does not do they use the lifted accent with dark text.
+const boldButton = hex => {
+  const lum = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(v => v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4)).reduce((a, v, i) => a + v * [.2126, .7152, .0722][i], 0);
+  return 1.05 / (lum(hex) + .05) >= 4.5 ? [hex, '#fff'] : [boldAccent(hex), '#0c0f14'];
+};
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const wr = (f, s) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s); };
+const wr = (f, s) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, safeGuard(f, s)); };
+// ---------- insurance safe mode (see D.safeMode in data.js) ----------
+const SAFE = I => D.safeMode.industries.includes(I.slug);
+const SAFE_NOTE = 'Enquiries are switched off on this sample. It is a made-up insurance office shown only for its design, and the phone number on it is not real.';
+const THV_TEL = 'tel:+' + D.wa;
+function safeMode(html) {
+  return html
+    // Every form becomes a short note (keeps the card's class so the layout holds).
+    .replace(/<form class="([^"]*)"[^>]*>[\s\S]*?<\/form>/g, (m, c) => `<div class="${c} safeoff"><p>${SAFE_NOTE}</p></div>`)
+    // No website chat (it offers a call-back form) and no free-audit card on these pages.
+    .replace(/<script type="application\/json" id="chatdata">[\s\S]*?<\/script><script src="[^"]*chat\.js" defer><\/script>/g, '')
+    .replace(/<link rel="stylesheet" href="[^"]*chat\.css">/g, '')
+    .replace(/<script src="[^"]*audit-invite\.js" defer><\/script>/g, '')
+    .split('https://wa.me/' + D.wa).join('https://wa.me/' + D.safeMode.tel.slice(1))
+    .split(THV_TEL).join('tel:' + D.safeMode.tel)
+    .split(D.thvPhone).join(D.safeMode.phone)
+    .split(D.thvEmail).join(D.safeMode.email)
+    .replace('Contact details on this sample reach The Harsmit Ventures.', 'Contact details on this sample are not real.')
+    .replace('Contact details reach The Harsmit Ventures.', 'Contact details are not real.');
+}
+const SAFE_DIRS = D.safeMode.industries.map(s => s + '/');
+function safeGuard(f, s) {
+  const rel = path.relative(OUT, f).split(path.sep).join('/');
+  if (!f.endsWith('.html') || !SAFE_DIRS.some(d => rel.startsWith(d))) return s;
+  s = safeMode(s);
+  const left = ['<form', D.wa, THV_TEL, D.thvPhone, 'free review'].filter(x => s.toLowerCase().includes(x.toLowerCase()));
+  if (left.length) throw new Error(`Insurance safe mode: ${rel} still has ${left.join(', ')}`);
+  return s;
+}
 const LEGAL = require('./legal.js')(D, s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])));
 const waLink = t => `https://wa.me/${D.wa}?text=${encodeURIComponent(t)}`;
 
@@ -19,9 +65,11 @@ const PAGES = {
   enterprise: ['home', 'about', 'services', 'catalogue', 'segments', 'cases', 'extra', 'locations', 'careers', 'blog', 'faq', 'contact']
 };
 // An industry whose own extra page is already Careers does not get a second one.
-const pagesOf = (I, lv) => PAGES[lv].filter(p => p !== 'careers' || I.extraPage !== 'careers');
+// Online shops (content file has `shop: true`) use the shop page set from src/shop.js.
+const SHOP_PAGES = require('./shop.js').PAGES;
+const pagesOf = (I, lv) => (I.shop ? SHOP_PAGES : PAGES)[lv].filter(p => p !== 'careers' || I.extraPage !== 'careers');
 const file = (I, k) => k === 'home' ? 'index.html' : k === 'segments' ? I.segPage + '.html' : k === 'extra' ? I.extraPage + '.html' : k + '.html';
-const label = (I, k) => ({ home: 'Home', about: 'About', services: 'Services', segments: I.segTitle.replace(/^Shop by /, '').replace(/^\w/, c => c.toUpperCase()), extra: I.extraTitle, faq: 'FAQ', blog: 'Blog', cases: 'Case studies', locations: 'Locations', catalogue: 'Catalogue', careers: 'Careers', contact: 'Contact' }[k]);
+const label = (I, k) => ({ home: 'Home', about: 'About', services: 'Services', segments: I.segTitle.replace(/^Shop by /, '').replace(/^\w/, c => c.toUpperCase()), extra: I.extraTitle, faq: 'FAQ', blog: 'Blog', cases: 'Case studies', locations: 'Locations', catalogue: 'Catalogue', careers: 'Careers', contact: 'Contact', shop: 'Shop', checkout: 'Checkout' }[k]);
 
 // ---------- hero panel: a working quick-quote form, the main visual of every sample ----------
 function scene(I, lv) {
@@ -42,6 +90,7 @@ const A = require('./arch.js')({ D, esc, waLink, scene, sec, head2, cards });
 const SG = require('./sig.js')({ esc });
 const PR = require('./premium.js')({ esc, waLink, sec, head2 });
 const LVL = require('./levels.js')({ D, esc, waLink, sec, head2, PR, pagesOf, file, label });
+const SH = require('./shop.js')({ D, esc, waLink, sec, head2, PR, A, SG, LVL, faq: (I, n) => faq(I, n) });
 function hero(I, lv) {
   const p = PAGES[lv];
   return `<section class="hero"><div class="wrap hgrid">
@@ -59,16 +108,17 @@ const pageHead = (t, p) => `<section class="phead"><div class="wrap"><h1>${esc(t
 const form = I => `<form class="form" data-form novalidate><label>Your name<input name="n" required autocomplete="name"></label><label>Phone number<input name="p" type="tel" required autocomplete="tel"></label><label>What do you need?<select name="s">${I.services.map(s => `<option>${esc(s[0])}</option>`).join('')}</select></label><label>Message<textarea name="m" rows="3"></textarea></label><button class="btn pri" type="submit">${esc(I.cta)}</button><p class="fmsg" role="status" hidden>Thank you. On a real website this goes straight to the owner's email and WhatsApp.</p></form>`;
 
 function body(I, lv, k) {
+  if (I.shop) { const b = SH.body(I, lv, k); if (b !== undefined) return b; }
   const svc = lv === 'basic' ? I.services.slice(0, 4) : I.services;
   switch (k) {
     case 'home':
       if (lv === 'basic') return PR.hero(SG.decorate(A.hero(I, lv), I), I, lv) + SG.section(I) + A.services(I, lv, svc) + (PR.has(I) ? PR.about(I, lv) : sec('alt', head2('Why choose us') + cards(I.stats.slice(0, 3).map(([n, l]) => [n, l]), null, 'three'))) + ctaBand(I);
       if (lv === 'mid') return PR.hero(SG.decorate(A.hero(I, lv), I), I, lv) + SG.section(I) + PR.featured(I, lv) + A.services(I, lv, svc) +
-        PR.about(I, lv) + LVL.gallery(I) + A.segments(I) + steps(I) + A.reviews(I, lv) + LVL.enquiry(I) + sec('', head2('Common questions') + faq(I, 3)) + LVL.blogTeaser(I) + ctaBand(I);
+        PR.about(I, lv) + LVL.gallery(I) + A.segments(I) + steps(I) + A.reviews(I, lv) + (SAFE(I) ? '' : LVL.enquiry(I)) + sec('', head2('Common questions') + faq(I, 3)) + LVL.blogTeaser(I) + ctaBand(I);
       // Enterprise: everything in Growth, with the catalogue in place of the plain service list, plus the premium pieces
       return PR.hero(SG.decorate(A.hero(I, lv), I), I, lv) + LVL.logos(I) + SG.section(I) + PR.featured(I, lv) + LVL.catalogue(I) + LVL.calculator(I) +
         PR.about(I, lv) + (PR.has(I) ? PR.gallery(I, lv) : LVL.gallery(I)) + A.segments(I) + steps(I) + cases(I, true) +
-        PR.statement(I, lv) + A.reviews(I, lv) + LVL.enquiry(I) + sec('', head2('Common questions') + faq(I, 3)) + LVL.blogTeaser(I) + LVL.more(I) + ctaBand(I);
+        PR.statement(I, lv) + A.reviews(I, lv) + (SAFE(I) ? '' : LVL.enquiry(I)) + sec('', head2('Common questions') + faq(I, 3)) + LVL.blogTeaser(I) + LVL.more(I) + ctaBand(I);
     case 'about':
       return pageHead('About ' + I.short, I.intro) + sec('', `<div class="two"><div class="rv"><h2>Who we are</h2><p>${esc(I.brand)} started with one promise: ${esc(I.tagline.toLowerCase())}. Today our team serves homes and businesses across ${esc(I.city)} with honest prices, trained people and quick replies.</p><p>Every customer gets one point of contact, clear pricing and work that is checked before we leave.</p></div><div class="stats big rv">${I.stats.map(([n, l]) => `<div><b class="num">${esc(n)}</b><span>${esc(l)}</span></div>`).join('')}</div></div>`) + (lv === 'basic' ? '' : steps(I)) + ctaBand(I);
     case 'services':
@@ -99,28 +149,30 @@ function demoPage(I, lv, k) {
   const link = p => `<a href="${file(I, p)}"${p === k ? ' aria-current="page"' : ''}${lv === 'enterprise' ? LVL.navHi(p, I, label(I, p)) : ''}>${esc(label(I, p))}</a>`;
   // Footer lists every page. The header leaves out Catalogue and Careers (linked from the home page and footer)
   // so the Enterprise menu still fits on one line on desktop screens.
-  const nav = pages.map(link).join(''), headNav = pages.filter(p => !LVL.FOOTONLY.includes(p) || p === k).map(link).join('');
+  const FOOT = I.shop ? SH.FOOTONLY : LVL.FOOTONLY;
+  const nav = pages.map(link).join(''), headNav = pages.filter(p => !FOOT.includes(p) || p === k).map(link).join('');
   const sw = LV.map(l => { const target = pagesOf(I, l).includes(k) ? file(I, k) : 'index.html'; return `<a href="../${l}/${target}"${l === lv ? ' aria-current="true"' : ''}>${D.levels[l].name}</a>`; }).join('');
   const title = k === 'home' ? `${I.brand} · ${I.tagline}` : `${label(I, k)} · ${I.brand}`;
-  const want = waLink(`Hi THV, I saw the ${I.name} ${L.name} sample website and want a website like this for my business.`);
+  // In safe mode the THV 'I want this website' button opens the THV quote page instead of WhatsApp (so no wa.me link to THV's number sits on the page).
+  const want = SAFE(I) ? `../../pricing.html?plan=${LVPLAN[lv]}&i=${I.slug}#quote` : waLink(`Hi THV, I saw the ${I.name} ${L.name} sample website and want a website like this for my business.`);
   const ent = lv === 'enterprise';
   const chat = ent ? `<script type="application/json" id="chatdata">${JSON.stringify({ brand: I.brand, short: I.short, city: I.city, icon: I.icon, phone: D.thvPhone, site: D.site, slug: I.slug, wa: waLink(`Hi ${I.short}, I have a question from your website chat`), faqs: I.faqs, services: I.services.slice(0, 6) }).replace(/</g, '\\u003c')}</script><script src="../../assets/chat.js" defer></script>` : '';
   return `<!DOCTYPE html><html lang="en" data-style="classic" data-brand="${esc(I.brand)}" data-short="${esc(I.short)}" data-city="${esc(I.city)}" data-phone="${esc(D.thvPhone)}" data-ind="${esc(I.name)}"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title>${OG.ogTags(esc, { title: `Sample website for ${I.name} · The Harsmit Ventures`, desc: `A working ${L.name} sample website by The Harsmit Ventures. Click around like a real site, then get yours designed for your business.`, url: `${SITE}/${I.slug}/${lv}/${file(I, k)}`, image: OG.industryCard(I.slug), alt: `Website for ${I.name}: a live sample by The Harsmit Ventures` })}<script>try{const r=document.documentElement,q=new URLSearchParams(location.search).get("style");if(/^(classic|modern|bold)$/.test(q||""))localStorage.setItem("thvStyle",q);const v=localStorage.getItem("thvStyle");if(v)r.dataset.style=v;if(self!==top)r.classList.add("framed")}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=${encodeURIComponent(I.font)}:wght@500;700;800&family=Inter:wght@400;500;600&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Archivo:wght@700;800;900${ent ? '&family=Noto+Sans+Devanagari:wght@500;700' : ''}&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/demo.css"><link rel="stylesheet" href="../../assets/arch.css"><link rel="stylesheet" href="../../assets/sig.css"><link rel="stylesheet" href="../../assets/prem.css"><link rel="stylesheet" href="../../assets/levels.css">${ent ? '<link rel="stylesheet" href="../../assets/chat.css">' : ''}
-<style>:root{--p:${I.p};--s:${I.s};--a:${I.a};--ink:${I.ink};--hf:'${I.font}'}</style><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script><script defer src="/_vercel/insights/script.js"></script></head>
-<body class="lv-${lv} pg-${k}${PR.has(I) ? ' has-ph' : ''} arch-${A.famOf(I)} v${A.varOf(I)}${I.look && I.look.shape ? ' shape-' + I.look.shape : ''}">
-<div class="thvbar"><div class="wrap tb"><a class="tback" href="../../index.html#${I.slug}"><i class="bi bi-arrow-left"></i> All samples</a><nav class="lvsw" aria-label="Website level">${sw}</nav><button type="button" class="tcmp" data-cmp aria-expanded="false" aria-controls="cmp"><i class="bi bi-layout-three-columns"></i><span class="tl"> Compare levels</span><span class="ts" aria-hidden="true"> Compare</span></button><div class="stsw" role="group" aria-label="Design style">${STY.map(([k, n]) => `<button type="button" data-style="${k}">${n}</button>`).join('')}</div>${ent ? `<a class="tdash" data-dash href="../../dashboard.html?i=${I.slug}"><i class="bi bi-speedometer2"></i><span class="tl"> Owner dashboard</span><span class="ts" aria-hidden="true"> Dashboard</span></a>` : ''}<button type="button" class="tme" data-me aria-expanded="false"><i class="bi bi-pencil-square"></i><span class="tl"> Your name on it</span><span class="ts" aria-hidden="true"> Your name</span></button><a class="twant" href="${want}" target="_blank" rel="noopener">I want this website</a></div></div>
+<link rel="stylesheet" href="../../assets/demo.css"><link rel="stylesheet" href="../../assets/arch.css"><link rel="stylesheet" href="../../assets/sig.css"><link rel="stylesheet" href="../../assets/prem.css"><link rel="stylesheet" href="../../assets/levels.css"><link rel="stylesheet" href="../../assets/mine.css">${I.shop ? '<link rel="stylesheet" href="../../assets/shop.css">' : ''}${ent ? '<link rel="stylesheet" href="../../assets/chat.css">' : ''}
+<style>:root{--p:${I.p};--s:${I.s};--a:${I.a};--ink:${I.ink};--hf:'${I.font}'}html[data-style=bold]{--a:${boldAccent(I.a)};--pt:${boldAccent(I.p)};--ab:${boldButton(I.a)[0]};--abt:${boldButton(I.a)[1]}}</style><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script><script defer src="/_vercel/insights/script.js"></script></head>
+<body class="lv-${lv} pg-${k}${PR.has(I) ? ' has-ph' : ''} arch-${A.famOf(I)} v${A.varOf(I)}${I.look && I.look.shape ? ' shape-' + I.look.shape : ''}${I.shop ? ' is-shop' : ''}">
+<div class="thvbar"><div class="wrap tb"><a class="tback" href="../../index.html#${I.slug}"><i class="bi bi-arrow-left"></i> All samples</a><nav class="lvsw" aria-label="Website level">${sw}</nav><button type="button" class="tcmp" data-cmp aria-expanded="false" aria-controls="cmp"><i class="bi bi-layout-three-columns"></i><span class="tl"> Compare levels</span><span class="ts" aria-hidden="true"> Compare</span></button><div class="stsw" role="group" aria-label="Design style">${STY.map(([k, n]) => `<button type="button" data-style="${k}">${n}</button>`).join('')}</div>${ent ? `<a class="tdash" data-dash href="../../dashboard.html?i=${I.slug}"><i class="bi bi-speedometer2"></i><span class="tl"> Owner dashboard</span><span class="ts" aria-hidden="true"> Dashboard</span></a>` : ''}<button type="button" class="tme" data-me aria-expanded="false"><i class="bi bi-stars"></i><span class="tl"> Make it mine</span><span class="ts" aria-hidden="true"> Make it mine</span></button><a class="twant" href="${want}" target="_blank" rel="noopener">I want this website</a></div></div>
 <dialog class="tpop" data-pop aria-labelledby="tpoph"><div class="tpopb"><span class="tpopi"><i class="bi bi-info-circle" aria-hidden="true"></i></span><h2 id="tpoph">This is a demo website</h2><p>${esc(I.brand)} is a made-up business, shown only to give you ideas. Your own website will be designed for your business, so its look, pages, text, photos and features can be different from this demo.</p><p class="tpops">Reviews, numbers and names here are examples. Forms on this demo do not send or store anything.</p><div class="tpopa"><button type="button" class="tpopok" data-popok>Got it, show me the demo</button><a href="../../disclaimer.html">Read the disclaimer</a></div></div></dialog>
 ${levelPanel(I, lv, k)}<div class="tdisc" data-disc><div class="wrap"><i class="bi bi-info-circle" aria-hidden="true"></i><p><b>This is a sample.</b> <span class="dme">Preview with your details, only you can see it. </span><span class="dl">${esc(I.brand)} is a made-up business. Your website is designed for your business, so its pages, text, photos and features can differ from this sample.</span><span class="ds">Made-up business. Your website can differ.</span> <a href="../../disclaimer.html">Disclaimer</a></p><button type="button" data-discx aria-label="Hide this note"><i class="bi bi-x-lg"></i></button></div></div>
-${A.strip(I)}<header class="top"><div class="wrap hd"><a class="logo" href="index.html"><span><i class="bi ${I.icon}"></i></span>${esc(I.short)}</a><button class="burger" type="button" aria-label="Menu" aria-expanded="false" data-burger><i class="bi bi-list"></i></button><nav class="nav" data-nav>${headNav}</nav>${ent ? LVL.langSwitch : ''}<a class="btn pri sm hcta" href="contact.html">${esc(I.cta)}</a></div></header>
+${I.shop ? SH.strip(I) : A.strip(I)}<header class="top"><div class="wrap hd"><a class="logo" href="index.html"><span><i class="bi ${I.icon}"></i></span>${esc(I.short)}</a><button class="burger" type="button" aria-label="Menu" aria-expanded="false" data-burger><i class="bi bi-list"></i></button><nav class="nav" data-nav>${headNav}</nav>${ent ? LVL.langSwitch : ''}${I.shop ? SH.headEnd(I, lv) : `<a class="btn pri sm hcta" href="contact.html">${esc(I.cta)}</a>`}</div></header>
 <main>${(m => ent ? LVL.addHi(m, I) : m)(k === 'home' ? body(I, lv, k) : PR.pageHead(body(I, lv, k), I, lv))}</main>
 ${LVL.strip(I, lv, k)}
 <footer class="foot"><div class="wrap fg"><div><a class="logo" href="index.html"><span><i class="bi ${I.icon}"></i></span>${esc(I.short)}</a><p>${esc(I.tagline)}</p></div><div><h3>Pages</h3>${nav}</div><div><h3>Contact</h3><p>${esc(D.thvPhone)}<br>${esc(D.thvEmail)}<br>${esc(I.locations[0][1])}</p></div></div><div class="wrap fb">© 2026 ${esc(I.brand)} (sample) · Website by The Harsmit Ventures<br><span class="legalnote">Fictional sample. Reviews, figures and names are examples, and forms on this page do not send or store anything. <a href="../../disclaimer.html">Disclaimer</a> · <a href="../../privacy.html">Privacy</a> · <a href="../../terms.html">Terms</a>${PR.has(I) ? ' · <a href="../../photo-credits.html">Photo credits</a>' : ''}${ent ? ' · <a href="brochure.html">Brochure</a>' : ''}</span></div></footer>
-${(N => N ? `<aside class="tnudge" data-nudge hidden aria-label="Compare levels"><p><b>You are viewing ${L.name}.</b> ${esc(N.name)} adds: ${esc(N.text)}.</p><a href="../${N.key}/index.html">Open ${esc(N.name)} <i class="bi bi-arrow-right" aria-hidden="true"></i></a><button type="button" data-nudgex aria-label="Hide this tip"><i class="bi bi-x-lg"></i></button></aside>` : '')(LVL.nudge(lv))}<a class="wafloat" href="${waLink(`Hi ${I.short}, I saw your website`)}" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
-<script src="../../assets/demo.js"></script><script src="../../assets/audit-invite.js" defer></script>${chat}</body></html>`;
+${(N => N ? `<aside class="tnudge" data-nudge hidden aria-label="Compare levels"><p><b>You are viewing ${L.name}.</b> ${esc(N.name)} adds: ${esc(N.text)}.</p><a href="../${N.key}/index.html">Open ${esc(N.name)} <i class="bi bi-arrow-right" aria-hidden="true"></i></a><button type="button" data-nudgex aria-label="Hide this tip"><i class="bi bi-x-lg"></i></button></aside>` : '')(LVL.nudge(lv, I))}<a class="wafloat" href="${waLink(`Hi ${I.short}, I saw your website`)}" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+${I.shop ? SH.dialogs(I, lv) + SH.data(I, lv) : ''}<script src="../../assets/mine.js"></script><script src="../../assets/demo.js"></script>${I.shop && lv !== 'basic' ? '<script src="../../assets/shop.js"></script>' : ''}<script src="../../assets/audit-invite.js" defer></script>${chat}</body></html>`;
 }
 
 // ---------- level comparison panel (THV chrome, not part of the sample) ----------
@@ -129,7 +181,7 @@ const LVPLAN = { basic: 'essential', mid: 'growth', enterprise: 'enterprise' };
 function levelPanel(I, lv, k) {
   const inr = n => '₹' + Number(n).toLocaleString('en-IN');
   const col = l => {
-    const L = D.levels[l], P = D.plans.find(p => p.key === LVPLAN[l]), cur = l === lv;
+    const L = LVL.levelOf(I, l), P = D.plans.find(p => p.key === LVPLAN[l]), cur = l === lv;
     const target = pagesOf(I, l).includes(k) ? file(I, k) : 'index.html';
     return `<div class="cmpc${cur ? ' cur' : ''}">${cur ? '<span class="cmpnow">You are viewing</span>' : ''}<h3>${L.name}</h3><p class="cmpp"><b>${inr(P.price)}</b> + GST</p><p class="cmpb">${esc(L.blurb)}</p><p class="cmpg">${esc(L.pages)} · ${esc(P.days)}</p>
 <ul>${L.features.map(f => `<li><i class="bi bi-check2"></i>${esc(f)}</li>`).join('')}</ul><p class="cmpx">In this sample</p><ul class="cmpi">${LVL.sampleList(I, l).map(f => `<li><i class="bi bi-dot"></i>${esc(f)}</li>`).join('')}</ul>
@@ -170,6 +222,16 @@ function cleanSite(dir) {
       const t = s.replace(/\b(href|src|action|data-src|poster)="([^"]*)"/g, (all, a, u) => `${a}="${cleanUrl(u.replace(/&amp;/g, '&'), rel).replace(/&/g, '&amp;')}"`)
         .replace(/(<meta property="og:url" content=")([^"]*)"/g, (all, a, u) => a + cleanUrl(u, rel) + '"');
       if (t !== s) { fs.writeFileSync(f, t); n++; }
+      // Skip link: the first thing a keyboard user reaches on every page, visible on focus, jumps to <main>.
+      const mm = t.match(/<main\b[^>]*>/);
+      if (mm && !t.includes('class="skip"')) {
+        const id = (mm[0].match(/\bid="([^"]+)"/) || [])[1] || 'main';
+        const lang = (t.match(/<html[^>]*\blang="([^"]+)"/) || [])[1] || 'en';
+        const main = /\bid="/.test(mm[0]) ? mm[0] : mm[0].replace(/^<main/, '<main id="main"');
+        const u = t.replace(/(<body\b[^>]*>)/, `$1<a class="skip" href="#${id}"${lang === 'en' ? '' : ' lang="en"'}>Skip to content</a>`)
+          .replace(mm[0], /tabindex=/.test(main) ? main : main.replace(/^<main/, '<main tabindex="-1"'));
+        fs.writeFileSync(f, u);
+      }
     } else if (rel === 'sitemap.xml') {
       fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace(/<loc>([^<]+)<\/loc>/g, (all, u) => `<loc>${cleanUrl(u.replace(/&amp;/g, '&'), '').replace(/&/g, '&amp;')}</loc>`));
     }
@@ -213,3 +275,44 @@ console.log(`clean URLs: rewrote links in ${cleanSite(OUT)} pages`);
 // Selling pages go to www.theharsmitventures.com/websites (dist-www); the demo site keeps the samples (dist).
 const SP = require('./split.js')(OUT, path.join(__dirname, '..', 'dist-www'));
 console.log(`split: ${SP.moved} pages for www, ${SP.kept} pages stay on the demo site`);
+// llms.txt for answer engines, copied to the main website with the rest of dist-www (www.theharsmitventures.com/websites/llms.txt)
+fs.writeFileSync(path.join(__dirname, '..', 'dist-www', 'websites', 'llms.txt'), require('./websites-seo.js').llms(D, require('./chrome.js').LANGS.filter(l => l.code !== 'en')));
+// llms.txt for answer engines: what the demo site is and how to browse it. Served at demo.theharsmitventures.com/llms.txt.
+{
+  const WWW = 'https://www.theharsmitventures.com', DEMO = D.site.replace(/\/$/, '');
+  const inr = n => '₹' + Number(n).toLocaleString('en-IN');
+  const from = Math.min(...D.plans.map(p => p.price)), groups = [...new Set(D.industries.map(x => x.group))];
+  const lv = Object.entries(D.levels).map(([k, L]) => `- ${L.name} (${DEMO}/<industry>/${LVURL[k]}): ${L.pages.toLowerCase()}. ${L.blurb}`).join('\n');
+  const inds = groups.map(g => `### ${g}\n` + D.industries.filter(x => x.group === g && ready[x.slug]).map(x => `- [${x.name}](${DEMO}/${x.slug}/${LVURL.basic}): sample brand ${ready[x.slug].brand}, ${ready[x.slug].city}`).join('\n')).join('\n\n');
+  fs.writeFileSync(path.join(OUT, 'llms.txt'), `# THV sample websites (demo site)
+
+> demo.theharsmitventures.com shows working sample websites built by The Harsmit Ventures (THV), Ahmedabad, Gujarat, India. Every business on this site is made up: names, addresses, reviews and prices on the samples are examples, not real businesses. Real plans, prices and quotes are on ${WWW}/websites.
+
+## How to browse
+- Each industry has three sample levels. Open ${DEMO}/<industry>/essential, /growth or /enterprise.
+- Each sample can be switched between 3 design styles (Classic, Modern, Bold) with the bar at the top.
+- "Make it mine" in that bar shows the sample with the visitor's own business name. It is kept only in the visitor's browser.
+
+## Sample levels
+${lv}
+
+## Other demos
+- [CRM demo](${DEMO}/crm): an enquiry pipeline with stages and follow-ups.
+- [Mobile app demo](${DEMO}/apps): a website as an Android and iOS app.
+- [WhatsApp demo](${DEMO}/whatsapp): catalogue, auto-replies and order updates.
+- [Owner dashboard demo](${DEMO}/dashboard): visitors, enquiries and calls on one screen.
+
+## Prices and quotes (on the main website)
+- [Plans and prices](${WWW}/websites/pricing): fixed prices from ${inr(from)} plus 18% GST.
+- [Sample websites and how we build](${WWW}/websites)
+- [Websites by industry](${WWW}/websites/industries)
+
+## Industries with sample websites
+${inds}
+
+## Contact
+- Phone and WhatsApp: ${D.thvPhone}
+- Email: ${D.thvEmail}
+- Website: ${WWW}
+`);
+}

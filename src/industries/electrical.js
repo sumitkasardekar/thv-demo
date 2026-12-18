@@ -11,7 +11,7 @@ module.exports = {
  font: "DM Sans",
  intro: "House wires, power cables and control cables for contractors, panel builders and factories. Made at our plant in RIICO Industrial Area, Bhiwadi, and supplied across Rajasthan, Haryana and Delhi NCR.",
  cta: "Request a quote",
- stats: [["21 years", "Making cables"], ["45,000 sq ft", "Plant"], ["600+", "Dealers and contractors"], ["ISO 9001", "Certified quality system"]],
+ stats: [["21 years", "Making cables"], ["45,000 sq ft", "Plant"], ["600+", "Dealers and contractors"], ["ISO 9001", "Quality system"]],
  services: [
   ["House Wires", "PVC and FR-LSH insulated copper wires from 0.75 to 6 sq mm."],
   ["LT Power Cables", "Copper and aluminium armoured cables up to 1.1 kV."],

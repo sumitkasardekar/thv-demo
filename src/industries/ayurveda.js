@@ -54,7 +54,7 @@ module.exports = {
  extraPage: "careers",
  jobs: [
   ["Ayurveda Doctor (BAMS)", "OPD and in-patient care, Vazhuthacaud", "Full time"],
-  ["Ayurveda Therapist", "Male and female, certified course", "Full time"],
+  ["Ayurveda Therapist", "Male and female, with a recognised course", "Full time"],
   ["Pharmacy Assistant", "Herbal pharmacy counter", "Full time"],
   ["Front Office Executive", "Bookings, billing and patient calls", "Full time"]
  ],

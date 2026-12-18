@@ -8,8 +8,14 @@
 module.exports = ({ D, esc, waLink, sec, head2, PR, pagesOf, file, label }) => {
   const NEXT = { basic: 'mid', mid: 'enterprise' };
   const LVURL = { basic: 'essential', mid: 'growth', enterprise: 'enterprise' };
-  const own = l => D.levels[l].features;
-  const adds = l => own(l).filter(f => !/^Everything in /.test(f));
+  // Online shops (I.shop) take their level lists from D.shopLevels, so the strip, nudge and Compare panel describe
+  // shop features. Names, page counts and prices still come from D.levels and D.plans.
+  const levelOf = (I, l) => I && I.shop && D.shopLevels && D.shopLevels[l] ? Object.assign({}, D.levels[l], D.shopLevels[l]) : D.levels[l];
+  const own = (l, I) => levelOf(I, l).features;
+  const adds = (l, I) => own(l, I).filter(f => !/^Everything in /.test(f));
+  const addonName = k => { const a = D.addons.find(x => x[0] === k); return a ? `${a[2]} add-on (${inr(a[4])} + GST)` : ''; };
+  // Shops: a real cart and checkout is an add-on on any plan, so say so next to the level lists.
+  const shopNote = I => I && I.shop ? `<p class="lvs lvshop"><i class="bi bi-info-circle" aria-hidden="true"></i> The cart and checkout here are demos. Taking real orders and payments on your website needs the ${esc(addonName('shop'))} and the ${esc(addonName('pay'))}.</p>` : '';
   const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
   const group = I => (D.industries.find(x => x.slug === I.slug) || {}).group || 'Services';
   const mapsHref = a => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(a);
@@ -19,22 +25,22 @@ module.exports = ({ D, esc, waLink, sec, head2, PR, pagesOf, file, label }) => {
   // ---------- the level strip (THV chrome) ----------
   const pagesIn = (I, l) => `${pagesOf(I, l).length} pages in this sample`;
   function strip(I, lv, k) {
-    const L = D.levels[lv], nx = NEXT[lv];
+    const L = levelOf(I, lv), nx = NEXT[lv];
     const li = a => a.map(f => `<li><i class="bi bi-check2" aria-hidden="true"></i>${esc(f)}</li>`).join('');
-    const here = `<div class="lvc"><p class="lvk">You are viewing ${esc(L.name)}</p><h2 id="lvinc-h">What ${esc(L.name)} includes</h2><ul>${li(own(lv))}</ul><p class="lvs"><b>In this sample (${pagesOf(I, lv).length} pages):</b> ${L.sample.map(esc).join('. ')}.</p></div>`;
+    const here = `<div class="lvc"><p class="lvk">You are viewing ${esc(L.name)}</p><h2 id="lvinc-h">What ${esc(L.name)} includes</h2><ul>${li(own(lv, I))}</ul><p class="lvs"><b>In this sample (${pagesOf(I, lv).length} pages):</b> ${L.sample.map(esc).join('. ')}.</p>${shopNote(I)}</div>`;
     let next;
     if (nx) {
       const N = D.levels[nx], target = pagesOf(I, nx).includes(k) ? file(I, k) : 'index.html';
-      next = `<div class="lvc nx"><p class="lvk">Next level</p><h2>What ${esc(N.name)} adds</h2><ul class="plus">${adds(nx).map(f => `<li><i class="bi bi-plus-lg" aria-hidden="true"></i>${esc(f)}</li>`).join('')}</ul><a class="lvgo" href="../${nx}/${target}">Open the ${esc(N.name)} sample <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div>`;
+      next = `<div class="lvc nx"><p class="lvk">Next level</p><h2>What ${esc(N.name)} adds</h2><ul class="plus">${adds(nx, I).map(f => `<li><i class="bi bi-plus-lg" aria-hidden="true"></i>${esc(f)}</li>`).join('')}</ul><a class="lvgo" href="../${nx}/${target}">Open the ${esc(N.name)} sample <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div>`;
     } else {
       next = `<div class="lvc nx all"><p class="lvk">Top level</p><h2>Everything included</h2><p>${esc(L.name)} has every feature of ${esc(D.levels.basic.name)} and ${esc(D.levels.mid.name)}, plus the premium features listed here.</p><button type="button" class="lvgo" data-cmpopen>Compare all three levels <i class="bi bi-arrow-right" aria-hidden="true"></i></button></div>`;
     }
     return `<aside class="lvinc" aria-labelledby="lvinc-h"><div class="wrap lvincw">${here}${next}</div></aside>`;
   }
   // The same lists as one line, for the level nudge
-  const nudge = lv => { const nx = NEXT[lv]; return nx ? { name: D.levels[nx].name, key: nx, text: adds(nx).slice(0, 3).map(f => /^[A-Z]{2}/.test(f) ? f : f[0].toLowerCase() + f.slice(1)).join('; ') } : null; };
+  const nudge = (lv, I) => { const nx = NEXT[lv]; return nx ? { name: D.levels[nx].name, key: nx, text: adds(nx, I).slice(0, 3).map(f => /^[A-Z]{2}/.test(f) ? f : f[0].toLowerCase() + f.slice(1)).join('; ') } : null; };
   // For the Compare panel: computed page count first, then the sample list
-  const sampleList = (I, l) => [pagesIn(I, l), ...D.levels[l].sample];
+  const sampleList = (I, l) => [pagesIn(I, l), ...levelOf(I, l).sample];
 
   // ---------- Growth and up ----------
   function gallery(I) {
@@ -56,7 +62,7 @@ module.exports = ({ D, esc, waLink, sec, head2, PR, pagesOf, file, label }) => {
 
   // ---------- Enterprise ----------
   const initials = c => c.replace(/[^A-Za-z0-9 ]/g, '').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
-  const logos = I => `<section class="logos" aria-labelledby="logos-h"><div class="wrap"><h2 class="logoh" id="logos-h">Trusted by businesses across ${esc(I.city)}</h2></div><div class="marq lgmarq"><div>${[...I.clients, ...I.clients].map((c, i) => `<span class="lg s${i % 4}"${i >= I.clients.length ? ' aria-hidden="true"' : ''}><b aria-hidden="true">${esc(initials(c))}</b>${esc(c)}</span>`).join('')}</div></div><p class="wrap note">Sample client names for this demo website.</p></section>`;
+  const logos = I => `<section class="logos" aria-labelledby="logos-h"><div class="wrap"><h2 class="logoh" id="logos-h">Trusted by businesses across ${esc(I.city)}</h2></div><div class="marq lgmarq"><div>${[...I.clients, ...I.clients].map((c, i) => `<span class="lg s${i % 4}"${i >= I.clients.length ? ' aria-hidden="true"' : ''}><b aria-hidden="true">${esc(initials(c))}</b>${esc(c)}</span>`).join('')}</div><button type="button" class="mqp" aria-pressed="false" aria-label="Pause the moving list"><i class="bi bi-pause-fill" aria-hidden="true"></i></button></div><p class="wrap note">Sample client names for this demo website.</p></section>`;
 
   const careersLike = I => I.extraPage === 'careers';
   const NOTCAT = /career|join our team|opening|guide|calculator|notice|teacher training|get involved/i;
@@ -74,6 +80,7 @@ module.exports = ({ D, esc, waLink, sec, head2, PR, pagesOf, file, label }) => {
   // Sample estimate: base figures come from the industry group's typical sale (D.roi), scaled per service.
   const FACT = [0.6, 0.8, 1, 1.2, 1.5, 2];
   function calculator(I) {
+    if ((D.noPriceEstimate || []).includes(I.slug)) return '';
     const sale = (D.roi[group(I)] || { sale: 4000 }).sale;
     const base = I.services.map((s, i) => Math.max(100, Math.round(sale * FACT[i % FACT.length] / 100) * 100));
     const chip = (name, list) => `<div class="chips">${list.map(([l, v], i) => `<label class="chip"><input type="radio" name="${name}" value="${v}"${i === 1 ? ' checked' : ''}><span>${esc(l)}</span></label>`).join('')}</div>`;
@@ -121,6 +128,7 @@ ${ph}<p class="bintro">${esc(I.intro)}</p>
 
   // ---------- language switch (English and Hindi headings and menu) ----------
   const HI = {
+    'Shop': 'दुकान', 'Checkout': 'चेकआउट', 'Offers': 'ऑफ़र', 'Shop by category': 'कैटेगरी के हिसाब से देखें', 'Featured products': 'ख़ास प्रोडक्ट', 'Recently viewed': 'हाल ही में देखे गए', 'Order for an event or your team': 'इवेंट या टीम के लिए ऑर्डर करें', 'Shipping, returns and payment': 'डिलीवरी, वापसी और पेमेंट', 'Need help choosing?': 'चुनने में मदद चाहिए?', 'Delivery address': 'डिलीवरी का पता', 'Order summary': 'ऑर्डर की जानकारी', 'Our story': 'हमारी कहानी',
     'Home': 'होम', 'About': 'हमारे बारे में', 'Services': 'सेवाएँ', 'Catalogue': 'कैटलॉग', 'Case studies': 'केस स्टडी', 'Locations': 'हमारी शाखाएँ', 'Careers': 'करियर', 'Blog': 'ब्लॉग', 'FAQ': 'सवाल जवाब', 'Contact': 'संपर्क',
     'Our services': 'हमारी सेवाएँ', 'What customers say': 'ग्राहक क्या कहते हैं', 'What guests say': 'मेहमान क्या कहते हैं', 'What clients say': 'क्लाइंट क्या कहते हैं', 'What members say': 'सदस्य क्या कहते हैं',
     'Common questions': 'आम सवाल', 'How it works': 'काम कैसे होता है', 'Most asked for': 'सबसे ज़्यादा माँग', 'Browse our catalogue': 'हमारा कैटलॉग देखें', 'Work out a sample estimate': 'अनुमानित खर्च देखें',
@@ -129,8 +137,8 @@ ${ph}<p class="bintro">${esc(I.intro)}</p>
   };
   const hiOf = (t, I) => HI[t] || (t === 'About ' + I.short ? `${I.short} के बारे में` : t === 'Inside ' + I.short ? `${I.short} की एक झलक` : t.startsWith('Trusted by businesses across ') ? `${I.city} के कारोबारों का भरोसा` : '');
   const addHi = (html, I) => html.replace(/<(h1|h2|h3)((?: [a-z-]+="[^"]*")*)>([^<]+)<\/\1>/g, (m, tag, at, t) => { const h = hiOf(t, I); return h && !/data-hi=/.test(at) ? `<${tag}${at} data-hi="${esc(h)}">${t}</${tag}>` : m; });
-  const navHi = (k, I, text) => { const h = hiOf(text, I) || HI[{ cases: 'Case studies', locations: 'Locations', careers: 'Careers', catalogue: 'Catalogue' }[k]] || ''; return h ? ` data-hi="${esc(h)}"` : ''; };
+  const navHi = (k, I, text) => { const h = hiOf(text, I) || HI[{ cases: 'Case studies', locations: 'Locations', careers: 'Careers', catalogue: 'Catalogue', shop: 'Shop', checkout: 'Checkout' }[k]] || ''; return h ? ` data-hi="${esc(h)}"` : ''; };
   const langSwitch = `<div class="langsw" role="group" aria-label="Language" data-langsw><button type="button" data-lang="en" aria-pressed="true" lang="en" aria-label="English">EN</button><button type="button" data-lang="hi" aria-pressed="false" lang="hi" aria-label="हिन्दी (Hindi)">हि</button></div>`;
 
-  return { FOOTONLY: ['catalogue', 'careers'], strip, nudge, sampleList, gallery, mapBlock, mapsHref, enquiry, blogTeaser, logos, catalogue, calculator, careers, careersTitle, careersLike, more, brochure, addHi, navHi, langSwitch, LVURL };
+  return { FOOTONLY: ['catalogue', 'careers'], levelOf, strip, nudge, sampleList, gallery, mapBlock, mapsHref, enquiry, blogTeaser, logos, catalogue, calculator, careers, careersTitle, careersLike, more, brochure, addHi, navHi, langSwitch, LVURL };
 };

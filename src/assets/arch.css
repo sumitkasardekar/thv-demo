@@ -74,7 +74,7 @@ legend{font-size:14px;font-weight:500;color:var(--mut);padding:0;margin-bottom:6
 .chip input{position:absolute;opacity:0;pointer-events:none}
 .chip span{padding:8px 14px;border-radius:999px;border:1px solid var(--line);font-size:14px;color:var(--fg);background:var(--bg)}
 .chip input:checked+span{background:var(--p);border-color:var(--p);color:#fff}
-.chip input:focus-visible+span{outline:3px solid var(--a);outline-offset:2px}
+.chip input:focus-visible+span{outline:3px solid #0B1F3A;outline-offset:2px;box-shadow:0 0 0 7px #fff}
 .clinlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .crow{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;padding:18px 20px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--fg);transition:border-color .2s}
 .crow:hover{border-color:var(--p)}
@@ -189,7 +189,7 @@ html[data-style=bold] .h-campus{background:radial-gradient(900px 400px at 80% 0,
 .opt span::before{content:"";position:absolute;left:14px;top:14px;width:16px;height:16px;border-radius:50%;border:2px solid var(--line)}
 .opt input:checked+span{border-color:var(--p);background:color-mix(in srgb,var(--p) 6%,transparent)}
 .opt input:checked+span::before{border:5px solid var(--p)}
-.opt input:focus-visible+span{outline:3px solid var(--a);outline-offset:2px}
+.opt input:focus-visible+span{outline:3px solid #0B1F3A;outline-offset:2px;box-shadow:0 0 0 7px #fff}
 .opt small{color:var(--mut);font-size:13px;font-weight:400}
 .course{position:relative;overflow:hidden;padding-top:34px}
 .band-top{position:absolute;inset:0 0 auto;height:8px;background:var(--p)}

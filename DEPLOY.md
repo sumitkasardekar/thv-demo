@@ -37,7 +37,6 @@ Go to Vercel → thv-demo project → Settings → Environment Variables and add
 | `RESEND_API_KEY` | Your Resend API key. Paste it only here, never in code or chat. |
 | `QUOTE_TO` | `support@theharsmitventures.com` (separate several addresses with commas) |
 | `QUOTE_FROM` | `THV Website <quotes@theharsmitventures.com>`. This must be on a domain verified in Resend. |
-| `SEND_COPY` | `yes` |
 | `ALLOWED_ORIGIN` | `https://demo.theharsmitventures.com` |
 
 Then redeploy, either from Deployments → ⋯ → Redeploy or with `npx vercel deploy --prod`. Variables only take effect after a redeploy.
@@ -60,9 +59,7 @@ Then redeploy, either from Deployments → ⋯ → Redeploy or with `npx vercel 
 ## Before you announce it
 
 1. Fill in the `legal` block in `src/data.js`: business type, registered address, GSTIN and Grievance Officer name. Then redeploy.
-2. Submit the quote form once with your own email. You should get two emails:
-   - the request, at `QUOTE_TO`
-   - the copy, at the address you typed in the form
+2. Submit the quote form once. You should get one email, the request, at `QUOTE_TO`. The form never emails the address typed into it (that was removed so nobody can use the form to send THV-branded email to others). An old `SEND_COPY` setting is ignored and can be left or removed.
 3. Add a "See sample websites" button on the main THV website's Website page, linking to https://demo.theharsmitventures.com.
 
 ## Changing content later

@@ -67,6 +67,7 @@
   },
   {
    "alt": "Agriculture work 1",
+   "desc": "Farm work in the field",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Ch Maheswara Raju",
@@ -162,6 +163,7 @@
  "architect": [
   {
    "alt": "Modern residential architecture with curved design and exposed brick in Mysore, India",
+   "desc": "Modern house with curved walls and exposed brick",
    "source": "wikimedia",
    "license": "CC BY 2.0",
    "creator": "Evan Lovely",
@@ -169,6 +171,7 @@
   },
   {
    "alt": "Portuguese Colonial Architecture - Panaji - Goa - India - 01",
+   "desc": "Colonial style building",
    "source": "wikimedia",
    "license": "CC BY-SA 3.0",
    "creator": "Adam Jones Adam63",
@@ -176,6 +179,7 @@
   },
   {
    "alt": "Mysore, India Architecture - 26",
+   "desc": "Detail of a historic building",
    "source": "wikimedia",
    "license": "CC BY 2.0",
    "creator": "Evan Lovely",
@@ -183,6 +187,7 @@
   },
   {
    "alt": "Udaipur, India, Architecture of the Udaipur City Palace",
+   "desc": "Palace with carved stone balconies",
    "source": "wikimedia",
    "license": "CC BY 4.0",
    "creator": "Vyacheslav Argenberg",
@@ -190,6 +195,7 @@
   },
   {
    "alt": "Architectural elements of OU college of arts (2)",
+   "desc": "Architectural details of an old college building",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "iMahesh",
@@ -197,6 +203,7 @@
   },
   {
    "alt": "India Gate - Architecture inside",
+   "desc": "Inside a stone arch",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Vinayakaprabhu",
@@ -204,6 +211,7 @@
   },
   {
    "alt": "Architectural elements of OU college of arts (1)",
+   "desc": "Architectural details of an old college building",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "iMahesh",
@@ -211,6 +219,7 @@
   },
   {
    "alt": "British Colonial Architecture on Zoo Grounds - Trivandrum - Kerala - India 02",
+   "desc": "Colonial style building",
    "source": "wikimedia",
    "license": "CC BY-SA 3.0",
    "creator": "Adam Jones Adam63",
@@ -220,6 +229,7 @@
  "auto": [
   {
    "alt": "Car repair garage in Brastad - cropped",
+   "desc": "Car repair garage",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "W.carter",
@@ -227,6 +237,7 @@
   },
   {
    "alt": "Auto Mechanic 066",
+   "desc": "Mechanic at work",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Amuzujoe",
@@ -234,6 +245,7 @@
   },
   {
    "alt": "Young mechanic with laptop doing car diagnostic at automobile repair shop close",
+   "desc": "Young mechanic running a car diagnostic on a laptop",
    "source": "wikimedia",
    "license": "CC BY 2.0",
    "creator": "Shixart1985",
@@ -241,6 +253,7 @@
   },
   {
    "alt": "Car repair shop",
+   "desc": "Car repair shop",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Martin Vorel",
@@ -248,6 +261,7 @@
   },
   {
    "alt": "Mechanic working on a car battery",
+   "desc": "Mechanic working on a car battery",
    "source": "wikimedia",
    "license": "CC BY 4.0",
    "creator": "Kwamitsey",
@@ -255,6 +269,7 @@
   },
   {
    "alt": "CarService",
+   "desc": "Car service bay",
    "source": "wikimedia",
    "license": "CC BY-SA 3.0",
    "creator": "Mouleesha",
@@ -262,6 +277,7 @@
   },
   {
    "alt": "Two mechanic working on a car",
+   "desc": "Two mechanics working on a car",
    "source": "wikimedia",
    "license": "CC BY 4.0",
    "creator": "Kwamitsey",
@@ -269,6 +285,7 @@
   },
   {
    "alt": "Mechanic fixing suspension problems",
+   "desc": "Mechanic fixing a car suspension",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Regy05",
@@ -313,6 +330,7 @@
   },
   {
    "alt": "Iphone Car",
+   "desc": "Phone in a car",
    "source": "stocksnap",
    "license": "cc0",
    "creator": "Pamela Webb",
@@ -329,6 +347,7 @@
   },
   {
    "alt": "Two mechanic working on a car",
+   "desc": "Two mechanics working on a car",
    "source": "wikimedia",
    "license": "CC BY 4.0",
    "creator": "Kwamitsey",
@@ -336,6 +355,7 @@
   },
   {
    "alt": "Femme mecanicienne34",
+   "desc": "Mechanic at work on a vehicle",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Photokadaffi",
@@ -343,6 +363,7 @@
   },
   {
    "alt": "Mekanik motor - motorcycle mechanic",
+   "desc": "Motorcycle mechanic at work",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "madmalaysia",
@@ -350,6 +371,7 @@
   },
   {
    "alt": "Mechanic fixing suspension problems",
+   "desc": "Mechanic fixing a car suspension",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Regy05",
@@ -371,6 +393,7 @@
   },
   {
    "alt": "Femme mecanicienne26",
+   "desc": "Mechanic at work on a vehicle",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Photokadaffi",
@@ -491,6 +514,43 @@
    "license": "cc0",
    "creator": "Daria Nepriakhina",
    "page": "https://stocksnap.io/photo/donuts-bakery-IA7B7S9TSW"
+  }
+ ],
+ "brass": [
+  {
+   "alt": "Brass valve body and fittings laid out part by part",
+   "source": "wikimedia",
+   "license": "cc0",
+   "creator": "Royonx",
+   "page": "https://commons.wikimedia.org/wiki/File:Robinet_PETAVIT_(d%C3%A9tail).jpg"
+  },
+  {
+   "alt": "Close view of machined brass gears",
+   "source": "wikimedia",
+   "license": "CC BY 3.0",
+   "creator": "SomeDriftwood",
+   "page": "https://commons.wikimedia.org/wiki/File:Clock_Cogs.jpg"
+  },
+  {
+   "alt": "Brass sampling cock with flange",
+   "source": "wikimedia",
+   "license": "CC BY-SA 3.0",
+   "creator": "Elmschrat",
+   "page": "https://commons.wikimedia.org/wiki/File:00_BMA_Automation_Sampling_cock.JPG"
+  },
+  {
+   "alt": "Small machined brass blocks and pins",
+   "source": "wikimedia",
+   "license": "CC BY-SA 3.0",
+   "creator": "Jacopo188",
+   "page": "https://commons.wikimedia.org/wiki/File:Ghoreh_001.JPG"
+  },
+  {
+   "alt": "Brass water tap on a post",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Maksym Kozlenko",
+   "page": "https://commons.wikimedia.org/wiki/File:Brass_water_tap_in_park.jpg"
   }
  ],
  "bridal": [
@@ -649,6 +709,7 @@
  "catering": [
   {
    "alt": "Open Air Buffet Dinner - Wikiconference India 2023 - Hyderabad 2023-04-27 6177",
+   "desc": "Open air buffet dinner",
    "source": "wikimedia",
    "license": "CC BY 3.0",
    "creator": "Biswarup Ganguly",
@@ -656,6 +717,7 @@
   },
   {
    "alt": "Open Air Buffet Dinner - Wikiconference India 2023 - Hyderabad 2023-04-27 6173",
+   "desc": "Open air buffet dinner",
    "source": "wikimedia",
    "license": "CC BY 3.0",
    "creator": "Biswarup Ganguly",
@@ -663,6 +725,7 @@
   },
   {
    "alt": "Cuisine of India by ArmAg (1)",
+   "desc": "Indian dishes",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Armineaghayan",
@@ -670,6 +733,7 @@
   },
   {
    "alt": "Hotel breakfast buffet chafing dish with vegetable sandwiches, sambar, and idli alongside",
+   "desc": "Breakfast buffet with sandwiches, sambar and idli",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Dev Jadiya",
@@ -677,6 +741,7 @@
   },
   {
    "alt": "India, Day 9 (3334222190)",
+   "desc": "A spread of Indian food",
    "source": "wikimedia",
    "license": "CC BY-SA 2.0",
    "creator": "Scott Dexter from Brooklyn, US",
@@ -684,6 +749,7 @@
   },
   {
    "alt": "Buffet Lunch - VMPME Workshop - Science City - Kolkata 2015-07-15 8601",
+   "desc": "Buffet lunch",
    "source": "wikimedia",
    "license": "CC BY 3.0",
    "creator": "Biswarup Ganguly",
@@ -691,6 +757,7 @@
   },
   {
    "alt": "Buffet Spread in India",
+   "desc": "Buffet spread",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Pradeepraajkumar1981",
@@ -698,6 +765,7 @@
   },
   {
    "alt": "Live Kitchen - Open Air Buffet Dinner - Wikiconference India 2023 - Hyderabad 2023-04-27 6",
+   "desc": "Live kitchen at a buffet dinner",
    "source": "wikimedia",
    "license": "CC BY 3.0",
    "creator": "Biswarup Ganguly",
@@ -742,6 +810,7 @@
   },
   {
    "alt": "CCTV VGP 2nd Main Beach Uthandi Aug22 D72 24927",
+   "desc": "CCTV camera on a pole",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "\n\n\nThis Photo was taken by Timothy A. Gonsalves.  Feel free to use my photos, bu",
@@ -756,15 +825,54 @@
   },
   {
    "alt": "Security camera, September 2018",
+   "desc": "Security camera",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Cody Logan",
    "page": "https://commons.wikimedia.org/wiki/File:Security_camera,_September_2018.jpg"
   }
  ],
+ "ceramics": [
+  {
+   "alt": "Tile firing kiln line in a ceramics factory",
+   "source": "wikimedia",
+   "license": "pdm",
+   "creator": "eurotiles",
+   "page": "https://commons.wikimedia.org/wiki/File:Firing.jpg"
+  },
+  {
+   "alt": "Large hall with a fresh vitrified tile floor",
+   "source": "wikimedia",
+   "license": "CC BY-SA 2.0",
+   "creator": "MunicipioPinas from Piñas, Ecuador",
+   "page": "https://commons.wikimedia.org/wiki/File:159_sede_Gremio_de_mecanicos_(12524359773).jpg"
+  },
+  {
+   "alt": "Stacks of glazed ceramic tiles at a factory yard",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Goran tek-en",
+   "page": "https://commons.wikimedia.org/wiki/File:Ceramic_tiles_france.jpg"
+  },
+  {
+   "alt": "Six glazed wall tile designs side by side",
+   "source": "wikimedia",
+   "license": "cc0",
+   "creator": "Lili Arsova",
+   "page": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B5%D1%80%D0%B0%D0%BC%D0%B8%D1%87%D0%BA%D0%B8_%D0%BF%D0%BB%D0%BE%D1%87%D0%BA%D0%B8_%D1%80%D0%B0%D0%B7%D0%BB%D0%B8%D1%87%D0%BD%D0%BD%D0%B8_%D0%B4%D0%B5%D0%B7%D0%B5%D0%BD%D0%B8.jpg"
+  },
+  {
+   "alt": "Close view of a laid porcelain floor tile grid",
+   "source": "wikimedia",
+   "license": "CC BY-SA 3.0",
+   "creator": "PJM",
+   "page": "https://commons.wikimedia.org/wiki/File:6%22x6%22_porcelain_floor_tiles.jpg"
+  }
+ ],
  "cleaning": [
   {
    "alt": "Woman cleaning kitchen cabinets in a bright home",
+   "desc": "Woman cleaning kitchen cabinets in a bright home",
    "source": "wikimedia",
    "license": "CC BY 2.0",
    "creator": "Shixart1985",
@@ -772,6 +880,7 @@
   },
   {
    "alt": "USS John C. Stennis Chief selectees clean Retsil Veterans Home 160901-N-EC099-084",
+   "desc": "Volunteers cleaning a home",
    "source": "wikimedia",
    "license": "pdm",
    "creator": "Petty Officer 3rd Class Charles Gaddis IV",
@@ -779,6 +888,7 @@
   },
   {
    "alt": "Cleaning a coffee table at home with cleaning supplies and worn furniture",
+   "desc": "Cleaning a coffee table at home",
    "source": "wikimedia",
    "license": "CC BY 2.0",
    "creator": "Shixart1985",
@@ -786,6 +896,7 @@
   },
   {
    "alt": "Person sprays cleaning solution on laptop screen at home while preparing to clean the devi",
+   "desc": "Person cleaning a laptop screen at home",
    "source": "wikimedia",
    "license": "CC BY 2.0",
    "creator": "Shixart1985",
@@ -793,6 +904,7 @@
   },
   {
    "alt": "USS John C. Stennis Chief selectees clean Retsil Veterans Home 160901-N-EC099-137",
+   "desc": "Volunteers cleaning a home",
    "source": "wikimedia",
    "license": "pdm",
    "creator": "Petty Officer 3rd Class Charles Gaddis IV",
@@ -800,6 +912,7 @@
   },
   {
    "alt": "Indian home made brooms for cleaning outdoor, 2011-2",
+   "desc": "Handmade brooms for outdoor cleaning",
    "source": "wikimedia",
    "license": "CC BY-SA 3.0",
    "creator": "Thamizhpparithi Maari",
@@ -922,9 +1035,47 @@
    "page": "https://stocksnap.io/photo/bowl-apples-2SHBGB4ZCZ"
   }
  ],
+ "cnc": [
+  {
+   "alt": "Deep hole drilling on a machining centre",
+   "source": "wikimedia",
+   "license": "pdm",
+   "creator": "Millermaster",
+   "page": "https://commons.wikimedia.org/wiki/File:Tiefbohren_auf_Bearbeitungszentrum.JPG"
+  },
+  {
+   "alt": "Dial gauge checking a shaft on a lathe",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "David English",
+   "page": "https://commons.wikimedia.org/wiki/File:Dial_Indicator_in_Use.jpg"
+  },
+  {
+   "alt": "Turned steel parts packed in trays",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Whoisjohngalt",
+   "page": "https://commons.wikimedia.org/wiki/File:Lampin_Components_1.jpg"
+  },
+  {
+   "alt": "Machined flange with internal splines",
+   "source": "wikimedia",
+   "license": "CC BY-SA 2.0 de",
+   "creator": "Dirk Gräfe",
+   "page": "https://commons.wikimedia.org/wiki/File:Kupplungsnabe_mit_Innenverzahnung01.JPG"
+  },
+  {
+   "alt": "Machined shaft with knurl, flats and splines",
+   "source": "wikimedia",
+   "license": "CC BY-SA 3.0",
+   "creator": "Sofree",
+   "page": "https://commons.wikimedia.org/wiki/File:Barra_de_aluminio_mecanizada.jpg"
+  }
+ ],
  "coaching": [
   {
    "alt": "Classroom at Rensselaer Polytechnic Institute",
+   "desc": "Classroom",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Kenneth C. Zirkel",
@@ -932,6 +1083,7 @@
   },
   {
    "alt": "Professor and students in a university classroom in Tennessee",
+   "desc": "Teacher and students in a classroom",
    "source": "wikimedia",
    "license": "CC BY 4.0",
    "creator": "Harrison Keely",
@@ -939,6 +1091,7 @@
   },
   {
    "alt": "A science classroom at Lee University in Cleveland, Tennessee, United States 04",
+   "desc": "Science classroom",
    "source": "wikimedia",
    "license": "CC BY 4.0",
    "creator": "Harrison Keely",
@@ -946,6 +1099,7 @@
   },
   {
    "alt": "A science classroom at Lee University in Cleveland, Tennessee, United States 01",
+   "desc": "Science classroom",
    "source": "wikimedia",
    "license": "CC BY 4.0",
    "creator": "Harrison Keely",
@@ -953,6 +1107,7 @@
   },
   {
    "alt": "Students in a high school classroom in North Carolina 09",
+   "desc": "Students in a classroom",
    "source": "wikimedia",
    "license": "CC BY 4.0",
    "creator": "Harrison Keely",
@@ -960,6 +1115,7 @@
   },
   {
    "alt": "Tiered Classroom",
+   "desc": "Tiered classroom",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Allengot",
@@ -967,6 +1123,7 @@
   },
   {
    "alt": "Students in a high school classroom in North Carolina 10",
+   "desc": "Students in a classroom",
    "source": "wikimedia",
    "license": "CC BY 4.0",
    "creator": "Harrison Keely",
@@ -974,6 +1131,7 @@
   },
   {
    "alt": "A computer science classroom at Lee University in Cleveland, Tennessee, United States 02",
+   "desc": "Computer classroom",
    "source": "wikimedia",
    "license": "CC BY 4.0",
    "creator": "Harrison Keely",
@@ -983,6 +1141,7 @@
  "college": [
   {
    "alt": "Elementary Graduation in the Philippines",
+   "desc": "Graduation ceremony",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Julan Shirwod Nueva",
@@ -1032,6 +1191,7 @@
   },
   {
    "alt": "Terra Nova High School graduation",
+   "desc": "Graduation ceremony",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "VirginiaBeach78",
@@ -1041,6 +1201,7 @@
  "construction": [
   {
    "alt": "Les Portes d'Arcueil, construction 5",
+   "desc": "Building under construction",
    "source": "wikimedia",
    "license": "cc0",
    "creator": "Syced",
@@ -1048,6 +1209,7 @@
   },
   {
    "alt": "Construction of bridge",
+   "desc": "Bridge under construction",
    "source": "wikimedia",
    "license": "cc0",
    "creator": "Saral Shots",
@@ -1055,6 +1217,7 @@
   },
   {
    "alt": "Les Portes d'Arcueil, construction 4",
+   "desc": "Building under construction",
    "source": "wikimedia",
    "license": "cc0",
    "creator": "Syced",
@@ -1062,6 +1225,7 @@
   },
   {
    "alt": "Les Portes d'Arcueil, construction 6",
+   "desc": "Building under construction",
    "source": "wikimedia",
    "license": "cc0",
    "creator": "Syced",
@@ -1069,6 +1233,7 @@
   },
   {
    "alt": "Les Portes d'Arcueil, construction 3",
+   "desc": "Building under construction",
    "source": "wikimedia",
    "license": "cc0",
    "creator": "Syced",
@@ -1076,6 +1241,7 @@
   },
   {
    "alt": "Shasta dam under construction new edit",
+   "desc": "Dam under construction",
    "source": "wikimedia",
    "license": "pdm",
    "creator": "Russell Lee",
@@ -1085,6 +1251,7 @@
  "consulting": [
   {
    "alt": "2019 Meeting",
+   "desc": "Team meeting",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Michael Musto",
@@ -1092,6 +1259,7 @@
   },
   {
    "alt": "20240919 Cee Hub Meeting 1",
+   "desc": "Meeting in an office",
    "source": "wikimedia",
    "license": "cc0",
    "creator": "Basak",
@@ -1099,6 +1267,7 @@
   },
   {
    "alt": "Annual plan meeting Wikimedia Sudan 12",
+   "desc": "Planning meeting",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Hassan Hassoon",
@@ -1106,6 +1275,7 @@
   },
   {
    "alt": "Sudan Wikimedia community meeting 10",
+   "desc": "Community meeting",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Hassan Hassoon",
@@ -1113,6 +1283,7 @@
   },
   {
    "alt": "Informal Meeting of Ministers Responsible for Competitiveness (Research) Roundtable (25165",
+   "desc": "Roundtable meeting",
    "source": "wikimedia",
    "license": "CC BY 2.0",
    "creator": "EU2018BG Bulgarian Presidency",
@@ -1120,6 +1291,7 @@
   },
   {
    "alt": "SCVTA Board meeting 2019-11-07",
+   "desc": "Board meeting",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Grendelkhan",
@@ -1236,10 +1408,48 @@
   },
   {
    "alt": "Macbook Laptop",
+   "desc": "Laptop",
    "source": "stocksnap",
    "license": "cc0",
    "creator": "Wilfred Iven",
    "page": "https://stocksnap.io/photo/macbook-laptop-RMATTE7HXJ"
+  }
+ ],
+ "dairy": [
+  {
+   "alt": "Milkman filling steel milk cans at a dairy counter",
+   "source": "wikimedia",
+   "license": "CC BY-SA 3.0",
+   "creator": "Jorge Royan",
+   "page": "https://commons.wikimedia.org/wiki/File:India_-_Kolkata_milkman_-_4090.jpg"
+  },
+  {
+   "alt": "Woman dairy farmer with her buffalo and child in an Indian village",
+   "source": "wikimedia",
+   "license": "CC BY 2.0",
+   "creator": "McKay Savage from London, UK",
+   "page": "https://commons.wikimedia.org/wiki/File:India_-_Woman_dairy_entrepreneur_(3975844335).jpg"
+  },
+  {
+   "alt": "Milk simmering in a large iron kadai",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "AKSHRAJJODHA",
+   "page": "https://commons.wikimedia.org/wiki/File:Kadai_Doodh.jpg"
+  },
+  {
+   "alt": "Fresh paneer draining in a muslin cloth",
+   "source": "wikimedia",
+   "license": "CC0",
+   "creator": "MartinThoma",
+   "page": "https://commons.wikimedia.org/wiki/File:Paneer-in-sieve.jpg"
+  },
+  {
+   "alt": "Cubes of fresh paneer on a plate",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Nithyasrm",
+   "page": "https://commons.wikimedia.org/wiki/File:Homemade_Paneer_cottage_cheese_cut_into_cubes.JPG"
   }
  ],
  "dental": [
@@ -1289,6 +1499,7 @@
  "diagnostics": [
   {
    "alt": "CDC India Laboratory Capacity (36397242613)",
+   "desc": "Laboratory",
    "source": "wikimedia",
    "license": "CC BY 2.0",
    "creator": "CDC Global",
@@ -1296,6 +1507,7 @@
   },
   {
    "alt": "Bilal Djeghout Laboratory Abidi",
+   "desc": "Laboratory worker at a bench",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Bilal.djeghout",
@@ -1303,6 +1515,7 @@
   },
   {
    "alt": "Disposable Pipette Tips in Laboratory Tip Boxes",
+   "desc": "Pipette tips in lab boxes",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Gannu03",
@@ -1310,6 +1523,7 @@
   },
   {
    "alt": "A lab scientist labelling a cryovial tube to aliquot suspected COVID-19 sample at the NCDC",
+   "desc": "Lab scientist labelling a sample tube",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Rubbyfem",
@@ -1317,6 +1531,7 @@
   },
   {
    "alt": "Biochemist working in biochemical laboratory, Биохемичар 1",
+   "desc": "Biochemist working in a laboratory",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Делфина",
@@ -1324,6 +1539,7 @@
   },
   {
    "alt": "Chemical laboratory 234",
+   "desc": "Chemical laboratory",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Anushka10patel",
@@ -1425,6 +1641,43 @@
    "page": "https://stocksnap.io/photo/drive-road-FQRO5OYESR"
   }
  ],
+ "dyes": [
+  {
+   "alt": "Pipework and columns at a chemical plant",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "2JCP",
+   "page": "https://commons.wikimedia.org/wiki/File:Renewable_-_CCS.jpg"
+  },
+  {
+   "alt": "Sacks of coloured dye powder",
+   "source": "wikimedia",
+   "license": "CC BY-SA 3.0",
+   "creator": "Mark Ahsmann",
+   "page": "https://commons.wikimedia.org/wiki/File:20131205_Istanbul_204.jpg"
+  },
+  {
+   "alt": "Open bags of dye and pigment powders",
+   "source": "wikimedia",
+   "license": "CC BY 2.0",
+   "creator": "Gustavo Jeronimo",
+   "page": "https://commons.wikimedia.org/wiki/File:Dyes_at_a_market_in_Osh.jpg"
+  },
+  {
+   "alt": "Air treatment unit beside a chemical plant",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Echo-technology",
+   "page": "https://commons.wikimedia.org/wiki/File:RTO_WITH_HEAT_RECOVERY.jpg"
+  },
+  {
+   "alt": "Process pipe racks at a chemical plant",
+   "source": "wikimedia",
+   "license": "CC BY-SA 3.0",
+   "creator": "Hermann Luyken",
+   "page": "https://commons.wikimedia.org/wiki/File:1998.11.16_Pipes.jpg"
+  }
+ ],
  "electrical": [
   {
    "alt": "Electrician Electricity",
@@ -1435,6 +1688,7 @@
   },
   {
    "alt": "Electrician at work, Goa, India. 3",
+   "desc": "Electrician at work",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Fredericknoronha",
@@ -1442,6 +1696,7 @@
   },
   {
    "alt": "Electrician at work (2)",
+   "desc": "Electrician at work",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Sid Mbog",
@@ -1449,6 +1704,7 @@
   },
   {
    "alt": "Electricians fixing electricity meter 5",
+   "desc": "Electricians fixing an electricity meter",
    "source": "wikimedia",
    "license": "cc0",
    "creator": "Jeromi Mikhael",
@@ -1463,6 +1719,7 @@
   },
   {
    "alt": "Electrician at work, Goa, India",
+   "desc": "Electrician at work",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Fredericknoronha",
@@ -1470,6 +1727,7 @@
   },
   {
    "alt": "Electrician 02",
+   "desc": "Electrician",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Amuzujoe",
@@ -1477,6 +1735,7 @@
   },
   {
    "alt": "Electrician repairing a fun 4",
+   "desc": "Electrician repairing a fan",
    "source": "wikimedia",
    "license": "CC BY 4.0",
    "creator": "Kwamitsey",
@@ -1486,6 +1745,7 @@
  "electronics": [
   {
    "alt": "Macbook Laptop",
+   "desc": "Laptop",
    "source": "stocksnap",
    "license": "cc0",
    "creator": "Wilfred Iven",
@@ -1493,6 +1753,7 @@
   },
   {
    "alt": "Macbook Laptop",
+   "desc": "Laptop",
    "source": "stocksnap",
    "license": "cc0",
    "creator": "Startup Stock Photos",
@@ -1507,6 +1768,7 @@
   },
   {
    "alt": "Macbook Laptop",
+   "desc": "Laptop",
    "source": "stocksnap",
    "license": "cc0",
    "creator": "Marc Chouinard",
@@ -1514,6 +1776,7 @@
   },
   {
    "alt": "Macbook Laptop",
+   "desc": "Laptop",
    "source": "stocksnap",
    "license": "cc0",
    "creator": "Negative Space",
@@ -1521,6 +1784,7 @@
   },
   {
    "alt": "Macbook Laptop",
+   "desc": "Laptop",
    "source": "stocksnap",
    "license": "cc0",
    "creator": "Lauren Mancke",
@@ -1528,6 +1792,7 @@
   },
   {
    "alt": "Macbook Laptop",
+   "desc": "Laptop",
    "source": "stocksnap",
    "license": "cc0",
    "creator": "Skitter Photo",
@@ -1535,6 +1800,7 @@
   },
   {
    "alt": "Macbook Laptop",
+   "desc": "Laptop",
    "source": "stocksnap",
    "license": "cc0",
    "creator": "Leeroy",
@@ -1551,6 +1817,7 @@
   },
   {
    "alt": "Brooklyn Glass (32606)a",
+   "desc": "Glass workshop",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Rhododendrites",
@@ -1565,6 +1832,7 @@
   },
   {
    "alt": "Duisburg, Landschaftspark Duisburg-Nord -- 2020 -- 7824-6",
+   "desc": "Old industrial plant",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Dietmar Rabich",
@@ -1586,6 +1854,7 @@
   },
   {
    "alt": "Engineer with Steam from Toy Train - Darjeeling - West Bengal - India (12406822853)",
+   "desc": "Engineer beside a steam engine",
    "source": "wikimedia",
    "license": "CC BY-SA 2.0",
    "creator": "Adam Jones from Kelowna, BC, Canada",
@@ -1595,6 +1864,7 @@
  "events": [
   {
    "alt": "Goa, India -- Traditional wedding of a Catholic couple",
+   "desc": "Traditional wedding",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Fredericknoronha",
@@ -1602,6 +1872,7 @@
   },
   {
    "alt": "Indian Wedding Ceremony (591)",
+   "desc": "Indian wedding ceremony",
    "source": "wikimedia",
    "license": "CC BY-SA 3.0",
    "creator": "Benipal hardarshan",
@@ -1609,6 +1880,7 @@
   },
   {
    "alt": "Wedding Bliss!",
+   "desc": "Wedding",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Psoni2402",
@@ -1616,6 +1888,7 @@
   },
   {
    "alt": "Flower decorations at a wedding in India 11",
+   "desc": "Flower decorations at a wedding",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Kritzolina",
@@ -1623,6 +1896,7 @@
   },
   {
    "alt": "Couple at a wedding in Nashik, India",
+   "desc": "Couple at a wedding",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Prashant Kharote",
@@ -1630,6 +1904,7 @@
   },
   {
    "alt": "Flower decorations at a wedding in India 06",
+   "desc": "Flower decorations at a wedding",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Kritzolina",
@@ -1637,6 +1912,7 @@
   },
   {
    "alt": "Percussion instruments at a wedding in South India 03",
+   "desc": "Drums at a wedding",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Kritzolina",
@@ -1644,6 +1920,7 @@
   },
   {
    "alt": "India - Colours of India - 006 - Wedding Meal",
+   "desc": "Wedding meal",
    "source": "wikimedia",
    "license": "CC BY 2.0",
    "creator": "McKay Savage",
@@ -1824,6 +2101,43 @@
    "page": "https://stocksnap.io/photo/fashion-clothes-0369993BB5"
   }
  ],
+ "fasteners": [
+  {
+   "alt": "Box of zinc plated bolts, nuts and screws sorted by size",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Herusutimbul",
+   "page": "https://commons.wikimedia.org/wiki/File:Aneka_Macam_Mur_dan_Baut.jpg"
+  },
+  {
+   "alt": "Worker sorting screws at a fastener factory",
+   "source": "wikimedia",
+   "license": "CC BY 2.5",
+   "creator": "משה דנגור",
+   "page": "https://commons.wikimedia.org/wiki/File:94147_moshe_beril_at_work_in_the_screw_factory_PikiWiki_Israel.jpg"
+  },
+  {
+   "alt": "Hex bolt with nut and washer",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Sbrennan83",
+   "page": "https://commons.wikimedia.org/wiki/File:Bolts,Nuts_&_Washers.jpg"
+  },
+  {
+   "alt": "Baskets of bolts and screws ready for packing",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "serieminou",
+   "page": "https://commons.wikimedia.org/wiki/File:Boulons_et_vices_dans_des_petits_paniers.jpg"
+  },
+  {
+   "alt": "Stainless steel bolts, nuts and washers in a sorting box",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Asurnipal",
+   "page": "https://commons.wikimedia.org/wiki/File:Dornbirn-A4_Screws_assortment-01ASD.jpg"
+  }
+ ],
  "florist": [
   {
    "alt": "Heaps of marigold, chrysanthemum and rose flowers at a flower market",
@@ -1861,6 +2175,43 @@
    "page": "https://commons.wikimedia.org/wiki/File:Bundi-Flowers_market-Rose_petals-20131015.jpg"
   }
  ],
+ "flourmill": [
+  {
+   "alt": "Miller feeding grain into a flour grinding machine",
+   "source": "wikimedia",
+   "license": "CC BY-SA 3.0",
+   "creator": "Surya Prakash.S.A.",
+   "page": "https://commons.wikimedia.org/wiki/File:Flour_mill1.JPG"
+  },
+  {
+   "alt": "Elevators and silos of a rice mill",
+   "source": "wikimedia",
+   "license": "CC BY 2.0",
+   "creator": "McKay Savage from London, UK",
+   "page": "https://commons.wikimedia.org/wiki/File:India_-_Sights_%26_Culture_-_37_-_worn_rice_mill_(2458013435).jpg"
+  },
+  {
+   "alt": "Operator at a chakki flour mill",
+   "source": "wikimedia",
+   "license": "CC BY-SA 3.0",
+   "creator": "Surya Prakash.S.A.",
+   "page": "https://commons.wikimedia.org/wiki/File:Flour_mill2.JPG"
+  },
+  {
+   "alt": "Long grain basmati rice in a bowl",
+   "source": "wikimedia",
+   "license": "CC BY 2.0",
+   "creator": "cookbookman17",
+   "page": "https://commons.wikimedia.org/wiki/File:Basmati_Rice_India,_raw.jpg"
+  },
+  {
+   "alt": "Tubs of pulses, millets and grains at a market",
+   "source": "wikimedia",
+   "license": "CC BY-SA 3.0",
+   "creator": "Adityamadhav83",
+   "page": "https://commons.wikimedia.org/wiki/File:Cereals_and_Millet_at_a_Bazaar_in_Nizampet_01.jpg"
+  }
+ ],
  "furniture": [
   {
    "alt": "House Interior",
@@ -1871,6 +2222,7 @@
   },
   {
    "alt": "Lady Catching Up On News (246080139)",
+   "desc": "Woman reading the news at home",
    "source": "wikimedia",
    "license": "cc0",
    "creator": "\nNaren Morum",
@@ -1922,6 +2274,7 @@
  "furnituremfg": [
   {
    "alt": "Menuisier sénégalais",
+   "desc": "Carpenter at work",
    "source": "wikimedia",
    "license": "cc0",
    "creator": "Thiam Babel Design",
@@ -1929,6 +2282,7 @@
   },
   {
    "alt": "Carpenter working on an item 4",
+   "desc": "Carpenter working on a piece",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Kambai Akau",
@@ -1936,6 +2290,7 @@
   },
   {
    "alt": "Wooden Kitchen Utensils",
+   "desc": "Wooden kitchen utensils",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Subhadip Mukherjee",
@@ -1943,6 +2298,7 @@
   },
   {
    "alt": "Woodwork on the doors of Vishrambaug Wada",
+   "desc": "Carved wooden doors",
    "source": "wikimedia",
    "license": "CC BY 4.0",
    "creator": "DesiBoy101",
@@ -1950,6 +2306,7 @@
   },
   {
    "alt": "Woodworking with Hand Tools at the North House Folk School in Grand Marais, MN",
+   "desc": "Woodworking with hand tools",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Terasaface",
@@ -1957,6 +2314,7 @@
   },
   {
    "alt": "Making square lumber 3",
+   "desc": "Making square lumber",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Kambai Akau",
@@ -1964,6 +2322,7 @@
   },
   {
    "alt": "Menuiserie bois 07",
+   "desc": "Woodwork",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "CyrilShepherd2",
@@ -1971,6 +2330,7 @@
   },
   {
    "alt": "Making square lumber 2",
+   "desc": "Making square lumber",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Kambai Akau",
@@ -2175,6 +2535,7 @@
  "grocery": [
   {
    "alt": "Fresh fruits and vegetables in 2020 06",
+   "desc": "Fresh fruits and vegetables",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Frankie Fouganthin",
@@ -2182,6 +2543,7 @@
   },
   {
    "alt": "Fruit and vegetable shop in Jaipur",
+   "desc": "Fruit and vegetable shop",
    "source": "wikimedia",
    "license": "cc0",
    "creator": "Dudva",
@@ -2189,6 +2551,7 @@
   },
   {
    "alt": "02024 1708 greengrocer",
+   "desc": "Greengrocer's display",
    "source": "wikimedia",
    "license": "cc0",
    "creator": "Silar",
@@ -2196,6 +2559,7 @@
   },
   {
    "alt": "IndianGrocery store",
+   "desc": "Grocery store shelves",
    "source": "wikimedia",
    "license": "CC BY-SA 3.0",
    "creator": "Rajesh dangi at en.wikipedia)Rajesh Dangi",
@@ -2203,6 +2567,7 @@
   },
   {
    "alt": "Fresh fruits and vegetables in 2020 05",
+   "desc": "Fresh fruits and vegetables",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Frankie Fouganthin",
@@ -2210,6 +2575,7 @@
   },
   {
    "alt": "02024 1707 greengrocer",
+   "desc": "Greengrocer's display",
    "source": "wikimedia",
    "license": "cc0",
    "creator": "Silar",
@@ -2217,6 +2583,7 @@
   },
   {
    "alt": "Fresh vegetables and fruits at the market",
+   "desc": "Fresh vegetables and fruits at the market",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "FranHogan",
@@ -2224,6 +2591,7 @@
   },
   {
    "alt": "Fresh fruits and vegetables in 2020 07",
+   "desc": "Fresh fruits and vegetables",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Frankie Fouganthin",
@@ -2233,6 +2601,7 @@
  "gym": [
   {
    "alt": "GYM Room in SLNS College",
+   "desc": "Gym room",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Pranayraj1985",
@@ -2240,6 +2609,7 @@
   },
   {
    "alt": "Gym shoolini",
+   "desc": "Gym",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Dreamz abhi",
@@ -2247,6 +2617,7 @@
   },
   {
    "alt": "Las Vegas, Nevada - Silver Sevens health club gym Inflight fitness selectorized gym 1",
+   "desc": "Gym machines",
    "source": "wikimedia",
    "license": "CC BY 4.0",
    "creator": "Alexis Jazz",
@@ -2254,6 +2625,7 @@
   },
   {
    "alt": "Salle de muculation et gym Douala",
+   "desc": "Weights room",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Minette  Lontsie",
@@ -2261,6 +2633,7 @@
   },
   {
    "alt": "19 Wrestling gym (Poly Haven)",
+   "desc": "Gym",
    "source": "wikimedia",
    "license": "cc0",
    "creator": "Sergej Majboroda (https://polyhaven.com/all?a=Sergej%20Majboroda / https://web.a",
@@ -2268,6 +2641,7 @@
   },
   {
    "alt": "Parimal Garden Gym Inside",
+   "desc": "Inside a gym",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Rahilarious",
@@ -2275,6 +2649,7 @@
   },
   {
    "alt": "Las Vegas, Nevada - Silver Sevens health club gym threadmills",
+   "desc": "Treadmills in a gym",
    "source": "wikimedia",
    "license": "CC BY 4.0",
    "creator": "Alexis Jazz",
@@ -2342,6 +2717,7 @@
  "homecare": [
   {
    "alt": "Smiling caregiver embracing happy senior woman in nursing home",
+   "desc": "Smiling caregiver hugging an older woman",
    "source": "wikimedia",
    "license": "pdm",
    "creator": "agilemktg1",
@@ -2349,6 +2725,7 @@
   },
   {
    "alt": "USMC-110807-M-IX060-220",
+   "desc": "Care visit",
    "source": "wikimedia",
    "license": "pdm",
    "creator": "",
@@ -2356,6 +2733,7 @@
   },
   {
    "alt": "Smiling senior woman holding glass of espresso coffe closeup",
+   "desc": "Smiling older woman holding a glass of coffee",
    "source": "wikimedia",
    "license": "CC BY 2.0",
    "creator": "Shixart1985",
@@ -2363,6 +2741,7 @@
   },
   {
    "alt": "Beautiful senior woman with curly hair doing yoga at home",
+   "desc": "Older woman doing yoga at home",
    "source": "wikimedia",
    "license": "CC BY 2.0",
    "creator": "Shixart1985",
@@ -2370,6 +2749,7 @@
   },
   {
    "alt": "Senior woman doing fitnes at home. Sports shoes closeup",
+   "desc": "Older woman exercising at home",
    "source": "wikimedia",
    "license": "CC BY 2.0",
    "creator": "Shixart1985",
@@ -2377,6 +2757,7 @@
   },
   {
    "alt": "Business senior woman reading an old book at home closeup",
+   "desc": "Older woman reading a book at home",
    "source": "wikimedia",
    "license": "CC BY 2.0",
    "creator": "Shixart1985",
@@ -2384,6 +2765,7 @@
   },
   {
    "alt": "Portrait of a senior blond woman hiding behind an open old book",
+   "desc": "Older woman holding an open book",
    "source": "wikimedia",
    "license": "CC BY 2.0",
    "creator": "Shixart1985",
@@ -2611,6 +2993,7 @@
   },
   {
    "alt": "Black Family",
+   "desc": "Family at home",
    "source": "stocksnap",
    "license": "cc0",
    "creator": "Family First",
@@ -2699,6 +3082,7 @@
  "itservices": [
   {
    "alt": "Une salle de coding de l'école 1337 Khouribga",
+   "desc": "Coding room with computers",
    "source": "wikimedia",
    "license": "CC BY 4.0",
    "creator": "Bertrand SOUBEYRAND",
@@ -2706,6 +3090,7 @@
   },
   {
    "alt": "CodingDaVinci2017 Working8",
+   "desc": "People working on laptops",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Wladimir Raizberg (WMDE)",
@@ -2713,6 +3098,7 @@
   },
   {
    "alt": "Macro laptop coding (Unsplash)",
+   "desc": "Laptop with code on screen",
    "source": "wikimedia",
    "license": "cc0",
    "creator": "Marc Mueller seven11nash",
@@ -2720,6 +3106,7 @@
   },
   {
    "alt": "Laptop coding programs (Unsplash)",
+   "desc": "Laptop with code",
    "source": "wikimedia",
    "license": "cc0",
    "creator": "Tirza van Dijk tirzavandijk",
@@ -2727,6 +3114,7 @@
   },
   {
    "alt": "Laptop computer",
+   "desc": "Laptop computer",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "KK IN HK",
@@ -2734,6 +3122,7 @@
   },
   {
    "alt": "20181201 CodingDaVinci-8",
+   "desc": "People coding together",
    "source": "wikimedia",
    "license": "CC BY 2.0",
    "creator": "mainzed from Deutschland",
@@ -2741,6 +3130,7 @@
   },
   {
    "alt": "MSI laptop with English Wikipedia screenshot 20100614",
+   "desc": "Laptop on a desk",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Kristoferb at English Wikipedia",
@@ -2748,6 +3138,7 @@
   },
   {
    "alt": "Laptop computer",
+   "desc": "Laptop computer",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "KK IN HK",
@@ -2931,6 +3322,7 @@
  "legal": [
   {
    "alt": "Law Books 8",
+   "desc": "Law books",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Vdollero",
@@ -2938,6 +3330,7 @@
   },
   {
    "alt": "Lawyer Shashidhar Reddy",
+   "desc": "Lawyer in an office",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "PULIMAMIDI SHASHIDHAR REDDY",
@@ -2945,6 +3338,7 @@
   },
   {
    "alt": "Law Books 13",
+   "desc": "Law books",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Vdollero",
@@ -2952,6 +3346,7 @@
   },
   {
    "alt": "Law Books 11",
+   "desc": "Law books",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Vdollero",
@@ -2959,6 +3354,7 @@
   },
   {
    "alt": "Canadian law books (31460630695)",
+   "desc": "Law books",
    "source": "wikimedia",
    "license": "cc0",
    "creator": "David Whelan",
@@ -2966,6 +3362,7 @@
   },
   {
    "alt": "Books on shelf at the Ghalib Chamber Law Library",
+   "desc": "Books on a library shelf",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Linason Blessing",
@@ -2973,6 +3370,7 @@
   },
   {
    "alt": "Hampshire County Law Books",
+   "desc": "Law books",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Whoisjohngalt",
@@ -2980,6 +3378,7 @@
   },
   {
    "alt": "Ghalib Law Library Books on the shelve",
+   "desc": "Law library books on a shelf",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Iliaswiki23",
@@ -3033,6 +3432,7 @@
  "lifts": [
   {
    "alt": "Lift at Rajiv Gandhi International Airport, hyderabad",
+   "desc": "Lift doors",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Wasiul Bahar",
@@ -3040,6 +3440,7 @@
   },
   {
    "alt": "Tower Crane on Austin High Rise 2020",
+   "desc": "Tower crane on a high-rise",
    "source": "wikimedia",
    "license": "CC BY 4.0",
    "creator": "Larry D. Moore",
@@ -3047,6 +3448,7 @@
   },
   {
    "alt": "Lobby, Rookery Building, LaSalle Street and Adams Street, Chicago, IL",
+   "desc": "Building lobby",
    "source": "wikimedia",
    "license": "CC BY-SA 2.0",
    "creator": "w_lemay",
@@ -3054,6 +3456,7 @@
   },
   {
    "alt": "Royal Schools of Mines Lobby and Stairs",
+   "desc": "Lobby and stairs",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Shadowssettle",
@@ -3061,6 +3464,7 @@
   },
   {
    "alt": "Elevator sign at Rajiv Gandhi International Airport, hyderabad",
+   "desc": "Lift sign",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Wasiul Bahar",
@@ -3068,6 +3472,7 @@
   },
   {
    "alt": "Skyscraper Los Angeles Downtown 2013",
+   "desc": "City skyscrapers",
    "source": "wikimedia",
    "license": "CC BY-SA 3.0",
    "creator": "Tuxyso",
@@ -3075,6 +3480,7 @@
   },
   {
    "alt": "Modern office building lobby LCCN2011634372",
+   "desc": "Modern office building lobby",
    "source": "wikimedia",
    "license": "pdm",
    "creator": "Carol M. Highsmith",
@@ -3082,6 +3488,7 @@
   },
   {
    "alt": "Modern office building lobby, photographed during the 1980s LCCN2011635907",
+   "desc": "Modern office building lobby",
    "source": "wikimedia",
    "license": "pdm",
    "creator": "Carol M. Highsmith",
@@ -3149,6 +3556,7 @@
  "logistics": [
   {
    "alt": "Cargo Truck, Mumbai - India, April 25 2014. (14070885401)",
+   "desc": "Cargo truck",
    "source": "wikimedia",
    "license": "CC BY-SA 2.0",
    "creator": "Andrew Thomas from Shrewsbury, UK",
@@ -3156,6 +3564,7 @@
   },
   {
    "alt": "Cargo Truck, Mumbai - India, April 25 2014. (13884969189)",
+   "desc": "Cargo truck",
    "source": "wikimedia",
    "license": "CC BY-SA 2.0",
    "creator": "Andrew Thomas from Shrewsbury, UK",
@@ -3163,6 +3572,7 @@
   },
   {
    "alt": "Cargo Truck, Mumbai - India, April 25 2014. (14048473876)",
+   "desc": "Cargo truck",
    "source": "wikimedia",
    "license": "CC BY-SA 2.0",
    "creator": "Andrew Thomas from Shrewsbury, UK",
@@ -3170,6 +3580,7 @@
   },
   {
    "alt": "Cargo Truck, Mumbai - India, April 25 2014. (14068381501)",
+   "desc": "Cargo truck",
    "source": "wikimedia",
    "license": "CC BY-SA 2.0",
    "creator": "Andrew Thomas from Shrewsbury, UK",
@@ -3177,6 +3588,7 @@
   },
   {
    "alt": "Cargo Truck, Mumbai - India, April 25 2014. (14070936012)",
+   "desc": "Cargo truck",
    "source": "wikimedia",
    "license": "CC BY-SA 2.0",
    "creator": "Andrew Thomas from Shrewsbury, UK",
@@ -3184,6 +3596,7 @@
   },
   {
    "alt": "Truck in India - overloaded",
+   "desc": "Loaded truck on the road",
    "source": "wikimedia",
    "license": "CC BY 2.0",
    "creator": "strudelt",
@@ -3191,6 +3604,7 @@
   },
   {
    "alt": "Truck and Bus, Mumbai - India, April 15 2014. (14174516173)",
+   "desc": "Truck and bus on a city road",
    "source": "wikimedia",
    "license": "CC BY-SA 2.0",
    "creator": "Andrew Thomas from Shrewsbury, UK",
@@ -3198,6 +3612,7 @@
   },
   {
    "alt": "Truck and Rickshaws, Mumbai - India, April 12 2014. (13915129637)",
+   "desc": "Truck and auto rickshaws",
    "source": "wikimedia",
    "license": "CC BY-SA 2.0",
    "creator": "Andrew Thomas from Shrewsbury, UK",
@@ -3207,6 +3622,7 @@
  "manufacturing": [
   {
    "alt": "Hergiswil-Glass-Factory.1",
+   "desc": "Glass factory",
    "source": "wikimedia",
    "license": "CC BY 4.0",
    "creator": "GabrielleMerk",
@@ -3214,6 +3630,7 @@
   },
   {
    "alt": "Hergiswil-Glass-Factory.2",
+   "desc": "Glass factory",
    "source": "wikimedia",
    "license": "CC BY 4.0",
    "creator": "GabrielleMerk",
@@ -3221,6 +3638,7 @@
   },
   {
    "alt": "Operating Industrial paper cutting machine trichy",
+   "desc": "Operating an industrial paper cutting machine",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Siyaulhaque",
@@ -3228,6 +3646,7 @@
   },
   {
    "alt": "Leeds Industrial Museum machine tools vertical milling machine 7175",
+   "desc": "Vertical milling machine",
    "source": "wikimedia",
    "license": "CC BY-SA 3.0",
    "creator": "Photograph by Clem Rutter, Rochester, Kent. (www.clemrutter.net).",
@@ -3235,6 +3654,7 @@
   },
   {
    "alt": "Hergiswil-Glass-Factory.3",
+   "desc": "Glass factory",
    "source": "wikimedia",
    "license": "CC BY 4.0",
    "creator": "GabrielleMerk",
@@ -3242,6 +3662,7 @@
   },
   {
    "alt": "Sandakan Sabah Plywood-Factory-23",
+   "desc": "Plywood factory",
    "source": "wikimedia",
    "license": "CC BY-SA 3.0",
    "creator": "CEphoto, Uwe Aranas",
@@ -3249,6 +3670,7 @@
   },
   {
    "alt": "Industrial paper cutting machine trichy",
+   "desc": "Industrial paper cutting machine",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Siyaulhaque",
@@ -3258,6 +3680,7 @@
  "marketing": [
   {
    "alt": "Macbook Laptop",
+   "desc": "Laptop",
    "source": "stocksnap",
    "license": "cc0",
    "creator": "Negative Space",
@@ -3272,6 +3695,7 @@
   },
   {
    "alt": "Macbook Laptop",
+   "desc": "Laptop",
    "source": "stocksnap",
    "license": "cc0",
    "creator": "Marc Chouinard",
@@ -3279,6 +3703,7 @@
   },
   {
    "alt": "Macbook Laptop",
+   "desc": "Laptop",
    "source": "stocksnap",
    "license": "cc0",
    "creator": "Startup Stock Photos",
@@ -3300,6 +3725,7 @@
   },
   {
    "alt": "Macbook Laptop",
+   "desc": "Laptop",
    "source": "stocksnap",
    "license": "cc0",
    "creator": "Leeroy",
@@ -3307,15 +3733,54 @@
   },
   {
    "alt": "Macbook Laptop",
+   "desc": "Laptop",
    "source": "stocksnap",
    "license": "cc0",
    "creator": "Startup Stock Photos",
    "page": "https://stocksnap.io/photo/macbook-laptop-POB2Y8A2NU"
   }
  ],
+ "masala": [
+  {
+   "alt": "Guntur red chillies drying in the sun on a tarpaulin",
+   "source": "wikimedia",
+   "license": "CC BY 4.0",
+   "creator": "Dr. Chinchu C.",
+   "page": "https://commons.wikimedia.org/wiki/File:Drying_Guntur_Chilli.jpg"
+  },
+  {
+   "alt": "Whole spices, dry fruit and seeds in steel trays with price cards",
+   "source": "wikimedia",
+   "license": "CC BY-SA 2.0",
+   "creator": "Michael Vito from South Orange, NJ, USA",
+   "page": "https://commons.wikimedia.org/wiki/File:Shop_selling_spices,_at_Khari_Baoli,_Old_Delhi.jpg"
+  },
+  {
+   "alt": "Tray of ground spices and masala powders with dried red chillies",
+   "source": "wikimedia",
+   "license": "CC BY-SA 3.0",
+   "creator": "Amartyabag",
+   "page": "https://commons.wikimedia.org/wiki/File:Bengali_spices.JPG"
+  },
+  {
+   "alt": "Sacks of cardamom, fennel, cumin and other whole spices",
+   "source": "wikimedia",
+   "license": "CC BY 4.0",
+   "creator": "Vyacheslav Argenberg",
+   "page": "https://commons.wikimedia.org/wiki/File:Darjeeling,_India,_Indian_spices,_seeds_and_nuts.jpg"
+  },
+  {
+   "alt": "Heaps of turmeric and chilli powder at a spice stall",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Jaime Escribá",
+   "page": "https://commons.wikimedia.org/wiki/File:Indian_yellow_and_orange_spices.jpg"
+  }
+ ],
  "ngo": [
   {
    "alt": "The Smiling Beauties",
+   "desc": "Smiling women",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Suneal patel",
@@ -3323,6 +3788,7 @@
   },
   {
    "alt": "Children smiling",
+   "desc": "Children smiling",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Tonny Mpagi",
@@ -3330,6 +3796,7 @@
   },
   {
    "alt": "Group photograph of school children smiling in Laos",
+   "desc": "School children smiling",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Basile Morin",
@@ -3337,6 +3804,7 @@
   },
   {
    "alt": "Six children in the Mekong with buffalos and boat",
+   "desc": "Children by a river with buffaloes and a boat",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Basile Morin",
@@ -3344,10 +3812,48 @@
   },
   {
    "alt": "Smiling girl in the rice fields with her grandmother in Laos",
+   "desc": "Girl in the rice fields with her grandmother",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Basile Morin",
    "page": "https://commons.wikimedia.org/wiki/File:Smiling_girl_in_the_rice_fields_with_her_grandmother_in_Laos.jpg"
+  }
+ ],
+ "oilmill": [
+  {
+   "alt": "Bullock-driven wooden ghani pressing mustard seed for oil",
+   "source": "wikimedia",
+   "license": "CC BY 2.0",
+   "creator": "Christopher Macsurak",
+   "page": "https://commons.wikimedia.org/wiki/File:Grinding_Mustard_Seed_for_oil.jpg"
+  },
+  {
+   "alt": "Traditional stone chekku oil press worked by a pair of bullocks in Tamil Nadu",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Jegadeeswaran Natarajan",
+   "page": "https://commons.wikimedia.org/wiki/File:%E0%AE%87%E0%AE%B0%E0%AF%81_%E0%AE%AE%E0%AE%BE%E0%AE%9F%E0%AF%81%E0%AE%95%E0%AE%B3%E0%AF%8D_%E0%AE%AA%E0%AF%82%E0%AE%9F%E0%AF%8D%E0%AE%9F%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AE%9F%E0%AF%8D%E0%AE%9F_%E0%AE%95%E0%AE%B2%E0%AF%8D_%E0%AE%9A%E0%AF%86%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AF%81.jpg"
+  },
+  {
+   "alt": "Seed turning inside the drum of an electric oil ghani",
+   "source": "wikimedia",
+   "license": "CC BY-SA 3.0",
+   "creator": "Yann",
+   "page": "https://commons.wikimedia.org/wiki/File:Machine_for_making_mustard_oil,_Jaura_3.jpg"
+  },
+  {
+   "alt": "Electric ghani machine for pressing mustard oil",
+   "source": "wikimedia",
+   "license": "CC BY-SA 3.0",
+   "creator": "Yann",
+   "page": "https://commons.wikimedia.org/wiki/File:Machine_for_making_mustard_oil,_Jaura,_2.jpg"
+  },
+  {
+   "alt": "Mustard crop in yellow flower across a field",
+   "source": "wikimedia",
+   "license": "Public domain",
+   "creator": "Riskyishwar",
+   "page": "https://commons.wikimedia.org/wiki/File:Sarso_tel.JPG"
   }
  ],
  "optical": [
@@ -3402,6 +3908,7 @@
   },
   {
    "alt": "Eyeglasses Macbook",
+   "desc": "Glasses on a laptop",
    "source": "stocksnap",
    "license": "cc0",
    "creator": "Aliis Sinisalu",
@@ -3450,6 +3957,80 @@
    "license": "cc0",
    "creator": "George Dolgikh",
    "page": "https://stocksnap.io/photo/gift-box-GYTXUYX26M"
+  }
+ ],
+ "panels": [
+  {
+   "alt": "Row of electrical control panels at a plant in India",
+   "source": "wikimedia",
+   "license": "CC BY-SA 3.0",
+   "creator": "Shailesh_telang",
+   "page": "https://commons.wikimedia.org/wiki/File:Electrical_panels_at_co-generation_plant_at_Maharashtra,_India.jpg"
+  },
+  {
+   "alt": "Switchgear panels with meters, relays and selector switches",
+   "source": "wikimedia",
+   "license": "pdm",
+   "creator": "Mainstreetmark at English Wikipedia",
+   "page": "https://commons.wikimedia.org/wiki/File:IndustrialSwitchgear.JPG"
+  },
+  {
+   "alt": "Main distribution panel with breakers and safety labels",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Zaereth",
+   "page": "https://commons.wikimedia.org/wiki/File:Electrical_Main_and_distribution_panel_for_480_volt.JPG"
+  },
+  {
+   "alt": "Open switch room with busbars and isolators",
+   "source": "wikimedia",
+   "license": "CC BY 4.0",
+   "creator": "Ger Hagens",
+   "page": "https://commons.wikimedia.org/wiki/File:Schakelruimte.jpg"
+  },
+  {
+   "alt": "Transfer switch and distribution cabinets in an electrical room",
+   "source": "wikimedia",
+   "license": "cc0",
+   "creator": "燈火闌珊處",
+   "page": "https://commons.wikimedia.org/wiki/File:Electrical_Equipments_of_Z.S.Senior_High_School_2011-3-30.JPG"
+  }
+ ],
+ "peb": [
+  {
+   "alt": "Inside a large steel warehouse shed with portal frames",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Ganesh Dhamodkar",
+   "page": "https://commons.wikimedia.org/wiki/File:Paddy_stored_in_warehouse.jpg"
+  },
+  {
+   "alt": "Steel building clad in insulated sandwich panels, India",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Nikhil Gupta",
+   "page": "https://commons.wikimedia.org/wiki/File:Industrial_building_clad_in_PUF_sandwich_panels,_India.jpg"
+  },
+  {
+   "alt": "Factory hall in a steel building with crane runways",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Mohsina Faiz",
+   "page": "https://commons.wikimedia.org/wiki/File:High_Pressure_Die_Casting_Bay-Urse_Plant.jpg"
+  },
+  {
+   "alt": "Crew lifting roof sections into place with a crane",
+   "source": "wikimedia",
+   "license": "pdm",
+   "creator": "Cotton Puryear",
+   "page": "https://commons.wikimedia.org/wiki/File:Airmen_from_203rd_RED_HORSE_Squadron_scheduled_to_return_from_overseas_duty_DVIDS469900.jpg"
+  },
+  {
+   "alt": "Goods on pallets inside a warehouse",
+   "source": "wikimedia",
+   "license": "cc0",
+   "creator": "Encik Tekateki",
+   "page": "https://commons.wikimedia.org/wiki/File:Phone_Incoming_Components_in_Warehouse.jpg"
   }
  ],
  "pestcontrol": [
@@ -3629,6 +4210,7 @@
  "pharma": [
   {
    "alt": "A lime green generic medicine pill shot on a white background",
+   "desc": "A green medicine pill on a white background",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Subhrajyoti07",
@@ -3636,6 +4218,7 @@
   },
   {
    "alt": "Small device to count pills manually",
+   "desc": "Small tray for counting pills",
    "source": "wikimedia",
    "license": "CC BY-SA 3.0",
    "creator": "User:Mattes",
@@ -3643,6 +4226,7 @@
   },
   {
    "alt": "Tablets pills medicine medical waste",
+   "desc": "Tablets and medicine strips",
    "source": "wikimedia",
    "license": "CC BY 3.0",
    "creator": "Pöllö",
@@ -3650,6 +4234,7 @@
   },
   {
    "alt": "A collection of generic medicine pills on a white background",
+   "desc": "Medicine pills on a white background",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Subhrajyoti07",
@@ -3657,6 +4242,7 @@
   },
   {
    "alt": "Pill Organizer With Vitamins And Medicines",
+   "desc": "Pill organiser with vitamins and medicines",
    "source": "wikimedia",
    "license": "cc0",
    "creator": "Stevepb",
@@ -3664,6 +4250,7 @@
   },
   {
    "alt": "A generic white medicine pill on a white background",
+   "desc": "A white medicine pill on a white background",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Subhrajyoti07",
@@ -3671,6 +4258,7 @@
   },
   {
    "alt": "Medicine Pill Dry Case. (47837958272)",
+   "desc": "Medicine pill case",
    "source": "wikimedia",
    "license": "CC BY 2.0",
    "creator": "MIKI Yoshihito from Sapporo City,Hokkaido., JAPAN",
@@ -3738,6 +4326,7 @@
  "photography": [
   {
    "alt": "Young muslim woman in the Thar desert near Jaisalmer, India",
+   "desc": "Young woman in the desert",
    "source": "wikimedia",
    "license": "CC BY-SA 3.0",
    "creator": "Paulrudd",
@@ -3745,6 +4334,7 @@
   },
   {
    "alt": "Woman harvesting wheat, Raisen district, Madhya Pradesh, India ggia version",
+   "desc": "Woman harvesting wheat",
    "source": "wikimedia",
    "license": "CC BY-SA 3.0",
    "creator": "Yann Forget",
@@ -3752,6 +4342,7 @@
   },
   {
    "alt": "A photographer at University Beach, Pondicherry",
+   "desc": "Photographer on a beach",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Satdeep Gill",
@@ -3759,6 +4350,7 @@
   },
   {
    "alt": "India-0037 - Flickr - archer10 (Dennis)",
+   "desc": "Street photograph",
    "source": "wikimedia",
    "license": "CC BY-SA 2.0",
    "creator": "Dennis G. Jarvis",
@@ -3766,6 +4358,7 @@
   },
   {
    "alt": "White-throated Kingfisher in Ludhiana district, Punjab 03",
+   "desc": "Kingfisher",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Satdeep Gill",
@@ -3773,6 +4366,7 @@
   },
   {
    "alt": "Krishna Pushkarani - Hampi Ruins",
+   "desc": "Stepped temple tank",
    "source": "wikimedia",
    "license": "CC BY-SA 3.0",
    "creator": "Dey.sandip",
@@ -3780,6 +4374,7 @@
   },
   {
    "alt": "Catopsilia pyranthe male, Burdwan, West Bengal, India 14 09 2012",
+   "desc": "Butterfly",
    "source": "wikimedia",
    "license": "CC BY-SA 3.0",
    "creator": "\nJoydeep\n\n",
@@ -3787,6 +4382,7 @@
   },
   {
    "alt": "Blackbuck in Tal Chhapar Sanctuary November 2025 by Tisha Mukherjee 01",
+   "desc": "Blackbuck antelope",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Tisha Mukherjee",
@@ -3912,6 +4508,7 @@
  "printing": [
   {
    "alt": "Screen printing demonstration at TEDxUTM",
+   "desc": "Screen printing demonstration",
    "source": "wikimedia",
    "license": "cc0",
    "creator": "Ahmad Ali Karim",
@@ -3919,6 +4516,7 @@
   },
   {
    "alt": "Printing at Bay View Printing Company",
+   "desc": "Printing press",
    "source": "wikimedia",
    "license": "CC BY 4.0",
    "creator": "Caelb375",
@@ -3926,6 +4524,7 @@
   },
   {
    "alt": "A Mitsubishi printing press in a printing company in Euljiro printing alley",
+   "desc": "Printing press in a print shop",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Aaaatu",
@@ -3933,6 +4532,7 @@
   },
   {
    "alt": "Another printing company in Euljiro",
+   "desc": "Print shop",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Aaaatu",
@@ -3940,6 +4540,7 @@
   },
   {
    "alt": "OSCAL 2017 silkscreen printed materials 26",
+   "desc": "Screen printed materials",
    "source": "wikimedia",
    "license": "CC BY 4.0",
    "creator": "Manolis Angelakis",
@@ -3947,6 +4548,7 @@
   },
   {
    "alt": "Toshiba e-STUDIO6529A Printer",
+   "desc": "Office printer",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Gogerr",
@@ -3954,6 +4556,7 @@
   },
   {
    "alt": "A printing company in Euljiro printing alley, printing operator working on quality control",
+   "desc": "Printing operator checking quality",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Aaaatu",
@@ -3961,6 +4564,7 @@
   },
   {
    "alt": "Printing demo at Cherryburn",
+   "desc": "Printing demonstration",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Ian Alexander",
@@ -4005,6 +4609,7 @@
   },
   {
    "alt": "Two blue water meters on a matte red painted brick facade with pipes in Seoul",
+   "desc": "Two water meters on a brick wall with pipes",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Basile Morin",
@@ -4056,6 +4661,7 @@
   },
   {
    "alt": "Modern House Eraviputhenthurai Mar24 A7C 10232",
+   "desc": "Modern house",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "\n\n\nThis Photo was taken by Timothy A. Gonsalves.  Feel free to use my photos, bu",
@@ -4077,6 +4683,7 @@
   },
   {
    "alt": "Modern House Eraviputhenthurai Mar24 A7C 10223",
+   "desc": "Modern house",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "\n\n\nThis Photo was taken by Timothy A. Gonsalves.  Feel free to use my photos, bu",
@@ -4202,6 +4809,7 @@
  "restaurant": [
   {
    "alt": "Restaurant in Place D'Youville, Quebec City",
+   "desc": "Restaurant",
    "source": "wikimedia",
    "license": "cc0",
    "creator": "Wilfredo Rodríguez (Wilfredor)",
@@ -4209,6 +4817,7 @@
   },
   {
    "alt": "Restaurant at Rococco Ashwem Goa India 2012",
+   "desc": "Restaurant",
    "source": "wikimedia",
    "license": "CC BY-SA 2.0",
    "creator": "Ankur P",
@@ -4216,6 +4825,7 @@
   },
   {
    "alt": "Waldorf's (Chinese restaurant), Kolkata, India (2791383495)",
+   "desc": "Restaurant dining room",
    "source": "wikimedia",
    "license": "CC BY-SA 2.0",
    "creator": "Tilemahos Efthimiadis",
@@ -4223,6 +4833,7 @@
   },
   {
    "alt": "Bridge-restaurant-kurnool",
+   "desc": "Restaurant",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Amit Srivstava",
@@ -4230,6 +4841,7 @@
   },
   {
    "alt": "Restaurant room of Amantaka luxury Resort & Hotel in Luang Prabang Laos",
+   "desc": "Restaurant dining room",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Basile Morin",
@@ -4237,6 +4849,7 @@
   },
   {
    "alt": "Waldorf's (Chinese restaurant), Kolkata, India (2791385367)",
+   "desc": "Restaurant dining room",
    "source": "wikimedia",
    "license": "CC BY-SA 2.0",
    "creator": "Tilemahos Efthimiadis",
@@ -4244,6 +4857,7 @@
   },
   {
    "alt": "At a village restaurant in Goa, India. Sharada at Bambolim village. 6",
+   "desc": "Village restaurant",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Fredericknoronha",
@@ -4251,6 +4865,7 @@
   },
   {
    "alt": "\"A\" Lodi Garden restaurant, New Delhi India 2012",
+   "desc": "Garden restaurant",
    "source": "wikimedia",
    "license": "CC BY-SA 2.0",
    "creator": "Laura Blankenship",
@@ -4260,6 +4875,7 @@
  "salon": [
   {
    "alt": "Hairstylist at Paris Fashion Week 2019",
+   "desc": "Hairstylist at work",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Rohit Verma ",
@@ -4267,6 +4883,7 @@
   },
   {
    "alt": "A hairdresser at work in Ivory Coast",
+   "desc": "Hairdresser at work",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Melchisedek ABAKA",
@@ -4274,6 +4891,7 @@
   },
   {
    "alt": "Peluquero de la Ciudad de México",
+   "desc": "Barber at work",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Ehécatl Cabrera",
@@ -4281,6 +4899,7 @@
   },
   {
    "alt": "Seven Sisters hairdresser at work (close-up)",
+   "desc": "Hairdresser at work",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "James Ó Nuanáin",
@@ -4288,6 +4907,7 @@
   },
   {
    "alt": "Coiffeuse Douala1",
+   "desc": "Hairdresser at work",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Hnkamwa",
@@ -4295,6 +4915,7 @@
   },
   {
    "alt": "HaircutMOZ",
+   "desc": "Haircut",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Hanninnha24",
@@ -4302,6 +4923,7 @@
   },
   {
    "alt": "Seven Sisters hairdresser at work",
+   "desc": "Hairdresser at work",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "James Ó Nuanáin",
@@ -4311,6 +4933,7 @@
  "school": [
   {
    "alt": "A science classroom at Lee University in Cleveland, Tennessee, United States 04",
+   "desc": "Science classroom",
    "source": "wikimedia",
    "license": "CC BY 4.0",
    "creator": "Harrison Keely",
@@ -4318,6 +4941,7 @@
   },
   {
    "alt": "Professor and students in a university classroom in Tennessee",
+   "desc": "Teacher and students in a classroom",
    "source": "wikimedia",
    "license": "CC BY 4.0",
    "creator": "Harrison Keely",
@@ -4325,6 +4949,7 @@
   },
   {
    "alt": "A high school classroom in North Carolina 04",
+   "desc": "Classroom",
    "source": "wikimedia",
    "license": "CC BY 4.0",
    "creator": "Harrison Keely",
@@ -4332,6 +4957,7 @@
   },
   {
    "alt": "Empty classroom 2020",
+   "desc": "Empty classroom",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Dobrislava",
@@ -4339,6 +4965,7 @@
   },
   {
    "alt": "Students in a high school classroom in North Carolina 09",
+   "desc": "Students in a classroom",
    "source": "wikimedia",
    "license": "CC BY 4.0",
    "creator": "Harrison Keely",
@@ -4346,6 +4973,7 @@
   },
   {
    "alt": "A computer science classroom at Lee University in Cleveland, Tennessee, United States 02",
+   "desc": "Computer classroom",
    "source": "wikimedia",
    "license": "CC BY 4.0",
    "creator": "Harrison Keely",
@@ -4353,6 +4981,7 @@
   },
   {
    "alt": "Classroom at Rensselaer Polytechnic Institute",
+   "desc": "Classroom",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Kenneth C. Zirkel",
@@ -4360,6 +4989,7 @@
   },
   {
    "alt": "A Hayesville High School classroom in Clay County, N.C., in 2004",
+   "desc": "Classroom",
    "source": "wikimedia",
    "license": "CC BY 4.0",
    "creator": "Harrison Keely",
@@ -4369,6 +4999,7 @@
  "security": [
   {
    "alt": "Security camera, September 2018",
+   "desc": "Security camera",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Cody Logan",
@@ -4376,6 +5007,7 @@
   },
   {
    "alt": "Security Team",
+   "desc": "Security team",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Shahir Chundra",
@@ -4383,6 +5015,7 @@
   },
   {
    "alt": "Shanghai Greenway CCTV Cameras",
+   "desc": "CCTV cameras",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Lukys1",
@@ -4390,6 +5023,7 @@
   },
   {
    "alt": "Vandal dome-style security camera next to signage on exterior of Target store",
+   "desc": "Dome security camera on a wall",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Myotus",
@@ -4397,6 +5031,7 @@
   },
   {
    "alt": "Padlock 7642",
+   "desc": "Padlock",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "ImagePerson",
@@ -4404,6 +5039,7 @@
   },
   {
    "alt": "UC Syd, CCTV camera",
+   "desc": "CCTV camera",
    "source": "wikimedia",
    "license": "CC BY-SA 2.0",
    "creator": "Kent Madsen",
@@ -4411,10 +5047,194 @@
   },
   {
    "alt": "Closed-circuit television (CCTV) cameras",
+   "desc": "CCTV cameras",
    "source": "wikimedia",
    "license": "cc0",
    "creator": "Fourhazzy",
    "page": "https://commons.wikimedia.org/wiki/File:Closed-circuit_television_(CCTV)_cameras.jpg"
+  }
+ ],
+ "shophandicraft": [
+  {
+   "alt": "Shelves of hand-painted blue pottery in Jaipur",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Atcelsius",
+   "page": "https://commons.wikimedia.org/wiki/File:Blue_pottery_from_Jaipur_2.jpg"
+  },
+  {
+   "alt": "Handicrafts stall with bags, toys and brass pieces",
+   "source": "wikimedia",
+   "license": "CC BY-SA 3.0",
+   "creator": "MikeLynch",
+   "page": "https://commons.wikimedia.org/wiki/File:Indian_handicrafts_stall.jpg"
+  },
+  {
+   "alt": "Polished brass oil lamp",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Gausanchennai",
+   "page": "https://commons.wikimedia.org/wiki/File:Brass_lamp.jpg"
+  },
+  {
+   "alt": "Mosaic glass tea light holder glowing",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Atcelsius",
+   "page": "https://commons.wikimedia.org/wiki/File:Blue_pottery_from_Jaipur_8.jpg"
+  },
+  {
+   "alt": "Akash kandil paper lanterns for Diwali",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Prashantpardeshi21",
+   "page": "https://commons.wikimedia.org/wiki/File:Indian_lanterns.JPG"
+  }
+ ],
+ "shopkids": [
+  {
+   "alt": "Wooden toys from Channapatna on display",
+   "source": "wikimedia",
+   "license": "CC BY-SA 3.0",
+   "creator": "Pratheepps",
+   "page": "https://commons.wikimedia.org/wiki/File:Wooden_toys_(cropped).JPG"
+  },
+  {
+   "alt": "Artisans turning wooden toys on lathes in Channapatna",
+   "source": "wikimedia",
+   "license": "CC BY-SA 3.0",
+   "creator": "KartikMistry",
+   "page": "https://commons.wikimedia.org/wiki/File:Channapatna_toys_artists.jpg"
+  },
+  {
+   "alt": "Lacquered wooden toys in red and cream",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "MaximusPrasad",
+   "page": "https://commons.wikimedia.org/wiki/File:Channapatna_toys06.jpg"
+  },
+  {
+   "alt": "Baby clothes laid out on a table",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "nadimre",
+   "page": "https://commons.wikimedia.org/wiki/File:Baby_Clothes_Clothes_my_parents_sent.jpg"
+  },
+  {
+   "alt": "Hand-painted wooden fruit toys from Nirmal",
+   "source": "wikimedia",
+   "license": "CC BY-SA 3.0",
+   "creator": "Adityamadhav83",
+   "page": "https://commons.wikimedia.org/wiki/File:Nirmal_wooden_Toys_01.jpg"
+  },
+  {
+   "alt": "Artisan painting a wooden doll",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "MaximusPrasad",
+   "page": "https://commons.wikimedia.org/wiki/File:Channapatna_toys53.jpg"
+  }
+ ],
+ "shopsarees": [
+  {
+   "alt": "Shelves of folded silk and cotton sarees in a shop",
+   "source": "wikimedia",
+   "license": "CC BY-SA 2.0",
+   "creator": "screaming_monkey",
+   "page": "https://commons.wikimedia.org/wiki/File:Shelves_from_a_Saree_shop_(6543977625).jpg"
+  },
+  {
+   "alt": "Weaver at a handloom weaving a saree with a gold border",
+   "source": "wikimedia",
+   "license": "CC BY 3.0",
+   "creator": "Biswarup Ganguly",
+   "page": "https://commons.wikimedia.org/wiki/File:Weaving_Tant_Saree_by_Handloom_-_2_Natun_Phulia_-_Nadia_2016-11-12_1808.JPG"
+  },
+  {
+   "alt": "Silk saree with a zari border on the loom in Kanchipuram",
+   "source": "wikimedia",
+   "license": "CC BY 2.0",
+   "creator": "Kamal Venkit",
+   "page": "https://commons.wikimedia.org/wiki/File:Silk_saree_on_the_making_at_Kanchipuram_(7642281054).jpg"
+  },
+  {
+   "alt": "Checked silk cotton saree in bright colours",
+   "source": "wikimedia",
+   "license": "CC BY 4.0",
+   "creator": "En.saravanan",
+   "page": "https://commons.wikimedia.org/wiki/File:Koorai_silk_saree_6.jpg"
+  },
+  {
+   "alt": "Saree stall with draped sarees at a crafts fair",
+   "source": "wikimedia",
+   "license": "cc0",
+   "creator": "Vis M",
+   "page": "https://commons.wikimedia.org/wiki/File:Saree_shop_at_Shilparamam_2023.jpg"
+  },
+  {
+   "alt": "Saree shop with handwoven sarees on display",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Fahad Faisal",
+   "page": "https://commons.wikimedia.org/wiki/File:Jamdani_Saree_shop_in_sonargaon.jpg"
+  },
+  {
+   "alt": "Woman weaving on a traditional handloom in Assam",
+   "source": "wikimedia",
+   "license": "CC BY 2.5",
+   "creator": "Deepraj",
+   "page": "https://commons.wikimedia.org/wiki/File:Assamese_woman_using_traditional_handloom.jpg"
+  },
+  {
+   "alt": "Pink and green checked saree",
+   "source": "wikimedia",
+   "license": "CC BY 4.0",
+   "creator": "En.saravanan",
+   "page": "https://commons.wikimedia.org/wiki/File:Koorai_silk_saree_5.jpg"
+  }
+ ],
+ "shopspices": [
+  {
+   "alt": "A spice market in Old Delhi",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Aktron",
+   "page": "https://commons.wikimedia.org/wiki/File:Nové_Dillí,_Swami_Vivekanand_Margh,_tržnice.jpg"
+  },
+  {
+   "alt": "Hillside farm with cardamom plants in India",
+   "source": "wikimedia",
+   "license": "CC BY 2.0",
+   "creator": "Marc Shandro",
+   "page": "https://commons.wikimedia.org/wiki/File:Cardamom_plants,_India.jpg"
+  },
+  {
+   "alt": "Green and black cardamom pods on a plate",
+   "source": "wikimedia",
+   "license": "CC BY-SA 3.0",
+   "creator": "Autopilot",
+   "page": "https://commons.wikimedia.org/wiki/File:Black_and_green_cardamom.jpg"
+  },
+  {
+   "alt": "Turmeric powder in a wooden bowl",
+   "source": "wikimedia",
+   "license": "CC BY 2.0",
+   "creator": "formulatehealth",
+   "page": "https://commons.wikimedia.org/wiki/File:Turmeric_Powder_Spelled_Out.jpg"
+  },
+  {
+   "alt": "Jaggery powder",
+   "source": "wikimedia",
+   "license": "CC BY-SA 3.0",
+   "creator": "Fritzs",
+   "page": "https://commons.wikimedia.org/wiki/File:Jaggery.JPG"
+  },
+  {
+   "alt": "Jaggery cubes in a white bowl",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Mangosapiens",
+   "page": "https://commons.wikimedia.org/wiki/File:Jaggery_cubes.jpg"
   }
  ],
  "skills": [
@@ -4536,6 +5356,7 @@
  "solar": [
   {
    "alt": "Solar power panels in periyar university salem",
+   "desc": "Solar power panels",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Thamizhpparithi Maari",
@@ -4543,6 +5364,7 @@
   },
   {
    "alt": "Power backup for solar panels near Leh (4337361606)",
+   "desc": "Solar panels with power backup",
    "source": "wikimedia",
    "license": "CC BY-SA 2.0",
    "creator": "Kiran Jonnalagadda from Bangalore, India",
@@ -4550,6 +5372,7 @@
   },
   {
    "alt": "Solar Power Plant",
+   "desc": "Solar power plant",
    "source": "wikimedia",
    "license": "pdm",
    "creator": "Ggn77",
@@ -4557,6 +5380,7 @@
   },
   {
    "alt": "Sustainability Solar Panel",
+   "desc": "Solar panel",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Wikieditor11221",
@@ -4564,6 +5388,7 @@
   },
   {
    "alt": "Solar panels near Leh (4336619499)",
+   "desc": "Solar panels",
    "source": "wikimedia",
    "license": "CC BY-SA 2.0",
    "creator": "Kiran Jonnalagadda from Bangalore, India",
@@ -4571,6 +5396,7 @@
   },
   {
    "alt": "Solar panels in India",
+   "desc": "Solar panels",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "User: Manjunatha G, WELL Labs",
@@ -4578,6 +5404,7 @@
   },
   {
    "alt": "Solar panels at the Goa Science Centre, Miramar, circa 2006 4",
+   "desc": "Solar panels",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Fredericknoronha",
@@ -4585,6 +5412,7 @@
   },
   {
    "alt": "Solar Panel Flat",
+   "desc": "Flat solar panel",
    "source": "wikimedia",
    "license": "CC BY-SA 3.0",
    "creator": "Ranjithsiji",
@@ -4594,6 +5422,7 @@
  "steel": [
   {
    "alt": "US Army soldier welding two metal pieces, Fort Gregg-Adams, Virginia, March 2025",
+   "desc": "Welder joining two metal pieces",
    "source": "wikimedia",
    "license": "pdm",
    "creator": "Juan F. Jimenez, Army",
@@ -4601,6 +5430,7 @@
   },
   {
    "alt": "Welding activities by young man",
+   "desc": "Young man welding",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "KelvinJM",
@@ -4608,6 +5438,7 @@
   },
   {
    "alt": "Welding window burglar proof 1",
+   "desc": "Welding a window grille",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Kambai Akau",
@@ -4615,6 +5446,7 @@
   },
   {
    "alt": "Welding window burglar proof 2",
+   "desc": "Welding a window grille",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Kambai Akau",
@@ -4622,6 +5454,7 @@
   },
   {
    "alt": "Welding pipe",
+   "desc": "Welding a pipe",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Newfoundlandguy",
@@ -4629,6 +5462,7 @@
   },
   {
    "alt": "Welding Aluminium Picture Frame",
+   "desc": "Welding an aluminium frame",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Art Graphics",
@@ -4636,6 +5470,7 @@
   },
   {
    "alt": "Welding man",
+   "desc": "Welder at work",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Myousry6666",
@@ -4643,6 +5478,7 @@
   },
   {
    "alt": "Welding with precision 17",
+   "desc": "Precision welding",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Martin Hipangwa",
@@ -4652,6 +5488,7 @@
  "studyabroad": [
   {
    "alt": "Indian Biometric Passport (2026) 01",
+   "desc": "Indian passport",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Gpkp",
@@ -4659,6 +5496,7 @@
   },
   {
    "alt": "Indian Biometric Passport (2026) 02",
+   "desc": "Indian passport",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Gpkp",
@@ -4666,6 +5504,7 @@
   },
   {
    "alt": "Indian Passport 01",
+   "desc": "Indian passport",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Gpkp",
@@ -4673,6 +5512,7 @@
   },
   {
    "alt": "Four Different Passports",
+   "desc": "Four passports",
    "source": "wikimedia",
    "license": "cc0",
    "creator": "Horizon206",
@@ -4680,6 +5520,7 @@
   },
   {
    "alt": "Indian Passport 03",
+   "desc": "Indian passport",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Gpkp",
@@ -4687,6 +5528,7 @@
   },
   {
    "alt": "Travel (67916263)",
+   "desc": "Travel",
    "source": "wikimedia",
    "license": "CC BY 3.0",
    "creator": "\nRavi Kumar",
@@ -4694,6 +5536,7 @@
   },
   {
    "alt": "Russian passport with stamps",
+   "desc": "Passport with stamps",
    "source": "wikimedia",
    "license": "cc0",
    "creator": "ChelizTolyattida",
@@ -4701,6 +5544,7 @@
   },
   {
    "alt": "Indian Passport Type",
+   "desc": "Indian passport",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Vikassinghhhh",
@@ -4747,6 +5591,7 @@
  "temple": [
   {
    "alt": "Brihadisvara Temple during Maha Shivaratri-WUS03611 (edit)",
+   "desc": "Temple during a festival",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Original:  Rainer Halama\nDerivative work:  UnpetitproleX",
@@ -4754,6 +5599,7 @@
   },
   {
    "alt": "Khandoba temple Pune",
+   "desc": "Temple",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "PKharote",
@@ -4761,6 +5607,7 @@
   },
   {
    "alt": "Shiva Temple Chittaurgarh Fort",
+   "desc": "Temple inside a fort",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Navneet Sharma",
@@ -4768,6 +5615,7 @@
   },
   {
    "alt": "Bageshwori Temple (3)",
+   "desc": "Temple",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Bijay chaurasia",
@@ -4775,6 +5623,7 @@
   },
   {
    "alt": "Temple 49",
+   "desc": "Temple",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Kamalimaddy",
@@ -4782,6 +5631,7 @@
   },
   {
    "alt": "Phimeanakas, Angkor Thom, Camboya, 2013-08-16, DD 12",
+   "desc": "Ancient stone temple",
    "source": "wikimedia",
    "license": "CC BY-SA 3.0",
    "creator": "Diego Delso",
@@ -4849,6 +5699,7 @@
  "travel": [
   {
    "alt": "Ella travel the hill country 25",
+   "desc": "Travel in the hill country",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Nisal Senanayaka",
@@ -4856,6 +5707,7 @@
   },
   {
    "alt": "Ella travel the hill country 11",
+   "desc": "Travel in the hill country",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Nisal Senanayaka",
@@ -4863,6 +5715,7 @@
   },
   {
    "alt": "Ella travel the hill country 04",
+   "desc": "Travel in the hill country",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Nisal Senanayaka",
@@ -4870,6 +5723,7 @@
   },
   {
    "alt": "Ella travel the hill country 16",
+   "desc": "Travel in the hill country",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Nisal Senanayaka",
@@ -4877,6 +5731,7 @@
   },
   {
    "alt": "Unforgettable travel EL JEEM",
+   "desc": "Travel",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "R.maabid",
@@ -4884,6 +5739,7 @@
   },
   {
    "alt": "Ella travel the hill country 01",
+   "desc": "Travel in the hill country",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Nisal Senanayaka",
@@ -4891,6 +5747,7 @@
   },
   {
    "alt": "Ella travel the hill country 03",
+   "desc": "Travel in the hill country",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Nisal Senanayaka",
@@ -4898,6 +5755,7 @@
   },
   {
    "alt": "Ella travel the hill country 18",
+   "desc": "Travel in the hill country",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Nisal Senanayaka",
@@ -4941,9 +5799,47 @@
    "page": "https://commons.wikimedia.org/wiki/File:Cricket_ball_and_wicket_at_Takeley_Cricket_Club_ground,_Essex,_England_02.jpg"
   }
  ],
+ "valves": [
+  {
+   "alt": "Cast steel ball valves in a valve factory",
+   "source": "wikimedia",
+   "license": "CC BY 3.0",
+   "creator": "Heather Smith",
+   "page": "https://commons.wikimedia.org/wiki/File:Ball-Valves--The-Alloy-Valve-Stockist-WCB.jpg"
+  },
+  {
+   "alt": "Large flanged ball valve with gear operator ready for dispatch",
+   "source": "wikimedia",
+   "license": "CC BY 3.0",
+   "creator": "Heather Smith",
+   "page": "https://commons.wikimedia.org/wiki/File:Ball-valve--The-Alloy-Valve-Stockist.JPG"
+  },
+  {
+   "alt": "Welded body ball valve fitted on a buried pipeline",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Arian petro idea",
+   "page": "https://commons.wikimedia.org/wiki/File:Fully_Welded_Body_Ball_Valve.JPG"
+  },
+  {
+   "alt": "Forged steel ball valve with lever",
+   "source": "wikimedia",
+   "license": "CC BY-SA 3.0",
+   "creator": "Heather Smith",
+   "page": "https://commons.wikimedia.org/wiki/File:A890-4A-valves.jpg"
+  },
+  {
+   "alt": "Flanged stainless steel ball valve",
+   "source": "wikimedia",
+   "license": "CC BY 3.0",
+   "creator": "HS",
+   "page": "https://commons.wikimedia.org/wiki/File:Hastelloy_Ball_valve.jpg"
+  }
+ ],
  "yoga": [
   {
    "alt": "Sinemorec - Butamiata beach (by Pudelek)",
+   "desc": "Beach",
    "source": "wikimedia",
    "license": "CC BY-SA 3.0",
    "creator": "Pudelek (Marcin Szala)",
@@ -4951,6 +5847,7 @@
   },
   {
    "alt": "Yoga Teacher Training India - Shiva Tattva Yoga, Rishikesh",
+   "desc": "Yoga teacher training",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Shivatattvayoga",
@@ -4958,6 +5855,7 @@
   },
   {
    "alt": "Yoga in Seoul - 2021 (P1085151)",
+   "desc": "Yoga class",
    "source": "wikimedia",
    "license": "CC BY 2.0",
    "creator": "jodukrae",
@@ -4965,6 +5863,7 @@
   },
   {
    "alt": "Yoga participants at yoga complex in Jindal Naturecure Institute , Bangalore , India 03",
+   "desc": "Yoga participants",
    "source": "wikimedia",
    "license": "CC BY 4.0",
    "creator": "Harvinder Chandigarh",
@@ -4972,6 +5871,7 @@
   },
   {
    "alt": "Yoga in Seoul - 2021 (P1085186)",
+   "desc": "Yoga class",
    "source": "wikimedia",
    "license": "CC BY 2.0",
    "creator": "jodukrae",
@@ -4979,6 +5879,7 @@
   },
   {
    "alt": "Meditation Centre, NISER",
+   "desc": "Meditation centre",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Amiwins",
@@ -4986,6 +5887,7 @@
   },
   {
    "alt": "Group meditation by East Coast Beach, Singapore",
+   "desc": "Group meditation by the beach",
    "source": "wikimedia",
    "license": "CC BY-SA 4.0",
    "creator": "Zcognito",
@@ -4993,158 +5895,11 @@
   },
   {
    "alt": "Kundalini Yoga Teacher Training in Rishikesh",
+   "desc": "Yoga teacher training",
    "source": "wikimedia",
    "license": "CC BY 4.0",
    "creator": "Yogasadhanaguru",
    "page": "https://commons.wikimedia.org/wiki/File:Kundalini_Yoga_Teacher_Training_in_Rishikesh.jpg"
-  }
- ],
- "ceramics": [
-  {
-   "alt": "Tile firing kiln line in a ceramics factory",
-   "source": "wikimedia",
-   "license": "pdm",
-   "creator": "eurotiles",
-   "page": "https://commons.wikimedia.org/wiki/File:Firing.jpg"
-  },
-  {
-   "alt": "Large hall with a fresh vitrified tile floor",
-   "source": "wikimedia",
-   "license": "CC BY-SA 2.0",
-   "creator": "MunicipioPinas from Piñas, Ecuador",
-   "page": "https://commons.wikimedia.org/wiki/File:159_sede_Gremio_de_mecanicos_(12524359773).jpg"
-  },
-  {
-   "alt": "Stacks of glazed ceramic tiles at a factory yard",
-   "source": "wikimedia",
-   "license": "CC BY-SA 4.0",
-   "creator": "Goran tek-en",
-   "page": "https://commons.wikimedia.org/wiki/File:Ceramic_tiles_france.jpg"
-  },
-  {
-   "alt": "Six glazed wall tile designs side by side",
-   "source": "wikimedia",
-   "license": "cc0",
-   "creator": "Lili Arsova",
-   "page": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B5%D1%80%D0%B0%D0%BC%D0%B8%D1%87%D0%BA%D0%B8_%D0%BF%D0%BB%D0%BE%D1%87%D0%BA%D0%B8_%D1%80%D0%B0%D0%B7%D0%BB%D0%B8%D1%87%D0%BD%D0%BD%D0%B8_%D0%B4%D0%B5%D0%B7%D0%B5%D0%BD%D0%B8.jpg"
-  },
-  {
-   "alt": "Close view of a laid porcelain floor tile grid",
-   "source": "wikimedia",
-   "license": "CC BY-SA 3.0",
-   "creator": "PJM",
-   "page": "https://commons.wikimedia.org/wiki/File:6%22x6%22_porcelain_floor_tiles.jpg"
-  }
- ],
- "cnc": [
-  {
-   "alt": "Deep hole drilling on a machining centre",
-   "source": "wikimedia",
-   "license": "pdm",
-   "creator": "Millermaster",
-   "page": "https://commons.wikimedia.org/wiki/File:Tiefbohren_auf_Bearbeitungszentrum.JPG"
-  },
-  {
-   "alt": "Dial gauge checking a shaft on a lathe",
-   "source": "wikimedia",
-   "license": "CC BY-SA 4.0",
-   "creator": "David English",
-   "page": "https://commons.wikimedia.org/wiki/File:Dial_Indicator_in_Use.jpg"
-  },
-  {
-   "alt": "Turned steel parts packed in trays",
-   "source": "wikimedia",
-   "license": "CC BY-SA 4.0",
-   "creator": "Whoisjohngalt",
-   "page": "https://commons.wikimedia.org/wiki/File:Lampin_Components_1.jpg"
-  },
-  {
-   "alt": "Machined flange with internal splines",
-   "source": "wikimedia",
-   "license": "CC BY-SA 2.0 de",
-   "creator": "Dirk Gräfe",
-   "page": "https://commons.wikimedia.org/wiki/File:Kupplungsnabe_mit_Innenverzahnung01.JPG"
-  },
-  {
-   "alt": "Machined shaft with knurl, flats and splines",
-   "source": "wikimedia",
-   "license": "CC BY-SA 3.0",
-   "creator": "Sofree",
-   "page": "https://commons.wikimedia.org/wiki/File:Barra_de_aluminio_mecanizada.jpg"
-  }
- ],
- "dyes": [
-  {
-   "alt": "Pipework and columns at a chemical plant",
-   "source": "wikimedia",
-   "license": "CC BY-SA 4.0",
-   "creator": "2JCP",
-   "page": "https://commons.wikimedia.org/wiki/File:Renewable_-_CCS.jpg"
-  },
-  {
-   "alt": "Sacks of coloured dye powder",
-   "source": "wikimedia",
-   "license": "CC BY-SA 3.0",
-   "creator": "Mark Ahsmann",
-   "page": "https://commons.wikimedia.org/wiki/File:20131205_Istanbul_204.jpg"
-  },
-  {
-   "alt": "Open bags of dye and pigment powders",
-   "source": "wikimedia",
-   "license": "CC BY 2.0",
-   "creator": "Gustavo Jeronimo",
-   "page": "https://commons.wikimedia.org/wiki/File:Dyes_at_a_market_in_Osh.jpg"
-  },
-  {
-   "alt": "Air treatment unit beside a chemical plant",
-   "source": "wikimedia",
-   "license": "CC BY-SA 4.0",
-   "creator": "Echo-technology",
-   "page": "https://commons.wikimedia.org/wiki/File:RTO_WITH_HEAT_RECOVERY.jpg"
-  },
-  {
-   "alt": "Process pipe racks at a chemical plant",
-   "source": "wikimedia",
-   "license": "CC BY-SA 3.0",
-   "creator": "Hermann Luyken",
-   "page": "https://commons.wikimedia.org/wiki/File:1998.11.16_Pipes.jpg"
-  }
- ],
- "brass": [
-  {
-   "alt": "Brass valve body and fittings laid out part by part",
-   "source": "wikimedia",
-   "license": "cc0",
-   "creator": "Royonx",
-   "page": "https://commons.wikimedia.org/wiki/File:Robinet_PETAVIT_(d%C3%A9tail).jpg"
-  },
-  {
-   "alt": "Close view of machined brass gears",
-   "source": "wikimedia",
-   "license": "CC BY 3.0",
-   "creator": "SomeDriftwood",
-   "page": "https://commons.wikimedia.org/wiki/File:Clock_Cogs.jpg"
-  },
-  {
-   "alt": "Brass sampling cock with flange",
-   "source": "wikimedia",
-   "license": "CC BY-SA 3.0",
-   "creator": "Elmschrat",
-   "page": "https://commons.wikimedia.org/wiki/File:00_BMA_Automation_Sampling_cock.JPG"
-  },
-  {
-   "alt": "Small machined brass blocks and pins",
-   "source": "wikimedia",
-   "license": "CC BY-SA 3.0",
-   "creator": "Jacopo188",
-   "page": "https://commons.wikimedia.org/wiki/File:Ghoreh_001.JPG"
-  },
-  {
-   "alt": "Brass water tap on a post",
-   "source": "wikimedia",
-   "license": "CC BY-SA 4.0",
-   "creator": "Maksym Kozlenko",
-   "page": "https://commons.wikimedia.org/wiki/File:Brass_water_tap_in_park.jpg"
   }
  ]
 }

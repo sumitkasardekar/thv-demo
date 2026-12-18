@@ -4,7 +4,7 @@ module.exports = {
   code: 'mr',
   name: 'मराठी',
   title: 'Sample websites आणि किंमती · The Harsmit Ventures',
-  desc: n => `${n} प्रकारच्या बिझनेसच्या sample websites बघा. फिक्स किंमत, ₹4,999 + GST पासून. Domain, hosting, payment gateway सारख्या add-ons च्या किंमतीही स्पष्ट लिहिल्या आहेत.`,
+  desc: n => `${n} प्रकारच्या बिझनेसच्या sample websites बघा. फिक्स किंमत, ₹4,999 + GST पासून. Domain, hosting सारख्या add-ons च्या किंमतीही स्पष्ट आहेत.`,
   langLabel: 'भाषा',
   nav: [['#samples', 'Samples'], ['#prices', 'किंमती'], ['#addons', 'Add-ons'], ['#terms', 'पेमेंट'], ['index.html#quote', 'Quote घ्या']],
   talk: 'बोला',
@@ -13,8 +13,9 @@ module.exports = {
 
   hero: {
     kick: (n, from) => `${n} प्रकारचे बिझनेस · 3 डिझाइन स्टाइल · ${from} पासून`,
-    h1: 'बघा, तुमच्या बिझनेसची website कशी दिसू शकते',
-    p: from => `तुमचा बिझनेस आणि लेव्हल निवडा, मग sample website उघडून ती खऱ्या website सारखी वापरून बघा. किंमती फिक्स आहेत आणि आधीच स्पष्ट लिहिल्या आहेत, ${from} + GST पासून.`,
+    h1: 'तुमच्या बिझनेससाठी बनवलेली website. Generate केलेली नाही.',
+    line: 'तुमचे शब्द, तुमचे फोटो, तुमचा बिझनेस. माणसे लिहितात, डिझाइन करतात आणि तपासतात.',
+    p: from => `THV संपूर्ण भारतातील लहान आणि वाढणाऱ्या बिझनेससाठी website बनवते, दुकाने आणि क्लिनिकपासून शाळा आणि कारखान्यांपर्यंत. फिक्स किंमती, ${from} + GST पासून. तुमचा बिझनेस निवडा आणि live sample उघडा.`,
     prices: 'किंमती बघा'
   },
   pick: {
@@ -24,12 +25,14 @@ module.exports = {
     note: 'Sample websites English मध्ये आहेत. तुमची स्वतःची website मराठी, English किंवा दोन्ही भाषांमध्ये बनू शकते.'
   },
   groups: {
+    'Online shops': 'ऑनलाइन दुकाने',
     'Retail': 'दुकानं आणि शोरूम', 'Healthcare': 'हेल्थकेअर आणि दवाखाने', 'Food & Hospitality': 'खाणंपिणं, हॉटेल आणि कॅफे',
     'Property': 'प्रॉपर्टी आणि बांधकाम', 'Professional': 'प्रोफेशनल सर्विसेस', 'Education': 'शिक्षण आणि ट्रेनिंग',
     'Lifestyle': 'लाइफस्टाइल आणि फिटनेस', 'Industry & B2B': 'कारखाने आणि B2B', 'Services': 'सर्विसेस'
   },
   // Short everyday word shown after the English industry name, only where it helps.
   gloss: {
+    shopsarees: 'साड्या, ऑनलाइन', shopspices: 'मसाले, ऑनलाइन', shophandicraft: 'हस्तकला, ऑनलाइन', shopkids: 'लहान मुलांच्या वस्तू, ऑनलाइन',
     appliances: 'AC, RO चं दुकान', electronics: 'मोबाईलचं दुकान', grocery: 'किराणा', fashion: 'कपडे', jewellery: 'दागिने, सोनार',
     furniture: 'फर्निचर', optical: 'चष्म्याचं दुकान', pharmacy: 'मेडिकल', hardware: 'हार्डवेअर', bakery: 'मिठाई आणि बेकरी',
     autodealer: 'कार, बाईक शोरूम', buildmat: 'टाइल्स, प्लाय', autoparts: 'ऑटो पार्ट्स, टायर', gifts: 'खेळणी, स्टेशनरी',
@@ -46,6 +49,28 @@ module.exports = {
     laundry: 'लॉन्ड्री, ड्राय क्लीन', cctv: 'CCTV', courier: 'कुरियर', printing: 'प्रिंटिंग', pumps: 'पंप, बोअरवेल', lifts: 'लिफ्ट',
     turf: 'टर्फ, बॉक्स क्रिकेट', library: 'अभ्यासिका, लायब्ररी', bridal: 'ब्रायडल मेकअप, मेहंदी', taxi: 'टॅक्सी, भाड्याची गाडी',
     ceramics: 'टाइल्स, सॅनिटरीवेअर', dyes: 'डाय, केमिकल', cnc: 'CNC जॉब वर्क', brass: 'पितळी पार्ट्स', glass: 'काच, ॲल्युमिनियम खिडकी'
+  },
+  // Made for your business, not generated. Say only what is true of the result and the people.
+  made: {
+    kick: 'आमच्याकडून तुम्हाला कधीच मिळणार नाही: फालतू text, खोटे फोटो किंवा chatbot',
+    h: 'तुम्हाला काय मिळते',
+    items: [
+      ['फालतू text नाही', 'प्रत्येक ओळ तुमचा बिझनेस, तुमच्या सर्व्हिस आणि तुमच्या शहराबद्दल आहे.'],
+      ['खोटे फोटो नाहीत', 'तुमचे स्वतःचे फोटो किंवा खरे licensed फोटो. AI ने बनवलेले चेहरे किंवा प्रॉडक्ट कधीच नाहीत.'],
+      ['हाताने बनवलेली', 'Drag-and-drop template नाही, म्हणून वेगवान आणि स्वच्छ.'],
+      ['एक माणूस तपासतो', 'लहान फोनपासून TV पर्यंत, प्रत्येक स्क्रीनवर, live होण्याआधी.'],
+      ['खरी टीम, जिला तुम्ही फोन करू शकता', 'तुम्ही THV शी बोलता, chatbot शी नाही.']
+    ],
+    stepsH: 'आम्ही तुमची website कशी बनवतो',
+    steps: [
+      ['आम्ही तुमचा बिझनेस समजून घेतो', 'तुमच्या सर्व्हिस, ग्राहक, किंमती आणि शहराबद्दल एक कॉल.'],
+      ['आम्ही तुमचे शब्द लिहितो', 'तुम्ही सांगितलेल्या गोष्टींवरून स्पष्ट, सोपा text, तुमच्यासोबत तपासून.'],
+      ['आम्ही डिझाइन करून बनवतो', 'हाताने, तुमचे फोटो, रंग आणि ब्रँड यांच्यानुसार.'],
+      ['आम्ही प्रत्येक स्क्रीनवर तपासतो', 'लहान फोन, टॅबलेट, लॅपटॉप आणि मोठे TV, एकेक करून.'],
+      ['Live होण्याआधी तुम्ही मंजुरी देता', 'आधी तुम्ही पूर्ण website बघता आणि बदल सांगता.']
+    ],
+    dairy: 'डेअरी, दूध', oilmill: 'तेल गिरणी', flourmill: 'पीठ, तांदूळ, डाळ गिरणी', masala: 'मसाले',
+    fasteners: 'नट बोल्ट', valves: 'व्हॉल्व्ह, पाइप फिटिंग', panels: 'इलेक्ट्रिक पॅनल', peb: 'स्टील शेड, गोदाम'
   },
   sampleBox: {
     kick: 'नवीन',
@@ -83,13 +108,13 @@ module.exports = {
   plans: {
     starter: { best: 'कॅफे, सलून, डबा सर्विस, शिकवणी आणि छोटी दुकानं', pages: '6 पेजेसपर्यंत', days: '7 कामाचे दिवस',
       features: ['आमच्या sample library मधलं डिझाइन, तुमच्या रंगांमध्ये', 'प्रत्येक फोनवर नीट चालते', 'WhatsApp, कॉल आणि enquiry बटण', 'Google Maps आणि दुकान उघडण्याची वेळ', 'तुम्ही text आणि फोटो पाठवा, आम्ही लावून देऊ', 'बदलांचा 1 राउंड'] },
-    starterplus: { tag: 'सगळ्यात जास्त पसंती', best: 'रेस्टॉरंट, दवाखाने, बुटीक आणि लोकल सर्विसेस', pages: '8 पेजेसपर्यंत', days: '7 कामाचे दिवस',
+    starterplus: { tag: 'सुचवलेला', best: 'रेस्टॉरंट, दवाखाने, बुटीक आणि लोकल सर्विसेस', pages: '8 पेजेसपर्यंत', days: '7 कामाचे दिवस',
       features: ['Starter मधलं सगळं', '3 पैकी कोणतीही डिझाइन स्टाइल', 'मेन्यू, रेट लिस्ट किंवा गॅलरी पेज', 'होम पेजचा text आम्ही लिहू', 'Google search चा बेसिक setup', 'बदलांचे 2 राउंड'] },
     starterpro: { best: 'जास्त सर्विसेस किंवा 2 ब्रँच असलेले छोटे बिझनेस', pages: '12 पेजेसपर्यंत', days: '10 कामाचे दिवस',
       features: ['Starter Plus मधलं सगळं', 'प्रत्येक पेजचा text आम्ही लिहू', 'Scroll animation', 'Offers, FAQ आणि reviews सेक्शन', 'Google Analytics setup', 'बदलांचे 3 राउंड'] },
     essential: { best: 'जम बसलेले बिझनेस आणि सर्विस फर्म', pages: '20 पेजेसपर्यंत', days: '15 कामाचे दिवस',
       features: ['Starter Pro मधलं सगळं', 'तुमच्या बिझनेससाठी बनवलेलं डिझाइन', 'प्रत्येक मुख्य सर्विसचं वेगळं पेज', 'Search साठी तयार page titles आणि sitemap', 'बदलांचे 3 राउंड'] },
-    growth: { tag: 'सगळ्यात फायद्याचा', best: 'मॅन्युफॅक्चरर, हॉस्पिटल, शाळा आणि अनेक सर्विसेस असलेल्या फर्म', pages: '50 पेजेसपर्यंत', days: '15 कामाचे दिवस',
+    growth: { tag: 'जास्त पेजेस', best: 'मॅन्युफॅक्चरर, हॉस्पिटल, शाळा आणि अनेक सर्विसेस असलेल्या फर्म', pages: '50 पेजेसपर्यंत', days: '15 कामाचे दिवस',
       features: ['Essential मधलं सगळं', 'Industry किंवा product ची वेगळी पेजेस', 'Blog, FAQ आणि reviews', 'Careers किंवा offers पेज', 'चित्रांचे सेक्शन आणि scroll animation'] },
     enterprise: { best: 'मोठे ब्रँड, ग्रुप आणि अनेक ठिकाणी पसरलेले बिझनेस', pages: '80+ पेजेस', days: 'Quotation मध्ये ठरेल',
       features: ['Growth मधलं सगळं', 'Premium animated डिझाइन', 'Case studies आणि branch locations', 'Job openings सह careers पेज', 'अनेक शहरांतल्या search चा विचार करून बनवलेली'] }
@@ -158,6 +183,19 @@ module.exports = {
       'Work starts when we have your text and photos': 'तुमचा text आणि फोटो मिळाल्यावर काम सुरू होतं',
       'Changes after go-live are charged separately': 'Website live झाल्यानंतरच्या बदलांचा चार्ज वेगळा आहे'
     }
+  },
+  // Visible FAQ and the FAQPage JSON-LD (src/websites-seo.js fills in prices and days from data.js). Only what is true.
+  faq: {
+    h: 'Website बद्दल प्रश्न',
+    items: [
+      ['अहमदाबादमध्ये website बनवायला किती खर्च येतो?', (s, e, g, n) => `आमच्या किंमती फिक्स आहेत आणि प्रत्येक ग्राहकासाठी सारख्याच, अहमदाबादमध्ये किंवा भारतात कुठेही. Starter plans ${s} पासून सुरू होतात. तीन business लेव्हल आहेत: Essential ${e}, Growth ${g} आणि Enterprise ${n}. सर्व किंमती + 18% GST आहेत.`],
+      ['Website बनायला किती वेळ लागतो?', (a, b, c) => `Starter plans ला ${a} ते ${b} working days आणि Essential व Growth ला ${c} working days लागतात, तुमचा advance, text आणि फोटो मिळाल्यापासून. Enterprise ची वेळ तुमच्या quotation मध्ये ठरते.`],
+      ['Domain आणि hosting मिळते का?', (d, hs, hb, em) => `यांच्या किंमती वेगळ्या आहेत, म्हणजे तुम्ही फक्त गरजेच्या गोष्टींचे पैसे देता. Domain वर्षाला ${d} पासून, तुमच्या नावावर घेतले जाते. SSL सह hosting Starter plans वर वर्षाला ${hs} आणि business plans वर वर्षाला ${hb} आहे. तुमच्याकडे आधीच domain किंवा hosting असेल तर तेच चालू राहील. Business email setup ${em} आहे; mailbox चे बिल email provider देतो.`],
+      ['मी स्वतः website बदलू शकतो का?', (r1, r2, amc, k) => `बदल आमची टीम करते, त्यामुळे तुम्हाला कोणतेही software शिकावे लागत नाही. Live होण्याआधी तुमच्या plan मध्ये ${r1} ते ${r2} राउंड बदल असतात. त्यानंतर yearly maintenance, वर्षाला ${amc} पासून, मध्ये updates, backup आणि वर्षाला ${k} पर्यंत छोटे बदल असतात. Live झाल्यानंतरच्या इतर बदलांचे quote वेगळे दिले जाते.`],
+      ['Website फोनवर नीट चालेल का?', 'हो. प्रत्येक website प्रत्येक फोनवर चालते, call आणि WhatsApp बटणांसह. Live होण्याआधी एक माणूस प्रत्येक पेज लहान फोन, टॅबलेट, लॅपटॉप आणि मोठ्या स्क्रीनवर तपासतो.'],
+      ['Website माझ्या बिझनेससाठी बनते की template असते?', 'Starter plans मध्ये आमच्या sample library मधले डिझाइन तुमचे रंग, तुमचा text आणि फोटो वापरून लावले जाते. Essential आणि त्यावरच्या plans मध्ये डिझाइन तुमच्या बिझनेससाठी बनवले जाते. दोन्हीमध्ये website हाताने बनते आणि प्रत्येक पेज तुमच्या बिझनेसबद्दल असते.'],
+      ['Essential, Growth आणि Enterprise म्हणजे काय?', (e, g, n, s) => `हे तीन लेव्हल आहेत ज्यांचे live sample तुम्ही या पेजवर उघडू शकता, साध्यापासून premium पर्यंत: Essential ${e}, Growth ${g} आणि Enterprise ${n}, प्रत्येकी + 18% GST. ${s} पासून सुरू होणाऱ्या Starter plans मध्ये Essential डिझाइन कमी पेजसह असते.`]
+    ]
   },
   cta: {
     h: 'तुमच्या website बद्दल बोलूया',

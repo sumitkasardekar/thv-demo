@@ -3,7 +3,7 @@ module.exports = {
  sig: {
   type: 'compare', kick: 'Treatment options', title: 'Which treatment does your home need?',
   sub: 'Our four most booked treatments for Kolkata homes, side by side. Prices are for a 2 BHK flat.',
-  rows: ['Visits', 'Smell', 'Time to stay out', 'Kids and pets', 'Service warranty', 'Best for'],
+  rows: ['Visits', 'Smell', 'Time to stay out', 'Kids and pets', 'Service warranty', 'Good for'],
   cols: [
    { name: 'Cockroach gel', price: '₹1,199 onwards', tag: 'Most chosen', vals: ['1, with check visit in 15 days', 'None', 'Not needed', 'Gel placed out of reach', '3 months', 'Kitchens and bathrooms'] },
    { name: 'Termite treatment', price: '₹4,999 onwards', vals: ['1 main visit, yearly checks', 'Mild, for a day', '4 hours', 'Keep away from drilled points for a day', '3 years', 'Woodwork, doors and walls'] },
