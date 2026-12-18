@@ -25,12 +25,14 @@ module.exports = {
     note: 'Sample websites English में हैं। आपकी अपनी website हिन्दी, English या दोनों भाषाओं में बन सकती है।'
   },
   groups: {
+    'Online shops': 'ऑनलाइन दुकानें',
     'Retail': 'दुकानें और शोरूम', 'Healthcare': 'हेल्थकेयर और क्लिनिक', 'Food & Hospitality': 'खाना, होटल और कैफ़े',
     'Property': 'प्रॉपर्टी और कंस्ट्रक्शन', 'Professional': 'प्रोफ़ेशनल सर्विसेज़', 'Education': 'पढ़ाई और ट्रेनिंग',
     'Lifestyle': 'लाइफ़स्टाइल और फ़िटनेस', 'Industry & B2B': 'फ़ैक्ट्री और B2B', 'Services': 'सर्विसेज़'
   },
   // Short everyday word shown after the English industry name, only where it helps.
   gloss: {
+    shopsarees: 'साड़ी, ऑनलाइन', shopspices: 'मसाले, ऑनलाइन', shophandicraft: 'हस्तशिल्प, ऑनलाइन', shopkids: 'बच्चों का सामान, ऑनलाइन',
     appliances: 'AC, RO की दुकान', electronics: 'मोबाइल की दुकान', grocery: 'किराना', fashion: 'कपड़े', jewellery: 'ज्वेलरी, सुनार',
     furniture: 'फ़र्नीचर', optical: 'चश्मे की दुकान', pharmacy: 'मेडिकल स्टोर', hardware: 'हार्डवेयर', bakery: 'मिठाई और बेकरी',
     autodealer: 'कार, बाइक शोरूम', buildmat: 'टाइल्स, प्लाई', autoparts: 'ऑटो पार्ट्स, टायर', gifts: 'खिलौने, स्टेशनरी',

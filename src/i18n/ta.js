@@ -25,12 +25,14 @@ module.exports = {
     note: 'Sample websites English-ல் உள்ளன. உங்கள் சொந்த website தமிழ், English அல்லது இரண்டு மொழிகளிலும் தயாரிக்கலாம்.'
   },
   groups: {
+    'Online shops': 'ஆன்லைன் கடைகள்',
     'Retail': 'கடைகள் மற்றும் ஷோரூம்கள்', 'Healthcare': 'மருத்துவம் மற்றும் கிளினிக்', 'Food & Hospitality': 'உணவு, ஹோட்டல் மற்றும் கஃபே',
     'Property': 'சொத்து மற்றும் கட்டுமானம்', 'Professional': 'தொழில்முறை சேவைகள்', 'Education': 'படிப்பு மற்றும் பயிற்சி',
     'Lifestyle': 'லைஃப்ஸ்டைல் மற்றும் ஃபிட்னஸ்', 'Industry & B2B': 'தொழிற்சாலை மற்றும் B2B', 'Services': 'சேவைகள்'
   },
   // Short everyday word shown after the English industry name, only where it helps.
   gloss: {
+    shopsarees: 'புடவைகள், ஆன்லைன்', shopspices: 'மசாலா, ஆன்லைன்', shophandicraft: 'கைவினைப் பொருட்கள், ஆன்லைன்', shopkids: 'குழந்தைப் பொருட்கள், ஆன்லைன்',
     appliances: 'AC, RO கடை', electronics: 'மொபைல் கடை', grocery: 'மளிகைக் கடை', fashion: 'துணிக்கடை', jewellery: 'நகைக்கடை',
     furniture: 'ஃபர்னிச்சர்', optical: 'கண்ணாடிக் கடை', pharmacy: 'மெடிக்கல் ஷாப்', hardware: 'ஹார்டுவேர்', bakery: 'ஸ்வீட்ஸ் மற்றும் பேக்கரி',
     autodealer: 'கார், பைக் ஷோரூம்', buildmat: 'டைல்ஸ், பிளைவுட்', autoparts: 'ஆட்டோ பார்ட்ஸ், டயர்', gifts: 'பொம்மைகள், ஸ்டேஷனரி',

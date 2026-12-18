@@ -35,6 +35,10 @@ module.exports = ctx => {
     'Services': 'Customers want to know what you do, which areas you cover and how to book. Your website answers that and puts call and WhatsApp buttons on every page.'
   };
 
+  // Online shops (src/shop.js): shoppers browse, add to cart and order; a real shop needs the shop and payment add-ons.
+  WHO['Online shops'] = 'shoppers';
+  GROUP_LINE['Online shops'] = 'Shoppers browse products, compare prices and order from their phone. An online shop website shows your range with clear prices and takes orders on WhatsApp or through a cart and checkout.';
+
   // Recommended plan (and an alternative) per industry. Group default first, then specific cases.
   const PLAN_GROUP = { 'Retail': ['starterplus', 'starterpro'], 'Healthcare': ['starterplus', 'starterpro'], 'Food & Hospitality': ['starterplus', 'starterpro'], 'Property': ['starterpro', 'essential'], 'Professional': ['essential', 'growth'], 'Education': ['starterpro', 'essential'], 'Lifestyle': ['starterplus', 'starterpro'], 'Industry & B2B': ['essential', 'growth'], 'Services': ['starterplus', 'starterpro'] };
   const PLAN_SLUG = {
@@ -46,6 +50,7 @@ module.exports = ctx => {
     manufacturing: ['growth', 'essential'], pharma: ['growth', 'essential'], engineering: ['growth', 'essential'], textile: ['growth', 'essential'], steel: ['growth', 'essential'], fasteners: ['growth', 'essential'], valves: ['growth', 'essential'], panels: ['growth', 'essential'], peb: ['growth', 'essential'],
     logistics: ['essential', 'growth'], security: ['essential', 'growth'], autodealer: ['starterpro', 'essential']
   };
+  PLAN_GROUP['Online shops'] = ['starterpro', 'essential'];
   // Relevant ready-made kit per industry.
   const KIT = {
     clinic: 'clinickit', dental: 'clinickit', diagnostics: 'clinickit', physio: 'clinickit', ayurveda: 'clinickit', skinclinic: 'clinickit', petcare: 'clinickit', homecare: 'clinickit', ivf: 'clinickit', eyehospital: 'clinickit',
@@ -54,6 +59,7 @@ module.exports = ctx => {
     grocery: 'shoponline', fashion: 'shoponline', gifts: 'shoponline', electronics: 'shoponline', pharmacy: 'shoponline', autoparts: 'shoponline', optical: 'shoponline'
   };
   const KIT_GROUP = { 'Retail': 'godigital', 'Lifestyle': 'godigital', 'Services': 'godigital', 'Food & Hospitality': 'godigital' };
+  KIT_GROUP['Online shops'] = 'shoponline';
   // Relevant add-ons per group, then per industry.
   const ADD_GROUP = {
     'Retail': ['wa', 'gbp', 'shop', 'reviews', 'pay'], 'Healthcare': ['book', 'gbp', 'reviews', 'waauto', 'lang'], 'Food & Hospitality': ['book', 'wa', 'gbp', 'reviews', 'pay'],
@@ -80,6 +86,8 @@ module.exports = ctx => {
     loans: ['crmlite', 'waauto', 'bot', 'gbp', 'lang'], insurance: ['crmlite', 'waauto', 'gbp', 'reviews', 'lang'], recruitment: ['crmlite', 'bot', 'waauto', 'seo', 'dash'],
     studyabroad: ['crmlite', 'waauto', 'bot', 'gbp', 'reviews'], pharmacy: ['wa', 'waauto', 'pay', 'gbp', 'reviews'], grocery: ['wa', 'shop', 'pay', 'waauto', 'gbp']
   };
+  ADD_GROUP['Online shops'] = ['shop', 'pay', 'wa', 'waauto', 'reviews'];
+  Object.assign(ADD_SLUG, { shopsarees: ['shop', 'pay', 'wa', 'lang', 'reviews'], shopspices: ['shop', 'pay', 'wa', 'waauto', 'bill'], shophandicraft: ['shop', 'pay', 'wa', 'lang', 'seo'], shopkids: ['shop', 'pay', 'wa', 'waauto', 'reviews'] });
   // Why each add-on helps, written for the people who visit that kind of business.
   const WHY = {
     pay: w => `Let ${w} pay advances, fees or orders by UPI or card on your website.`,
