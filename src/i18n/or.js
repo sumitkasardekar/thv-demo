@@ -25,12 +25,14 @@ module.exports = {
     note: 'Sample websites Englishରେ ଅଛି। ଆପଣଙ୍କ ନିଜ website ଓଡ଼ିଆ, English କିମ୍ବା ଦୁଇ ଭାଷାରେ ତିଆରି ହୋଇପାରିବ।'
   },
   groups: {
+    'Online shops': 'ଅନଲାଇନ ଦୋକାନ',
     'Retail': 'ଦୋକାନ ଓ ଶୋରୁମ', 'Healthcare': 'ସ୍ୱାସ୍ଥ୍ୟ ଓ କ୍ଲିନିକ', 'Food & Hospitality': 'ଖାଦ୍ୟ, ହୋଟେଲ ଓ କାଫେ',
     'Property': 'ପ୍ରପର୍ଟି ଓ କନଷ୍ଟ୍ରକସନ', 'Professional': 'ପ୍ରଫେସନାଲ ସେବା', 'Education': 'ପଢ଼ାପଢ଼ି ଓ ଟ୍ରେନିଂ',
     'Lifestyle': 'ଲାଇଫଷ୍ଟାଇଲ ଓ ଫିଟନେସ', 'Industry & B2B': 'କାରଖାନା ଓ B2B', 'Services': 'ସେବା'
   },
   // Short everyday word shown after the English industry name, only where it helps.
   gloss: {
+    shopsarees: 'ଶାଢ଼ୀ, ଅନଲାଇନ', shopspices: 'ମସଲା, ଅନଲାଇନ', shophandicraft: 'ହସ୍ତଶିଳ୍ପ, ଅନଲାଇନ', shopkids: 'ପିଲାଙ୍କ ଜିନିଷ, ଅନଲାଇନ',
     appliances: 'AC, RO ଦୋକାନ', electronics: 'ମୋବାଇଲ ଦୋକାନ', grocery: 'ମୁଦି ଦୋକାନ', fashion: 'ଲୁଗାପଟା', jewellery: 'ଗହଣା ଦୋକାନ',
     furniture: 'ଫର୍ଣ୍ଣିଚର', optical: 'ଚଷମା ଦୋକାନ', pharmacy: 'ଔଷଧ ଦୋକାନ', hardware: 'ହାର୍ଡୱେର', bakery: 'ମିଠା ଓ ବେକେରୀ',
     autodealer: 'କାର, ବାଇକ ଶୋରୁମ', buildmat: 'ଟାଇଲ୍ସ, ପ୍ଲାଇ', autoparts: 'ଅଟୋ ପାର୍ଟସ, ଟାୟାର', gifts: 'ଖେଳନା, ଷ୍ଟେସନାରୀ',

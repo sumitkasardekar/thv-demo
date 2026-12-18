@@ -25,6 +25,24 @@ for(const x of D.industries){ if(want.length&&!want.includes(x.slug))continue;
  arr('stats',4,2);arr('services',6,2);arr('segments',6,2);arr('steps',4,2);arr('reviews',3,2);arr('faqs',4,2);arr('jobs',4,3);arr('cases',3,3);arr('locations',2,2);arr('posts',3,2);arr('clients',6,0);
  if(reserved.includes(I.segPage)||reserved.includes(I.extraPage))e('segPage/extraPage uses a reserved name');
  if(I.segPage===I.extraPage)e('segPage equals extraPage');
+ if(I.shop){ // online shop template (src/shop.js): products, optional catIcons and ship, plus the shop pages
+  if(['shop','checkout'].includes(I.segPage)||['shop','checkout'].includes(I.extraPage))e('segPage/extraPage uses a shop page name');
+  const cats=Array.isArray(I.segments)?I.segments.map(s=>s[0]):[];
+  if(!Array.isArray(I.products)||I.products.length<12)e('products needs 12');
+  else{const used=new Set(),ids=new Set();I.products.forEach((p,i)=>{const pe=m=>e('products['+i+'] '+m);
+   for(const k of ['name','cat','desc'])if(typeof p[k]!=='string'||!p[k].trim())pe('missing '+k);
+   if(!cats.includes(p.cat))pe('cat is not a segment name');else used.add(p.cat);
+   if(!Number.isFinite(p.price)||p.price<=0)pe('price must be a number of rupees');
+   if(p.mrp!==undefined&&(!Number.isFinite(p.mrp)||p.mrp<=p.price))pe('mrp must be above price');
+   if(p.badge!==undefined&&(typeof p.badge!=='string'||!p.badge.trim()))pe('bad badge');
+   if(p.ph!==undefined&&!(Number.isInteger(p.ph)&&p.ph>=1&&p.ph<=8))pe('ph must be 1 to 8');
+   if(p.icon!==undefined&&!icons.has(String(p.icon).replace(/^bi-/,'')))pe('unknown icon '+p.icon);
+   const id=String(p.name).toLowerCase().replace(/[^a-z0-9]+/g,'-');if(ids.has(id))pe('duplicate name');ids.add(id);});
+   if(used.size<3)e('products need 3 or more categories');}
+  if(I.catIcons!==undefined&&(!Array.isArray(I.catIcons)||I.catIcons.some(c=>!icons.has(String(c).replace(/^bi-/,'')))))e('bad catIcons');
+  if(I.ship!==undefined&&!['free','fee','cod'].every(k=>I.ship[k]===undefined||Number.isFinite(I.ship[k])))e('bad ship');
+  const t=JSON.stringify(I);for(const w of ['\\bbest\\b','guarantee','cheapest','instant approval','certified','100% compliant','risk free','assured return','–'])if(new RegExp(w,'i').test(t))e('avoid word: '+w);
+ }
  if(!/^[a-z-]+$/.test(I.segPage||'')||!/^[a-z-]+$/.test(I.extraPage||''))e('page slug must be lowercase letters/hyphens');
  const txt=JSON.stringify(I);
  for(const w of ['AI','artificial intelligence','cutting-edge','state-of-the-art','seamless','revolutioni','unleash','elevate','world-class','synerg','leverage','empower','—'])if(new RegExp(w==='AI'?'\\bAI\\b':w,'i').test(txt))e('avoid word: '+w);
