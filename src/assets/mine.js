@@ -14,6 +14,26 @@ window.THV_MINE = 1;
   };
   // Earlier versions kept these in localStorage, which outlives the visit: remove any copy left on this device.
   try { localStorage.removeItem(KEY); localStorage.removeItem(LOGO); } catch (e) {}
+  // "Open full screen" on the studio is a plain link (pop-up and ad blockers allow it). A plain link does not carry this tab's
+  // sessionStorage, so the studio hands the details over once in localStorage (key thvMeHand). The new tab takes them here and
+  // deletes the copy at once; the studio also deletes it after 30 seconds if no tab opened. It never leaves the device.
+  const HAND = 'thvMeHand', clean = p => String(p || '').replace(/\/+$/, '');
+  try {
+    const h = JSON.parse(localStorage.getItem(HAND) || 'null');
+    if (h && window.top === window) {
+      localStorage.removeItem(HAND);
+      if (Date.now() - h.t < 30000 && clean(h.p) === clean(location.pathname) && !sessionStorage.getItem(KEY)) {
+        if (h.me) sessionStorage.setItem(KEY, h.me); if (h.logo) sessionStorage.setItem(LOGO, h.logo);
+      }
+    }
+  } catch (e) {}
+  function hand(path) {
+    try {
+      const me = sessionStorage.getItem(KEY); if (!me) return;
+      localStorage.setItem(HAND, JSON.stringify({ t: Date.now(), p: path, me, logo: sessionStorage.getItem(LOGO) || '' }));
+      setTimeout(() => { try { localStorage.removeItem(HAND); } catch (e) {} }, 30000);
+    } catch (e) {}
+  }
   let memLogo = '';   // used when the browser will not store the logo (private window, full storage)
   const getMe = () => { try { const v = JSON.parse(LS.get(KEY) || 'null'); return v && v.name ? v : null; } catch (e) { return null; } };
   const getRaw = () => { try { return JSON.parse(LS.get(KEY) || 'null') || {}; } catch (e) { return {}; } };
@@ -298,7 +318,7 @@ window.THV_MINE = 1;
     return { form: f, links: L => { q('[data-get]').href = L.quote; q('[data-getwa]').href = L.wa; }, refresh: () => { lprev(); more(); } };
   }
 
-  window.THVMine = { getMe, getLogo, apply, extras, form, reveal, picture, download, shareUrl, getLinks, palette, cr };
+  window.THVMine = { hand, getMe, getLogo, apply, extras, form, reveal, picture, download, shareUrl, getLinks, palette, cr };
 
   // ---------- on a sample page: the "Make it mine" panel ----------
   if (ds.brand) {
