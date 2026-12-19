@@ -35,12 +35,13 @@ ${require('./og.js').ogTags(esc, { title, desc, url: canonical })}
   // ================= HOME =================
   const opts = sel => groups.map(g => `<optgroup label="${esc(g)}">${list.filter(i => i.group === g).map(i => `<option value="${i.slug}"${i.slug === sel ? ' selected' : ''}>${esc(i.name)}</option>`).join('')}</optgroup>`).join('');
 
+  const LU0 = { basic: 'essential', mid: 'growth', enterprise: 'enterprise' };
   const panels = list.map(x => {
     const I = ready[x.slug];
     return `<section class="panel" id="${x.slug}" data-name="${esc(x.name)}" data-group="${esc(x.group)}"${x.slug === first ? '' : ' hidden'}>
 <div class="ph"><div><p class="eyb"><i class="bi ${I.icon}"></i>${esc(x.group)}</p><h2>${esc(x.name)}</h2><p>Sample brand: <b>${esc(I.brand)}</b>, ${esc(I.city)}. Open any level and click around like a real website.</p><p class="phl"><a href="/websites/${x.slug}">Pages, features and prices for a ${esc(x.name)} website <i class="bi bi-arrow-right" aria-hidden="true"></i></a><a href="/websites">All ${list.length} industries</a></p></div></div>
 <div class="lvgrid">${LV.map(l => { const L = D.levels[l], pl = P[planFor[l]]; return `<article class="lv" data-lv="${l}"><div class="shot"><div class="tb3"><i></i><i></i><i></i><span>${esc(I.short.toLowerCase().replace(/[^a-z]/g, ''))}.in</span></div><div class="vp" data-w="1280" data-h="800" data-src="/${x.slug}/${l}"></div></div><div class="lvb"><p class="tag">Your pick</p><h3>${L.name}</h3><p class="pr">${inr(pl.price)} <small>+ GST</small></p><p class="pg">${L.pages}</p><p>${L.blurb}</p><ul>${L.features.map(f => `<li><i class="bi bi-check2"></i>${f}</li>`).join('')}</ul>${l === 'basic' ? `<p class="mini"><i class="bi bi-info-circle"></i> Starter plans from ${inr(fromSmall)} use this design with fewer pages.</p>` : ''}
-<div class="lvbtn"><a class="hb pri" data-open="${l}" href="/${x.slug}/${l}">Open live sample <i class="bi bi-box-arrow-up-right"></i></a><a class="hb ghost" href="/pricing?plan=${planFor[l]}&amp;i=${x.slug}#quote">Choose ${L.name}</a></div></div></article>`; }).join('')}</div></section>`;
+<div class="lvbtn"><a class="hb pri" data-mine data-mi="${x.slug}" data-ml="${l}" href="/make-it-mine?i=${x.slug}&amp;l=${LU0[l]}"><i class="bi bi-stars"></i> Make it mine</a><a class="hb ghost" href="/pricing?plan=${planFor[l]}&amp;i=${x.slug}#quote">Choose ${L.name}</a><a class="lvas" data-open="${l}" href="/${x.slug}/${l}">Open the sample as it is <i class="bi bi-box-arrow-up-right"></i></a></div></div></article>`; }).join('')}</div></section>`;
   }).join('');
 
   const realWork = (D.realWork || []).length ? `<section class="real" id="work"><div class="w"><h2>Websites we have built</h2><div class="rwg">${D.realWork.map(r => `<a class="rw" href="${esc(r.url)}" ${ext}>${r.image ? `<img src="${esc(r.image)}" alt="${esc(r.name)} website" loading="lazy">` : ''}<b>${esc(r.name)}</b><span>${esc(r.industry)}${r.city ? ', ' + esc(r.city) : ''}</span>${r.quote ? `<q>${esc(r.quote)}</q>` : ''}</a>`).join('')}</div></div></section>` : '';
@@ -145,8 +146,9 @@ const SB='__SAMPLES__';
 function getMe(){try{const m=JSON.parse(sessionStorage.getItem('thvMe')||'null');return m&&m.name?m:null}catch(e){return null}}
 function paint(f){try{f.contentWindow.postMessage({thv:1,style:sty.value,me:getMe()},new URL(f.src,location.href).origin)}catch(e){}}
 const enc=o=>(o={name:o.name,color:o.color,color2:o.color2},btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\\+/g,'-').replace(/\\//g,'_').replace(/=+$/,''));
-// Make it mine studio: opens with the industry, level and style picked here (no personal details in the link)
-document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-mine]');if(a)a.href=a.href.split('?')[0]+'?i='+cur+'&l='+LU[lvl.value]+'&s='+sty.value},true);
+// Make it mine studio: opens with the industry, level and style picked here, plus the business name if one was typed (never a phone or logo)
+function mineHref(a){const m=getMe(),i=a.dataset.mi||cur,l=LU[a.dataset.ml||lvl.value];a.href=a.href.split('?')[0]+'?i='+i+'&l='+l+'&s='+sty.value+(m?'&me='+enc(m):'')}
+['click','auxclick','contextmenu'].forEach(t=>document.addEventListener(t,e=>{const a=e.target.closest&&e.target.closest('[data-mine]');if(a)mineHref(a)},true));
 function tag(a){try{const u=new URL(a.href,location.href);if(!/^\\/[a-z0-9-]+\\/(essential|growth|enterprise)(\\/|$)/.test(u.pathname))return;u.searchParams.set('style',sty.value);const m=getMe();if(m)u.searchParams.set('me',enc(m));else u.searchParams.delete('me');a.href=u.href}catch(e){}}
 ['click','auxclick','contextmenu'].forEach(t=>document.addEventListener(t,e=>{const a=e.target.closest&&e.target.closest('a[href]');if(a)tag(a)},true));
 // Previews below the top are made only when scrolled near (each one is a whole website), and fade in once loaded.
@@ -182,7 +184,8 @@ ${header('')}
 <label class="fd"><span>Design style</span><select data-sty>${STY.map(([k, n]) => `<option value="${k}">${n} (${styleNote[k]})</option>`).join('')}</select></label>
 <label class="fd"><span>Level</span><select data-lvl>${LV.map(l => `<option value="${l}"${l === 'mid' ? ' selected' : ''}>${D.levels[l].name} (${D.levels[l].pages.toLowerCase()})</option>`).join('')}</select></label>
 <label class="fd fme"><span>Your business name <small>(optional, to see the sample with your name)</small></span><input data-myname maxlength="40" autocomplete="organization" placeholder="For example, Patil Dental Care"></label>
-<div class="fbtn"><a class="hb gold" data-go href="/${first}/mid">Open live sample <i class="bi bi-arrow-right"></i></a><a class="hb line" href="/pricing">See prices</a><a class="hb line" data-mine href="/make-it-mine"><i class="bi bi-stars"></i> Make it mine</a></div>
+<div class="fbtn"><a class="hb gold" data-mine href="/make-it-mine"><i class="bi bi-stars"></i> Make it mine</a><a class="hb line" href="/pricing">See prices</a></div>
+<p class="fas">See your name, logo, colours and font on the sample, on a phone, tablet or laptop. Or <a data-go href="/${first}/mid">open the sample as it is <i class="bi bi-box-arrow-up-right"></i></a></p>
 </form></div>
 <div class="w stage" aria-hidden="true"><div class="laptop"><div class="lbar"><i></i><i></i><i></i><span data-url></span></div><div class="vp" data-w="1440" data-h="900" data-hero></div></div><div class="lbase"></div>
 <div class="phone"><div class="vp" data-w="390" data-h="844" data-hero></div></div>

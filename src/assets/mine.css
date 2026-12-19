@@ -143,3 +143,10 @@ html[data-theme=dark] .hh .hnav a:not([aria-current]):hover{color:#8a6516}
 /* on laptop and desktop the device frame is sized to fit the screen height, so the preview and its buttons are always in view */
 @media (min-width:980px){.mdev,.mdev.d-phone{max-width:min(100%,calc(var(--dw) * 1px + 28px),calc((100vh - 250px) * var(--dw) / var(--dh) + 28px))}}
 /* the studio's device frames use d-phone, d-tablet, d-laptop: the plain .phone name belongs to the home page picture (hub.css) */
+
+/* visitor font (Make it mine): headings use --hf, text uses --mine-bf */
+html.mine-f body{font-family:var(--mine-bf),Inter,system-ui,sans-serif}
+.mf select{width:100%;min-height:44px;padding:9px 12px;border-radius:9px;border:1px solid var(--mline);background:var(--mfield);color:var(--mfieldfg);font:500 15px Inter,system-ui,sans-serif}
+.mf select:focus-visible{outline:3px solid #E2B85A;outline-offset:2px}
+/* a picked font wins over the Classic (Fraunces) and Bold (Archivo) heading fonts */
+html.mine-f[data-style] :is(h1,h2,h3,h4,.logo){font-family:var(--hf),Inter,system-ui,sans-serif}
