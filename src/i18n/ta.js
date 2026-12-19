@@ -138,13 +138,16 @@ module.exports = {
   addons: {
     h: 'Add-ons மற்றும் அவற்றின் விலைகள்',
     lead: 'தேவைப்பட்டால் மட்டும் எடுங்கள். எல்லா விலைகளும் + 18% GST.',
-    groups: { 'Get found': 'Google-ல் தெரியுங்கள்', 'Sell and get paid': 'விற்பனை செய்து பணம் பெறுங்கள்', 'Grow and manage': 'பிசினஸை வளர்த்து நிர்வகியுங்கள்', 'Mobile apps': 'Mobile apps', 'Content and care': 'Content மற்றும் பராமரிப்பு' },
+    groups: { 'Get found': 'Google-ல் தெரியுங்கள்', 'Sell and get paid': 'விற்பனை செய்து பணம் பெறுங்கள்', 'Grow and manage': 'பிசினஸை வளர்த்து நிர்வகியுங்கள்', 'Mobile apps': 'Mobile apps', 'Edit it yourself (CMS)': 'நீங்களே மாற்றுங்கள் (CMS)', 'Content and care': 'Content மற்றும் பராமரிப்பு' },
     units: { 'one-time': 'ஒரு முறை', 'per year': 'ஒவ்வொரு வருடமும்', 'per page': 'ஒரு பக்கத்திற்கு' },
     setup: 'setup கட்டணம்',
     from: amt => `${amt} முதல்`,
     planBased: (s, b, unit) => `Starter plans உடன் ${s}, Business plans உடன் ${b}, ${unit}`,
     min: n => `${n} அல்லது அதற்கு மேலான plan உடன்`,
     items: {
+      cms1: ['CMS Edit', 'உங்கள் தற்போதைய பக்கங்களில் text, photos, விலைகள், offers மற்றும் திறக்கும் நேரத்தை உங்கள் போனிலிருந்தே மாற்றுங்கள். 1 login, ஒவ்வொரு மாற்றமும் save ஆகும், undo செய்யலாம்.', 'CMS ஆண்டு கட்டணம் உங்கள் login, ஒவ்வொரு மாற்றத்தின் backup மற்றும் updates க்கானது.'],
+      cms2: ['CMS Publish', 'CMS Edit இல் உள்ள அனைத்தும், கூடவே தயாரான layouts மூலம் blog posts, news, gallery albums, FAQs, job openings மற்றும் offer pages நீங்களே சேர்க்கலாம். Draft, preview மற்றும் பிறகு publish. 3 logins.', 'CMS ஆண்டு கட்டணம் உங்கள் login, ஒவ்வொரு மாற்றத்தின் backup மற்றும் updates க்கானது.'],
+      cms3: ['CMS Catalogue', 'CMS Publish இல் உள்ள அனைத்தும், கூடவே categories மற்றும் filters உடன் உங்கள் product அல்லது service catalogue, branches, இரண்டாவது மொழி, Excel இலிருந்து import மற்றும் publish முன் approval. Roles உடன் 10 logins.', 'CMS ஆண்டு கட்டணம் உங்கள் login, ஒவ்வொரு மாற்றத்தின் backup மற்றும் updates க்கானது.'],
       pay: ['Payment gateway', 'உங்கள் website-ல் UPI, கார்டு மற்றும் நெட் பேங்கிங் மூலம் பணம் பெறலாம். Gateway தன் கட்டணத்தைத் தனியாக வசூலிக்கும், KYC அவசியம்.'],
       domain: ['Domain பெயர்', 'உங்கள் சொந்த .com, .in அல்லது வேறு முகவரி, உங்கள் பெயரில் வாங்கப்படும். பெயர் கிடைப்பதைப் பொறுத்தது; premium பெயர்களுக்கு விலை அதிகம்.'],
       host: ['Hosting மற்றும் SSL', 'வேகமான, பாதுகாப்பான hosting, பூட்டு அடையாளத்துடன் (https).'],

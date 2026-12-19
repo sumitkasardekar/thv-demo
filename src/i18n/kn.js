@@ -138,13 +138,16 @@ module.exports = {
   addons: {
     h: 'Add-ons ಮತ್ತು ಅವುಗಳ ಬೆಲೆ',
     lead: 'ಬೇಕಾದರೆ ಮಾತ್ರ ತೆಗೆದುಕೊಳ್ಳಿ. ಎಲ್ಲಾ ಬೆಲೆಗಳು + 18% GST.',
-    groups: { 'Get found': 'Google ನಲ್ಲಿ ಕಾಣಿಸಿಕೊಳ್ಳಿ', 'Sell and get paid': 'ಮಾರಾಟ ಮಾಡಿ, ಪೇಮೆಂಟ್ ಪಡೆಯಿರಿ', 'Grow and manage': 'ಬಿಸಿನೆಸ್ ಬೆಳೆಸಿ ಮತ್ತು ನೋಡಿಕೊಳ್ಳಿ', 'Mobile apps': 'Mobile apps', 'Content and care': 'Content ಮತ್ತು ನಿರ್ವಹಣೆ' },
+    groups: { 'Get found': 'Google ನಲ್ಲಿ ಕಾಣಿಸಿಕೊಳ್ಳಿ', 'Sell and get paid': 'ಮಾರಾಟ ಮಾಡಿ, ಪೇಮೆಂಟ್ ಪಡೆಯಿರಿ', 'Grow and manage': 'ಬಿಸಿನೆಸ್ ಬೆಳೆಸಿ ಮತ್ತು ನೋಡಿಕೊಳ್ಳಿ', 'Mobile apps': 'Mobile apps', 'Edit it yourself (CMS)': 'ನೀವೇ ಬದಲಿಸಿ (CMS)', 'Content and care': 'Content ಮತ್ತು ನಿರ್ವಹಣೆ' },
     units: { 'one-time': 'ಒಂದು ಬಾರಿ', 'per year': 'ಪ್ರತಿ ವರ್ಷ', 'per page': 'ಪ್ರತಿ ಪೇಜ್' },
     setup: 'setup ಚಾರ್ಜ್',
     from: amt => `${amt} ಇಂದ ಶುರು`,
     planBased: (s, b, unit) => `Starter plans ಜೊತೆ ${s}, Business plans ಜೊತೆ ${b}, ${unit}`,
     min: n => `${n} ಅಥವಾ ಅದಕ್ಕಿಂತ ಮೇಲಿನ plan ಜೊತೆ`,
     items: {
+      cms1: ['CMS Edit', 'ನಿಮ್ಮ ಈಗಿನ ಪುಟಗಳಲ್ಲಿ text, photos, ಬೆಲೆಗಳು, offers ಮತ್ತು ತೆರೆಯುವ ಸಮಯವನ್ನು ನಿಮ್ಮ ಫೋನ್\u200cನಿಂದಲೇ ಬದಲಿಸಿ. 1 login, ಪ್ರತಿ ಬದಲಾವಣೆ save ಆಗುತ್ತದೆ, undo ಮಾಡಬಹುದು.', 'CMS ವಾರ್ಷಿಕ ಶುಲ್ಕ ನಿಮ್ಮ login, ಪ್ರತಿ ಬದಲಾವಣೆಯ backup ಮತ್ತು updates ಗಾಗಿ.'],
+      cms2: ['CMS Publish', 'CMS Edit ನ ಎಲ್ಲವೂ, ಜೊತೆಗೆ ಸಿದ್ಧ layouts ಮೂಲಕ blog posts, news, gallery albums, FAQs, job openings ಮತ್ತು offer pages ನೀವೇ ಸೇರಿಸಿ. Draft, preview ಮತ್ತು ನಂತರ publish. 3 logins.', 'CMS ವಾರ್ಷಿಕ ಶುಲ್ಕ ನಿಮ್ಮ login, ಪ್ರತಿ ಬದಲಾವಣೆಯ backup ಮತ್ತು updates ಗಾಗಿ.'],
+      cms3: ['CMS Catalogue', 'CMS Publish ನ ಎಲ್ಲವೂ, ಜೊತೆಗೆ categories ಮತ್ತು filters ಇರುವ ನಿಮ್ಮ product ಅಥವಾ service catalogue, branches, ಎರಡನೇ ಭಾಷೆ, Excel ನಿಂದ import ಮತ್ತು publish ಮೊದಲು approval. Roles ಜೊತೆ 10 logins.', 'CMS ವಾರ್ಷಿಕ ಶುಲ್ಕ ನಿಮ್ಮ login, ಪ್ರತಿ ಬದಲಾವಣೆಯ backup ಮತ್ತು updates ಗಾಗಿ.'],
       pay: ['Payment gateway', 'ನಿಮ್ಮ website ನಲ್ಲಿ UPI, ಕಾರ್ಡ್ ಮತ್ತು ನೆಟ್ ಬ್ಯಾಂಕಿಂಗ್ ಮೂಲಕ ಪೇಮೆಂಟ್. Gateway ತನ್ನ ಫೀಸ್ ಬೇರೆಯಾಗಿ ತೆಗೆದುಕೊಳ್ಳುತ್ತದೆ, KYC ಬೇಕು.'],
       domain: ['Domain ಹೆಸರು', 'ನಿಮ್ಮದೇ .com, .in ಅಥವಾ ಬೇರೆ ವಿಳಾಸ, ನಿಮ್ಮ ಹೆಸರಿನಲ್ಲೇ ಖರೀದಿಸಲಾಗುತ್ತದೆ. ಹೆಸರು ಖಾಲಿ ಸಿಗುವುದರ ಮೇಲೆ ಅವಲಂಬಿತ; premium ಹೆಸರುಗಳು ದುಬಾರಿ.'],
       host: ['Hosting ಮತ್ತು SSL', 'ವೇಗವಾದ ಮತ್ತು ಸುರಕ್ಷಿತ hosting, ಬೀಗದ ಗುರುತು (https) ಜೊತೆ.'],

@@ -138,13 +138,16 @@ module.exports = {
   addons: {
     h: 'Add-ons, അവയുടെ വില',
     lead: 'ആവശ്യമുണ്ടെങ്കിൽ മാത്രം എടുക്കൂ. എല്ലാ വിലയും + 18% GST.',
-    groups: { 'Get found': 'Google-ൽ കാണപ്പെടാൻ', 'Sell and get paid': 'വിൽക്കാം, പേയ്മെന്റ് വാങ്ങാം', 'Grow and manage': 'ബിസിനസ് വളർത്താം, നോക്കിനടത്താം', 'Mobile apps': 'Mobile apps', 'Content and care': 'Content, പരിപാലനം' },
+    groups: { 'Get found': 'Google-ൽ കാണപ്പെടാൻ', 'Sell and get paid': 'വിൽക്കാം, പേയ്മെന്റ് വാങ്ങാം', 'Grow and manage': 'ബിസിനസ് വളർത്താം, നോക്കിനടത്താം', 'Mobile apps': 'Mobile apps', 'Edit it yourself (CMS)': 'സ്വയം മാറ്റാം (CMS)', 'Content and care': 'Content, പരിപാലനം' },
     units: { 'one-time': 'ഒറ്റത്തവണ', 'per year': 'ഓരോ വർഷവും', 'per page': 'ഓരോ പേജിനും' },
     setup: 'setup ചാർജ്',
     from: amt => `${amt} മുതൽ`,
     planBased: (s, b, unit) => `Starter plans-നൊപ്പം ${s}, Business plans-നൊപ്പം ${b}, ${unit}`,
     min: n => `${n} അല്ലെങ്കിൽ അതിനു മുകളിലുള്ള plan-നൊപ്പം`,
     items: {
+      cms1: ['CMS Edit', 'നിങ്ങളുടെ ഇപ്പോഴത്തെ പേജുകളിലെ text, photos, വിലകൾ, offers, തുറക്കുന്ന സമയം എന്നിവ ഫോണിൽ നിന്ന് സ്വയം മാറ്റാം. 1 login, ഓരോ മാറ്റവും save ആകും, undo ചെയ്യാം.', 'CMS വാർഷിക ചാർജ് നിങ്ങളുടെ login, ഓരോ മാറ്റത്തിന്റെയും backup, updates എന്നിവയ്ക്കാണ്.'],
+      cms2: ['CMS Publish', 'CMS Edit-ലെ എല്ലാം, കൂടാതെ തയ്യാറായ layouts വഴി blog posts, news, gallery albums, FAQs, job openings, offer pages എന്നിവ സ്വയം ചേർക്കാം. Draft, preview, പിന്നീട് publish. 3 logins.', 'CMS വാർഷിക ചാർജ് നിങ്ങളുടെ login, ഓരോ മാറ്റത്തിന്റെയും backup, updates എന്നിവയ്ക്കാണ്.'],
+      cms3: ['CMS Catalogue', 'CMS Publish-ലെ എല്ലാം, കൂടാതെ categories, filters ഉള്ള നിങ്ങളുടെ product അല്ലെങ്കിൽ service catalogue, branches, രണ്ടാം ഭാഷ, Excel-ൽ നിന്ന് import, publish-ന് മുമ്പ് approval. Roles സഹിതം 10 logins.', 'CMS വാർഷിക ചാർജ് നിങ്ങളുടെ login, ഓരോ മാറ്റത്തിന്റെയും backup, updates എന്നിവയ്ക്കാണ്.'],
       pay: ['Payment gateway', 'നിങ്ങളുടെ website-ൽ UPI, കാർഡ്, നെറ്റ് ബാങ്കിങ് വഴി പേയ്മെന്റ്. Gateway അവരുടെ ഫീസ് വേറെ എടുക്കും, KYC നിർബന്ധമാണ്.'],
       domain: ['Domain പേര്', 'നിങ്ങളുടെ സ്വന്തം .com, .in അല്ലെങ്കിൽ മറ്റൊരു വിലാസം, നിങ്ങളുടെ പേരിൽ വാങ്ങും. പേര് ഒഴിവുണ്ടോ എന്നതിനെ ആശ്രയിച്ചിരിക്കും; premium പേരുകൾക്ക് വില കൂടും.'],
       host: ['Hosting, SSL', 'വേഗമുള്ളതും സുരക്ഷിതവുമായ hosting, പൂട്ടിന്റെ അടയാളത്തോടെ (https).'],

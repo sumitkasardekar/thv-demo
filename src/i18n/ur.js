@@ -139,13 +139,16 @@ module.exports = {
   addons: {
     h: 'Add-ons اور ان کی قیمتیں',
     lead: 'ضرورت ہو تو ہی لیجیے۔ سبھی قیمتیں + 18% GST۔',
-    groups: { 'Get found': 'Google پر نظر آئیں', 'Sell and get paid': 'بیچیں اور ادائیگی لیں', 'Grow and manage': 'کاروبار بڑھائیں اور سنبھالیں', 'Mobile apps': 'Mobile apps', 'Content and care': 'Content اور دیکھ بھال' },
+    groups: { 'Get found': 'Google پر نظر آئیں', 'Sell and get paid': 'بیچیں اور ادائیگی لیں', 'Grow and manage': 'کاروبار بڑھائیں اور سنبھالیں', 'Mobile apps': 'Mobile apps', 'Edit it yourself (CMS)': 'خود بدلیں (CMS)', 'Content and care': 'Content اور دیکھ بھال' },
     units: { 'one-time': 'ایک بار', 'per year': 'ہر سال', 'per page': 'فی پیج' },
     setup: 'setup چارج',
     from: amt => `${amt} سے شروع`,
     planBased: (s, b, unit) => `Starter plans کے ساتھ ${s}، Business plans کے ساتھ ${b}، ${unit}`,
     min: n => `${n} یا اس سے اوپر کے plan کے ساتھ`,
     items: {
+      cms1: ['CMS Edit', 'اپنے موجودہ صفحات پر text، photos، قیمتیں، offers اور کھلنے کا وقت اپنے فون سے خود بدلیں۔ 1 login، ہر تبدیلی save اور undo ہو سکتی ہے۔', 'CMS کا سالانہ چارج آپ کے login، ہر تبدیلی کے backup اور updates کے لیے ہے۔'],
+      cms2: ['CMS Publish', 'CMS Edit کی سب سہولتیں، ساتھ میں تیار layouts سے blog posts، news، gallery albums، FAQs، job openings اور offer pages خود شامل کریں۔ Draft، preview اور بعد کی تاریخ پر publish۔ 3 logins۔', 'CMS کا سالانہ چارج آپ کے login، ہر تبدیلی کے backup اور updates کے لیے ہے۔'],
+      cms3: ['CMS Catalogue', 'CMS Publish کی سب سہولتیں، ساتھ میں categories اور filters والا آپ کا product یا service catalogue، branches، دوسری زبان، Excel سے import اور publish سے پہلے approval۔ Roles کے ساتھ 10 logins۔', 'CMS کا سالانہ چارج آپ کے login، ہر تبدیلی کے backup اور updates کے لیے ہے۔'],
       pay: ['Payment gateway', 'آپ کی website پر UPI، کارڈ اور نیٹ بینکنگ سے ادائیگی۔ Gateway اپنی فیس الگ لیتا ہے اور KYC ضروری ہے۔'],
       domain: ['Domain نام', 'آپ کا اپنا .com، .in یا دوسرا پتہ، آپ کے نام پر خریدا جائے گا۔ نام خالی ملنے پر منحصر؛ premium نام مہنگے ہوتے ہیں۔'],
       host: ['Hosting اور SSL', 'تیز اور محفوظ hosting، تالے کے نشان (https) کے ساتھ۔'],

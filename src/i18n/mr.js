@@ -138,13 +138,16 @@ module.exports = {
   addons: {
     h: 'Add-ons आणि त्यांच्या किंमती',
     lead: 'गरज असेल तरच घ्या. सगळ्या किंमती + 18% GST.',
-    groups: { 'Get found': 'Google वर दिसा', 'Sell and get paid': 'विका आणि पेमेंट घ्या', 'Grow and manage': 'बिझनेस वाढवा आणि सांभाळा', 'Mobile apps': 'Mobile apps', 'Content and care': 'Content आणि देखभाल' },
+    groups: { 'Get found': 'Google वर दिसा', 'Sell and get paid': 'विका आणि पेमेंट घ्या', 'Grow and manage': 'बिझनेस वाढवा आणि सांभाळा', 'Mobile apps': 'Mobile apps', 'Edit it yourself (CMS)': 'स्वतः बदला (CMS)', 'Content and care': 'Content आणि देखभाल' },
     units: { 'one-time': 'एकदाच', 'per year': 'दरवर्षी', 'per page': 'प्रति पेज' },
     setup: 'setup चार्ज',
     from: amt => `${amt} पासून सुरू`,
     planBased: (s, b, unit) => `Starter plans सोबत ${s}, Business plans सोबत ${b}, ${unit}`,
     min: n => `${n} किंवा त्यापेक्षा वरच्या plan सोबत`,
     items: {
+      cms1: ['CMS Edit', 'तुमच्या सध्याच्या पेजवरचा text, photos, किंमती, offers आणि वेळा तुमच्या फोनवरून स्वतः बदला. 1 login, प्रत्येक बदल save आणि undo करता येतो.', 'CMS चा वार्षिक चार्ज तुमचा login, प्रत्येक बदलाचा backup आणि updates यासाठी आहे.'],
+      cms2: ['CMS Publish', 'CMS Edit मधले सर्व, शिवाय blog posts, news, gallery albums, FAQs, job openings आणि offer pages तयार layouts मधून स्वतः जोडा. Draft, preview आणि नंतरच्या तारखेला publish. 3 logins.', 'CMS चा वार्षिक चार्ज तुमचा login, प्रत्येक बदलाचा backup आणि updates यासाठी आहे.'],
+      cms3: ['CMS Catalogue', 'CMS Publish मधले सर्व, शिवाय categories आणि filters सह तुमचा product किंवा service catalogue, branches, दुसरी भाषा, Excel मधून import आणि publish आधी approval. Roles सह 10 logins.', 'CMS चा वार्षिक चार्ज तुमचा login, प्रत्येक बदलाचा backup आणि updates यासाठी आहे.'],
       pay: ['Payment gateway', 'तुमच्या website वर UPI, कार्ड आणि नेट बँकिंगने पेमेंट. Gateway त्याची फी वेगळी घेतो आणि KYC लागतं.'],
       domain: ['Domain नाव', 'तुमचा स्वतःचा .com, .in किंवा दुसरा पत्ता, तुमच्या नावावर घेतला जाईल. नाव उपलब्ध असण्यावर अवलंबून; premium नावं महाग असतात.'],
       host: ['Hosting आणि SSL', 'फास्ट आणि सुरक्षित hosting, कुलपाच्या चिन्हासह (https).'],

@@ -138,13 +138,16 @@ module.exports = {
   addons: {
     h: 'Add-ons మరియు వాటి ధరలు',
     lead: 'అవసరమైతేనే తీసుకోండి. అన్ని ధరలు + 18% GST.',
-    groups: { 'Get found': 'Google లో కనిపించండి', 'Sell and get paid': 'అమ్మండి, పేమెంట్ తీసుకోండి', 'Grow and manage': 'బిజినెస్ పెంచండి, చూసుకోండి', 'Mobile apps': 'Mobile apps', 'Content and care': 'Content మరియు మెయింటెనెన్స్' },
+    groups: { 'Get found': 'Google లో కనిపించండి', 'Sell and get paid': 'అమ్మండి, పేమెంట్ తీసుకోండి', 'Grow and manage': 'బిజినెస్ పెంచండి, చూసుకోండి', 'Mobile apps': 'Mobile apps', 'Edit it yourself (CMS)': 'మీరే మార్చండి (CMS)', 'Content and care': 'Content మరియు మెయింటెనెన్స్' },
     units: { 'one-time': 'ఒక్కసారి', 'per year': 'ప్రతి సంవత్సరం', 'per page': 'ఒక్కో పేజీకి' },
     setup: 'setup ఛార్జ్',
     from: amt => `${amt} నుంచి మొదలు`,
     planBased: (s, b, unit) => `Starter plans తో ${s}, Business plans తో ${b}, ${unit}`,
     min: n => `${n} లేదా అంతకంటే పై plan తో`,
     items: {
+      cms1: ['CMS Edit', 'మీ ప్రస్తుత పేజీలలో text, photos, ధరలు, offers మరియు తెరిచే సమయాన్ని మీ ఫోన్ నుండే మార్చండి. 1 login, ప్రతి మార్పు save అవుతుంది, undo చేయవచ్చు.', 'CMS వార్షిక ఛార్జ్ మీ login, ప్రతి మార్పు backup మరియు updates కోసం.'],
+      cms2: ['CMS Publish', 'CMS Edit లోని అన్నీ, అదనంగా సిద్ధమైన layouts తో blog posts, news, gallery albums, FAQs, job openings మరియు offer pages మీరే జోడించండి. Draft, preview మరియు తర్వాత publish. 3 logins.', 'CMS వార్షిక ఛార్జ్ మీ login, ప్రతి మార్పు backup మరియు updates కోసం.'],
+      cms3: ['CMS Catalogue', 'CMS Publish లోని అన్నీ, అదనంగా categories మరియు filters తో మీ product లేదా service catalogue, branches, రెండో భాష, Excel నుండి import మరియు publish ముందు approval. Roles తో 10 logins.', 'CMS వార్షిక ఛార్జ్ మీ login, ప్రతి మార్పు backup మరియు updates కోసం.'],
       pay: ['Payment gateway', 'మీ website లో UPI, కార్డ్ మరియు నెట్ బ్యాంకింగ్‌తో పేమెంట్. Gateway తన ఫీజు వేరేగా తీసుకుంటుంది, KYC తప్పనిసరి.'],
       domain: ['Domain పేరు', 'మీ సొంత .com, .in లేదా ఇంకో అడ్రస్, మీ పేరు మీదే కొంటాం. పేరు ఖాళీగా దొరకడం మీద ఆధారపడి ఉంటుంది; premium పేర్లు ఖరీదు ఎక్కువ.'],
       host: ['Hosting మరియు SSL', 'వేగమైన, సురక్షితమైన hosting, తాళం గుర్తు (https) తో.'],

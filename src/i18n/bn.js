@@ -138,13 +138,16 @@ module.exports = {
   addons: {
     h: 'Add-ons আর তাদের দাম',
     lead: 'দরকার হলে তবেই নিন। সব দাম + 18% GST।',
-    groups: { 'Get found': 'Google এ দেখা যান', 'Sell and get paid': 'বিক্রি করুন আর পেমেন্ট নিন', 'Grow and manage': 'ব্যবসা বাড়ান আর সামলান', 'Mobile apps': 'Mobile apps', 'Content and care': 'Content আর দেখাশোনা' },
+    groups: { 'Get found': 'Google এ দেখা যান', 'Sell and get paid': 'বিক্রি করুন আর পেমেন্ট নিন', 'Grow and manage': 'ব্যবসা বাড়ান আর সামলান', 'Mobile apps': 'Mobile apps', 'Edit it yourself (CMS)': 'নিজেই বদলান (CMS)', 'Content and care': 'Content আর দেখাশোনা' },
     units: { 'one-time': 'একবার', 'per year': 'প্রতি বছর', 'per page': 'প্রতি পেজ' },
     setup: 'setup চার্জ',
     from: amt => `${amt} থেকে শুরু`,
     planBased: (s, b, unit) => `Starter plans এর সাথে ${s}, Business plans এর সাথে ${b}, ${unit}`,
     min: n => `${n} বা তার উপরের plan এর সাথে`,
     items: {
+      cms1: ['CMS Edit', 'আপনার এখনকার পেজে text, photos, দাম, offers আর খোলার সময় নিজের ফোন থেকে নিজেই বদলান। 1 login, প্রতিটি পরিবর্তন save আর undo করা যায়।', 'CMS এর বার্ষিক চার্জ আপনার login, প্রতিটি পরিবর্তনের backup আর updates এর জন্য।'],
+      cms2: ['CMS Publish', 'CMS Edit এর সব কিছু, সাথে তৈরি layouts থেকে blog posts, news, gallery albums, FAQs, job openings আর offer pages নিজেই যোগ করুন। Draft, preview আর পরের তারিখে publish। 3 logins।', 'CMS এর বার্ষিক চার্জ আপনার login, প্রতিটি পরিবর্তনের backup আর updates এর জন্য।'],
+      cms3: ['CMS Catalogue', 'CMS Publish এর সব কিছু, সাথে categories আর filters সহ আপনার product বা service catalogue, branches, দ্বিতীয় ভাষা, Excel থেকে import আর publish এর আগে approval। Roles সহ 10 logins।', 'CMS এর বার্ষিক চার্জ আপনার login, প্রতিটি পরিবর্তনের backup আর updates এর জন্য।'],
       pay: ['Payment gateway', 'আপনার website এ UPI, কার্ড আর নেট ব্যাংকিং দিয়ে পেমেন্ট। Gateway নিজের ফি আলাদা নেয় আর KYC লাগে।'],
       domain: ['Domain নাম', 'আপনার নিজের .com, .in বা অন্য ঠিকানা, আপনার নামে কেনা হবে। নামটা খালি পাওয়া গেলে তবেই; premium নামের দাম বেশি।'],
       host: ['Hosting আর SSL', 'দ্রুত আর সুরক্ষিত hosting, তালার চিহ্ন (https) সহ।'],

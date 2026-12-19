@@ -77,6 +77,10 @@ module.exports = {
     ['seo', 'bi-search', 'SEO setup', 'Page titles, descriptions, sitemap, Search Console and business details for Google.', 2999, 'one-time'],
     ['crm', 'bi-table', 'Leads to a sheet or CRM', 'Every enquiry saved to Google Sheets or your CRM automatically.', 1999, 'one-time'],
     ['logo', 'bi-palette', 'Logo and brand kit', 'A new logo with 2 concepts, plus your colours and fonts.', 2999, 'one-time'],
+    // Edit-it-yourself content manager (CMS). Three levels; a quote takes only one (`one`). `yr`: yearly charge on top of the setup.
+    ['cms1', 'bi-pencil-square', 'CMS Edit', 'Change your own text, photos, prices, offers and opening hours from your phone, on the pages you already have. 1 login, every change saved and undoable.', 4999, 'one-time', { setup: 1, yr: 2499, one: 'cms', min: 'starterplus', note: 'The CMS yearly charge covers your login, backups of every change and updates.' }],
+    ['cms2', 'bi-journal-richtext', 'CMS Publish', 'Everything in CMS Edit, plus add blog posts, news, gallery albums, FAQs, job openings and offer pages yourself from ready layouts, with draft, preview and scheduled publishing. 3 logins.', 12999, 'one-time', { setup: 1, yr: 4999, one: 'cms', min: 'essential', note: 'The CMS yearly charge covers your logins, backups of every change and updates.' }],
+    ['cms3', 'bi-grid-3x3-gap', 'CMS Catalogue', 'Everything in CMS Publish, plus your own product or service catalogue with categories and filters, branches, a second language, Excel import and an approve-before-publish step. 10 logins with roles.', 29999, 'one-time', { setup: 1, yr: 9999, one: 'cms', min: 'growth', note: 'The CMS yearly charge covers your logins, backups of every change and updates.' }],
     ['amc', 'bi-tools', 'Yearly maintenance', 'Updates, backups and up to 12 small changes a year.', 'plan', 'per year'],
     ['reviews', 'bi-star-half', 'Reviews booster', 'A QR card and WhatsApp message that ask happy customers for a Google review, plus a reviews section on your website.', 1999, 'one-time'],
     ['bill', 'bi-receipt', 'GST invoices and payment links', 'Send GST invoices and UPI payment links from your phone. The billing tool may charge its own fees.', 4999, 'one-time', { setup: 1, note: 'Billing and payment tools charge their own fees.' }],
@@ -95,6 +99,7 @@ module.exports = {
     ['Sell and get paid', ['pay', 'shop', 'bill', 'wa', 'book']],
     ['Grow and manage', ['crm', 'crmlite', 'thvcrm', 'waauto', 'bot', 'dash']],
     ['Mobile apps', ['app', 'appboth', 'appcustom']],
+    ['Edit it yourself (CMS)', ['cms1', 'cms2', 'cms3']],
     ['Content and care', ['write', 'lang', 'pages', 'logo', 'amc']]
   ],
   // Ready-made bundles. Price is fixed; `worth` is the plan plus add-ons bought separately.

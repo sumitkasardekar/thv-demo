@@ -91,7 +91,7 @@ function hubPage(ctx, L) {
     const u = U[unit] || unit;
     if (price === 'plan') return L.addons.planBased(inr(small[0][k]), inr(big[0][k]), u);
     const amt = o.from ? L.addons.from(inr(price)) : inr(price);
-    return `${amt}, ${o.setup ? L.addons.setup : u}`;
+    return `${amt}, ${o.setup ? L.addons.setup : u}${o.yr ? ` + ${inr(o.yr)} ${U['per year']}` : ''}`;
   };
   const addonRow = a => {
     const [k, ic, n, d, price, , o = {}] = a;

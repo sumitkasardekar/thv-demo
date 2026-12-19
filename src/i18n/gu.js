@@ -137,13 +137,16 @@ module.exports = {
   addons: {
     h: 'Add-ons અને તેના ભાવ',
     lead: 'જરૂર હોય તો જ લો. બધા ભાવ + 18% GST.',
-    groups: { 'Get found': 'Google પર દેખાઓ', 'Sell and get paid': 'વેચો અને પેમેન્ટ લો', 'Grow and manage': 'બિઝનેસ વધારો અને સંભાળો', 'Mobile apps': 'Mobile apps', 'Content and care': 'Content અને સંભાળ' },
+    groups: { 'Get found': 'Google પર દેખાઓ', 'Sell and get paid': 'વેચો અને પેમેન્ટ લો', 'Grow and manage': 'બિઝનેસ વધારો અને સંભાળો', 'Mobile apps': 'Mobile apps', 'Edit it yourself (CMS)': 'જાતે બદલો (CMS)', 'Content and care': 'Content અને સંભાળ' },
     units: { 'one-time': 'એક વાર', 'per year': 'દર વર્ષે', 'per page': 'દર પેજ' },
     setup: 'setup ચાર્જ',
     from: amt => `${amt}થી શરૂ`,
     planBased: (s, b, unit) => `Starter plans સાથે ${s}, Business plans સાથે ${b}, ${unit}`,
     min: n => `${n} કે તેનાથી ઉપરના plan સાથે`,
     items: {
+      cms1: ['CMS Edit', 'તમારા હાલના પેજ પર text, photos, ભાવ, offers અને સમય તમારા ફોનથી જાતે બદલો. 1 login, દરેક ફેરફાર save અને undo થઈ શકે.', 'CMSનો વાર્ષિક ચાર્જ તમારા login, દરેક ફેરફારના backup અને updates માટે છે.'],
+      cms2: ['CMS Publish', 'CMS Editનું બધું, સાથે blog posts, news, gallery albums, FAQs, job openings અને offer pages તૈયાર layoutsથી જાતે ઉમેરો. Draft, preview અને પછીની તારીખે publish. 3 logins.', 'CMSનો વાર્ષિક ચાર્જ તમારા login, દરેક ફેરફારના backup અને updates માટે છે.'],
+      cms3: ['CMS Catalogue', 'CMS Publishનું બધું, સાથે categories અને filters સાથે તમારો product કે service catalogue, branches, બીજી ભાષા, Excelથી import અને publish પહેલાં approval. Roles સાથે 10 logins.', 'CMSનો વાર્ષિક ચાર્જ તમારા login, દરેક ફેરફારના backup અને updates માટે છે.'],
       pay: ['Payment gateway', 'તમારી website પર UPI, કાર્ડ અને નેટ બેન્કિંગથી પેમેન્ટ. Gateway પોતાની ફી અલગથી લે છે અને KYC જરૂરી છે.'],
       domain: ['Domain નામ', 'તમારું પોતાનું .com, .in કે બીજું સરનામું, તમારા નામે ખરીદાશે. નામ ખાલી મળે તેના પર આધાર; premium નામ મોંઘાં હોય છે.'],
       host: ['Hosting અને SSL', 'ઝડપી અને સુરક્ષિત hosting, તાળાના નિશાન (https) સાથે.'],

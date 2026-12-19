@@ -138,13 +138,16 @@ module.exports = {
   addons: {
     h: 'Add-ons ଓ ସେଗୁଡ଼ିକର ଦାମ',
     lead: 'ଦରକାର ହେଲେ ହିଁ ନିଅନ୍ତୁ। ସବୁ ଦାମ + 18% GST।',
-    groups: { 'Get found': 'Googleରେ ଦେଖାଯାଆନ୍ତୁ', 'Sell and get paid': 'ବିକନ୍ତୁ ଓ ପେମେଣ୍ଟ ନିଅନ୍ତୁ', 'Grow and manage': 'ବ୍ୟବସାୟ ବଢ଼ାନ୍ତୁ ଓ ସମ୍ଭାଳନ୍ତୁ', 'Mobile apps': 'Mobile apps', 'Content and care': 'Content ଓ ଦେଖାଶୁଣା' },
+    groups: { 'Get found': 'Googleରେ ଦେଖାଯାଆନ୍ତୁ', 'Sell and get paid': 'ବିକନ୍ତୁ ଓ ପେମେଣ୍ଟ ନିଅନ୍ତୁ', 'Grow and manage': 'ବ୍ୟବସାୟ ବଢ଼ାନ୍ତୁ ଓ ସମ୍ଭାଳନ୍ତୁ', 'Mobile apps': 'Mobile apps', 'Edit it yourself (CMS)': 'ନିଜେ ବଦଳାନ୍ତୁ (CMS)', 'Content and care': 'Content ଓ ଦେଖାଶୁଣା' },
     units: { 'one-time': 'ଥରେ', 'per year': 'ପ୍ରତି ବର୍ଷ', 'per page': 'ପ୍ରତି ପେଜ' },
     setup: 'setup ଚାର୍ଜ',
     from: amt => `${amt}ରୁ ଆରମ୍ଭ`,
     planBased: (s, b, unit) => `Starter plans ସହିତ ${s}, Business plans ସହିତ ${b}, ${unit}`,
     min: n => `${n} କିମ୍ବା ତା ଉପର plan ସହିତ`,
     items: {
+      cms1: ['CMS Edit', 'ଆପଣଙ୍କ ବର୍ତ୍ତମାନ ପେଜରେ text, photos, ଦାମ, offers ଓ ଖୋଲିବା ସମୟ ନିଜ ଫୋନରୁ ନିଜେ ବଦଳାନ୍ତୁ। 1 login, ପ୍ରତ୍ୟେକ ପରିବର୍ତ୍ତନ save ଓ undo ହୋଇପାରିବ।', 'CMS ର ବାର୍ଷିକ ଚାର୍ଜ ଆପଣଙ୍କ login, ପ୍ରତ୍ୟେକ ପରିବର୍ତ୍ତନର backup ଓ updates ପାଇଁ।'],
+      cms2: ['CMS Publish', 'CMS Edit ର ସବୁକିଛି, ସହିତ ପ୍ରସ୍ତୁତ layouts ରୁ blog posts, news, gallery albums, FAQs, job openings ଓ offer pages ନିଜେ ଯୋଡନ୍ତୁ। Draft, preview ଓ ପରେ publish। 3 logins।', 'CMS ର ବାର୍ଷିକ ଚାର୍ଜ ଆପଣଙ୍କ login, ପ୍ରତ୍ୟେକ ପରିବର୍ତ୍ତନର backup ଓ updates ପାଇଁ।'],
+      cms3: ['CMS Catalogue', 'CMS Publish ର ସବୁକିଛି, ସହିତ categories ଓ filters ସହ ଆପଣଙ୍କ product ବା service catalogue, branches, ଦ୍ୱିତୀୟ ଭାଷା, Excel ରୁ import ଓ publish ପୂର୍ବରୁ approval। Roles ସହ 10 logins।', 'CMS ର ବାର୍ଷିକ ଚାର୍ଜ ଆପଣଙ୍କ login, ପ୍ରତ୍ୟେକ ପରିବର୍ତ୍ତନର backup ଓ updates ପାଇଁ।'],
       pay: ['Payment gateway', 'ଆପଣଙ୍କ websiteରେ UPI, କାର୍ଡ ଓ ନେଟ ବ୍ୟାଙ୍କିଂରେ ପେମେଣ୍ଟ। Gateway ନିଜ ଫି ଅଲଗା ନିଏ ଏବଂ KYC ଦରକାର।'],
       domain: ['Domain ନାମ', 'ଆପଣଙ୍କ ନିଜ .com, .in କିମ୍ବା ଅନ୍ୟ ଠିକଣା, ଆପଣଙ୍କ ନାମରେ କିଣାଯିବ। ନାମ ଖାଲି ମିଳିବା ଉପରେ ନିର୍ଭର; premium ନାମର ଦାମ ଅଧିକ।'],
       host: ['Hosting ଓ SSL', 'ଦ୍ରୁତ ଓ ସୁରକ୍ଷିତ hosting, ତାଲା ଚିହ୍ନ (https) ସହିତ।'],

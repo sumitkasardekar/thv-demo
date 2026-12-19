@@ -138,13 +138,16 @@ module.exports = {
   addons: {
     h: 'Add-ons और उनके दाम',
     lead: 'ज़रूरत हो तो ही लीजिए। सभी दाम + 18% GST।',
-    groups: { 'Get found': 'Google पर दिखें', 'Sell and get paid': 'बेचें और पेमेंट लें', 'Grow and manage': 'बिज़नेस बढ़ाएँ और संभालें', 'Mobile apps': 'Mobile apps', 'Content and care': 'Content और देखभाल' },
+    groups: { 'Get found': 'Google पर दिखें', 'Sell and get paid': 'बेचें और पेमेंट लें', 'Grow and manage': 'बिज़नेस बढ़ाएँ और संभालें', 'Mobile apps': 'Mobile apps', 'Edit it yourself (CMS)': 'ख़ुद बदलें (CMS)', 'Content and care': 'Content और देखभाल' },
     units: { 'one-time': 'एक बार', 'per year': 'हर साल', 'per page': 'प्रति पेज' },
     setup: 'setup चार्ज',
     from: amt => `${amt} से शुरू`,
     planBased: (s, b, unit) => `Starter plans के साथ ${s}, Business plans के साथ ${b}, ${unit}`,
     min: n => `${n} या उससे ऊपर के plan के साथ`,
     items: {
+      cms1: ['CMS Edit', 'अपने मौजूदा पेजों पर text, photos, दाम, offers और खुलने का समय अपने फ़ोन से ख़ुद बदलें। 1 login, हर बदलाव save और undo हो सकता है।', 'CMS का सालाना चार्ज आपके login, हर बदलाव के backup और updates के लिए है।'],
+      cms2: ['CMS Publish', 'CMS Edit की सारी सुविधाएँ, साथ में blog posts, news, gallery albums, FAQs, job openings और offer pages तैयार layouts से ख़ुद जोड़ें। Draft, preview और बाद की तारीख़ पर publish। 3 logins।', 'CMS का सालाना चार्ज आपके login, हर बदलाव के backup और updates के लिए है।'],
+      cms3: ['CMS Catalogue', 'CMS Publish की सारी सुविधाएँ, साथ में categories और filters वाला अपना product या service catalogue, branches, दूसरी भाषा, Excel से import और publish से पहले approval। Roles के साथ 10 logins।', 'CMS का सालाना चार्ज आपके login, हर बदलाव के backup और updates के लिए है।'],
       pay: ['Payment gateway', 'आपकी website पर UPI, कार्ड और नेट बैंकिंग से पेमेंट। Gateway अपनी फ़ीस अलग लेता है और KYC ज़रूरी है।'],
       domain: ['Domain नाम', 'आपका अपना .com, .in या दूसरा पता, आपके नाम पर ख़रीदा जाएगा। नाम ख़ाली मिलने पर निर्भर; premium नाम महँगे होते हैं।'],
       host: ['Hosting और SSL', 'तेज़ और सुरक्षित hosting, ताले के निशान (https) के साथ।'],
