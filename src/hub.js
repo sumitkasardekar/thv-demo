@@ -248,6 +248,8 @@ ${homeScript}</body></html>`;
     ['When do I pay?', '70% advance to start the work and 30% before the website goes live. The website goes live after full payment.'],
     ['How long does it take?', 'Starter plans are ready in 7 to 10 working days and Essential and Growth in 15 working days, from when we have your advance, text and photos. Enterprise timelines are agreed in your quotation.'],
     ['Can I start small and add more later?', 'Yes. Many businesses start with a Starter plan and add pages, add-ons or a bigger plan later. We quote any upgrade in writing before work starts.'],
+    // The two most-asked "how we build" questions, worded once in websites-seo.js.
+    ...require('./websites-seo.js').EN_FAQ.items.slice(7, 9),
     ['How do I get a proposal?', 'Choose a plan or bundle and any add-ons below, then press "Download proposal". You get a complete proposal with every price, GST, the payment schedule and timeline straight away. Send your details too and we call you within 2 working hours on working days.']
   ];
 

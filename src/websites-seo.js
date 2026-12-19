@@ -24,7 +24,8 @@ function faqArgs(D) {
     [inr(AD.domain[4]), inr(small[0].host), inr(big[0].host), inr(AD.email[4])],
     [String(Math.min(...rounds)), String(Math.max(...rounds)), inr(Math.min(...D.plans.map(p => p.amc))), amcChanges],
     [], [],
-    [e, g, n, from]
+    [e, g, n, from],
+    [], [], [], [], []
   ];
 }
 
@@ -37,7 +38,12 @@ const EN_FAQ = {
     ['Can I update the website myself?', (r1, r2, amc, k) => `Changes are made by our team, so you do not need to learn any software. Your plan includes ${r1} to ${r2} rounds of changes before the website goes live. After that, yearly maintenance from ${amc} a year covers updates, backups and up to ${k} small changes a year. Other changes after go-live are quoted separately.`],
     ['Will it work on phones?', 'Yes. Every website works on every phone, with call and WhatsApp buttons. A person checks every page on small phones, tablets, laptops and big screens before it goes live.'],
     ['Is it made for my business or a template?', 'Starter plans use a design from our sample library, set up in your colours with your own text and photos. Essential and above get a design made for your business. Either way, it is built by hand and every page is about your business.'],
-    ['What are Essential, Growth and Enterprise?', (e, g, n, s) => `They are the three levels you can open as live samples on this page, from simple to premium: Essential at ${e}, Growth at ${g} and Enterprise at ${n}, each plus 18% GST. Starter plans from ${s} use the Essential design with fewer pages.`]
+    ['What are Essential, Growth and Enterprise?', (e, g, n, s) => `They are the three levels you can open as live samples on this page, from simple to premium: Essential at ${e}, Growth at ${g} and Enterprise at ${n}, each plus 18% GST. Starter plans from ${s} use the Essential design with fewer pages.`],
+      ['What do you build our website with?', 'We build every website in standard HTML, CSS and JavaScript, the languages every browser already understands. There is no page builder, no ready-made WordPress theme and no plugins. That keeps your website fast on phones, simple to keep safe and free of monthly builder fees.'],
+      ['Will we own the website, and can another developer work on it later?', 'Yes. Your domain is bought in your name, and your text, photos and logo are yours. Your website is standard code that is not locked to any builder or to us, so you can move it or ask another developer to work on it later.'],
+      ['Is my website secure?', 'Every page has the padlock (https). With no plugins to update, there is much less that can break or be attacked. Your website runs on fast, secure hosting, and yearly maintenance adds regular updates and backups.'],
+      ['Will Google and AI assistants find my website?', 'Plans from Starter Plus include Google search setup, and business plans add search-ready page titles and a sitemap. Your business details are written so Google and AI assistants can read them clearly. No one can honestly promise a ranking, and we never do.'],
+      ['Can you build logins, dashboards or a CRM?', 'Yes. For web apps such as customer logins, dashboards and THV CRM we use React and Next.js, widely used tools for fast, modern web apps. THV CRM keeps your data on servers in India.']
   ]
 };
 
