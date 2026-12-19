@@ -43,7 +43,8 @@ h2{letter-spacing:-.025em}
 @media (prefers-reduced-motion:reduce){.hb,.hb:hover{transition:none;transform:none}}
 
 /* ---- Websites menu: under the main header, like the main site's section menus ---- */
-.wsub{position:sticky;top:calc(var(--banner-h,0px) + 76px);z-index:30;background:var(--page);border-bottom:1px solid var(--line)}
+/* The Websites menu sits under the main menu and scrolls away with the page (owner, 19 Dec 2026): only the main menu stays pinned. */
+.wsub{position:static;z-index:30;background:var(--page);border-bottom:1px solid var(--line)}
 .wsubr{display:flex;align-items:center;gap:8px 24px;height:56px;max-width:1720px;margin:0 auto;padding:0 clamp(16px,2vw,40px)}
 .wsub .hsec{display:inline-flex;align-items:center;gap:8px;flex:none;font-weight:800;font-size:15px;color:var(--tx);text-decoration:none;padding-right:20px;border-right:1px solid var(--line);height:28px}
 .wsub .hsec i{color:var(--g)}
@@ -53,8 +54,6 @@ h2{letter-spacing:-.025em}
 .wsub .wsubn a:hover,.wsub .wsubn a[aria-current=page]{color:var(--tx);box-shadow:inset 0 -2px 0 var(--g)}
 .wsub .langm{flex:none;margin-left:auto}
 .wsub .langm summary{min-height:44px;border-radius:999px;border-width:1px;font-size:14px}
-html[data-www-chrome] .wsub{top:calc(var(--banner-h,0px) + 96px)}
-@media (max-width:1023px){html[data-www-chrome] .wsub{top:calc(var(--banner-h,0px) + 76px)}}
 @media (max-width:860px){.wsub{position:static}.wsubr{flex-wrap:wrap;height:auto;gap:0 16px;padding-top:6px}.wsub .hsec{border-right:0;padding-right:0;height:44px}.wsub .wsubn{order:3;flex:0 0 100%;height:44px;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:24px}.wsub .langm summary{min-height:44px}}
 @media (max-width:560px){.wsub .wsubr{position:relative}.wsub .langm{position:static}.wsub .langl{top:calc(100% + 6px);left:12px;right:12px;width:auto}.wsub .hsec{font-size:14px}}
 html[data-theme=dark] .wsub{background:var(--page)}
@@ -111,3 +110,8 @@ html:not([data-theme=dark]) :is(.s-cta,.s-sig,.ictab,.sv-cta,.svclink,.apcta,.cm
 .gl-l a{min-height:44px}
 .gl-bc a,.promc a{display:inline-flex;align-items:center;min-height:44px}
 .wsub .hsec{min-height:44px}
+/* On the main website its menu stays pinned at the top (96px, 76px on small screens), so anything else that stays
+   on screen while scrolling starts below it, and jumps to a section (#quote) stop below it too. */
+html[data-www-chrome]{--hdrh:96px;scroll-padding-top:calc(var(--banner-h,0px) + var(--hdrh) + 16px)}
+@media (max-width:860px){html[data-www-chrome]{--hdrh:76px}}
+html[data-www-chrome] :is(.sum,.toc){top:calc(var(--banner-h,0px) + var(--hdrh) + 16px)}
