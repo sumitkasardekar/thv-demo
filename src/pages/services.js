@@ -69,7 +69,7 @@ ${node('n3', 'bi-kanban', '3. CRM', 'Lead saved, reminder set', '<span class="m-
 <div><p class="kick">CRM, apps and automation</p>
 <h1>Turn your website into a lead machine <em>that follows up for you.</em></h1>
 <p>Your website brings the enquiries. These add-ons reply on WhatsApp, save every lead, remind you to follow up and show you the numbers on one screen.</p>
-<div class="sv-hbtn"><a class="hb gold" href="#addons"><i class="bi bi-grid" aria-hidden="true"></i> See the add-ons</a><a class="hb sv-ghost" href="crm.html"><i class="bi bi-play-circle" aria-hidden="true"></i> Try the CRM demo</a></div></div>
+<div class="sv-hbtn"><a class="hb gold" href="#addons"><i class="bi bi-grid" aria-hidden="true"></i> See the add-ons</a><a class="hb sv-ghost" href="crm-plans.html"><i class="bi bi-grid-3x3-gap" aria-hidden="true"></i> THV CRM plans</a><a class="hb sv-ghost" href="crm.html"><i class="bi bi-play-circle" aria-hidden="true"></i> Try the CRM demo</a></div></div>
 <div>${flow}</div>
 </div></section>
 

@@ -16,6 +16,7 @@ function sell(p) {
   if (p === '/websites') return '/websites/industries';
   if (/^\/websites\/[a-z0-9-]+$/.test(p)) return p;
   if (p === '/services') return '/websites/crm-and-apps';
+  if (p === '/crm-plans') return '/websites/crm-plans';
   if (/^\/(pricing|compare|care)$/.test(p) || /^\/guides(\/[a-z0-9-]+)?$/.test(p)) return '/websites' + p;
   const m = p.match(/^\/([a-z]{2,3})(\/guides(\/[a-z0-9-]+)?)?$/);
   if (m && LC.includes(m[1])) return '/websites' + p;

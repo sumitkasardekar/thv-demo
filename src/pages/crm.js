@@ -1,10 +1,11 @@
 // crm.html: clickable CRM demo. Sample leads and scripts live in assets/svc.js; prices come from D.addons.
 const { fmt } = require('./services.js');
+const CP = require('./crmplans.js').PLANS;
 
 module.exports = ctx => {
   const { D, esc, waLink, ready, shell } = ctx;
   const ad = k => D.addons.find(a => a[0] === k) || [];
-  const lite = ad('crmlite'), pro = ad('crmpro');
+  const lite = ad('crmlite');
   const price = a => (typeof a[4] === 'number' ? `${a[6] && a[6].from ? 'From ' : ''}${fmt(a[4])}${a[6] && a[6].setup ? ' setup' : ''} + GST` : '');
   const brand = (slug, fb) => (ready && ready[slug] && ready[slug].brand) || fb;
   const inds = [
@@ -14,21 +15,6 @@ module.exports = ctx => {
     ['manufacturing', 'Manufacturing', brand('manufacturing', 'Sample Engineering')],
     ['retail', 'Retail store', brand('appliances', 'Sample Store')],
     ['salon', 'Salon', brand('salon', 'Sample Salon')]
-  ];
-  const yes = '<i class="bi bi-check-circle-fill ok" aria-hidden="true"></i><span class="vh">Included</span>';
-  const no = '<i class="bi bi-dash-circle no" aria-hidden="true"></i><span class="vh">Not included</span>';
-  const rows = [
-    ['Every enquiry in one pipeline', yes, yes],
-    ['Stages you can rename for your business', yes, yes],
-    ['Follow-up reminders', yes, yes],
-    ['One-tap WhatsApp from each lead', yes, yes],
-    ['Lead source tracking', yes, yes],
-    ['Separate pipelines for sales and service', no, yes],
-    ['Team roles (owner, sales, front desk)', no, yes],
-    ['Automatic follow-ups', no, yes],
-    ['Reports', 'Simple counts', 'Full reports'],
-    ['Your old data imported', no, yes],
-    ['CRM software', 'A free or low-cost CRM', 'Billed by the CRM provider']
   ];
 
   const body = `
@@ -68,14 +54,13 @@ module.exports = ctx => {
 </dialog>
 
 <section class="crm-cmp" aria-labelledby="cmp-h"><div class="w">
-<p class="kick2">Two ways to start</p><h2 id="cmp-h">CRM Lite or CRM Pro</h2>
-<p class="lead">Lite is right for most shops, clinics and classes. Pro is for teams with more people handling leads.</p>
-<div class="tbl-wrap" role="region" aria-label="CRM Lite and CRM Pro compared" tabindex="0"><table class="cmp-t">
-<thead><tr><th scope="col">Feature</th><th scope="col">${esc(lite[2] || 'CRM Lite')}</th><th scope="col">${esc(pro[2] || 'CRM Pro')}</th></tr></thead>
-<tbody>${rows.map(([f, a, b]) => `<tr><th scope="row">${esc(f)}</th><td data-l="${esc(lite[2] || 'CRM Lite')}">${a}</td><td data-l="${esc(pro[2] || 'CRM Pro')}">${b}</td></tr>`).join('')}
-<tr class="pr"><th scope="row">Price</th><td data-l="${esc(lite[2] || 'CRM Lite')}"><b>${esc(price(lite))}</b><small>One-time</small></td><td data-l="${esc(pro[2] || 'CRM Pro')}"><b>${esc(price(pro))}</b><small>One-time</small></td></tr></tbody>
+<p class="kick2">THV CRM plans</p><h2 id="cmp-h">One flat price for up to 10 users</h2>
+<p class="lead">This demo shows the pipeline. THV CRM adds quotes, invoices, team roles, reports and more, set up for your industry.</p>
+<div class="tbl-wrap" role="region" aria-label="THV CRM plans compared" tabindex="0"><table class="cmp-t">
+<thead><tr><th scope="col">Plan</th><th scope="col">For</th><th scope="col">A month, billed yearly</th></tr></thead>
+<tbody>${CP.map(p => `<tr><th scope="row">${esc(p.name)}</th><td data-l="For">${esc(p.tag)}</td><td data-l="Price"><b>${fmt(p.flat)}</b><small>Up to 10 users, then ${fmt(p.extra)} a user</small></td></tr>`).join('')}</tbody>
 </table></div>
-<p class="small">Prices are plus 18% GST. ${esc((pro[6] && pro[6].note) || 'CRM software subscriptions are billed by the CRM provider.')} Want enquiries simply saved to a Google Sheet instead? See <a href="services.html#svc-crm">Leads to a sheet or CRM</a>.</p>
+<p class="small">Prices are plus 18% GST, with a one-time setup fee. <a href="crm-plans.html">See all plans, modules, add-ons and a price comparison</a>. Prefer no monthly fee? We can set up a free CRM for you with <a href="services.html#svc-crmlite">CRM Lite</a>, ${esc(price(lite))}.</p>
 </div></section>
 
 <section class="sv-cta"><div class="w sv-ctab">
