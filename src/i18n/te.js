@@ -163,7 +163,7 @@ module.exports = {
       reviews: ['Reviews booster', 'ఒక QR కార్డ్ మరియు WhatsApp మెసేజ్, సంతోషంగా ఉన్న కస్టమర్లను Google review అడుగుతుంది, website లో reviews సెక్షన్ కూడా.'],
       bill: ['GST invoice మరియు payment links', 'మీ ఫోన్ నుంచే GST invoice మరియు UPI payment link పంపండి. Billing tool తన ఫీజు తీసుకోవచ్చు.', 'Billing మరియు payment tools తమ ఫీజు వేరేగా తీసుకుంటాయి.'],
       crmlite: ['CRM Lite', 'ప్రతి enquiry ఒక pipeline లో, stages, follow-up reminder మరియు ఒక్క టాప్‌తో WhatsApp తో. Free లేదా తక్కువ ఖర్చు CRM మీద setup.'],
-      crmpro: ['CRM Pro', 'Sales మరియు service pipelines, టీమ్ roles, ఆటోమేటిక్ follow-up, reports మరియు మీ పాత data import. CRM software బిల్లు దాని provider ఇస్తుంది.', 'CRM software subscription బిల్లు CRM provider వేరేగా ఇస్తుంది.'],
+      thvcrm: ['THV CRM', 'మా సొంత CRM: quotes, invoices, టీమ్ roles మరియు reports, మీ industry కి తగ్గట్టు set up. Essential plan, 10 users వరకు, ఏడాది bill.'],
       waauto: ['WhatsApp automation', 'Official WhatsApp Business API మీద auto-reply, order మరియు booking updates, మరియు broadcast lists.', 'ప్రతి WhatsApp conversation కి Meta ఛార్జ్ వేరేగా తీసుకుంటుంది.'],
       bot: ['24x7 chat assistant', 'మీ website లో chat assistant, మీ సొంత సమాచారంతో మామూలు ప్రశ్నలకు జవాబులు ఇస్తుంది, రాత్రీ పగలూ leads సేకరిస్తుంది.', 'Chat assistant కి ప్రతి నెలా chats లెక్కన usage ఛార్జ్ ఉంటుంది.'],
       dash: ['Owner dashboard', 'ఒకే స్క్రీన్‌లో visitors, enquiries, calls, WhatsApp clicks మరియు top pages. Growth మరియు Enterprise తో free.'],

@@ -81,7 +81,7 @@ module.exports = {
     ['reviews', 'bi-star-half', 'Reviews booster', 'A QR card and WhatsApp message that ask happy customers for a Google review, plus a reviews section on your website.', 1999, 'one-time'],
     ['bill', 'bi-receipt', 'GST invoices and payment links', 'Send GST invoices and UPI payment links from your phone. The billing tool may charge its own fees.', 4999, 'one-time', { setup: 1, note: 'Billing and payment tools charge their own fees.' }],
     ['crmlite', 'bi-kanban', 'CRM Lite', 'Every enquiry in one pipeline with stages, follow-up reminders and one-tap WhatsApp. Set up on a free or low-cost CRM.', 7499, 'one-time', { setup: 1, demo: 'crm.html' }],
-    ['crmpro', 'bi-diagram-3', 'CRM Pro', 'Pipelines for sales and service, team roles, automatic follow-ups, reports and your old data imported. CRM software is billed by its provider.', 19999, 'one-time', { setup: 1, demo: 'crm.html', note: 'CRM software subscriptions are billed by the CRM provider.' }],
+    ['thvcrm', 'bi-diagram-3', 'THV CRM', 'Our own CRM with quotes, invoices, team roles and reports, set up for your industry. Essential plan for up to 10 users, billed yearly.', 23988, 'per year', { demo: 'crm-plans.html', note: 'THV CRM has a one-time setup fee from ₹7,999. Growth and Enterprise plans, and teams over 10 users, are on the CRM plans page.' }],
     ['waauto', 'bi-chat-dots', 'WhatsApp automation', 'Auto-replies, order and booking updates, and broadcast lists on the official WhatsApp Business API.', 4999, 'one-time', { setup: 1, demo: 'whatsapp.html', note: 'Meta charges per WhatsApp conversation, billed separately.' }],
     ['bot', 'bi-robot', '24x7 chat assistant', 'A chat assistant on your website that answers common questions and collects leads day and night, trained on your own details.', 9999, 'one-time', { setup: 1, demo: 'chat', note: 'The chat assistant has a monthly usage charge based on chats.' }],
     ['dash', 'bi-speedometer2', 'Owner dashboard', 'One screen with your visitors, enquiries, calls, WhatsApp clicks and top pages. Free with Growth and Enterprise.', 2999, 'one-time', { free: 'growth', demo: 'dashboard.html' }],
@@ -93,7 +93,7 @@ module.exports = {
   addonGroups: [
     ['Get found', ['domain', 'host', 'email', 'gbp', 'seo', 'reviews']],
     ['Sell and get paid', ['pay', 'shop', 'bill', 'wa', 'book']],
-    ['Grow and manage', ['crm', 'crmlite', 'crmpro', 'waauto', 'bot', 'dash']],
+    ['Grow and manage', ['crm', 'crmlite', 'thvcrm', 'waauto', 'bot', 'dash']],
     ['Mobile apps', ['app', 'appboth', 'appcustom']],
     ['Content and care', ['write', 'lang', 'pages', 'logo', 'amc']]
   ],
