@@ -163,7 +163,7 @@ module.exports = {
       reviews: ['Reviews booster', 'ಖುಷಿಯಾದ ಗ್ರಾಹಕರಿಂದ Google review ಕೇಳುವ ಒಂದು QR ಕಾರ್ಡ್ ಮತ್ತು WhatsApp ಮೆಸೇಜ್, ಜೊತೆಗೆ website ನಲ್ಲಿ reviews ಸೆಕ್ಷನ್.'],
       bill: ['GST invoice ಮತ್ತು payment links', 'ನಿಮ್ಮ ಫೋನ್‌ನಿಂದಲೇ GST invoice ಮತ್ತು UPI payment link ಕಳಿಸಿ. Billing tool ತನ್ನ ಫೀಸ್ ತೆಗೆದುಕೊಳ್ಳಬಹುದು.', 'Billing ಮತ್ತು payment tools ತಮ್ಮ ಫೀಸ್ ಬೇರೆಯಾಗಿ ತೆಗೆದುಕೊಳ್ಳುತ್ತವೆ.'],
       crmlite: ['CRM Lite', 'ಪ್ರತಿ enquiry ಒಂದು pipeline ನಲ್ಲಿ, stages, follow-up reminder ಮತ್ತು ಒಂದೇ ಟ್ಯಾಪ್‌ನಲ್ಲಿ WhatsApp ಜೊತೆ. Free ಅಥವಾ ಕಡಿಮೆ ಖರ್ಚಿನ CRM ನಲ್ಲಿ setup.'],
-      crmpro: ['CRM Pro', 'Sales ಮತ್ತು service pipelines, ಟೀಮ್ roles, ತಾನಾಗಿಯೇ follow-up, reports ಮತ್ತು ನಿಮ್ಮ ಹಳೆಯ data import. CRM software ಬಿಲ್ ಅನ್ನು ಅದರ provider ಕೊಡುತ್ತದೆ.', 'CRM software subscription ಬಿಲ್ ಅನ್ನು CRM provider ಬೇರೆಯಾಗಿ ಕೊಡುತ್ತದೆ.'],
+      thvcrm: ['THV CRM', 'ನಮ್ಮದೇ CRM: quotes, invoices, ಟೀಮ್ roles ಮತ್ತು reports, ನಿಮ್ಮ industry ಗೆ ತಕ್ಕಂತೆ set up. Essential plan, 10 users ವರೆಗೆ, ವಾರ್ಷಿಕ bill.'],
       waauto: ['WhatsApp automation', 'Official WhatsApp Business API ಮೇಲೆ auto-reply, order ಮತ್ತು booking updates, ಮತ್ತು broadcast lists.', 'Meta ಪ್ರತಿ WhatsApp conversation ಗೆ ಬೇರೆಯಾಗಿ ಚಾರ್ಜ್ ಮಾಡುತ್ತದೆ.'],
       bot: ['24x7 chat assistant', 'ನಿಮ್ಮ website ನಲ್ಲಿ chat assistant, ನಿಮ್ಮದೇ ಮಾಹಿತಿಯಿಂದ ಸಾಮಾನ್ಯ ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರ ಕೊಡುತ್ತದೆ ಮತ್ತು ಹಗಲು ರಾತ್ರಿ leads ಸಂಗ್ರಹಿಸುತ್ತದೆ.', 'Chat assistant ಗೆ ಪ್ರತಿ ತಿಂಗಳು chats ಲೆಕ್ಕದಲ್ಲಿ usage ಚಾರ್ಜ್ ಇರುತ್ತದೆ.'],
       dash: ['Owner dashboard', 'ಒಂದೇ ಸ್ಕ್ರೀನ್‌ನಲ್ಲಿ visitors, enquiries, calls, WhatsApp clicks ಮತ್ತು top pages. Growth ಮತ್ತು Enterprise ಜೊತೆ free.'],

@@ -81,15 +81,19 @@ const PACKS = [
 ];
 
 // Comparison for a 10-person team, per month on yearly billing, before GST.
-// Only prices read on the vendors' own Indian pricing pages on 19 Dec 2026. Check and update before changing the date.
+// Owner's decision (19 Dec 2026): no company names on the page. Sources, for our own records only (official Indian pricing pages, seen 19 Dec 2026):
+//   A Zoho Bigin Express ₹400/user, B Zoho Bigin Premier ₹720/user (bigin.com/articles/bigin-india-pricing-clarification.html),
+//   C TeleCRM ₹799/user (telecrm.in/pricing), D HubSpot Sales Hub Starter ₹585/seat offer (hubspot.com/pricing/sales?currencyCode=INR),
+//   E Bitrix24 Standard ₹4,790 flat for 50 users (bitrix24.in/prices), F LeadSquared Sales Pro ₹2,500/user (leadsquared.com/sales-crm-plans).
+// Recheck these every 3 months and update SEEN.
 const SEEN = '19 December 2026';
 const RIVALS = [
-  { name: 'Zoho Bigin Express', note: '₹400 per user', total: 4000, vs: 'essential', url: 'https://www.bigin.com/articles/bigin-india-pricing-clarification.html' },
-  { name: 'Zoho Bigin Premier', note: '₹720 per user', total: 7200, vs: 'growth', url: 'https://www.bigin.com/articles/bigin-india-pricing-clarification.html' },
-  { name: 'TeleCRM', note: '₹799 per user', total: 7990, vs: 'growth', url: 'https://www.telecrm.in/pricing' },
-  { name: 'HubSpot Sales Hub Starter', note: '₹585 per seat, new customer offer', total: 5850, vs: 'growth', url: 'https://www.hubspot.com/pricing/sales?currencyCode=INR' },
-  { name: 'Bitrix24 Standard', note: 'flat price, up to 50 users', total: 4790, vs: 'growth', url: 'https://www.bitrix24.in/prices/' },
-  { name: 'LeadSquared Sales Pro', note: '₹2,500 per user', total: 25000, vs: 'enterprise', url: 'https://www.leadsquared.com/sales-crm-plans/' }
+  { name: 'Well-known Indian CRM, starter plan', note: '₹400 per user', total: 4000, vs: 'essential' },
+  { name: 'Same Indian CRM, middle plan', note: '₹720 per user', total: 7200, vs: 'growth' },
+  { name: 'Indian calling CRM', note: '₹799 per user', total: 7990, vs: 'growth' },
+  { name: 'Global CRM brand, starter plan', note: '₹585 per user, new customer offer', total: 5850, vs: 'growth' },
+  { name: 'All-in-one business suite', note: 'flat price, up to 50 users', total: 4790, vs: 'growth' },
+  { name: 'Indian sales CRM, pro plan', note: '₹2,500 per user', total: 25000, vs: 'enterprise' }
 ];
 
 const STEPS = [
@@ -121,6 +125,7 @@ ${p.pop ? '<p class="cp-badge"><i class="bi bi-star-fill" aria-hidden="true"></i
 <p class="cp-for">${esc(p.for)}</p>
 <ul class="cp-has">${p.has.map(h => `<li><i class="bi bi-check2" aria-hidden="true"></i>${esc(h)}</li>`).join('')}</ul>
 <a class="hb ${p.pop ? 'gold' : 'line'} cp-go" href="${waLink(`Hi THV, I want a free demo of THV CRM ${p.name} for my business.`)}" target="_blank" rel="noopener"><i class="bi bi-whatsapp" aria-hidden="true"></i> Book a free demo</a>
+<a class="cp-try" href="crm.html?plan=${p.key}"><i class="bi bi-play-circle" aria-hidden="true"></i> See ${esc(p.name)} in the clickable demo</a>
 </article>`;
 
   const priceRow = ([icon, name, desc, price, unit]) => `<li class="cp-ad"><span class="cp-adi" aria-hidden="true"><i class="bi ${icon}"></i></span><div><b>${esc(name)}</b><span>${esc(desc)}</span></div><p><b>${unit.includes('from') ? 'From ' : ''}${fmt(price)}</b><small>${esc(unit.replace(/,? ?from$/, ''))}</small></p></li>`;
@@ -190,10 +195,10 @@ ${p.pop ? '<p class="cp-badge"><i class="bi bi-star-fill" aria-hidden="true"></i
 
 <section class="cp-sec" id="compare" aria-labelledby="cmp-h"><div class="w">
 <p class="kick2">Compare</p><h2 id="cmp-h">What a 10 person team pays each month</h2>
-<p class="cp-sub">Yearly billing, before GST, from each company's own Indian pricing page on ${SEEN}. Their prices and offers can change, so check the links. Many of these are good products with features we do not have; this table only compares price.</p>
+<p class="cp-sub">Yearly billing, before GST, from the public Indian pricing pages of well-known CRMs on ${SEEN}. Their prices and offers can change. Each has its own strengths; this table only compares price.</p>
 <div class="cp-tw" tabindex="0" role="region" aria-label="Price comparison, scrolls sideways on small screens"><table class="cp-t cp-cmp">
-<thead><tr><th scope="col">CRM plan</th><th scope="col">10 users a month</th><th scope="col">Compared with</th><th scope="col">THV CRM costs</th></tr></thead>
-<tbody>${RIVALS.map(r => { const p = byKey[r.vs], s = save(r); return `<tr><th scope="row"><a href="${esc(r.url)}" target="_blank" rel="noopener nofollow">${esc(r.name)}</a><small>${esc(r.note)}</small></th><td>${fmt(r.total)}</td><td>THV ${esc(p.name)} ${fmt(p.flat)}</td><td>${s > 0 ? `<b class="cp-save">${s}% less</b>` : `${-s}% more`}</td></tr>`; }).join('')}</tbody></table></div>
+<thead><tr><th scope="col">Other CRMs in India</th><th scope="col">10 users a month</th><th scope="col">Compared with</th><th scope="col">THV CRM costs</th></tr></thead>
+<tbody>${RIVALS.map(r => { const p = byKey[r.vs], s = save(r); return `<tr><th scope="row">${esc(r.name)}<small>${esc(r.note)}</small></th><td>${fmt(r.total)}</td><td>THV ${esc(p.name)} ${fmt(p.flat)}</td><td>${s > 0 ? `<b class="cp-save">${s}% less</b>` : `${-s}% more`}</td></tr>`; }).join('')}</tbody></table></div>
 <p class="cp-fine">Setup fees are separate for every provider. Some companies above also offer free plans with limits.</p>
 </div></section>
 

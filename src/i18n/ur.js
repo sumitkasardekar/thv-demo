@@ -164,7 +164,7 @@ module.exports = {
       reviews: ['Reviews booster', 'ایک QR کارڈ اور WhatsApp میسج، جو خوش گاہکوں سے Google review مانگے، ساتھ میں website پر reviews سیکشن۔'],
       bill: ['GST invoice اور payment links', 'اپنے فون سے GST invoice اور UPI payment link بھیجیں۔ Billing tool اپنی فیس لے سکتا ہے۔', 'Billing اور payment tools اپنی فیس الگ لیتے ہیں۔'],
       crmlite: ['CRM Lite', 'ہر enquiry ایک pipeline میں، stages، follow-up reminder اور ایک ٹیپ میں WhatsApp کے ساتھ۔ Free یا کم خرچ والے CRM پر setup۔'],
-      crmpro: ['CRM Pro', 'Sales اور service کی pipeline، ٹیم کے roles، اپنے آپ follow-up، reports اور آپ کا پرانا data import۔ CRM software کا بل اس کا provider دیتا ہے۔', 'CRM software کی subscription کا بل CRM provider الگ سے دیتا ہے۔'],
+      thvcrm: ['THV CRM', 'ہمارا اپنا CRM: quotes، invoices، ٹیم کے roles اور reports، آپ کی industry کے مطابق set up۔ Essential plan، 10 users تک، سالانہ bill۔'],
       waauto: ['WhatsApp automation', 'Official WhatsApp Business API پر auto-reply، order اور booking updates، اور broadcast lists۔', 'Meta ہر WhatsApp conversation کا چارج الگ سے لیتا ہے۔'],
       bot: ['24x7 chat assistant', 'آپ کی website پر chat assistant، جو آپ کی اپنی معلومات سے عام سوالوں کے جواب دے اور دن رات leads جمع کرے۔', 'Chat assistant کا ہر مہینے chats کے حساب سے usage چارج لگتا ہے۔'],
       dash: ['Owner dashboard', 'ایک ہی اسکرین پر visitors، enquiries، calls، WhatsApp clicks اور top pages۔ Growth اور Enterprise کے ساتھ free۔'],

@@ -119,3 +119,5 @@ html[data-theme=dark] .cp-q summary::after{color:var(--g2)}
 /* big screens */
 @media (min-width:1800px){.cp-sec .w{width:min(1560px,100% - 64px)}}
 @media (min-width:2560px){.cp-sec .w{width:min(1900px,100% - 96px)}.cp-t{font-size:17px}}
+.cp-try{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;font-weight:700;color:var(--tx);text-decoration:underline;text-underline-offset:3px}
+.cp-try:hover{color:#8a6516}

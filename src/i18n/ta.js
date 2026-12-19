@@ -163,7 +163,7 @@ module.exports = {
       reviews: ['Reviews booster', 'மகிழ்ச்சியான வாடிக்கையாளர்களிடம் Google review கேட்கும் ஒரு QR கார்டு மற்றும் WhatsApp மெசேஜ், கூடவே website-ல் reviews பகுதி.'],
       bill: ['GST invoice மற்றும் payment links', 'உங்கள் போனிலிருந்தே GST invoice மற்றும் UPI payment link அனுப்புங்கள். Billing tool தன் கட்டணத்தை வசூலிக்கலாம்.', 'Billing மற்றும் payment tools தங்கள் கட்டணத்தைத் தனியாக வசூலிக்கும்.'],
       crmlite: ['CRM Lite', 'ஒவ்வொரு enquiry-யும் ஒரு pipeline-ல், stages, follow-up reminder மற்றும் ஒரே டச்சில் WhatsApp உடன். இலவச அல்லது குறைந்த செலவு CRM-ல் setup.'],
-      crmpro: ['CRM Pro', 'Sales மற்றும் service pipelines, குழு roles, தானியங்கி follow-up, reports மற்றும் உங்கள் பழைய data import. CRM software பில்லை அதன் provider அனுப்பும்.', 'CRM software subscription பில்லை CRM provider தனியாக அனுப்பும்.'],
+      thvcrm: ['THV CRM', 'எங்கள் சொந்த CRM: quotes, invoices, குழு roles மற்றும் reports, உங்கள் industry-க்கு ஏற்ப set up. Essential plan, 10 users வரை, ஆண்டு bill.'],
       waauto: ['WhatsApp automation', 'Official WhatsApp Business API மூலம் auto-reply, order மற்றும் booking updates, மற்றும் broadcast lists.', 'ஒவ்வொரு WhatsApp conversation-க்கும் Meta தனியாகக் கட்டணம் வசூலிக்கும்.'],
       bot: ['24x7 chat assistant', 'உங்கள் website-ல் ஒரு chat assistant, உங்கள் சொந்த தகவல்களை வைத்து பொதுவான கேள்விகளுக்குப் பதில் சொல்லி, இரவு பகல் leads சேகரிக்கும்.', 'Chat assistant-க்கு மாதந்தோறும் chats எண்ணிக்கைக்கு ஏற்ப usage கட்டணம் உண்டு.'],
       dash: ['Owner dashboard', 'ஒரே ஸ்கிரீனில் visitors, enquiries, calls, WhatsApp clicks மற்றும் top pages. Growth மற்றும் Enterprise உடன் இலவசம்.'],
