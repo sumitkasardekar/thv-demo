@@ -221,13 +221,33 @@ ${homeScript}</body></html>`;
   const addonPrice = a => {
     const [k, , , , price, unit, o = {}] = a;
     if (price === 'plan') return `<span data-planprice="${k}">${inr(P[defaultPlan][k])}</span> ${unit}`;
-    return `${o.from ? 'from ' : ''}${inr(price)} ${o.setup ? 'setup' : unit}${o.free ? `<span class="free" data-free="${o.free}"> · free with ${P[o.free].name} and above</span>` : ''}`;
+    return `${o.from ? 'from ' : ''}${inr(price)} ${o.setup ? 'setup' : unit}${o.yr ? ` + ${inr(o.yr)} per year` : ''}${o.free ? `<span class="free" data-free="${o.free}"> · free with ${P[o.free].name} and above</span>` : ''}`;
   };
   const addonRow = a => {
     const [k, ic, n, d, , unit, o = {}] = a;
-    return `<label class="ad" data-ad="${k}"${o.min ? ` data-min="${o.min}"` : ''}><input type="checkbox" value="${k}" data-add="${esc(n)}"><i class="bi ${ic}" aria-hidden="true"></i><span><b>${n}</b><small>${esc(d)}</small><em class="ap">${addonPrice(a)}</em>${unit === 'per page' ? `<span class="qty">Pages <input type="number" min="1" max="60" value="1" inputmode="numeric" data-qty aria-label="Number of pages for ${esc(n)}"></span>` : ''}${o.min ? `<span class="need">From ${P[o.min].name} plan</span>` : ''}<span class="inkit">Included in your bundle</span>${o.demo ? `<a class="seedemo" href="${demoHref(o.demo)}" ${ext}>See demo <i class="bi bi-box-arrow-up-right"></i></a>` : ''}</span></label>`;
+    return `<label class="ad" data-ad="${k}"${o.min ? ` data-min="${o.min}"` : ''}${o.one ? ` data-one="${o.one}"` : ''}><input type="checkbox" value="${k}" data-add="${esc(n)}"><i class="bi ${ic}" aria-hidden="true"></i><span><b>${n}</b><small>${esc(d)}</small><em class="ap">${addonPrice(a)}</em>${unit === 'per page' ? `<span class="qty">Pages <input type="number" min="1" max="60" value="1" inputmode="numeric" data-qty aria-label="Number of pages for ${esc(n)}"></span>` : ''}${o.min ? `<span class="need">From ${P[o.min].name} plan</span>` : ''}<span class="inkit">Included in your bundle</span>${o.demo ? `<a class="seedemo" href="${demoHref(o.demo)}" ${ext}>See demo <i class="bi bi-box-arrow-up-right"></i></a>` : ''}</span></label>`;
   };
   const groupsHtml = (D.addonGroups || [['Add-ons', D.addons.map(a => a[0])]]).map(([g, ks]) => `<div class="adg"><p class="adgh">${esc(g)}</p>${ks.map(k => addonRow(AD[k])).join('')}</div>`).join('');
+  // Edit-it-yourself (CMS): three levels from the add-on list, a small try-it editor and what stays with THV.
+  const CMSX = { cms1: ['Owners who only change prices, photos, offers and timings', ['Edit text and photos on every page', 'Prices, offers banner and opening hours', 'Team, reviews and contact details', 'Works on your phone', '1 login']],
+    cms2: ['Businesses that post news, blogs or job openings every month', ['Everything in CMS Edit', 'Add blog posts, news and gallery albums', 'Add FAQs, job openings and offer pages from ready layouts', 'Draft, preview and schedule for later', 'Google title and description for each page', '3 logins']],
+    cms3: ['Manufacturers, shops and groups with many products, branches or editors', ['Everything in CMS Publish', 'Products or services with categories and filters', 'Branches and locations', 'Second language content', 'Import a product list from Excel', 'Approve before publish, 10 logins with roles']] };
+  const cmsCard = k => { const [, ic, n, , price, , o] = AD[k], [best, list] = CMSX[k];
+    return `<article class="bd cmc"><div class="bdh"><span class="bdi"><i class="bi ${ic}" aria-hidden="true"></i></span><div><h3>${n}</h3><p>${esc(best)}</p></div></div>
+<ul class="bdlist">${list.map(x => `<li><span>${esc(x)}</span></li>`).join('')}</ul>
+<div class="bdtot"><p class="bdp"><span>Setup</span><b>${inr(price)} <small>+ GST</small></b></p><p><span>Logins, backups and updates</span><b>${inr(o.yr)} a year</b></p><p class="cmmin">From the ${P[o.min].name} plan</p></div>
+<button type="button" class="hb pri" data-cmsadd="${k}">Add ${n} to my quote</button></article>`; };
+  const cmsHtml = `<section class="pps alt" id="cms" aria-labelledby="cms-h"><div class="w">
+<div class="ppsh"><div><h2 id="cms-h">Edit your website yourself (CMS)</h2><p>A CMS is a private, simple editing screen for your website. Log in from your phone or laptop and change things yourself, without waiting for us. Choose the level that matches what you will change. Your website works the same without one.</p></div></div>
+<div class="bdgrid">${['cms1', 'cms2', 'cms3'].map(cmsCard).join('')}</div>
+<div class="cmg">
+<div class="cmtry" data-cmtry><h3><i class="bi bi-hand-index" aria-hidden="true"></i> Try it: edit this sample</h3><p class="small">This is how CMS Edit feels. Type below and watch the sample change. Nothing is saved.</p>
+<div class="cmtg"><div class="cmf"><label>Offer banner<input data-cmi="offer" maxlength="60" value="Diwali offer: 15% off all cakes"></label><label>Price of Chocolate cake (₹)<input data-cmi="price" type="number" inputmode="numeric" min="1" max="99999" value="650"></label><label>Opening hours<input data-cmi="hours" maxlength="40" value="Open 9 am to 10 pm, all days"></label></div>
+<div class="cmv" aria-live="polite"><p class="cmvo" data-cmo="offer">Diwali offer: 15% off all cakes</p><div class="cmvb"><b>Golden Crust</b><span class="cmvi"><i class="bi bi-cake2" aria-hidden="true"></i> Chocolate cake <em>₹<span data-cmo="price">650</span></em></span><small><i class="bi bi-clock" aria-hidden="true"></i> <span data-cmo="hours">Open 9 am to 10 pm, all days</span></small></div></div></div></div>
+<div class="cmno"><h3>Included with every CMS</h3><ul class="cmok"><li>A 1 hour training call and a short how-to video</li><li>Every change saved, with undo</li><li>Only you and the people you add can log in</li></ul>
+<h3>What a CMS does not change</h3><ul class="cmx"><li>The design and layout of your pages</li><li>New features or new kinds of pages</li><li>Speed and security settings</li></ul><p class="small">We keep these with THV so an edit cannot spoil your design. Ask us, or use your yearly maintenance.</p>
+<p class="small"><b>Which one?</b> Only prices, photos and timings: CMS Edit. Posts every month: CMS Publish. Many products, branches or editors: CMS Catalogue.</p></div>
+</div></div></section>`;
   const planRadio = p => `<label><input type="radio" name="plan" value="${p.key}"${p.key === defaultPlan ? ' checked' : ''}><span><b>${p.name}</b><small>${p.pages}</small><em>${inr(p.price)}</em></span></label>`;
 
   const steps = {
@@ -255,7 +275,7 @@ ${homeScript}</body></html>`;
 
   // Client-side data: only what the estimate and the proposal need.
   const PJS = JSON.stringify(Object.fromEntries(D.plans.map(p => [p.key, { n: p.name, price: p.price, host: p.host, amc: p.amc, i: D.plans.indexOf(p), g: p.group, pages: p.pages, days: p.days, f: p.features }])));
-  const AJS = JSON.stringify(Object.fromEntries(D.addons.map(([k, , n, d, price, unit, o = {}]) => [k, { n, d, price, unit, from: !!o.from, setup: !!o.setup, min: o.min || '', free: o.free || '', note: o.note || '' }])));
+  const AJS = JSON.stringify(Object.fromEntries(D.addons.map(([k, , n, d, price, unit, o = {}]) => [k, { n, d, price, unit, from: !!o.from, setup: !!o.setup, min: o.min || '', free: o.free || '', note: o.note || '', yr: o.yr || 0 }])));
   const KJS = JSON.stringify(Object.fromEntries(D.kits.map(k => [k.key, { n: k.name, price: k.price, plan: k.plan, adds: k.adds }])));
   const IJS = JSON.stringify(Object.fromEntries(list.map(x => { const I = ready[x.slug]; return [x.slug, [I.brand, I.city, x.group, x.name]]; })));
   const PAY = D.payment || {};
@@ -303,7 +323,8 @@ function sync(){
  $$('[data-add]:checked').forEach(c=>{const k=c.value,a=AD[k];if(K&&K.adds.includes(k))return;const q=Math.max(1,Math.min(60,parseInt(c.closest('[data-ad]').querySelector('[data-qty]')?.value||'1',10)||1));
   const free=a.free&&P.i>=PL[a.free].i,unit=free?0:a.price==='plan'?P[k]:a.price,amt=a.unit==='per page'?unit*q:unit;
   if(a.unit==='per year')year+=amt;else once+=amt;if(a.from)from=true;if(a.note)notes.add(a.note);
-  lines.push([a.n+(a.unit==='per page'?' ('+q+(q>1?' pages':' page')+')':'')+(free?' (free with '+P.n+')':''),amt,a.unit==='per year'?'yearly':'',k]);});
+  lines.push([a.n+(a.unit==='per page'?' ('+q+(q>1?' pages':' page')+')':'')+(free?' (free with '+P.n+')':'')+(a.yr?' setup':''),amt,a.unit==='per year'?'yearly':'',k]);
+  if(a.yr&&!free){year+=a.yr;lines.push([a.n+' logins, backups and updates',a.yr,'yearly',k])}});
  const sub=once+year,gst=Math.round(sub*0.18);
  $('[data-est]').innerHTML=lines.map(([n,a,t])=>'<tr><td>'+E(n)+(t?' <small>'+t+'</small>':'')+'</td><td>'+inr(a)+'</td></tr>').join('')+
   '<tr class="sub"><td>Subtotal</td><td>'+inr(sub)+'</td></tr><tr><td>GST 18%</td><td>'+inr(gst)+'</td></tr><tr class="tot"><td>'+(year?'Total, first year':'Total')+'</td><td>'+inr(sub+gst)+'</td></tr>'+
@@ -316,6 +337,7 @@ document.addEventListener('click',e=>{
  const pb=e.target.closest('[data-plan]');if(pb){setPlan(pb.dataset.plan);$('#quote').scrollIntoView({behavior:smooth()})}
  const kb=e.target.closest('[data-kit]');if(kb){setKit(kb.dataset.kit);track('bundle_chosen',{kit:kb.dataset.kit});$('#quote').scrollIntoView({behavior:smooth()})}
  if(e.target.closest('[data-kitoff]'))setKit('');
+ const cb=e.target.closest('[data-cmsadd]');if(cb){const l=$('[data-ad="'+cb.dataset.cmsadd+'"]'),c=l.querySelector('[data-add]');if(c.disabled&&l.dataset.min&&PL[plan].i<PL[l.dataset.min].i){if(kit)setKit('',true);setPlan(l.dataset.min)}if(!c.disabled){c.checked=true;c.dispatchEvent(new Event('change'))}track('cms_chosen',{level:cb.dataset.cmsadd});$('#addons').scrollIntoView({behavior:smooth()})}
  if(e.target.closest('[data-pdf]')){proposal();track('proposal_download',{plan:kit||plan,total:EST.total<15000?'under 15k':EST.total<40000?'15k to 40k':'40k plus'})}
  const gb=e.target.closest('[data-pg]');if(gb)group(gb.dataset.pg);
  const tb=e.target.closest('[data-tlb]');if(tb){$$('[data-tlb]').forEach(x=>x.setAttribute('aria-selected',x===tb));$$('[data-tl]').forEach(o=>o.hidden=o.dataset.tl!==tb.dataset.tlb)}
@@ -362,7 +384,8 @@ function proposal(){
 ind.addEventListener('change',sync);
 sty.addEventListener('change',()=>{try{localStorage.setItem('thvStyle',sty.value)}catch(e){}sync()});
 $$('input[name=plan]').forEach(r=>r.addEventListener('change',()=>setPlan(r.value)));
-$$('[data-add]').forEach(c=>c.addEventListener('change',sync));
+$$('[data-add]').forEach(c=>c.addEventListener('change',()=>{const g=c.closest('[data-one]');if(g&&c.checked)$$('[data-one="'+g.dataset.one+'"] [data-add]').forEach(o=>{if(o!==c&&!o.disabled)o.checked=false});sync()}));
+$$('[data-cmi]').forEach(i=>i.addEventListener('input',()=>{const o=$('[data-cmo="'+i.dataset.cmi+'"]');if(o)o.textContent=i.dataset.cmi==='price'?(+i.value>0?Math.round(+i.value).toLocaleString('en-IN'):'0'):(i.value.trim()||' ')}));
 $$('[data-qty]').forEach(q=>q.addEventListener('input',()=>{const c=q.closest('[data-ad]').querySelector('[data-add]');if(!c.checked&&!c.disabled)c.checked=true;sync()}));
 const qf=$('[data-qform]'),qerr=$('[data-qerr]'),qbtn=$('[data-qsubmit]'),qok=$('[data-qok]');
 // Server-side bot check: the server signs the time the form was opened; it refuses requests sent too soon after.
@@ -467,6 +490,8 @@ ${finderHtml}
 <div class="bdgrid">${D.kits.map(bundle).join('')}</div>
 <p class="ppn">Bundles do not include hosting or a domain. All prices plus 18% GST.</p>
 </div></section>
+
+${cmsHtml}
 
 <section class="quote" id="quote"><div class="w qg">
 <div><h2>Build your quote and get your proposal</h2><p class="lead">Pick your plan and any add-ons. The total with GST updates as you go, and you can download a complete proposal at any time.</p>
