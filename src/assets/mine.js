@@ -43,6 +43,16 @@ window.THV_MINE = 1;
   const e2 = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const hexOk = v => /^#[0-9a-f]{6}$/i.test(v || '');
 
+  // The studio opened from the main site's finder carries the business name typed there: keep it in this tab.
+  try {
+    const q = new URLSearchParams(location.search), m = q.get('me');
+    if (m && /\/make-it-mine/.test(location.pathname)) {
+      const v = JSON.parse(decodeURIComponent(escape(atob(m.replace(/-/g, '+').replace(/_/g, '/')))));
+      const t = x => String(x || '').replace(/[<>]/g, '').trim().slice(0, 40), o = { name: t(v && v.name) };
+      if (o.name && !LS.get(KEY)) { if (hexOk(v.color)) o.color = v.color; if (hexOk(v.color2)) o.color2 = v.color2; if (/^[a-z]{3,10}$/.test(v.font || '')) o.font = v.font; LS.set(KEY, JSON.stringify(o)); }
+      q.delete('me'); history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : ''));
+    }
+  } catch (e) {}
   // A link opened from a share carries someone else's name: their logo is not ours to show.
   try { if (new URLSearchParams(location.search).has('me')) { LS.del(LOGO); } } catch (e) {}
 
@@ -64,7 +74,20 @@ window.THV_MINE = 1;
     return { p, a, s, ink, al, pl, moved: p.toLowerCase() !== c1.toLowerCase() || a.toLowerCase() !== (c2 || c1).toLowerCase() };
   }
   // Called by demo.js each time it applies the visitor's details.
+  // ---------- fonts: a heading and text pair from Google Fonts, loaded only when picked ----------
+  const FONTS = { elegant: ['Elegant', 'Playfair Display', 'Lato'], modern: ['Modern', 'Poppins', 'Poppins'], friendly: ['Friendly', 'Nunito', 'Nunito'],
+    classic: ['Traditional', 'Merriweather', 'Source Sans 3'], strong: ['Strong', 'Montserrat', 'Inter'], hindi: ['Hindi friendly', 'Mukta', 'Mukta'] };
+  function applyFont(me) {
+    const st = root.style, f = me && FONTS[me.font];
+    if (!f) { st.removeProperty('--hf'); st.removeProperty('--mine-bf'); root.classList.remove('mine-f'); return; }
+    let l = document.getElementById('mineFont');
+    const href = 'https://fonts.googleapis.com/css2?family=' + encodeURIComponent(f[1]) + ':wght@500;700;800' + (f[2] !== f[1] ? '&family=' + encodeURIComponent(f[2]) + ':wght@400;600' : '') + '&display=swap';
+    if (!l) { l = document.createElement('link'); l.id = 'mineFont'; l.rel = 'stylesheet'; document.head.appendChild(l); }
+    if (l.href !== href) l.href = href;
+    st.setProperty('--hf', "'" + f[1] + "'"); st.setProperty('--mine-bf', "'" + f[2] + "'"); root.classList.add('mine-f');
+  }
   window.thvMineColors = me => {
+    applyFont(me);
     const st = root.style;
     if (me && hexOk(me.color)) {
       const P = palette(me.color, hexOk(me.color2) ? me.color2 : '');
@@ -149,7 +172,7 @@ window.THV_MINE = 1;
   function shareUrl(path, style) {
     const me = getMe(), u = new URL(path || location.pathname, location.origin);
     u.searchParams.set('style', style || ds.style || 'classic');
-    if (me) { const o = { name: me.name }; if (hexOk(me.color)) o.color = me.color; if (hexOk(me.color2)) o.color2 = me.color2; u.searchParams.set('me', enc(o)); }
+    if (me) { const o = { name: me.name }; if (hexOk(me.color)) o.color = me.color; if (hexOk(me.color2)) o.color2 = me.color2; if (FONTS[me.font]) o.font = me.font; u.searchParams.set('me', enc(o)); }
     return u.href;
   }
   const WA = '919712188122';
@@ -252,6 +275,7 @@ window.THV_MINE = 1;
 <label class="mcp"><input type="color" name="color2" value="${hexOk(me.color2) ? me.color2 : (hexOk(me.color) ? me.color : '#c89930')}"><span>Accent</span></label>
 <button type="button" class="mbtn ml" data-fromlogo disabled><i class="bi bi-magic" aria-hidden="true"></i> From my logo</button><button type="button" class="mbtn ml" data-orig>Sample colours</button></div>
 <p class="mmsg" data-cmsg role="status">${hexOk(me.color) ? 'Your colours are on. Text is kept easy to read.' : 'The sample colours are on. Pick yours or take them from your logo.'}</p></fieldset>
+<label class="mf">Font style<select name="font"><option value="">Sample font</option>${Object.keys(FONTS).map(k => `<option value="${k}"${me.font === k ? ' selected' : ''}>${FONTS[k][0]} (${FONTS[k][1]})</option>`).join('')}</select><small>Used for headings and text on your website.</small></label>
 <div class="mact"><button type="submit" class="mbtn mpri"><i class="bi bi-stars" aria-hidden="true"></i> See my future website</button></div>
 <div class="mget"><a class="mbtn mgold" data-get href="/pricing#quote" target="_blank" rel="noopener">I want this website <i class="bi bi-arrow-right" aria-hidden="true"></i></a><a class="mbtn mwa" data-getwa href="https://wa.me/${WA}" target="_blank" rel="noopener"><i class="bi bi-whatsapp" aria-hidden="true"></i> Ask THV on WhatsApp</a><p class="mfine">Opens THV's own enquiry form or WhatsApp with your industry, level, style and colours. Your contact details go only if you type and send them yourself.</p></div>
 <div class="mmore" data-more hidden><button type="button" class="mbtn ml" data-png><i class="bi bi-download" aria-hidden="true"></i> Download a picture</button><button type="button" class="mbtn ml" data-share><i class="bi bi-link-45deg" aria-hidden="true"></i> Copy share link</button>
@@ -267,11 +291,13 @@ window.THV_MINE = 1;
       ['name', 'tag', 'city'].forEach(k => { const v = el(k).value.replace(/[<>]/g, '').trim(); if (v) o[k] = v.slice(0, k === 'tag' ? 60 : 40); });
       const ph = el('phone').value.replace(/[^\d+ ]/g, '').trim().slice(0, 16); if (ph) o.phone = ph;
       if (colourSet) { o.color = el('color').value; o.color2 = el('color2').value; }
+      if (FONTS[el('font').value]) o.font = el('font').value;
       if (o.name) LS.set(KEY, JSON.stringify(o)); else LS.del(KEY);
       if (!o.name && !LS.get(KEY)) { /* nothing to show without a name */ }
       more(); if (opt && opt.change) opt.change(); else apply();
     };
     const soon = () => { clearTimeout(t); t = setTimeout(save, 120); };
+    f.addEventListener('change', e => { if (e.target.tagName === 'SELECT') soon(); });
     f.addEventListener('input', e => { if (e.target.type === 'file') return; if (e.target.type === 'color') { colourSet = true; colourMsg(); } soon(); });
     const colourMsg = () => {
       const m = q('[data-cmsg]');
@@ -297,7 +323,7 @@ window.THV_MINE = 1;
     q('[data-orig]').addEventListener('click', () => { colourSet = false; colourMsg(); save(); });
     q('[data-clear]').addEventListener('click', () => {
       LS.del(KEY); LS.del(LOGO); memLogo = ''; logoCols = null; colourSet = false; f.reset();
-      ['name', 'tag', 'city', 'phone'].forEach(k => { el(k).value = ''; }); el('color').value = '#0b5394'; el('color2').value = '#c89930';
+      ['name', 'tag', 'city', 'phone', 'font'].forEach(k => { el(k).value = ''; }); el('color').value = '#0b5394'; el('color2').value = '#c89930';
       q('[data-fromlogo]').disabled = true; q('[data-lmsg]').textContent = ''; q('[data-smsg]').textContent = ''; colourMsg(); lprev(); more();
       q('[data-cmsg]').textContent = 'Erased. Your name, logo, details and colours are gone from this page.';
       if (opt && opt.change) opt.change(); else apply();

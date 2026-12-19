@@ -717,3 +717,9 @@ html[data-theme=dark] .vsn.yes i{color:#5fd08f}
 .hfaq .pfaq{max-width:860px}
 .hfaq .pfaq summary{padding:6px 0}
 .hfaq .pfaq p{font-size:16px}
+
+/* Make it mine is the main way to open a sample; the plain sample stays one small link away */
+.lvbtn .lvas,.fas a{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:600;color:var(--tx);text-decoration:underline;text-underline-offset:3px}
+.lvbtn .lvas{flex-basis:100%;justify-content:center;font-size:14px}
+.fas{margin:10px 0 0;color:var(--mut);font-size:14.5px;max-width:60ch}
+.fas a{min-height:44px}

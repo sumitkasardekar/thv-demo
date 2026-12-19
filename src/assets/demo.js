@@ -181,7 +181,7 @@ new MutationObserver(fit).observe(document.documentElement,{attributes:true,attr
   const clean = v => {
     if (!v || typeof v !== 'object') return null;
     const t = (x, n) => String(x || '').replace(/[<>]/g, '').trim().slice(0, n);
-    const o = { name: t(v.name, 40), city: t(v.city, 30), phone: String(v.phone || '').replace(/[^\d+ ]/g, '').slice(0, 16), color: /^#[0-9a-f]{6}$/i.test(v.color || '') ? v.color : '', color2: /^#[0-9a-f]{6}$/i.test(v.color2 || '') ? v.color2 : '', tag: t(v.tag, 60) };
+    const o = { name: t(v.name, 40), city: t(v.city, 30), phone: String(v.phone || '').replace(/[^\d+ ]/g, '').slice(0, 16), color: /^#[0-9a-f]{6}$/i.test(v.color || '') ? v.color : '', color2: /^#[0-9a-f]{6}$/i.test(v.color2 || '') ? v.color2 : '', tag: t(v.tag, 60), font: /^[a-z]{3,10}$/.test(v.font || '') ? v.font : '' };
     return o.name ? o : null;
   };
   const store = v => { try { const c = clean(v); if (c) sessionStorage.setItem(KEY, JSON.stringify(c)); else sessionStorage.removeItem(KEY); } catch (e) {} };
@@ -190,7 +190,7 @@ new MutationObserver(fit).observe(document.documentElement,{attributes:true,attr
     if (q.has('me') || q.has('style')) {
       const m = q.get('me');
       // a link carries only the name and colours, never a phone number or logo
-      if (m !== null) { const v = m ? JSON.parse(decodeURIComponent(escape(atob(m.replace(/-/g, '+').replace(/_/g, '/'))))) : null; store(v && { name: v.name, color: v.color, color2: v.color2 }); }
+      if (m !== null) { const v = m ? JSON.parse(decodeURIComponent(escape(atob(m.replace(/-/g, '+').replace(/_/g, '/'))))) : null; store(v && { name: v.name, color: v.color, color2: v.color2, font: v.font }); }
       q.delete('me'); q.delete('style');
       history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash);
     }
