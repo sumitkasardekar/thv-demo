@@ -124,11 +124,12 @@ html[data-theme=dark] .mseg input:checked+span{background:#E2B85A;border-color:#
 .mscreen iframe{position:absolute;left:0;top:0;border:0;width:calc(var(--dw) * 1px);height:calc(var(--dh) * 1px);transform:scale(var(--k));transform-origin:0 0;background:#fff;transition:opacity .25s}
 .mscreen iframe.ld{opacity:.35}
 .mdev .mframe{padding:14px;border-radius:30px;background:#111827;box-shadow:0 30px 60px -30px rgba(11,31,58,.55),inset 0 0 0 2px #2b3445}
-.mdev.tablet .mframe{border-radius:26px;padding:16px}
-.mdev.laptop .mframe{border-radius:14px 14px 4px 4px;padding:12px 12px 14px}
-.mdev.laptop::after{content:"";display:block;height:14px;margin:0 -2.5%;border-radius:0 0 14px 14px;background:linear-gradient(#cfd5de,#9aa3b1)}
-.mdev.phone{max-width:min(100%,calc(var(--dw) * 1px + 28px))}
-@media (max-width:979px){.mdev.phone{max-width:min(100%,360px)}}
+.mdev.d-tablet .mframe{border-radius:26px;padding:16px}
+.mdev.d-laptop .mframe{border-radius:14px 14px 4px 4px;padding:12px 12px 14px}
+.mdev.d-laptop{padding-inline:12px}
+.mdev.d-laptop::after{content:"";display:block;height:14px;margin:0 -12px;border-radius:0 0 14px 14px;background:linear-gradient(#cfd5de,#9aa3b1)}
+.mdev.d-phone{max-width:min(100%,calc(var(--dw) * 1px + 28px))}
+@media (max-width:979px){.mdev.d-phone{max-width:min(100%,360px)}}
 .mcta{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;align-self:flex-end}
 .mcta .mbtn{border-color:var(--line);color:var(--tx)}
 .mcta .mgold{background:#C89930;border-color:#C89930;color:#0B1F3A}
@@ -140,4 +141,5 @@ html[data-theme=dark] .mseg input:checked+span{background:#E2B85A;border-color:#
 html[data-theme=dark] .hh .hnav a:not([aria-current]){color:#14213a}
 html[data-theme=dark] .hh .hnav a:not([aria-current]):hover{color:#8a6516}
 /* on laptop and desktop the device frame is sized to fit the screen height, so the preview and its buttons are always in view */
-@media (min-width:980px){.mdev,.mdev.phone{max-width:min(100%,calc(var(--dw) * 1px + 28px),calc((100vh - 250px) * var(--dw) / var(--dh) + 28px))}}
+@media (min-width:980px){.mdev,.mdev.d-phone{max-width:min(100%,calc(var(--dw) * 1px + 28px),calc((100vh - 250px) * var(--dw) / var(--dh) + 28px))}}
+/* the studio's device frames use d-phone, d-tablet, d-laptop: the plain .phone name belongs to the home page picture (hub.css) */

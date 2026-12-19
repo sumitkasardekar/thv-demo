@@ -26,8 +26,8 @@ ${hasHi ? `<div data-langw hidden>${seg('lang', 'Language', [['en', 'English'], 
 <div data-mhost></div>
 </div>
 <div class="mstage" data-mstage>
-<div class="mbar">${seg('dev', 'Screen', [['phone', 'Phone', 'bi-phone'], ['tablet', 'Tablet', 'bi-tablet'], ['laptop', 'Laptop', 'bi-laptop']], 'laptop')}<div class="mcta"><a class="mbtn mgold" data-get2 href="/pricing#quote" target="_blank" rel="noopener">I want this website <i class="bi bi-arrow-right" aria-hidden="true"></i></a><a class="mbtn mwa" data-getwa2 href="https://wa.me/919712188122" target="_blank" rel="noopener"><i class="bi bi-whatsapp" aria-hidden="true"></i> Ask THV on WhatsApp</a></div></div>
-<div class="mdev laptop" data-mdev><div class="mframe"><div class="mscreen" data-mscreen><iframe data-mframe title="Your personalised sample website"></iframe></div></div></div>
+<div class="mbar">${seg('dev', 'Screen', [['phone', 'Phone', 'bi-phone'], ['tablet', 'Tablet', 'bi-tablet'], ['laptop', 'Laptop', 'bi-laptop']], 'laptop')}<div class="mcta"><button type="button" class="mbtn" data-mfull><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Open full screen</button><a class="mbtn mgold" data-get2 href="/pricing#quote" target="_blank" rel="noopener">I want this website <i class="bi bi-arrow-right" aria-hidden="true"></i></a><a class="mbtn mwa" data-getwa2 href="https://wa.me/919712188122" target="_blank" rel="noopener"><i class="bi bi-whatsapp" aria-hidden="true"></i> Ask THV on WhatsApp</a></div></div>
+<div class="mdev d-laptop" data-mdev><div class="mframe"><div class="mscreen" data-mscreen><iframe data-mframe title="Your personalised sample website"></iframe></div></div></div>
 <p class="mcap"><span data-mwhat></span>. A sample design with a made-up business underneath. Your own website is designed for your business, so it can differ. <a href="/disclaimer">Disclaimer</a></p>
 </div>
 </div></div></section>`;
@@ -41,7 +41,7 @@ if(NAMES[q.get('i')])ind.value=q.get('i');const l0=LK[q.get('l')]||q.get('l');if
 const hi=()=>ind.value==='grocery'&&val('lang')==='hi';
 const src=()=>hi()?'/hi/grocery':'/'+ind.value+'/'+LU[val('lv')];
 function paint(){try{const w=fr.contentWindow;w.postMessage({thv:1,style:val('st')},location.origin);if(w.THVMine)w.THVMine.apply()}catch(e){}}
-function fit(){const d=val('dev')||'laptop',[w,h]=DEV[d];dev.className='mdev '+d;dev.style.setProperty('--dw',w);dev.style.setProperty('--dh',h);const k=Math.min(1,scr.clientWidth/w)||1;dev.style.setProperty('--k',k)}
+function fit(){const d=val('dev')||'laptop',[w,h]=DEV[d];dev.className='mdev d-'+d;dev.style.setProperty('--dw',w);dev.style.setProperty('--dh',h);const k=Math.min(1,scr.clientWidth/w)||1;dev.style.setProperty('--k',k)}
 function load(){const u=src();if(fr.dataset.u!==u){fr.dataset.u=u;fr.classList.add('ld');fr.src=u+'?style='+val('st')}}
 fr.addEventListener('load',()=>{fr.classList.remove('ld');paint()});
 const F=M.form($('[data-mhost]'),{change:()=>sync(),done:()=>{if(innerWidth<980)$('[data-mstage]').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})},doc:()=>fr.contentDocument,share:()=>M.shareUrl(src(),val('st'))});
@@ -50,6 +50,7 @@ function sync(){if(langw)langw.hidden=ind.value!=='grocery';$('[data-seg=lv]').d
  try{localStorage.setItem('thvStyle',st)}catch(e){}const u=new URL(location.href);u.search='';u.searchParams.set('i',ind.value);u.searchParams.set('l',LU[val('lv')]);u.searchParams.set('s',st);if(hi())u.searchParams.set('lang','hi');history.replaceState(null,'',u.pathname+u.search)}
 ind.addEventListener('change',sync);$$('input[name=lv],input[name=st],input[name=lang]').forEach(i=>i.addEventListener('change',sync));
 $$('input[name=dev]').forEach(i=>i.addEventListener('change',fit));
+$('[data-mfull]').addEventListener('click',()=>{const w=window.open(src()+'?style='+val('st'),'_blank');if(w)try{w.opener=null}catch(e){}});
 if('ResizeObserver' in window)new ResizeObserver(fit).observe(scr);addEventListener('resize',fit);
 fit();sync()})()</script>`;
 
