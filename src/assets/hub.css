@@ -746,3 +746,8 @@ html[data-theme=dark] .vsn.yes i{color:#5fd08f}
 .cmok li::before{content:"\F26E";font-family:bootstrap-icons;color:#1a7f4b;margin-right:8px}
 .cmx li::before{content:"\F62A";font-family:bootstrap-icons;color:#b42318;margin-right:8px}
 html[data-theme=dark] .cmok li::before{color:#5fd39a}html[data-theme=dark] .cmx li::before{color:#ff8a80}
+/* Quote form: send (main) and download side by side, stacked on small screens */
+.qacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.qacts .qbtn{margin-top:0;flex:1 1 260px;width:auto}
+.qacts [data-pdf]{flex:0 1 auto;min-height:48px}
+@media (max-width:560px){.qacts [data-pdf]{flex:1 1 100%}}
