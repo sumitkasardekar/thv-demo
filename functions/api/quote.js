@@ -9,7 +9,9 @@
 //   ALLOWED_ORIGIN     (text)    optional, e.g. https://demo.theharsmitventures.com
 //   QUOTE_SIGNING_KEY  (secret)  optional; signs the form timestamp. If unset, a key derived from RESEND_API_KEY is used,
 //                                so no new setting is needed.
-// SEND_COPY is no longer read: the automatic copy to the visitor was removed (anyone could type any address).
+// Customer copy (owner, 20 Dec 2026): the visitor gets a confirmation of the quote they built. Because anyone can type
+// any address, that email carries no links or free text from the form (name and business are cleaned by plain()),
+// never the notes, and each address gets at most CUSTOMER_PER_DAY confirmations a day (best effort, per instance).
 //
 // Bot checks, all on the server:
 //  1. Honeypot: the hidden company_site field must be empty.
@@ -24,7 +26,9 @@ const LIMITS = { name: 80, business: 120, phone: 20, email: 120, city: 60, curre
 export const MIN_AGE_MS = 3000;
 export const MAX_AGE_MS = 3 * 60 * 60 * 1000;
 const RATE = { post: { max: 5, windowMs: 10 * 60 * 1000 }, get: { max: 30, windowMs: 10 * 60 * 1000 } };
-const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+import { adminMail, customerMail } from './quote-mail.js';
+const THV = { phone: '+91 97121 88122', email: 'support@theharsmitventures.com', wa: 'https://wa.me/919712188122' };
+export const CUSTOMER_PER_DAY = 2;
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 
 // Indian mobile: 10 digits starting 6 to 9, typed with or without +91, 91, 0091 or a leading 0.
@@ -48,7 +52,26 @@ export function rateLimited(kind, ip, now = Date.now()) {
   if (hits.size > 5000) for (const [k, v] of hits) if (!v.length || now - v[v.length - 1] > windowMs) hits.delete(k);
   return list.length > max;
 }
-export function _resetForTests() { hits.clear(); used.clear(); }
+// Customer confirmations sent per address in the last day (best effort, per instance).
+const sentTo = new Map();
+export function customerAllowed(email, now = Date.now()) {
+  const key = email.toLowerCase(), day = 24 * 60 * 60 * 1000;
+  const list = (sentTo.get(key) || []).filter(t => now - t < day);
+  if (list.length >= CUSTOMER_PER_DAY) return false;
+  list.push(now); sentTo.set(key, list);
+  if (sentTo.size > 5000) for (const [k, v] of sentTo) if (!v.length || now - v[v.length - 1] > day) sentTo.delete(k);
+  return true;
+}
+// The quote lines as the form showed them: [name, amount, tag], numbers checked, text trimmed.
+export function cleanItems(d) {
+  const items = (Array.isArray(d.items) ? d.items : []).slice(0, 25).map(x => Array.isArray(x) ? [String(x[0] ?? '').trim().slice(0, 90), Number(x[1]), String(x[2] ?? '').trim().slice(0, 12)] : null)
+    .filter(x => x && x[0] && Number.isFinite(x[1]) && x[1] >= 0 && x[1] < 1e8);
+  const t = d.totals && typeof d.totals === 'object' ? d.totals : null;
+  const num = v => (Number.isFinite(Number(v)) && Number(v) >= 0 && Number(v) < 1e9 ? Number(v) : null);
+  const totals = t && num(t.sub) !== null && num(t.gst) !== null && num(t.total) !== null ? { sub: num(t.sub), gst: num(t.gst), total: num(t.total), year: num(t.year) || 0 } : null;
+  return { items, totals };
+}
+export function _resetForTests() { hits.clear(); used.clear(); sentTo.clear(); }
 const clientIp = request => request.headers.get('cf-connecting-ip') || request.headers.get('x-real-ip') || (request.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'unknown';
 
 // Signed timestamp tokens (HMAC-SHA256 through Web Crypto: works on Cloudflare and Node 18+ with no packages).
@@ -105,7 +128,7 @@ export async function onRequestPost({ request, env }) {
   if (missing.length) { console.error('Quote form is not set up. Missing settings: ' + missing.join(', ')); return json({ ok: false }, 500); }
   if ((request.headers.get('Content-Type') || '').indexOf('application/json') !== 0) return json({ ok: false }, 415);
   const raw = await request.text();
-  if (raw.length > 8000) return json({ ok: false }, 413);
+  if (raw.length > 16000) return json({ ok: false }, 413);
   let d;
   try { d = JSON.parse(raw); } catch (e) { return json({ ok: false }, 400); }
 
@@ -133,35 +156,59 @@ export async function onRequestPost({ request, env }) {
 
   const accept = f.intent === 'accept';
   const link = /^https:\/\/([a-z0-9-]+\.)*theharsmitventures\.com\//.test(f.quoteLink) ? f.quoteLink : '';
+  const { items, totals } = cleanItems(d);
   const rows = [
     ['Request', accept ? 'ACCEPTED the proposal: call to confirm, then send the 70% advance request' : 'Call to discuss'],
     ['Name', f.name], ['Business', f.business], ['Mobile', '+91 ' + digits], ['Email', f.email], ['City', f.city],
-    ['Industry', f.industry], ['Design style', f.style], ['Plan', f.level], ['Proposal no.', f.ref || '-'],  ['Add-ons', addons.join('\n') || 'None'], ['Estimate shown', f.estimate || '-'], ['Quote link', link || '-'],
+    ['Industry', f.industry], ['Design style', f.style], ['Plan', f.level], ['Proposal no.', f.ref || '-'], ['Add-ons', addons.join('\n') || 'None'], ['Estimate shown', f.estimate || '-'], ['Quote link', link || '-'],
     ['Current website', f.current], ['Domain', f.domainOwned], ['Call slot asked for', f.callTime], ['Notes', f.notes || '-'],
     ['Consent to be contacted', 'Yes, given ' + consentAt + (notice ? ' (Privacy Notice of ' + notice + ')' : '')],
     ['Offers and updates', marketing ? 'Yes, opted in' : 'No, do not send offers'],
   ];
-  const table = rows.map(([k, v]) => `<tr><td style="padding:8px 12px;color:#5b6577;border-bottom:1px solid #e3e6ec;white-space:nowrap;vertical-align:top">${k}</td><td style="padding:8px 12px;color:#0B1F3A;border-bottom:1px solid #e3e6ec;white-space:pre-wrap">${esc(v)}</td></tr>`).join('');
-  const shell = (title, intro) => `<div style="font-family:Arial,sans-serif;max-width:620px;margin:auto"><h2 style="color:#0B1F3A;margin:0 0 8px">${title}</h2><p style="color:#5b6577;margin:0 0 16px">${intro}</p><table style="border-collapse:collapse;width:100%;font-size:14px">${table}</table></div>`;
   const text = rows.map(([k, v]) => `${k}: ${v}`).join('\n');
+  const q = {
+    accept, name: f.name, business: f.business, digits, email: f.email, city: f.city, industry: f.industry, style: f.style,
+    level: f.level, ref: f.ref, items, totals, link, current: f.current, domainOwned: f.domainOwned, callTime: f.callTime,
+    notes: f.notes, marketing, page: f.page, when: consentAt,
+    consentLine: 'Consent to be contacted: yes, given ' + consentAt + (notice ? ' (Privacy Notice of ' + notice + ')' : '') + '.',
+    thvPhone: THV.phone, thvEmail: THV.email, thvWa: THV.wa,
+  };
 
   const send = body => fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
   });
+  const inbox = env.QUOTE_TO.split(',').map(s => s.trim()).filter(Boolean);
 
   const r = await send({
     from: env.QUOTE_FROM,
-    to: env.QUOTE_TO.split(',').map(s => s.trim()).filter(Boolean),
+    to: inbox,
     reply_to: f.email,
     subject: `${accept ? 'Proposal accepted' : 'Website quote request'}: ${f.business} (${f.industry || 'industry not chosen'}, ${f.level || 'plan not chosen'})`,
-    html: shell(accept ? 'Proposal accepted' : 'New website quote request', `Sent from ${esc(f.page || 'the sample websites page')}. Reply to this email to answer ${esc(f.name)} directly.`),
+    html: adminMail(q),
     text,
   });
   if (!r.ok) { console.error('Resend refused the email: ' + r.status + ' ' + (await r.text()).slice(0, 300)); return json({ ok: false }, 502); }
 
-  return json({ ok: true });
+  // The customer's copy. THV already has the request, so a failure here is logged, not shown as an error.
+  let copied = false;
+  if (customerAllowed(f.email)) {
+    const plainText = [`Thank you, we have your ${accept ? 'acceptance' : 'quote request'}.`, `Proposal number: ${f.ref || '-'}`, `Plan: ${f.level || '-'}`,
+      ...items.map(([n, a, t]) => `${n}${t ? ' (' + t + ')' : ''}: Rs ${Math.round(a).toLocaleString('en-IN')}`),
+      totals ? `Total with GST: Rs ${Math.round(totals.total).toLocaleString('en-IN')}` : '', '',
+      'What happens next: we call you within 2 working hours on working days.', `The Harsmit Ventures, ${THV.phone}, ${THV.email}`].filter(x => x !== '').join('\n');
+    const c = await send({
+      from: env.QUOTE_FROM,
+      to: [f.email],
+      reply_to: inbox[0],
+      subject: `${accept ? 'Your acceptance is with us' : 'Your website quote'} ${f.ref || ''} · The Harsmit Ventures`.replace(/\s+/g, ' ').trim(),
+      html: customerMail(q),
+      text: plainText,
+    }).catch(e => ({ ok: false, status: 0, text: async () => String(e) }));
+    if (c.ok) copied = true; else console.error('Customer copy not sent: ' + c.status + ' ' + (await c.text()).slice(0, 300));
+  }
+  return json({ ok: true, copied });
 }
 
 export const onRequest = () => json({ ok: false }, 405);

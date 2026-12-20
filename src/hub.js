@@ -399,13 +399,13 @@ qf.addEventListener('submit',async e=>{e.preventDefault();qerr.hidden=true;qf.qu
  if(!mob(f.phone))return bad('Please enter a 10-digit mobile number.',qf.elements.phone);
  if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(f.email))return bad('Please check your email address.',qf.elements.email);
  if(!f.consent)return bad('Please tick the box to agree to how we use your details.',qf.elements.consent);
- Object.assign(f,{intent:f.intent==='accept'?'accept':'call',quoteLink:quoteLink(),industry:indName(),style:styName(),ref:REF,level:kit?KT[kit].n+' ('+inr(KT[kit].price)+') on '+PL[plan].n:PL[plan].n+' ('+inr(PL[plan].price)+')',addons:lines.slice(1).map(([n,a,t])=>n+': '+inr(a)+(t?' '+t:'')),estimate:[...$$('[data-est] tr')].slice(lines.length).map(r=>r.cells[0].textContent+': '+r.cells[1].textContent).join('; '),page:location.href.split('#')[0],consent:f.consent==='yes',marketing:f.marketing==='yes',noticeVersion:'${L.updated}'});
+ Object.assign(f,{items:lines.map(([n,a,t])=>[n,a,t]),totals:{sub:EST.sub,gst:EST.gst,total:EST.total,year:EST.year},intent:f.intent==='accept'?'accept':'call',quoteLink:quoteLink(),industry:indName(),style:styName(),ref:REF,level:kit?KT[kit].n+' ('+inr(KT[kit].price)+') on '+PL[plan].n:PL[plan].n+' ('+inr(PL[plan].price)+')',addons:lines.slice(1).map(([n,a,t])=>n+': '+inr(a)+(t?' '+t:'')),estimate:[...$$('[data-est] tr')].slice(lines.length).map(r=>r.cells[0].textContent+': '+r.cells[1].textContent).join('; '),page:location.href.split('#')[0],consent:f.consent==='yes',marketing:f.marketing==='yes',noticeVersion:'${L.updated}'});
  qbtn.disabled=true;qbtn.textContent='Sending...';
  try{if(!qtok||Date.now()-qtokAt>9e6)await getTok();const w=qtokAt+3300-Date.now();if(w>0)await new Promise(r=>setTimeout(r,w));f.token=qtok;
   const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(f)});const j=await r.json().catch(()=>({}));
   if(!r.ok||!j.ok)throw new Error(j.error||'send');
-  qf.querySelectorAll('fieldset,.small,[data-qsubmit],.consent').forEach(x=>x.hidden=true);if(f.intent==='accept'){qok.querySelector('h3').textContent='Thank you, your acceptance is with us';qok.querySelector('p').textContent='We will call you within 2 working hours on working days to confirm, then send the 70% advance request. Your proposal number is '+REF+'.'}qok.hidden=false;qok.focus();track('quote_sent',{intent:f.intent,plan:kit||plan})}
- catch(err){bad(err.message&&err.message!=='send'&&!/fetch|network|load/i.test(err.message)?err.message:'Sorry, we could not send your request just now. Please email ${D.thvEmail} or call ${D.thvPhone}.');qbtn.disabled=false;qbtn.innerHTML='Send my details <i class="bi bi-send"></i>'}
+  qf.querySelectorAll('fieldset,.small,.qacts,.consent').forEach(x=>x.hidden=true);const cp=j.copied?' We have emailed a copy of your proposal to '+f.email+'.':'';if(f.intent==='accept'){qok.querySelector('h3').textContent='Thank you, your acceptance is with us';qok.querySelector('p').textContent='We will call you within 2 working hours on working days to confirm, then send the 70% advance request. Your proposal number is '+REF+'.'+cp}else if(cp)qok.querySelector('p').textContent+=cp;qok.hidden=false;qok.focus();track('quote_sent',{intent:f.intent,plan:kit||plan})}
+ catch(err){bad(err.message&&err.message!=='send'&&!/fetch|network|load/i.test(err.message)?err.message:'Sorry, we could not send your request just now. Please email ${D.thvEmail} or call ${D.thvPhone}.');qbtn.disabled=false;qbtn.innerHTML='Send and email me my proposal <i class="bi bi-send"></i>'}
 });
 // Plan finder: 4 answers to a plan or bundle, using the same price list.
 const track=(n,d)=>{try{window.va&&window.va('event',{name:n,data:d||{}})}catch(e){}};
@@ -451,7 +451,7 @@ document.addEventListener('click',e=>{
   (navigator.clipboard?navigator.clipboard.writeText(l):Promise.reject()).then(done,()=>{prompt('Copy this link',l)});track('quote_shared',{via:'link'})}
 });
 // Accept or call: changes the send button.
-$$('[name=intent]').forEach(r=>r.addEventListener('change',()=>{const acc=$('[name=intent]:checked').value==='accept';qbtn.innerHTML=acc?'Accept proposal and send <i class="bi bi-check2-circle"></i>':'Send my details <i class="bi bi-send"></i>'}));
+$$('[name=intent]').forEach(r=>r.addEventListener('change',()=>{const acc=$('[name=intent]:checked').value==='accept';qbtn.innerHTML=acc?'Accept proposal and send <i class="bi bi-check2-circle"></i>':'Send and email me my proposal <i class="bi bi-send"></i>'}));
 const Q=new URLSearchParams(location.search);
 if(Q.get('i')&&IN[Q.get('i')])ind.value=Q.get('i');
 let st='classic';try{st=localStorage.getItem('thvStyle')||'classic'}catch(e){}sty.value=['classic','modern','bold'].includes(st)?st:'classic';
@@ -498,7 +498,7 @@ ${cmsHtml}
 <div class="bdon" data-kiton hidden><i class="bi bi-gift" aria-hidden="true"></i><div><b><span data-kitname></span> applied</b><span data-kitdesc></span></div><button type="button" class="hb line" data-kitoff>Remove bundle</button></div>
 <fieldset class="qplan"><legend><span class="qn">1</span> Your plan</legend><p class="qgl">Small business</p><div class="qpl">${small.map(planRadio).join('')}</div><p class="qgl">Business</p><div class="qpl">${big.map(planRadio).join('')}</div></fieldset>
 <fieldset class="adds" id="addons"><legend><span class="qn">2</span> Add-ons (optional, prices plus GST)</legend>${groupsHtml}</fieldset>
-<form class="qf" id="details" data-qform novalidate><fieldset><legend><span class="qn">3</span> Your details</legend><p class="small" style="margin:-4px 0 14px">Add your details to put your name on the proposal, and send them to us if you would like a call.</p><div class="qfg">
+<form class="qf" id="details" data-qform novalidate><fieldset><legend><span class="qn">3</span> Your details</legend><p class="small" style="margin:-4px 0 14px">Add your details to put your name on your proposal. Send it to us and we email you a copy, or just download it.</p><div class="qfg">
 <label class="fd"><span>Your name *</span><input name="name" autocomplete="name" required maxlength="80"></label>
 <label class="fd"><span>Business name *</span><input name="business" autocomplete="organization" required maxlength="120"></label>
 <label class="fd"><span>Mobile number *</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" placeholder="10-digit mobile"></label>
@@ -513,22 +513,20 @@ ${cmsHtml}
 <div class="fd full intent" role="radiogroup" aria-labelledby="intl"><span id="intl">What would you like to do?</span><label class="ck"><input type="radio" name="intent" value="call" checked><span><b>Call me to discuss</b> We call you, answer your questions and confirm the details.</span></label><label class="ck"><input type="radio" name="intent" value="accept"><span><b>I accept this proposal, please start</b> We call to confirm, then send the 70% advance request. Nothing is charged now.</span></label></div>
 <label class="hp" aria-hidden="true">Leave this empty<input name="company_site" tabindex="-1" autocomplete="off"></label>
 </div></fieldset>
-<div class="consent"><p class="cnote"><b>How we use your details:</b> ${esc(L.entity)} will use your name, business name, mobile number, email, city and the choices above only to contact you and prepare your quote. They are emailed to our team through our service providers (our website host and Resend). We keep them for up to 12 months from our last contact unless you become a client. You can access, correct or delete them, or withdraw consent, at any time by writing to <a href="mailto:${esc(L.grievanceEmail)}">${esc(L.grievanceEmail)}</a>. You can also complain to the Data Protection Board of India. Read the full <a href="/privacy" ${ext}>Privacy Notice</a>.</p>
+<div class="consent"><p class="cnote"><b>How we use your details:</b> ${esc(L.entity)} will use your name, business name, mobile number, email, city and the choices above only to contact you and prepare your quote. They are emailed to our team, with a copy of your proposal to you, through our service providers (our website host and Resend). We keep them for up to 12 months from our last contact unless you become a client. You can access, correct or delete them, or withdraw consent, at any time by writing to <a href="mailto:${esc(L.grievanceEmail)}">${esc(L.grievanceEmail)}</a>. You can also complain to the Data Protection Board of India. Read the full <a href="/privacy" ${ext}>Privacy Notice</a>.</p>
 <label class="ck"><input type="checkbox" name="consent" value="yes" required><span>I agree that THV may use my details to contact me about this quote, as explained above. *</span></label>
 <label class="ck"><input type="checkbox" name="marketing" value="yes"><span>Also send me occasional offers and updates from THV by email or WhatsApp. (Optional)</span></label>
 <p class="small">By sending this form you also accept our <a href="/terms" ${ext}>Terms of Use</a>.</p></div>
 <p class="qerr" data-qerr role="alert" hidden></p>
-<button class="hb pri qbtn" type="submit" data-qsubmit>Send my details <i class="bi bi-send"></i></button>
-<p class="small">We reply within 2 working hours on working days. No payment or commitment at this stage.</p>
-<div class="qok" data-qok tabindex="-1" hidden><i class="bi bi-check-circle-fill" aria-hidden="true"></i><div><h3>Thank you, we have your request</h3><p>Someone from The Harsmit Ventures will call you within 2 working hours on working days.</p><button type="button" class="hb line" data-pdf><i class="bi bi-file-earmark-pdf"></i> Download your proposal (PDF)</button></div></div>
+<div class="qacts"><button class="hb pri qbtn" type="submit" data-qsubmit>Send and email me my proposal <i class="bi bi-send"></i></button><button type="button" class="hb line" data-pdf><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Download PDF</button></div>
+<p class="small">We email you a copy and call within 2 working hours on working days. No payment or commitment at this stage.</p>
+<div class="qok" data-qok tabindex="-1" hidden><i class="bi bi-check-circle-fill" aria-hidden="true"></i><div><h3>Thank you, we have your request</h3><p data-qokp>Someone from The Harsmit Ventures will call you within 2 working hours on working days.</p><button type="button" class="hb line" data-pdf><i class="bi bi-file-earmark-pdf"></i> Download your proposal (PDF)</button></div></div>
 </form></div>
 <aside class="sum" aria-live="polite"><h3>Your estimate</h3><dl><dt>Business type</dt><dd data-s-ind></dd><dt>Design style</dt><dd data-s-sty></dd></dl>
 <table class="est"><tbody data-est></tbody></table>
 <p class="small" data-estnote></p>
-<button type="button" class="hb gold" data-pdf style="width:100%"><i class="bi bi-file-earmark-pdf"></i> Download proposal (PDF)</button>
-<p class="small sumn">Your complete proposal with every price, GST, payment schedule and timeline. Add your details below to put your name on it.</p>
 <div class="shr"><button type="button" class="hb line" data-share><i class="bi bi-whatsapp" aria-hidden="true"></i> Share</button><button type="button" class="hb line" data-copy><i class="bi bi-link-45deg" aria-hidden="true"></i> Copy link</button></div>
-<a class="hb line" href="#details" style="width:100%">Accept it or ask for a call <i class="bi bi-arrow-down"></i></a>
+<a class="hb gold" href="#details" style="width:100%">Get your proposal <i class="bi bi-arrow-down" aria-hidden="true"></i></a><p class="small sumn">Add your details to get it by email or download it, with every price, GST, payment schedule and timeline.</p>
 ${payOn ? `<div class="paybox"><h4><i class="bi bi-shield-lock"></i> Accepted our written quotation?</h4><p class="small">Pay the 70% advance online. Please pay only the amount written in your quotation.</p>${PAY.upiId ? `<label class="fd"><span>Amount in your quotation (₹)</span><input type="number" min="1" inputmode="numeric" data-upiamt></label><a class="hb gold" data-upi="${esc(PAY.upiId)}" data-upin="${esc(PAY.upiName || L.entity)}" href="#">Pay by UPI app</a><p class="small">UPI ID: <b>${esc(PAY.upiId)}</b></p>` : ''}${PAY.razorpayLink ? `<a class="hb line" href="${esc(PAY.razorpayLink)}" ${ext}>Pay by card or net banking</a>` : ''}</div>` : ''}</aside>
 </div></section>
 
