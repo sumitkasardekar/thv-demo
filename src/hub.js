@@ -247,7 +247,7 @@ ${U.script}${homeScript}</body></html>`;
 <div class="bdtot"><p class="bdp"><span>Setup</span><b>${m(price, 'addon.' + k)} <small>${U.tax('+ GST', 'i')}</small></b></p><p><span>Logins, backups and updates</span><b>${m(o.yr, 'addon.' + k + '.yr')} a year</b></p><p class="cmmin">From the ${P[o.min].name} plan</p></div>
 <button type="button" class="hb pri" data-cmsadd="${k}">Add ${n} to my quote</button></article>`; };
   const cmsHtml = `<section class="pps alt" id="cms" aria-labelledby="cms-h"><div class="w">
-<div class="ppsh"><div><h2 id="cms-h">Edit your website yourself (CMS)</h2><p>A CMS is a private, simple editing screen for your website. Log in from your phone or laptop and change things yourself, without waiting for us. Choose the level that matches what you will change. Your website works the same without one.</p></div></div>
+<div class="ppsh"><div><h2 id="cms-h">Edit your website yourself (CMS)</h2><p>A CMS is a private, simple editing screen for your website. Log in from your phone or laptop and change things yourself, without waiting for us. Choose the level that matches what you will change. Your website works the same without one.</p></div>${U.sw()}</div>
 <div class="bdgrid">${['cms1', 'cms2', 'cms3'].map(cmsCard).join('')}</div>
 <p class="ppn">${U.tax('All prices plus 18% GST.', 's')}</p>
 <div class="cmg">
@@ -508,7 +508,7 @@ ${finderHtml}
 
 <section class="pps" id="plans"><div class="w">
 <div class="ppsh"><div><h2>Choose your plan</h2><p>Plan prices are one-time and cover designing and building your website. Hosting, domain and add-ons are listed separately below.</p></div>
-<div class="seg pptabs" role="tablist" aria-label="Plan type"><button type="button" role="tab" aria-selected="true" data-pg="small">Small business · from ${mSmall}</button><button type="button" role="tab" aria-selected="false" data-pg="business">Business · from ${mBig}</button></div></div>
+<div class="ppctl">${U.sw()}<div class="seg pptabs" role="tablist" aria-label="Plan type"><button type="button" role="tab" aria-selected="true" data-pg="small">Small business · from ${mSmall}</button><button type="button" role="tab" aria-selected="false" data-pg="business">Business · from ${mBig}</button></div></div></div>
 <div class="pcgrid" data-pgp="small" role="tabpanel" aria-label="Small business plans"><p class="pcfor">For cafés, restaurants, salons, shops and local services getting online, many for the first time.</p>${small.map(planCard).join('')}</div>
 <div class="pcgrid" data-pgp="business" role="tabpanel" aria-label="Business plans" hidden><p class="pcfor">For established firms, factories, hospitals, schools and brands that need more pages and a custom design.</p>${big.map(planCard).join('')}</div>
 <div class="every"><h3>Included in every plan</h3><ul><li><i class="bi bi-phone" aria-hidden="true"></i>Works on every phone and computer</li><li><i class="bi bi-whatsapp" aria-hidden="true"></i>WhatsApp, call and enquiry buttons</li><li><i class="bi bi-geo-alt" aria-hidden="true"></i>Google Maps and opening hours</li><li><i class="bi bi-calendar-check" aria-hidden="true"></i>A fixed price and delivery date</li></ul></div>
@@ -521,7 +521,7 @@ ${finderHtml}
 </div></section>
 
 <section class="pps" id="bundles"><div class="w">
-<div class="ppsh"><div><h2>Bundles: a website plus the add-ons you need</h2><p>Each bundle is a plan and the add-ons most businesses of that kind need, for one lower price. Choose one and your quote below is filled in for you.</p></div></div>
+<div class="ppsh"><div><h2>Bundles: a website plus the add-ons you need</h2><p>Each bundle is a plan and the add-ons most businesses of that kind need, for one lower price. Choose one and your quote below is filled in for you.</p></div>${U.sw()}</div>
 <div class="bdgrid">${D.kits.map(bundle).join('')}</div>
 <p class="ppn">Bundles do not include hosting or a domain. ${U.tax('All prices plus 18% GST.', 's')}</p>
 </div></section>
@@ -534,7 +534,7 @@ ${cmsHtml}
 <div><h2>Build your quote and get your proposal</h2><p class="lead">Pick your plan and any add-ons. The total${U.only('inr', ' with GST')} updates as you go, and you can download a complete proposal at any time.</p>
 <div class="bdon" data-kiton hidden><i class="bi bi-gift" aria-hidden="true"></i><div><b><span data-kitname></span> applied</b><span data-kitdesc></span></div><button type="button" class="hb line" data-kitoff>Remove bundle</button></div>
 <fieldset class="qplan"><legend><span class="qn">1</span> Your plan</legend><p class="qgl">Small business</p><div class="qpl">${small.map(planRadio).join('')}</div><p class="qgl">Business</p><div class="qpl">${big.map(planRadio).join('')}</div></fieldset>
-<fieldset class="adds" id="addons"><legend><span class="qn">2</span> Add-ons (optional${U.only('inr', ', prices plus GST')})</legend>${groupsHtml}</fieldset>
+<fieldset class="adds" id="addons"><legend><span class="qn">2</span> Add-ons (optional${U.only('inr', ', prices plus GST')})</legend><div class="cursw-row l">${U.sw()}</div>${groupsHtml}</fieldset>
 <form class="qf" id="details" data-qform novalidate><fieldset><legend><span class="qn">3</span> Your details</legend><p class="small" style="margin:-4px 0 14px">Add your details to put your name on your proposal. Send it to us and we email you a copy, or just download it.</p><div class="qfg">
 <label class="fd"><span>Your name *</span><input name="name" autocomplete="name" required maxlength="80"></label>
 <label class="fd"><span>Business name *</span><input name="business" autocomplete="organization" required maxlength="120"></label>

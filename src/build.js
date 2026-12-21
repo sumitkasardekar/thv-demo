@@ -285,6 +285,27 @@ console.log(`clean URLs: rewrote links in ${cleanSite(OUT)} pages`);
 // Selling pages go to www.theharsmitventures.com/websites (dist-www); the demo site keeps the samples (dist).
 const SP = require('./split.js')(OUT, path.join(__dirname, '..', 'dist-www'));
 console.log(`split: ${SP.moved} pages for www, ${SP.kept} pages stay on the demo site`);
+// Cache busting: add ?v=<content hash> to every local CSS and JS link, so browsers and the CDN never serve an old
+// stylesheet with new HTML after a release (21 Dec 2026: an old hub.css made the price box overflow on www).
+{
+  const crypto = require('crypto'), hashes = new Map();
+  const hashOf = f => { if (!hashes.has(f)) hashes.set(f, fs.existsSync(f) ? crypto.createHash('md5').update(fs.readFileSync(f)).digest('hex').slice(0, 8) : ''); return hashes.get(f); };
+  const roots = [OUT, path.join(__dirname, '..', 'dist-www')];
+  let bumped = 0;
+  const walk = d => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); if (e.isDirectory()) walk(f); else if (e.name.endsWith('.html')) bust(f); } };
+  const bust = (file) => {
+    const root = roots.find(r => file.startsWith(r + path.sep));
+    const html = fs.readFileSync(file, 'utf8');
+    const out = html.replace(/(href|src)="((?:\/|\.\.?\/)[^"?#]*?assets\/[^"?#]+\.(?:css|js))"/g, (m, attr, url) => {
+      const f = url.startsWith('/') ? path.join(root, url) : path.resolve(path.dirname(file), url);
+      const h = hashOf(f);
+      return h ? `${attr}="${url}?v=${h}"` : m;
+    });
+    if (out !== html) { fs.writeFileSync(file, out); bumped++; }
+  };
+  roots.forEach(r => fs.existsSync(r) && walk(r));
+  console.log(`cache busting: versioned asset links in ${bumped} pages`);
+}
 // llms.txt for answer engines, copied to the main website with the rest of dist-www (www.theharsmitventures.com/websites/llms.txt)
 fs.writeFileSync(path.join(__dirname, '..', 'dist-www', 'websites', 'llms.txt'), require('./websites-seo.js').llms(D, require('./chrome.js').LANGS.filter(l => l.code !== 'en')));
 // llms.txt for answer engines: what the demo site is and how to browse it. Served at demo.theharsmitventures.com/llms.txt.
