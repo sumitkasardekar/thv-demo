@@ -6,7 +6,9 @@ module.exports = ctx => {
   const { D, esc, waLink, ready, shell } = ctx;
   const ad = k => D.addons.find(a => a[0] === k) || [];
   const lite = ad('crmlite');
-  const price = a => (typeof a[4] === 'number' ? `${a[6] && a[6].from ? 'From ' : ''}${fmt(a[4])}${a[6] && a[6].setup ? ' setup' : ''} + GST` : '');
+  const U = require('../usd.js');   // ₹ / $ switch; price() returns HTML
+  const price = a => (typeof a[4] === 'number' ? `${a[6] && a[6].from ? 'From ' : ''}${U.m(a[4], 'addon.' + a[0])}${a[6] && a[6].setup ? ' setup' : ''}${U.tax(' + GST', 'i')}` : '');
+  const mf = (n, key) => U.m(n, key);
   const brand = (slug, fb) => (ready && ready[slug] && ready[slug].brand) || fb;
   const inds = [
     ['clinic', 'Clinic', brand('clinic', 'Sample Clinic')],
@@ -74,9 +76,9 @@ ${lock('crm-fc', 'enterprise', 'bi-graph-up-arrow', 'Sales forecast', 'What the 
 <p class="lead">Switch the plan at the top of the demo to see what each one adds. Every plan is set up for your industry by our team.</p>
 <div class="tbl-wrap" role="region" aria-label="THV CRM plans compared" tabindex="0"><table class="cmp-t">
 <thead><tr><th scope="col">Plan</th><th scope="col">For</th><th scope="col">A month, billed yearly</th></tr></thead>
-<tbody>${CP.map(p => `<tr><th scope="row">${esc(p.name)}</th><td data-l="For">${esc(p.tag)}</td><td data-l="Price"><b>${fmt(p.flat)}</b><small>Up to 10 users, then ${fmt(p.extra)} a user</small></td></tr>`).join('')}</tbody>
+<tbody>${CP.map(p => `<tr><th scope="row">${esc(p.name)}</th><td data-l="For">${esc(p.tag)}</td><td data-l="Price"><b>${mf(p.flat, 'crm.' + p.key + '.flat')}</b><small>Up to 10 users, then ${mf(p.extra, 'crm.' + p.key + '.extra')} a user</small></td></tr>`).join('')}</tbody>
 </table></div>
-<p class="small">Prices are plus 18% GST, with a one-time setup fee. <a href="crm-plans.html">See all plans, modules, add-ons and a price comparison</a>. Prefer no monthly fee? We can set up a free CRM for you with <a href="services.html#svc-crmlite">CRM Lite</a>, ${esc(price(lite))}.</p>
+${U.sw()}<p class="small">${U.alt('Prices are plus 18% GST, with a one-time setup fee.', `Prices in US dollars are billed yearly, with a one-time setup fee. ${U.tax('', '')}`)} <a href="crm-plans.html">See all plans, modules, add-ons and a price comparison</a>. Prefer no monthly fee? We can set up a free CRM for you with <a href="services.html#svc-crmlite">CRM Lite</a>, ${price(lite)}.</p>
 </div></section>
 
 <section class="sv-cta"><div class="w sv-ctab">
@@ -84,5 +86,5 @@ ${lock('crm-fc', 'enterprise', 'bi-graph-up-arrow', 'Sales forecast', 'What the 
 <div class="sv-ctabtn"><a class="hb gold" href="index.html#quote"><i class="bi bi-calculator" aria-hidden="true"></i> Get a quote</a><a class="hb sv-ghost" href="${waLink('Hi THV, I tried the CRM demo and want to know more.')}" target="_blank" rel="noopener"><i class="bi bi-whatsapp" aria-hidden="true"></i> Ask on WhatsApp</a></div>
 </div></section>`;
 
-  return [{ path: 'crm.html', html: shell.page({ title: 'CRM demo: see your leads in one pipeline | THV', desc: 'Try a clickable CRM demo for 12 kinds of business. Pick Essential, Growth or Enterprise and see leads, follow-ups, team, quotes, invoices and forecast. Sample data only.', body, css: ['svc.css'], canonical: D.site + '/crm.html', script: '<script src="assets/svc.js" defer></script>' }) }];
+  return [{ path: 'crm.html', html: shell.page({ title: 'CRM demo: see your leads in one pipeline | THV', desc: 'Try a clickable CRM demo for 12 kinds of business. Pick Essential, Growth or Enterprise and see leads, follow-ups, team, quotes, invoices and forecast. Sample data only.', body, css: ['svc.css'], canonical: D.site + '/crm.html', script: U.script + '<script src="assets/svc.js" defer></script>' }) }];
 };

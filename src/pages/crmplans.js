@@ -108,6 +108,10 @@ const monthTotal = (p, users, monthly) => Math.round((p.flat + Math.max(0, users
 
 module.exports = ctx => {
   const { D, esc, waLink, shell } = ctx;
+  // US dollar prices (src/usd.js). USD is billed yearly only, so the monthly option is hidden in dollars.
+  const U = require('../usd.js'), ux = U.price;
+  const uf = p => ux(p.flat, 'crm.' + p.key + '.flat'), ue = p => ux(p.extra, 'crm.' + p.key + '.extra');
+  const mf = (n, key) => `<span data-inr="${Math.round(n)}" data-usd="${ux(n, key)}">${fmt(n)}</span>`;
   const byKey = Object.fromEntries(PLANS.map(p => [p.key, p]));
   const cell = v => v === 1 ? '<i class="bi bi-check-circle-fill cp-y" aria-hidden="true"></i><span class="vh">Included</span>'
     : v === 0 ? '<i class="bi bi-dash-circle cp-n" aria-hidden="true"></i><span class="vh">Not included</span>'
@@ -121,18 +125,19 @@ ${p.pop ? '<p class="cp-badge"><i class="bi bi-star-fill" aria-hidden="true"></i
 <h3 id="cp-${p.key}">${esc(p.name)}</h3><p class="cp-tag">${esc(p.tag)}</p>
 <p class="cp-price"><b data-total>${fmt(p.flat)}</b><span>a month, <span data-bill>billed yearly</span></span></p>
 <p class="cp-users" data-users>Up to 10 users. Then ${fmt(p.extra)} a user a month.</p>
-<p class="cp-setup">One-time setup ${p.setupFrom ? 'from ' : ''}${fmt(p.setup)}. Plus GST.</p>
+<p class="cp-setup">One-time setup ${p.setupFrom ? 'from ' : ''}${mf(p.setup, 'crm.' + p.key + '.setup')}.${U.tax(' Plus GST.', 'sp')}</p>
 <p class="cp-for">${esc(p.for)}</p>
 <ul class="cp-has">${p.has.map(h => `<li><i class="bi bi-check2" aria-hidden="true"></i>${esc(h)}</li>`).join('')}</ul>
 <a class="hb ${p.pop ? 'gold' : 'line'} cp-go" href="${waLink(`Hi THV, I want a free demo of THV CRM ${p.name} for my business.`)}" target="_blank" rel="noopener"><i class="bi bi-whatsapp" aria-hidden="true"></i> Book a free demo</a>
 <a class="cp-try" href="crm.html?plan=${p.key}"><i class="bi bi-play-circle" aria-hidden="true"></i> See ${esc(p.name)} in the clickable demo</a>
 </article>`;
 
-  const priceRow = ([icon, name, desc, price, unit]) => `<li class="cp-ad"><span class="cp-adi" aria-hidden="true"><i class="bi ${icon}"></i></span><div><b>${esc(name)}</b><span>${esc(desc)}</span></div><p><b>${unit.includes('from') ? 'From ' : ''}${fmt(price)}</b><small>${esc(unit.replace(/,? ?from$/, ''))}</small></p></li>`;
+  const priceRow = kind => ([icon, name, desc, price, unit], i) => `<li class="cp-ad"><span class="cp-adi" aria-hidden="true"><i class="bi ${icon}"></i></span><div><b>${esc(name)}</b><span>${esc(desc)}</span></div><p><b>${unit.includes('from') ? 'From ' : ''}${mf(price, kind + '.' + i)}</b><small>${esc(unit.replace(/,? ?from$/, ''))}${/month/.test(unit) ? U.only('usd', ', billed yearly') : ''}</small></p></li>`;
 
   const faqs = [
-    ['Is GST extra?', 'Yes. Every price on this page is before 18% GST.'],
-    ['What if I pay monthly instead of yearly?', `You can. Monthly billing costs ${Math.round(MONTHLY_UP * 100)}% more than the yearly price shown. You can move to yearly billing at any time.`],
+    // clients outside India and GST (owner, 21 Dec 2026): the same words as the prices page, from websites-seo.js
+    ...require('../websites-seo.js').EN_FAQ.items.slice(-4),
+    ['What if I pay monthly instead of yearly?', `You can. Monthly billing costs ${Math.round(MONTHLY_UP * 100)}% more than the yearly price shown. You can move to yearly billing at any time. Monthly billing is for prices in rupees only.`, 'inr'],
     ['How does the 10 user price work?', 'One flat price covers your first 10 users, whether you have 2 or 10. From the 11th user, each user is charged per month at the rate shown on your plan.'],
     ['Who owns my data?', 'You do. Export your leads, customers and deals to Excel whenever you like. If you leave, we hand over a full export.'],
     ['Do I need to buy CRM software from anyone else?', 'No. THV CRM is our own software, set up and supported by our team. Only WhatsApp message fees (charged by Meta) and call charges (charged by your calling provider) are billed by others, and only if you use those add-ons.'],
@@ -147,20 +152,21 @@ ${p.pop ? '<p class="cp-badge"><i class="bi bi-star-fill" aria-hidden="true"></i
 <p class="kick">THV CRM</p>
 <h1>A CRM built for Indian small businesses, <em>at a small business price.</em></h1>
 <p class="cp-lead">One flat monthly price for up to 10 users, set up for your industry in days, with your own team trained. Pick the modules you need today and add more as you grow.</p>
-<ul class="cp-chips"><li><i class="bi bi-people" aria-hidden="true"></i> One price up to 10 users</li><li><i class="bi bi-puzzle" aria-hidden="true"></i> Ready packs for 12 industries</li><li><i class="bi bi-percent" aria-hidden="true"></i> ${lo}% to ${hi}% less than similar plans</li></ul>
+<ul class="cp-chips"><li><i class="bi bi-people" aria-hidden="true"></i> One price up to 10 users</li><li><i class="bi bi-puzzle" aria-hidden="true"></i> Ready packs for 12 industries</li><li data-cur="inr"><i class="bi bi-percent" aria-hidden="true"></i> ${lo}% to ${hi}% less than similar plans</li></ul>
 <div class="cp-hbtn"><a class="hb gold" href="#plans"><i class="bi bi-grid-3x3-gap" aria-hidden="true"></i> See the plans</a><a class="hb sv-ghost" href="crm.html"><i class="bi bi-play-circle" aria-hidden="true"></i> Try the clickable demo</a></div>
 </div></section>
 
 <section class="cp-sec" id="plans" aria-labelledby="plans-h"><div class="w">
 <p class="kick2">Plans</p><h2 id="plans-h">Three plans. One flat price up to 10 users.</h2>
-<div class="cp-ctl">
-<fieldset class="cp-bill"><legend class="vh">Billing</legend>
+<div class="cp-ctl">${U.sw()}
+<fieldset class="cp-bill" data-cur="inr"><legend class="vh">Billing</legend>
 <label><input type="radio" name="cpbill" value="y" checked><span>Yearly</span></label>
 <label><input type="radio" name="cpbill" value="m"><span>Monthly <small>+${Math.round(MONTHLY_UP * 100)}%</small></span></label></fieldset>
 <label class="cp-team"><span>Your team size: <output id="cp-uo">${users0}</output> users</span><input type="range" id="cp-u" min="1" max="100" value="${users0}" aria-describedby="cp-uh"><small id="cp-uh">Move the slider to see your monthly price.</small></label>
 </div>
 <div class="cp-grid">${PLANS.map(card).join('')}</div>
-<p class="cp-fine">All prices in rupees, before 18% GST. Yearly plans are paid once a year; the monthly figure is shown to make comparing easy.</p>
+<p class="cp-fine">${U.alt('All prices in rupees, before 18% GST. Yearly plans are paid once a year; the monthly figure is shown to make comparing easy.', 'All prices in US dollars, billed yearly; the monthly figure is shown to make comparing easy.')}</p>
+${U.taxBox(esc)}
 </div></section>
 
 <section class="cp-sec alt" aria-labelledby="how-h"><div class="w">
@@ -183,17 +189,17 @@ ${p.pop ? '<p class="cp-badge"><i class="bi bi-star-fill" aria-hidden="true"></i
 
 <section class="cp-sec" id="addons" aria-labelledby="add-h"><div class="w">
 <p class="kick2">Add-ons</p><h2 id="add-h">Add only what you need</h2>
-<ul class="cp-ads">${ADDONS.map(priceRow).join('')}</ul>
+<ul class="cp-ads">${ADDONS.map(priceRow('crmaddon')).join('')}</ul>
 </div></section>
 
 <section class="cp-sec alt" id="setup" aria-labelledby="set-h"><div class="w">
 <p class="kick2">Setup and changes</p><h2 id="set-h">Setup and customisation, priced upfront</h2>
-<div class="cp-setg">${PLANS.map(p => `<div class="cp-sc"><b>${esc(p.name)} setup</b><p class="cp-scp">${p.setupFrom ? 'From ' : ''}${fmt(p.setup)}</p><span>${esc({ essential: 'Your industry pack, up to 2,000 contacts from Excel, website form connected, one online training.', growth: 'Everything in Essential setup, plus pipelines for sales and service, team roles, templates, up to 10 follow-up rules and two trainings.', enterprise: 'Everything in Growth setup, plus custom fields, portal and booking, approvals, data from your old CRM and three trainings.' }[p.key])}</span></div>`).join('')}</div>
-<ul class="cp-ads">${WORK.map(priceRow).join('')}</ul>
+<div class="cp-setg">${PLANS.map(p => `<div class="cp-sc"><b>${esc(p.name)} setup</b><p class="cp-scp">${p.setupFrom ? 'From ' : ''}${mf(p.setup, 'crm.' + p.key + '.setup')}</p><span>${esc({ essential: 'Your industry pack, up to 2,000 contacts from Excel, website form connected, one online training.', growth: 'Everything in Essential setup, plus pipelines for sales and service, team roles, templates, up to 10 follow-up rules and two trainings.', enterprise: 'Everything in Growth setup, plus custom fields, portal and booking, approvals, data from your old CRM and three trainings.' }[p.key])}</span></div>`).join('')}</div>
+<ul class="cp-ads">${WORK.map(priceRow('crmwork')).join('')}</ul>
 <p class="cp-fine">You get the cost, the timeline and what changes in writing before any work starts.</p>
 </div></section>
 
-<section class="cp-sec" id="compare" aria-labelledby="cmp-h"><div class="w">
+<section class="cp-sec" id="compare" aria-labelledby="cmp-h" data-cur="inr"><div class="w">
 <p class="kick2">Compare</p><h2 id="cmp-h">What a 10 person team pays each month</h2>
 <p class="cp-sub">Yearly billing, before GST, from the public Indian pricing pages of well-known CRMs on ${SEEN}. Their prices and offers can change. Each has its own strengths; this table only compares price.</p>
 <div class="cp-tw" tabindex="0" role="region" aria-label="Price comparison, scrolls sideways on small screens"><table class="cp-t cp-cmp">
@@ -204,7 +210,7 @@ ${p.pop ? '<p class="cp-badge"><i class="bi bi-star-fill" aria-hidden="true"></i
 
 <section class="cp-sec alt" id="faq" aria-labelledby="faq-h"><div class="w cp-faqw">
 <p class="kick2">Questions</p><h2 id="faq-h">Common questions</h2>
-${faqs.map(([q, a]) => `<details class="cp-q"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}
+${faqs.map(([q, a, c]) => `<details class="cp-q"${c ? ` data-cur="${c}"${c === 'usd' ? ' hidden' : ''}` : ''}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}
 </div></section>
 
 <section class="sv-cta"><div class="w sv-ctab">
@@ -212,19 +218,21 @@ ${faqs.map(([q, a]) => `<details class="cp-q"><summary>${esc(q)}</summary><p>${e
 <div class="sv-ctabtn"><a class="hb gold" href="${waLink('Hi THV, I want a free demo of THV CRM for my business.')}" target="_blank" rel="noopener"><i class="bi bi-whatsapp" aria-hidden="true"></i> Book a free demo</a><a class="hb sv-ghost" href="crm.html"><i class="bi bi-play-circle" aria-hidden="true"></i> Try the clickable demo</a></div>
 </div></section>
 
-<script type="application/json" id="cp-data">${JSON.stringify({ plans: PLANS.map(p => ({ key: p.key, flat: p.flat, extra: p.extra })), up: MONTHLY_UP }).replace(/</g, '\\u003c')}</script>
+${U.script}<script type="application/json" id="cp-data">${JSON.stringify({ plans: PLANS.map(p => ({ key: p.key, flat: p.flat, extra: p.extra, uflat: uf(p), uextra: ue(p) })), up: MONTHLY_UP }).replace(/</g, '\\u003c')}</script>
 <script>(()=>{const d=JSON.parse(document.getElementById('cp-data').textContent),u=document.getElementById('cp-u'),uo=document.getElementById('cp-uo');
 const f=n=>{const s=String(Math.round(n));if(s.length<=3)return'₹'+s;return'₹'+s.slice(0,-3).replace(/\\B(?=(\\d{2})+(?!\\d))/g,',')+','+s.slice(-3)};
-function run(){const n=+u.value,m=(document.querySelector('input[name=cpbill]:checked')||{}).value==='m';uo.textContent=n;
-d.plans.forEach(p=>{const c=document.querySelector('[data-plan='+p.key+']');if(!c)return;const t=(p.flat+Math.max(0,n-10)*p.extra)*(m?1+d.up:1);
-c.querySelector('[data-total]').textContent=f(t);c.querySelector('[data-bill]').textContent=m?'billed monthly':'billed yearly';
-c.querySelector('[data-users]').textContent=n<=10?'Up to 10 users. Then '+f(p.extra*(m?1+d.up:1))+' a user a month.':'For '+n+' users: 10 included, plus '+(n-10)+' at '+f(p.extra*(m?1+d.up:1))+' each.'})}
+const T=window.THVCUR,usd=()=>!!T&&T.cur==='usd',fu=n=>'$'+Math.round(n).toLocaleString('en-US');
+function run(){const n=+u.value,U=usd(),m=!U&&(document.querySelector('input[name=cpbill]:checked')||{}).value==='m',F=U?fu:f;uo.textContent=n;
+d.plans.forEach(p=>{const c=document.querySelector('[data-plan='+p.key+']');if(!c)return;const fl=U?p.uflat:p.flat,ex=U?p.uextra:p.extra,k=m?1+d.up:1,t=(fl+Math.max(0,n-10)*ex)*k;
+c.querySelector('[data-total]').textContent=F(t);c.querySelector('[data-bill]').textContent=m?'billed monthly':U?'billed yearly ('+F(t*12)+' a year)':'billed yearly';
+c.querySelector('[data-users]').textContent=n<=10?'Up to 10 users. Then '+F(ex*k)+' a user a month.':'For '+n+' users: 10 included, plus '+(n-10)+' at '+F(ex*k)+' each.'})}
+document.addEventListener('thv:cur',()=>{if(usd()){const y=document.querySelector('input[name=cpbill][value=y]');if(y)y.checked=true}run()});
 u.addEventListener('input',run);document.querySelectorAll('input[name=cpbill]').forEach(i=>i.addEventListener('change',run));run()})()</script>`;
 
   const ld = { '@context': 'https://schema.org', '@type': 'Product', name: 'THV CRM', brand: { '@type': 'Brand', name: 'The Harsmit Ventures' },
     description: 'CRM for Indian small businesses with Essential, Growth and Enterprise plans. One flat monthly price for up to 10 users.',
     offers: PLANS.map(p => ({ '@type': 'Offer', name: 'THV CRM ' + p.name, price: p.flat * 12, priceCurrency: 'INR', description: `Yearly, up to 10 users, before GST. ${fmt(p.extra)} per extra user a month.` })) };
-  const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
+  const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.filter(f => f[2] !== 'usd').map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
 
   return [{ path: 'crm-plans.html', html: shell.page({
     title: 'THV CRM plans and prices for small businesses in India | THV',
@@ -234,3 +242,6 @@ u.addEventListener('input',run);document.querySelectorAll('input[name=cpbill]').
 };
 module.exports.PLANS = PLANS;
 module.exports.monthTotal = monthTotal;
+module.exports.ADDONS = ADDONS;
+module.exports.WORK = WORK;
+module.exports.MONTHLY_UP = MONTHLY_UP;

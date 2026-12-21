@@ -27,6 +27,7 @@ export const MIN_AGE_MS = 3000;
 export const MAX_AGE_MS = 3 * 60 * 60 * 1000;
 const RATE = { post: { max: 5, windowMs: 10 * 60 * 1000 }, get: { max: 30, windowMs: 10 * 60 * 1000 } };
 import { adminMail, customerMail } from './quote-mail.js';
+import { USD } from './usd-config.js';
 const THV = { phone: '+91 97121 88122', email: 'support@theharsmitventures.com', wa: 'https://wa.me/919712188122' };
 export const CUSTOMER_PER_DAY = 2;
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
@@ -40,6 +41,16 @@ export function normPhone(s) {
   if (d.length > 10 && d.startsWith('0')) d = d.slice(1);
   return /^[6-9]\d{9}$/.test(d) ? d : '';
 }
+// A number outside India (clients who see US dollar prices): typed with + or 00 and a country code other than 91,
+// 8 to 15 digits in all. Returns the digits with the country code, or ''.
+export function normIntlPhone(s) {
+  const t = String(s || '').trim();
+  if (!/^(\+|00)/.test(t)) return '';
+  const d = t.replace(/\D/g, '').replace(/^00/, '');
+  return /^[1-9]\d{7,14}$/.test(d) && !d.startsWith('91') ? d : '';
+}
+// 'USD' for clients outside India, 'INR' otherwise (the form sends what the visitor saw).
+export const cleanCurrency = v => (v === 'USD' ? 'USD' : 'INR');
 
 // Best-effort, per-instance rate limiter (see note 3 above).
 const hits = new Map();
@@ -149,8 +160,11 @@ export async function onRequestPost({ request, env }) {
   const consentAt = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) + ' IST';
   const notice = String(d.noticeVersion || '').slice(0, 40);
   for (const k of ['name', 'business', 'phone', 'email', 'city']) if (!f[k]) return json({ ok: false, error: 'Please fill in all the required fields.' }, 400);
-  const digits = normPhone(f.phone);
-  if (!digits) return json({ ok: false, error: 'Please enter a 10-digit mobile number.' }, 400);
+  const currency = cleanCurrency(d.currency);
+  const digits = normPhone(f.phone), intl = digits ? '' : normIntlPhone(f.phone);
+  if (!digits && !intl) return json({ ok: false, error: currency === 'USD' ? 'Please enter your phone number with the country code, starting with +.' : 'Please enter a 10-digit mobile number.' }, 400);
+  // dial: the full number with country code, for tel: and WhatsApp links; phoneShown: how the emails print it.
+  const dial = digits ? '91' + digits : intl, phoneShown = digits ? '+91 ' + digits : '+' + intl;
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email)) return json({ ok: false, error: 'Please check your email address.' }, 400);
   if (/[\r\n]/.test(f.name + f.email + f.business)) return json({ ok: false }, 400);
 
@@ -159,7 +173,8 @@ export async function onRequestPost({ request, env }) {
   const { items, totals } = cleanItems(d);
   const rows = [
     ['Request', accept ? 'ACCEPTED the proposal: call to confirm, then send the 70% advance request' : 'Call to discuss'],
-    ['Name', f.name], ['Business', f.business], ['Mobile', '+91 ' + digits], ['Email', f.email], ['City', f.city],
+    ['Currency', currency === 'USD' ? 'US dollars (client outside India)' : 'Indian rupees'],
+    ['Name', f.name], ['Business', f.business], ['Mobile', phoneShown], ['Email', f.email], ['City', f.city],
     ['Industry', f.industry], ['Design style', f.style], ['Plan', f.level], ['Proposal no.', f.ref || '-'], ['Add-ons', addons.join('\n') || 'None'], ['Estimate shown', f.estimate || '-'], ['Quote link', link || '-'],
     ['Current website', f.current], ['Domain', f.domainOwned], ['Call slot asked for', f.callTime], ['Notes', f.notes || '-'],
     ['Consent to be contacted', 'Yes, given ' + consentAt + (notice ? ' (Privacy Notice of ' + notice + ')' : '')],
@@ -167,7 +182,7 @@ export async function onRequestPost({ request, env }) {
   ];
   const text = rows.map(([k, v]) => `${k}: ${v}`).join('\n');
   const q = {
-    accept, name: f.name, business: f.business, digits, email: f.email, city: f.city, industry: f.industry, style: f.style,
+    accept, currency, name: f.name, business: f.business, digits, dial, phoneShown, email: f.email, city: f.city, industry: f.industry, style: f.style,
     level: f.level, ref: f.ref, items, totals, link, current: f.current, domainOwned: f.domainOwned, callTime: f.callTime,
     notes: f.notes, marketing, page: f.page, when: consentAt,
     consentLine: 'Consent to be contacted: yes, given ' + consentAt + (notice ? ' (Privacy Notice of ' + notice + ')' : '') + '.',
@@ -185,7 +200,7 @@ export async function onRequestPost({ request, env }) {
     from: env.QUOTE_FROM,
     to: inbox,
     reply_to: f.email,
-    subject: `${accept ? 'Proposal accepted' : 'Website quote request'}: ${f.business} (${f.industry || 'industry not chosen'}, ${f.level || 'plan not chosen'})`,
+    subject: `${accept ? 'Proposal accepted' : 'Website quote request'}${currency === 'USD' ? ' (USD)' : ''}: ${f.business} (${f.industry || 'industry not chosen'}, ${f.level || 'plan not chosen'})`,
     html: adminMail(q),
     text,
   });
@@ -194,10 +209,11 @@ export async function onRequestPost({ request, env }) {
   // The customer's copy. THV already has the request, so a failure here is logged, not shown as an error.
   let copied = false;
   if (customerAllowed(f.email)) {
+    const money = n => currency === 'USD' ? 'USD ' + Math.round(n).toLocaleString('en-US') : 'Rs ' + Math.round(n).toLocaleString('en-IN');
     const plainText = [`Thank you, we have your ${accept ? 'acceptance' : 'quote request'}.`, `Proposal number: ${f.ref || '-'}`, `Plan: ${f.level || '-'}`,
-      ...items.map(([n, a, t]) => `${n}${t ? ' (' + t + ')' : ''}: Rs ${Math.round(a).toLocaleString('en-IN')}`),
-      totals ? `Total with GST: Rs ${Math.round(totals.total).toLocaleString('en-IN')}` : '', '',
-      'What happens next: we call you within 2 working hours on working days.', `The Harsmit Ventures, ${THV.phone}, ${THV.email}`].filter(x => x !== '').join('\n');
+      ...items.map(([n, a, t]) => `${n}${t ? ' (' + t + ')' : ''}: ${money(a)}`),
+      totals ? (currency === 'USD' ? `Total: ${money(totals.total)}. ${USD.taxNote}` : `Total with GST: ${money(totals.total)}`) : '', '',
+      'What happens next: we call you within 2 working hours on working days.', currency === 'USD' ? `Tax note: ${USD.taxDisclaimer} ${USD.taxDisclaimerLine}` : '', `The Harsmit Ventures, ${THV.phone}, ${THV.email}`].filter(x => x !== '').join('\n');
     const c = await send({
       from: env.QUOTE_FROM,
       to: [f.email],

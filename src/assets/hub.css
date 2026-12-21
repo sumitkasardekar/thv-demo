@@ -751,3 +751,32 @@ html[data-theme=dark] .cmok li::before{color:#5fd39a}html[data-theme=dark] .cmx 
 .qacts .qbtn{margin-top:0;flex:1 1 260px;width:auto}
 .qacts [data-pdf]{flex:0 1 auto;min-height:48px}
 @media (max-width:560px){.qacts [data-pdf]{flex:1 1 100%}}
+/* Currency switch (src/usd.js): a two-button group, 44px taps, same look on light and dark pages */
+.cursw{display:inline-flex;align-items:center;gap:4px;padding:4px;border-radius:12px;background:var(--soft);border:1px solid var(--line);vertical-align:middle;flex-wrap:nowrap}
+.cursw-l{font-size:13px;font-weight:600;color:var(--mut);padding:0 6px 0 8px;white-space:nowrap}
+.cursw button{min-height:44px;min-width:64px;padding:0 12px;border:0;border-radius:9px;background:none;font:700 14px "Plus Jakarta Sans",system-ui,sans-serif;color:var(--mut);cursor:pointer;white-space:nowrap}
+.cursw button[aria-pressed=true]{background:var(--card);color:var(--tx);box-shadow:0 2px 8px -4px rgba(11,31,58,.35)}
+.cursw button:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.cursw-row{display:flex;justify-content:flex-end;margin:0 0 14px}
+.cursw-row.l{justify-content:flex-start}
+@media (max-width:380px){.cursw-l{display:none}}
+.ptzr{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pphsw{margin:0 0 18px}
+.sumh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.sumh h3{margin:0}
+.est .taxn td{font-size:13px;color:var(--mut);text-align:left}
+.usdnote{font-size:14px;color:var(--mut);margin:-4px 0 14px}
+/* a switchable price inside a styled price line looks exactly like the text around it */
+span[data-usd][data-inr]{color:inherit;font:inherit;letter-spacing:inherit;display:inline;padding:0;margin:0;background:none;border:0}
+[data-cur][hidden]{display:none!important}
+/* Tax note (src/usd.js taxBox): an open box in dollars, a closed item in rupees */
+.taxbox{max-width:860px;margin:18px 0 0;font-size:14px;line-height:1.6;color:var(--ink)}
+.taxbox>div[data-cur=usd]{border:1px solid var(--line);border-left:4px solid var(--g);border-radius:12px;background:var(--soft);padding:14px 18px}
+.taxbox h3{font-size:16px;margin:0 0 6px}
+.taxbox p{margin:0 0 8px}
+.taxbox .taxbox-l{color:var(--mut);font-size:13px;margin:0}
+.taxbox details{border:1px solid var(--line);border-radius:12px;padding:0 16px;background:var(--card)}
+.taxbox summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.taxbox details[open]{padding-bottom:12px}
+.taxs{padding-top:8px;padding-bottom:8px}
+[data-tax] a{color:inherit;text-decoration:underline;text-underline-offset:2px}

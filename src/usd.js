@@ -1,0 +1,121 @@
+// US dollar prices for clients outside India. One source for every page, the proposal and the quote emails.
+// Settings live in data.js (usd). The server-rendered HTML stays in rupees (good for search in India); each price is
+// written as <span data-inr data-usd>, and assets/cur.js (written by build.js from clientJs below) switches the numbers,
+// the tax wording and the ₹ / $ buttons in the browser.
+// Run `node src/usd.js` to print every USD price.
+const D = require('./data.js');
+const C = D.usd;
+// The short tax line shown next to USD prices: before the LUT is filed (gstExportReady false) and after.
+const taxShort = (cfg = C) => String(cfg.gstExportReady ? cfg.taxNoteReady : cfg.taxNote);
+// The full "Tax note" box: id tax-note is what the short line links to. In rupees it is a closed details item.
+const TAXURL = 'https://www.theharsmitventures.com/websites/pricing#tax-note';
+const taxBox = (esc, cfg = C) => {
+  const body = `<p>${esc(cfg.taxDisclaimer)}</p><p class="taxbox-l">${esc(cfg.taxDisclaimerLine)}</p>`;
+  return `<div class="taxbox" id="tax-note">${alt(`<details><summary>Clients outside India: taxes</summary>${body}</details>`, `<h3><i class="bi bi-receipt" aria-hidden="true"></i> Tax note</h3>${body}`, 'div')}</div>`;
+};
+
+// The rounding rule (owner, 21 Dec 2026). Below $20: nearest whole dollar. Below $1,000: nearest whole number ending
+// in 9. From $1,000: nearest number ending in 99. A tie rounds up.
+function nice(x) {
+  x = Number(x);
+  if (!(x > 0)) return 0;
+  const up = v => Math.floor(v + 0.5 + 1e-9);
+  if (x < 20) return Math.max(1, up(x));
+  if (x < 1000) return up((x - 9) / 10) * 10 + 9;
+  return up((x - 99) / 100) * 100 + 99;
+}
+// Rupees to dollars with the config's rate and multiplier, before rounding.
+const raw = (inr, cfg = C) => Number(inr) / cfg.rate * cfg.multiplier;
+const round = (x, cfg = C) => cfg.round === 'nice' ? nice(x) : Math.round(x);
+
+let crmCache;
+const crmPlans = () => crmCache || (crmCache = require('./pages/crmplans.js'));
+
+// The USD price for an item. `key` lets an override in data.js win; a few prices are derived from others so they agree.
+function price(inr, key, cfg = C) {
+  const o = cfg.overrides || {};
+  if (key && o[key] != null) return Number(o[key]);
+  // THV CRM as a quote-builder add-on is the CRM Essential plan for a year: 12 times its USD monthly price.
+  if (key === 'addon.thvcrm') { const p = crmPlans().PLANS.find(x => x.key === 'essential'); return 12 * price(p.flat, 'crm.essential.flat', cfg); }
+  return round(raw(inr, cfg), cfg);
+}
+
+// An add-on note that names a rupee price, in dollars (the price it names is looked up by key so the numbers agree).
+const NOTE_KEY = { thvcrm: 'crm.essential.setup', appcustom: 'addon.appcustom' };
+const note = (k, text) => text ? String(text).replace(/₹([\d,]+)/g, (all, n) => fmtUsd(price(+n.replace(/,/g, ''), NOTE_KEY[k]))) : '';
+const fmtUsd = n => '$' + Math.round(Number(n) || 0).toLocaleString('en-US');
+const fmtInr = n => '₹' + Math.round(Number(n) || 0).toLocaleString('en-IN');
+
+// A price that switches with the currency. `u` is a key (string) or the USD amount itself (number).
+function m(inr, u) {
+  const usd = typeof u === 'number' ? u : price(inr, u);
+  return `<span data-inr="${Math.round(inr)}" data-usd="${usd}">${fmtInr(inr)}</span>`;
+}
+// Tax wording: shown as written for rupees; in dollars it becomes the taxNote.
+//   mode '' or 's' -> the short tax line        mode 'sp' -> a space, then the short tax line
+//   mode 'i' -> nothing (rupee wording in the middle of a sentence, such as " plus GST"; put its leading space inside)
+// "tax note" in the short line becomes a link to the Tax note box (#tax-note on the page, else the prices page).
+const tax = (text, mode = '') => `<span data-tax="${mode}">${text}</span>`;
+// Two versions of the same words: one for rupees, one for dollars.
+const alt = (inrHtml, usdHtml, tag = 'span') => `<${tag} data-cur="inr">${inrHtml}</${tag}><${tag} data-cur="usd" hidden>${usdHtml}</${tag}>`;
+const only = (cur, html, tag = 'span') => `<${tag} data-cur="${cur}"${cur === 'usd' ? ' hidden' : ''}>${html}</${tag}>`;
+// The ₹ / $ switch. Server-rendered so nothing moves when the script runs.
+const sw = (cls = '') => `<div class="cursw${cls ? ' ' + cls : ''}" role="group" aria-label="Show prices in"><span class="cursw-l" aria-hidden="true">Prices in</span><button type="button" data-cursel="inr" aria-pressed="true" aria-label="Indian rupees">₹ INR</button><button type="button" data-cursel="usd" aria-pressed="false" aria-label="US dollars">$ USD</button></div>`;
+const script = '<script src="/assets/cur.js"></script>';
+
+// The browser side, written to assets/cur.js by build.js. Picks the currency (URL ?cur=, then the saved choice, then
+// the time zone: Asia/Kolkata or Asia/Calcutta means rupees), applies it and tells page scripts with a thv:cur event.
+function clientJs(cfg = C) {
+  const note = taxShort(cfg);
+  return `// Written by src/build.js from src/usd.js. Do not edit here.
+(function(){var NOTE=${JSON.stringify(note)},TAXURL=${JSON.stringify(TAXURL)},KEY='thvCur';
+function pick(){var q=null;try{q=new URLSearchParams(location.search).get('cur')}catch(e){}if(q==='usd'||q==='inr'){try{localStorage.setItem(KEY,q)}catch(e){}return q}
+var s=null;try{s=localStorage.getItem(KEY)}catch(e){}if(s==='usd'||s==='inr')return s;
+var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}return !tz||/^Asia\\/(Kolkata|Calcutta)$/.test(tz)?'inr':'usd'}
+function usd(n){return '$'+Math.round(+n||0).toLocaleString('en-US')}
+function inr(n){return '\\u20b9'+Math.round(+n||0).toLocaleString('en-IN')}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function noteHtml(){var u=document.getElementById('tax-note')?'#tax-note':TAXURL;return esc(NOTE).replace(/tax note/,'<a href="'+u+'">tax note</a>')}
+var T={cur:pick(),note:NOTE,usd:usd,inr:inr,
+ fmt:function(n){return T.cur==='usd'?usd(n):inr(n)},
+ taxHtml:function(mode){return mode==='i'?'':(mode==='sp'?' ':'')+noteHtml()},noteHtml:noteHtml,
+ set:function(c,save){if(c!=='usd'&&c!=='inr')return;T.cur=c;if(save){try{localStorage.setItem(KEY,c)}catch(e){}}apply();
+  try{document.dispatchEvent(new CustomEvent('thv:cur',{detail:c}))}catch(e){}}};
+function apply(){var u=T.cur==='usd',d=document;d.documentElement.classList.toggle('cur-usd',u);
+ d.querySelectorAll('[data-usd]').forEach(function(e){if(e.dataset.inrText==null)e.dataset.inrText=e.textContent;e.textContent=u?usd(e.dataset.usd):e.dataset.inrText});
+ d.querySelectorAll('[data-tax]').forEach(function(e){if(e.dataset.inrHtml==null)e.dataset.inrHtml=e.innerHTML;e.innerHTML=u?T.taxHtml(e.dataset.tax):e.dataset.inrHtml});
+ d.querySelectorAll('[data-cur]').forEach(function(e){e.hidden=e.dataset.cur!==T.cur});
+ d.querySelectorAll('[data-cursel]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.cursel===T.cur))})}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-cursel]');if(b){T.set(b.dataset.cursel,true);try{window.va&&window.va('event',{name:'currency_switch',data:{to:b.dataset.cursel}})}catch(x){}}});
+window.THVCUR=T;apply()})();
+`;
+}
+
+// Every USD price, for the table in the report and `node src/usd.js`.
+function table(cfg = C) {
+  const out = [];
+  const add = (group, name, inr, key, unit = '') => out.push({ group, name, inr, usd: price(inr, key, cfg), key, unit });
+  for (const p of D.plans) add('Plan', p.name, p.price, 'plan.' + p.key, 'one-time');
+  const seen = new Set();
+  for (const p of D.plans) for (const f of ['host', 'amc']) { const id = f + p[f]; if (seen.has(id)) continue; seen.add(id); add('Yearly', (f === 'host' ? 'Hosting and SSL' : 'Yearly maintenance') + ' (' + p.group + ' plans)', p[f], 'plan.' + p.key + '.' + f, 'a year'); }
+  for (const a of D.addons) { const [k, , n, , pr, unit, o = {}] = a; if (typeof pr !== 'number') continue; add('Add-on', n, pr, 'addon.' + k, (o.from ? 'from, ' : '') + (o.setup ? 'setup' : unit)); if (o.yr) add('Add-on', n + ' yearly charge', o.yr, 'addon.' + k + '.yr', 'a year'); }
+  for (const k of D.kits) add('Bundle', k.name, k.price, 'kit.' + k.key, 'one-time');
+  const CP = crmPlans();
+  for (const p of CP.PLANS) { add('CRM', 'CRM ' + p.name, p.flat, 'crm.' + p.key + '.flat', 'a month, billed yearly'); add('CRM', 'CRM ' + p.name + ' extra user', p.extra, 'crm.' + p.key + '.extra', 'a user a month, billed yearly'); add('CRM', 'CRM ' + p.name + ' setup', p.setup, 'crm.' + p.key + '.setup', p.setupFrom ? 'from, one-time' : 'one-time'); }
+  CP.ADDONS.forEach((a, i) => add('CRM add-on', a[1], a[3], 'crmaddon.' + i, a[4]));
+  CP.WORK.forEach((a, i) => add('CRM work', a[1], a[3], 'crmwork.' + i, a[4]));
+  return out;
+}
+
+// The quote emails (functions/api/quote-mail.js) run on Vercel and Cloudflare without src/, so the wording they need
+// is copied into functions/api/usd-config.js by build.js.
+const serverConfig = (cfg = C) => `// Written by src/build.js from the usd settings in src/data.js. Change it there, then run node src/build.js.
+export const USD = ${JSON.stringify({ taxNote: taxShort(cfg), taxDisclaimer: cfg.taxDisclaimer, taxDisclaimerLine: cfg.taxDisclaimerLine, gstExportReady: !!cfg.gstExportReady })};
+`;
+
+module.exports = { cfg: C, taxShort, taxBox, TAXURL, note, nice, raw, round, price, fmtUsd, fmtInr, m, tax, alt, only, sw, script, clientJs, table, serverConfig };
+
+if (require.main === module) {
+  console.log(`USD at rate ${C.rate} x ${C.multiplier}`);
+  for (const r of table()) console.log(`${r.group.padEnd(11)} ${r.name.padEnd(44)} ${fmtInr(r.inr).padStart(10)} -> ${fmtUsd(r.usd).padStart(8)}  ${r.unit}`);
+}

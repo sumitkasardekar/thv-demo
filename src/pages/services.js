@@ -8,10 +8,12 @@ function fmt(n) {
   return '₹' + rest.replace(/\B(?=(\d{2})+(?!\d))/g, ',') + ',' + last3;
 }
 
+// main is HTML: the price switches with the ₹ / $ buttons (src/usd.js).
 function priceOf(a, D) {
-  const [, , , , price, unit, o = {}] = a;
+  const [k, , , , price, unit, o = {}] = a;
   if (typeof price !== 'number') return { main: 'Priced with your plan', sub: unit };
-  const main = `${o.from ? 'From ' : ''}${fmt(price)}${o.setup ? ' setup' : ''} + GST`;
+  const U = require('../usd.js');
+  const main = `${o.from ? 'From ' : ''}${U.m(price, 'addon.' + k).replace(/>₹[^<]*</, '>' + fmt(price) + '<')}${o.setup ? ' setup' : ''}${U.tax(' + GST', 'i')}`;
   const sub = unit === 'one-time' ? 'One-time' : unit.charAt(0).toUpperCase() + unit.slice(1);
   return { main, sub, free: o.free ? 'Free with Growth and Enterprise' : '' };
 }
@@ -23,6 +25,7 @@ function demoHref(o) {
 
 module.exports = ctx => {
   const { D, esc, waLink, shell } = ctx;
+  const U = require('../usd.js');
   const byKey = Object.fromEntries(D.addons.map(a => [a[0], a]));
   const groups = D.addonGroups.filter(g => g[0] === 'Grow and manage' || g[0] === 'Mobile apps').map(g => [g[0], g[1]]);
   groups.push(['Also useful', ['reviews', 'bill']]);
@@ -40,8 +43,8 @@ module.exports = ctx => {
 <div class="sv-top"><span class="sv-ic" aria-hidden="true"><i class="bi ${esc(icon)}"></i></span>${p.free ? `<span class="sv-free"><i class="bi bi-gift" aria-hidden="true"></i> ${esc(p.free)}</span>` : ''}</div>
 <h3>${esc(name)}</h3>
 <p class="sv-desc">${esc(desc)}</p>
-<p class="sv-price"><b>${esc(p.main)}</b><span>${esc(p.sub)}</span></p>
-${o.note ? `<p class="sv-note"><i class="bi bi-info-circle" aria-hidden="true"></i> ${esc(o.note)}</p>` : ''}
+<p class="sv-price"><b>${p.main}</b><span>${esc(p.sub)}</span></p>
+${o.note ? `<p class="sv-note"><i class="bi bi-info-circle" aria-hidden="true"></i> ${/₹/.test(o.note) ? U.alt(esc(o.note), esc(U.note(key, o.note))) : esc(o.note)}</p>` : ''}
 ${href ? `<a class="hb line sv-demo" href="${esc(href)}" aria-label="Try the ${esc(name)} demo"><i class="bi bi-play-circle" aria-hidden="true"></i> Try the demo</a>` : ''}
 </article>`;
   };
@@ -78,9 +81,9 @@ ${node('n3', 'bi-kanban', '3. CRM', 'Lead saved, reminder set', '<span class="m-
 <ol class="sv-steps">${steps.map(([i, t, d], n) => `<li><span class="sv-sn" aria-hidden="true"><i class="bi ${i}"></i></span><b><span class="sv-num">${n + 1}</span> ${esc(t)}</b><span>${esc(d)}</span></li>`).join('')}</ol>
 </div></section>
 
-<section class="sv-list" id="addons"><div class="w">
+<section class="sv-list" id="addons"><div class="w"><div class="cursw-row">${U.sw()}</div>
 ${groups.map(([g, keys]) => `<div class="sv-grp" aria-labelledby="g-${esc(g.replace(/\W+/g, '-'))}"><div class="sv-gh"><h2 id="g-${esc(g.replace(/\W+/g, '-'))}">${esc(g)}</h2><p>${esc(blurbs[g] || '')}</p></div><div class="sv-grid">${keys.map(card).join('')}</div></div>`).join('')}
-<div class="sv-fine" role="note"><i class="bi bi-receipt-cutoff" aria-hidden="true"></i><p><b>About these prices.</b> All prices are fixed, in Indian rupees, and plus 18% GST. Setup prices cover our work to set the tool up for you. Third-party fees are billed by those providers directly, not by THV: Meta for WhatsApp conversations, the CRM software subscription, Apple and Google developer accounts, chat assistant usage, and billing or payment tools.</p></div>
+<div class="sv-fine" role="note"><i class="bi bi-receipt-cutoff" aria-hidden="true"></i><p><b>About these prices.</b> ${U.alt('All prices are fixed, in Indian rupees, and plus 18% GST.', `All prices are fixed. Clients outside India see them in US dollars; anything that renews is billed yearly. ${U.tax('', '')}`)} Setup prices cover our work to set the tool up for you. Third-party fees are billed by those providers directly, not by THV: Meta for WhatsApp conversations, the CRM software subscription, Apple and Google developer accounts, chat assistant usage, and billing or payment tools.</p></div>
 </div></section>
 
 <section class="sv-big" id="custom" aria-labelledby="big-h"><div class="w">
@@ -100,6 +103,6 @@ ${groups.map(([g, keys]) => `<div class="sv-grp" aria-labelledby="g-${esc(g.repl
 <div class="sv-ctabtn"><a class="hb gold" href="index.html#quote"><i class="bi bi-calculator" aria-hidden="true"></i> Build your quote</a><a class="hb sv-ghost" href="${waLink('Hi THV, I want to know about CRM, WhatsApp automation or an app for my business.')}" target="_blank" rel="noopener"><i class="bi bi-whatsapp" aria-hidden="true"></i> Ask on WhatsApp</a></div>
 </div></section>`;
 
-  return [{ path: 'services.html', html: shell.page({ title: 'CRM, WhatsApp automation and apps for your business | THV', desc: 'CRM, WhatsApp automation, a 24x7 chat assistant, an owner dashboard and Android and iOS apps for Indian small businesses. Fixed prices plus GST, with live demos.', body, css: ['svc.css'], canonical: D.site + '/services.html' }) }];
+  return [{ path: 'services.html', html: shell.page({ title: 'CRM, WhatsApp automation and apps for your business | THV', desc: 'CRM, WhatsApp automation, a 24x7 chat assistant, an owner dashboard and Android and iOS apps for Indian small businesses. Fixed prices plus GST, with live demos.', body, css: ['svc.css'], canonical: D.site + '/services.html', script: U.script }) }];
 };
 module.exports.fmt = fmt;

@@ -2,6 +2,7 @@
 module.exports = ctx => {
   const { D, esc, waLink, ready, shell, PAGES, label } = ctx;
   const inr = n => '₹' + Number(n).toLocaleString('en-IN');
+  const U = require('../usd.js');   // ₹ / $ switch
   const groups = {};
   D.industries.forEach(x => { if (ready[x.slug]) (groups[x.group] = groups[x.group] || []).push(x); });
   const lastPart = (s, city, keepSingle) => { const parts = String(s).split(',').map(x => x.trim()).filter(x => x && x.toLowerCase() !== city.toLowerCase()); return parts.length > 1 || (keepSingle && parts.length) ? parts[parts.length - 1] : ''; };
@@ -46,9 +47,9 @@ module.exports = ctx => {
 <section class="dprice"><div class="w dpg">
 <div><h2>Get the owner dashboard</h2><p class="lead">One screen with your visitors, enquiries, calls, WhatsApp clicks and top pages. Open it on your phone or laptop whenever you want to see how the website is doing.</p>
 <ul class="dlist"><li><i class="bi bi-check2-circle" aria-hidden="true"></i> Set up on your own website, with your own data</li><li><i class="bi bi-check2-circle" aria-hidden="true"></i> Counts calls and WhatsApp taps, not just page views</li><li><i class="bi bi-check2-circle" aria-hidden="true"></i> Simple charts, no marketing jargon</li></ul></div>
-<article class="plan hot dplan"><p class="ptag">Free with Growth and Enterprise</p><h3><i class="bi ${dIcon}" aria-hidden="true"></i> ${esc(dName)}</h3><p class="best">${esc(dDesc)}</p><p class="amt">${inr(dPrice)}<small> + GST, one-time</small></p><p class="gst">Included free with the Growth (${inr(D.plans.find(p => p.key === 'growth').price)}) and Enterprise plans</p><div class="pbtn"><a class="hb gold" href="index.html#quote">Get a quote</a><a class="hb line" href="${waLink('Hi THV, I saw the owner dashboard demo and want to know more.')}" target="_blank" rel="noopener"><i class="bi bi-whatsapp" aria-hidden="true"></i> Ask on WhatsApp</a></div></article>
+<article class="plan hot dplan"><p class="ptag">Free with Growth and Enterprise</p><h3><i class="bi ${dIcon}" aria-hidden="true"></i> ${esc(dName)}</h3><p class="best">${esc(dDesc)}</p>${U.sw()}<p class="amt">${U.m(dPrice, 'addon.dash')}<small>${U.alt(' + GST, one-time', ' One-time.')}${U.tax('', 'sp')}</small></p><p class="gst">Included free with the Growth (${U.m(D.plans.find(p => p.key === 'growth').price, 'plan.growth')}) and Enterprise plans</p><div class="pbtn"><a class="hb gold" href="index.html#quote">Get a quote</a><a class="hb line" href="${waLink('Hi THV, I saw the owner dashboard demo and want to know more.')}" target="_blank" rel="noopener"><i class="bi bi-whatsapp" aria-hidden="true"></i> Ask on WhatsApp</a></div></article>
 </div></section>
 <noscript><p class="w dfine">Turn on JavaScript to see the sample charts.</p></noscript>
 <script type="application/json" id="dashdata">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
-  return [{ path: 'dashboard.html', html: shell.page({ title: 'Owner dashboard demo · The Harsmit Ventures', desc: `Try a sample owner dashboard: visitors, enquiries, calls, WhatsApp clicks and top pages for a fictional business, in ${D.industries.length} industries.`, body, css: ['dash.css'], script: '<script src="assets/dash.js" defer></script>' }) }];
+  return [{ path: 'dashboard.html', html: shell.page({ title: 'Owner dashboard demo · The Harsmit Ventures', desc: `Try a sample owner dashboard: visitors, enquiries, calls, WhatsApp clicks and top pages for a fictional business, in ${D.industries.length} industries.`, body, css: ['dash.css'], script: U.script + '<script src="assets/dash.js" defer></script>' }) }];
 };

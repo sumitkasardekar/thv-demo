@@ -48,4 +48,10 @@ for(const x of D.industries){ if(want.length&&!want.includes(x.slug))continue;
  for(const w of ['AI','artificial intelligence','cutting-edge','state-of-the-art','seamless','revolutioni','unleash','elevate','world-class','synerg','leverage','empower','—'])if(new RegExp(w==='AI'?'\\bAI\\b':w,'i').test(txt))e('avoid word: '+w);
  if(!GUJ_OK.includes(x.slug)&&/Ahmedabad|Gujarat|Gandhinagar|Surat|Vadodara|Rajkot/.test(txt))e('mentions Gujarat (spread across India instead)');
 }
+// USD settings (src/usd.js): the quote emails read the tax wording from functions/api/usd-config.js, written by build.js.
+if(!want.length){const U=require('./usd.js'),cf=path.join(__dirname,'..','functions','api','usd-config.js');
+ if(!fs.existsSync(cf)||fs.readFileSync(cf,'utf8')!==U.serverConfig())bad.push('functions/api/usd-config.js is out of date: run node src/build.js');
+ const c=D.usd||{};if(!(c.rate>0)||!(c.multiplier>0)||['taxNote','taxNoteReady','taxDisclaimer','taxDisclaimerLine'].some(k=>typeof c[k]!=='string'||!c[k].trim())||typeof c.gstExportReady!=='boolean')bad.push('data.js usd needs rate, multiplier, gstExportReady (true or false), taxNote, taxNoteReady, taxDisclaimer and taxDisclaimerLine');
+ if(/[–—]/.test(JSON.stringify(c)))bad.push('data.js usd: no en or em dashes');
+ const keys=new Set(U.table().map(r=>r.key));for(const [k,v] of Object.entries(c.overrides||{})){if(!(Number(v)>0))bad.push('data.js usd.overrides.'+k+' must be a price above 0');if(!keys.has(k))bad.push('data.js usd.overrides.'+k+' is not a known price key (see node src/usd.js)')}}
 console.log(bad.length?bad.join('\n'):'all good');process.exitCode=bad.length?1:0;

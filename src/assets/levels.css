@@ -223,3 +223,7 @@ html[data-style=bold] .arch-estate .steps b{border-color:var(--pt,#fff)}
 .burger{flex:none}
 @media (pointer:coarse){.top .nav a{min-height:44px;display:inline-flex;align-items:center}.phscroll{display:none}}
 html[data-style=bold] .zrow .znum{-webkit-text-stroke-color:var(--pt,#fff)}html[data-style=bold] .zrow:nth-child(even) .znum{-webkit-text-stroke-color:var(--a)}
+/* THV prices in the sample chrome switch with the visitor's currency (assets/cur.js) */
+span[data-usd][data-inr]{color:inherit;font:inherit;letter-spacing:inherit;display:inline;padding:0;margin:0;background:none;border:0}
+[data-cur][hidden]{display:none!important}
+[data-tax] a{color:inherit;text-decoration:underline;text-underline-offset:2px}

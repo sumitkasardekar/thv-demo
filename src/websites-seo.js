@@ -25,7 +25,7 @@ function faqArgs(D) {
     [String(Math.min(...rounds)), String(Math.max(...rounds)), inr(Math.min(...D.plans.map(p => p.amc))), amcChanges, inr(AD.cms1[4])],
     [], [],
     [e, g, n, from],
-    [], [], [], [], []
+    [], [], [], [], [], [], [], [], []
   ];
 }
 
@@ -43,7 +43,12 @@ const EN_FAQ = {
       ['Will we own the website, and can another developer work on it later?', 'Yes. Your domain is bought in your name, and your text, photos and logo are yours. Your website is standard code that is not locked to any builder or to us, so you can move it or ask another developer to work on it later.'],
       ['Is my website secure?', 'Every page has the padlock (https). With no plugins to update, there is much less that can break or be attacked. Your website runs on fast, secure hosting, and yearly maintenance adds regular updates and backups.'],
       ['Will Google and AI assistants find my website?', 'Plans from Starter Plus include Google search setup, and business plans add search-ready page titles and a sitemap. Your business details are written so Google and AI assistants can read them clearly. No one can honestly promise a ranking, and we never do.'],
-      ['Can you build logins, dashboards or a CRM?', 'Yes. For web apps such as customer logins, dashboards and THV CRM we use React and Next.js, widely used tools for fast, modern web apps. THV CRM keeps your data on servers in India.']
+      ['Can you build logins, dashboards or a CRM?', 'Yes. For web apps such as customer logins, dashboards and THV CRM we use React and Next.js, widely used tools for fast, modern web apps. THV CRM keeps your data on servers in India.'],
+      // Clients outside India (owner, 21 Dec 2026). Also on the prices page. Say nothing more than this.
+      ['Do you work with clients outside India?', 'Yes. For clients outside India, prices are shown in US dollars, and anything that renews is billed yearly. Prices are fixed and the same for every international client. The work is done online, and calls are planned around your time zone.'],
+      ['Is GST charged to clients outside India?', 'Services we supply from India to a client outside India count as an export under Indian GST law and are zero-rated when the conditions in the law are met, including payment in foreign currency through a bank or approved payment service. If they are not met, for example payment in rupees from an Indian account or a billing address in India, 18% GST is added. Taxes in your own country, such as VAT or local GST, are handled by you. The final tax is shown on your proposal and invoice.'],
+      ['How is GST charged for clients in India?', 'Every price is plus 18% GST: 9% CGST and 9% SGST for clients within Gujarat, or 18% IGST for clients in other states. It is shown on every proposal and on the GST invoice.'],
+      ['How do clients outside India pay?', 'By international bank transfer, or by an international payment option we share with your proposal. Payment is in US dollars, and anything that renews is billed yearly.']
   ]
 };
 
