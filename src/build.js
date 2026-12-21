@@ -22,7 +22,8 @@ const boldButton = hex => {
   return 1.05 / (lum(hex) + .05) >= 4.5 ? [hex, '#fff'] : [boldAccent(hex), '#0c0f14'];
 };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const wr = (f, s) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, safeGuard(f, s)); };
+// Price and tax markers from src/usd.js (mk, tk) become switching spans in page text and rupee prices elsewhere.
+const wr = (f, s) => { fs.mkdirSync(path.dirname(f), { recursive: true }); if (typeof s === 'string') { s = require('./usd.js').unmark(s); if (/[\uE000-\uE005]/.test(s)) throw new Error('price marker left in ' + f); } fs.writeFileSync(f, safeGuard(f, s)); };
 // ---------- insurance safe mode (see D.safeMode in data.js) ----------
 const SAFE = I => D.safeMode.industries.includes(I.slug);
 const SAFE_NOTE = 'Enquiries are switched off on this sample. It is a made-up insurance office shown only for its design, and the phone number on it is not real.';
@@ -172,7 +173,7 @@ ${I.shop ? SH.strip(I) : A.strip(I)}<header class="top"><div class="wrap hd"><a 
 ${LVL.strip(I, lv, k)}
 <footer class="foot"><div class="wrap fg"><div><a class="logo" href="index.html"><span><i class="bi ${I.icon}"></i></span>${esc(I.short)}</a><p>${esc(I.tagline)}</p></div><div><h3>Pages</h3>${nav}</div><div><h3>Contact</h3><p>${esc(D.thvPhone)}<br>${esc(D.thvEmail)}<br>${esc(I.locations[0][1])}</p></div></div><div class="wrap fb">© 2026 ${esc(I.brand)} (sample) · Website by The Harsmit Ventures<br><span class="legalnote">Fictional sample. Reviews, figures and names are examples, and forms on this page do not send or store anything. <a href="../../disclaimer.html">Disclaimer</a> · <a href="../../privacy.html">Privacy</a> · <a href="../../terms.html">Terms</a>${PR.has(I) ? ' · <a href="../../photo-credits.html">Photo credits</a>' : ''}${ent ? ' · <a href="brochure.html">Brochure</a>' : ''}</span></div></footer>
 ${(N => N ? `<aside class="tnudge" data-nudge hidden aria-label="Compare levels"><p><b>You are viewing ${L.name}.</b> ${esc(N.name)} adds: ${esc(N.text)}.</p><a href="../${N.key}/index.html">Open ${esc(N.name)} <i class="bi bi-arrow-right" aria-hidden="true"></i></a><button type="button" data-nudgex aria-label="Hide this tip"><i class="bi bi-x-lg"></i></button></aside>` : '')(LVL.nudge(lv, I))}<a class="wafloat" href="${waLink(`Hi ${I.short}, I saw your website`)}" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
-${I.shop ? SH.dialogs(I, lv) + SH.data(I, lv) : ''}<script src="../../assets/mine.js"></script><script src="../../assets/demo.js"></script>${I.shop && lv !== 'basic' ? '<script src="../../assets/shop.js"></script>' : ''}<script src="../../assets/audit-invite.js" defer></script>${chat}</body></html>`;
+${I.shop ? SH.dialogs(I, lv) + SH.data(I, lv) : ''}<script src="../../assets/cur.js"></script><script src="../../assets/mine.js"></script><script src="../../assets/demo.js"></script>${I.shop && lv !== 'basic' ? '<script src="../../assets/shop.js"></script>' : ''}<script src="../../assets/audit-invite.js" defer></script>${chat}</body></html>`;
 }
 
 // ---------- level comparison panel (THV chrome, not part of the sample) ----------
@@ -180,14 +181,15 @@ const LVPLAN = { basic: 'essential', mid: 'growth', enterprise: 'enterprise' };
 // What each level includes lives in D.levels (data.js), shared with the level strip and the level cards.
 function levelPanel(I, lv, k) {
   const inr = n => '₹' + Number(n).toLocaleString('en-IN');
+  const U = require('./usd.js'), low = D.plans.reduce((a, p) => p.price < a.price ? p : a);   // ₹ / $ (assets/cur.js)
   const col = l => {
     const L = LVL.levelOf(I, l), P = D.plans.find(p => p.key === LVPLAN[l]), cur = l === lv;
     const target = pagesOf(I, l).includes(k) ? file(I, k) : 'index.html';
-    return `<div class="cmpc${cur ? ' cur' : ''}">${cur ? '<span class="cmpnow">You are viewing</span>' : ''}<h3>${L.name}</h3><p class="cmpp"><b>${inr(P.price)}</b> + GST</p><p class="cmpb">${esc(L.blurb)}</p><p class="cmpg">${esc(L.pages)} · ${esc(P.days)}</p>
+    return `<div class="cmpc${cur ? ' cur' : ''}">${cur ? '<span class="cmpnow">You are viewing</span>' : ''}<h3>${L.name}</h3><p class="cmpp"><b>${U.m(P.price, 'plan.' + P.key)}</b>${U.tax(' + GST', 'i')}</p><p class="cmpb">${esc(L.blurb)}</p><p class="cmpg">${esc(L.pages)} · ${esc(P.days)}</p>
 <ul>${L.features.map(f => `<li><i class="bi bi-check2"></i>${esc(f)}</li>`).join('')}</ul><p class="cmpx">In this sample</p><ul class="cmpi">${LVL.sampleList(I, l).map(f => `<li><i class="bi bi-dot"></i>${esc(f)}</li>`).join('')}</ul>
 ${cur ? `<a class="cmpbtn pri" href="../../pricing.html?plan=${P.key}&i=${I.slug}#quote">Get a quote for ${L.name}</a>` : `<a class="cmpbtn" href="../${l}/${target}">Open the ${L.name} sample</a>`}</div>`;
   };
-  return `<div class="cmppanel" id="cmp" data-cmppanel hidden><div class="wrap"><div class="cmph"><p><b>What each level gives you</b> Prices are fixed and plus 18% GST. Starter plans from ${inr(Math.min(...D.plans.map(p => p.price)))} use the Essential design with fewer pages.</p><button type="button" data-cmpx aria-label="Close comparison"><i class="bi bi-x-lg"></i></button></div><div class="cmpg3">${LV.map(col).join('')}</div></div></div>`;
+  return `<div class="cmppanel" id="cmp" data-cmppanel hidden><div class="wrap"><div class="cmph"><p><b>What each level gives you</b> Prices are fixed${U.tax(' and plus 18% GST', 'i')}. Starter plans from ${U.m(low.price, 'plan.' + low.key)} use the Essential design with fewer pages.</p><button type="button" data-cmpx aria-label="Close comparison"><i class="bi bi-x-lg"></i></button></div><div class="cmpg3">${LV.map(col).join('')}</div></div></div>`;
 }
 
 // ---------- hub ----------
@@ -266,6 +268,14 @@ for (const f of fs.readdirSync(path.join(__dirname, 'pages')).filter(f => f.ends
 fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true });
 for (const a of fs.readdirSync(path.join(__dirname, 'assets')).filter(a => /\.(css|js)$/.test(a))) fs.copyFileSync(path.join(__dirname, 'assets', a), path.join(OUT, 'assets', a));
 fs.copyFileSync(path.join(__dirname, 'assets', 'thv-logo.webp'), path.join(OUT, 'assets', 'thv-logo.webp'));
+// Currency switch (₹ / $) for every page that shows THV prices, written from the USD settings in data.js (src/usd.js).
+// The quote emails read the same tax wording from functions/api/usd-config.js, kept in step here (validate.js checks it).
+{
+  const U = require('./usd.js');
+  fs.writeFileSync(path.join(OUT, 'assets', 'cur.js'), U.clientJs());
+  const cfgFile = path.join(__dirname, '..', 'functions', 'api', 'usd-config.js'), cfgSrc = U.serverConfig();
+  if (!fs.existsSync(cfgFile) || fs.readFileSync(cfgFile, 'utf8') !== cfgSrc) fs.writeFileSync(cfgFile, cfgSrc);
+}
 // link preview cards, one per industry (scripts/og-cards.cjs); kept outside assets so they are not copied to www
 fs.cpSync(path.join(__dirname, 'assets', 'og'), path.join(OUT, 'og'), { recursive: true });
 fs.cpSync(path.join(__dirname, 'assets', 'bi'), path.join(OUT, 'assets', 'bi'), { recursive: true });

@@ -13,6 +13,9 @@ module.exports = ctx => {
   const kit = k => D.kits.find(x => x.key === k);
   const LOW = Math.min(...D.plans.map(p => p.price));
   const lowPlan = D.plans.find(p => p.price === LOW);
+  // ₹ / $ switch (src/usd.js): visible prices are written so the browser can show them in US dollars.
+  const U = require('../usd.js');
+  const mp = p => U.m(p.price, 'plan.' + p.key), mLOW = mp(lowPlan), GT = (t, mode = 'i') => U.tax(t, mode);
   const json = o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
   const lc = s => String(s).split(' ').map(w => /^[A-Z][A-Z0-9,]+\b/.test(w) || /^[A-Z][a-z]*[A-Z]/.test(w) ? w : w.toLowerCase()).join(' ');
   const GROUPS = [];
@@ -119,15 +122,15 @@ module.exports = ctx => {
   const UNIT = { 'one-time': 'one-time', 'per year': 'a year', 'per page': 'a page' };
   const addPrice = (a, p) => {
     const n = a.price === 'plan' ? p[a.key] : a.price;
-    return `${a.o.from ? 'From ' : ''}${inr(n)} ${UNIT[a.unit] || a.unit}${a.o.setup ? ' setup' : ''}`;
+    return `${a.o.from ? 'From ' : ''}${U.m(n, a.price === 'plan' ? 'plan.' + p.key + '.' + a.key : 'addon.' + a.key)} ${UNIT[a.unit] || a.unit}${a.o.setup ? ' setup' : ''}`;
   };
   const planIdx = k => D.plans.findIndex(p => p.key === k);
 
   const pricingTable = (recKey) => `<div class="s-ptab" role="table" aria-label="Website plans and prices">
 <div class="s-pr s-phd" role="row"><span role="columnheader">Plan</span><span role="columnheader">Price</span><span role="columnheader">Pages</span><span role="columnheader">Ready in</span><span role="columnheader">Good for</span></div>
-${D.plans.map(p => `<div class="s-pr${p.key === recKey ? ' s-rec' : ''}" role="row"><span role="cell" class="s-pn"><b>${esc(p.name)}</b>${p.key === recKey ? '<em>Recommended</em>' : ''}</span><span role="cell" class="s-pp" data-l="Price"><b>${inr(p.price)}</b> plus 18% GST</span><span role="cell" data-l="Pages">${esc(p.pages)}</span><span role="cell" data-l="Ready in">${esc(p.days)}</span><span role="cell" data-l="Good for">${esc(p.best)}</span></div>`).join('')}
+${D.plans.map(p => `<div class="s-pr${p.key === recKey ? ' s-rec' : ''}" role="row"><span role="cell" class="s-pn"><b>${esc(p.name)}</b>${p.key === recKey ? '<em>Recommended</em>' : ''}</span><span role="cell" class="s-pp" data-l="Price"><b>${mp(p)}</b>${GT(' plus 18% GST')}</span><span role="cell" data-l="Pages">${esc(p.pages)}</span><span role="cell" data-l="Ready in">${esc(p.days)}</span><span role="cell" data-l="Good for">${esc(p.best)}</span></div>`).join('')}
 </div>
-<p class="s-fine">All prices are plus 18% GST. Plan prices do not include hosting, domain, business email or add-ons. ${esc(D.terms[0])}. The exact scope and price are in your written quotation.</p>`;
+<p class="s-fine">${GT('All prices are plus 18% GST.', 's')} Plan prices do not include hosting, domain, business email or add-ons. ${esc(D.terms[0])}. The exact scope and price are in your written quotation.</p>`;
 
   const cta = (I, msg) => `<section class="s-cta"><div class="w s-ctaw"><div><h2>Ready to talk about your ${esc(I ? I.name : 'business')} website?</h2><p>Tell us about your business and we send a fixed-price quotation. Call or WhatsApp ${esc(D.thvPhone)}.</p></div><div class="s-btns"><a class="hb gold" href="${I ? `/pricing?i=${I.slug}#quote` : `/pricing#quote`}"><i class="bi bi-calculator"></i> Get a quote</a><a class="hb s-wa" href="${waLink(msg)}" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> WhatsApp us</a></div></div></section>`;
 
@@ -154,9 +157,9 @@ ${D.plans.map(p => `<div class="s-pr${p.key === recKey ? ' s-rec' : ''}" role="r
       ...(sig.title ? [[`Will my website have a tool like the "${sig.kick}" on the samples?`, `It can. The samples show "${sig.title}". ${(sig.sub || '').trim()} We can build a tool like this for your business and confirm the setup and any extra cost in your written quotation.`.replace(/\s+/g, ' ')]] : []),
       ...own,
       [`Will my website have a page for each of my services?`, `Plans from ${plan('starterplus').name} include a services page, and ${plan('essential').name} and above give each main service its own page. For ${I.name}, that can mean pages such as ${svc.slice(0, 3).map(s => s[0]).join(', ')}.`],
-      [`How much does a website for my ${I.name} business cost?`, `Plans start at ${inr(LOW)} plus 18% GST for ${lowPlan.name}. For ${I.name} we usually suggest ${rec.name} at ${inr(rec.price)} plus GST. Plan prices do not include hosting, domain, business email or add-ons, and the final price is in your written quotation.`],
+      [`How much does a website for my ${I.name} business cost?`, `Plans start at ${U.mk(LOW, 'plan.' + lowPlan.key)} plus 18% GST for ${lowPlan.name}. For ${I.name} we usually suggest ${rec.name} at ${U.mk(rec.price, 'plan.' + rec.key)} plus GST. Plan prices do not include hosting, domain, business email or add-ons, and the final price is in your written quotation.`],
       [`How long will it take?`, `${rec.name} is usually ready in ${rec.days} once we have your text and photos. ${alt.name} takes ${lc(alt.days)}.`],
-      [`Is hosting included?`, `No. Hosting and SSL is an add-on at ${inr(rec.host)} a year on ${rec.name}. The domain name is from ${inr(addon('domain').price)} a year and business email setup is ${inr(addon('email').price)}, with mailboxes billed by the provider.`],
+      [`Is hosting included?`, `No. Hosting and SSL is an add-on at ${U.mk(rec.host, 'plan.' + (rec.group === 'small' ? D.plans.find(p => p.group === 'small') : D.plans.find(p => p.group === 'business')).key + '.host')} a year on ${rec.name}. The domain name is from ${U.mk(addon('domain').price, 'addon.domain')} a year and business email setup is ${U.mk(addon('email').price, 'addon.email')}, with mailboxes billed by the provider.`],
       [`Who will own my website and domain?`, `Your domain is bought in your name. Ownership and licence of the website we build are set out in your written quotation, so you know exactly what is yours before you pay.`],
       [`Will a website get me more ${who}?`, `A clear website can help ${who} find you, trust you and contact you. We set up the search basics, but nobody can promise rankings, traffic or sales, and we do not.`]
     ];
@@ -166,16 +169,17 @@ ${D.plans.map(p => `<div class="s-pr${p.key === recKey ? ' s-rec' : ''}" role="r
     const rel = related.slice(i0).concat(related.slice(0, i0)).slice(0, 4);
 
     const kitWorth = K ? plan(K.plan).price + K.adds.reduce((s, k) => s + (typeof addon(k).price === 'number' ? addon(k).price : 0), 0) : 0;
+    const kitWorthU = K ? U.price(plan(K.plan).price, 'plan.' + K.plan) + K.adds.reduce((s, k) => s + (typeof addon(k).price === 'number' ? U.price(addon(k).price, 'addon.' + k) : 0), 0) : 0;
 
     const body = `
 <section class="s-hero"><div class="w">
 ${crumbs([['Home', '../index.html'], ['Websites by industry', 'index.html'], [I.name, '']])}
 <div class="s-hg"><div>
-<p class="kick">${esc(g)} websites · from ${inr(LOW)} plus GST</p>
+<p class="kick">${esc(g)} websites · from ${mLOW}${GT(' plus GST')}</p>
 <h1>Website for <em>${esc(I.name)}</em> in India</h1>
 <p class="s-lead">${esc(GROUP_LINE[g] || '')} See three live samples we made for ${esc(I.brand)}, a fictional business in ${esc(I.city)}.</p>
 <div class="s-btns"><a class="hb gold" href="/pricing?plan=${rec.key}&i=${I.slug}#quote"><i class="bi bi-calculator"></i> Get a fixed quote</a><a class="hb s-wa" href="${waLink(`Hi THV, I want a website for my ${I.name} business.`)}" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> WhatsApp us</a></div>
-<p class="s-pricel">Plans from <b>${inr(LOW)}</b> plus 18% GST. Hosting, domain and add-ons are extra.</p>
+<p class="s-pricel">Plans from <b>${mLOW}</b>${GT(' plus 18% GST')}. Hosting, domain and add-ons are extra.</p>
 </div>
 <div class="s-prev" aria-label="Live sample websites"><p class="s-prevh"><i class="bi bi-window-stack"></i> Live preview: ${esc(I.brand)}</p>
 ${['basic', 'mid', 'enterprise'].map(lv => `<a class="s-lv" href="${sample(lv)}"><span class="s-sw" style="--p:${esc(I.p)};--a:${esc(I.a)}"><i class="bi ${esc(I.icon)}"></i></span><span><b>${esc(D.levels[lv].name)} sample</b><small>${esc(D.levels[lv].pages)} · ${esc(D.levels[lv].blurb)}</small></span><i class="bi bi-arrow-right s-go" aria-hidden="true"></i></a>`).join('')}
@@ -199,29 +203,31 @@ ${sig.title ? `<div class="s-sig"><span class="s-sigi"><i class="bi bi-stars"></
 <section class="s-sec s-soft"><div class="w">
 <p class="s-eyb">Recommended for ${esc(I.name)}</p>
 <h2>Our suggestion: ${esc(rec.name)}</h2>
+<div class="cursw-row l">${U.sw()}</div>
 <div class="s-rg">
-<div class="s-plan"><p class="s-tagx">${esc(rec.tag || 'Recommended')}</p><h3>${esc(rec.name)}</h3><p class="s-big">${inr(rec.price)} <small>plus 18% GST</small></p><p class="s-meta">${esc(rec.pages)} · ${esc(rec.days)} · ${rec.rounds} round${rec.rounds > 1 ? 's' : ''} of changes</p>
+<div class="s-plan"><p class="s-tagx">${esc(rec.tag || 'Recommended')}</p><h3>${esc(rec.name)}</h3><p class="s-big">${mp(rec)} <small>${GT('plus 18% GST', '')}</small></p><p class="s-meta">${esc(rec.pages)} · ${esc(rec.days)} · ${rec.rounds} round${rec.rounds > 1 ? 's' : ''} of changes</p>
 <ul>${rec.features.map(f => `<li><i class="bi bi-check-lg"></i>${esc(f)}</li>`).join('')}</ul>
-<p class="s-meta">Want more? ${esc(alt.name)} is ${inr(alt.price)} plus GST, ${esc(lc(alt.pages))}, good for ${esc(lc(alt.best))}.</p>
+<p class="s-meta">Want more? ${esc(alt.name)} is ${mp(alt)}${GT(' plus GST')}, ${esc(lc(alt.pages))}, good for ${esc(lc(alt.best))}.</p>
 <a class="hb pri" href="/pricing?plan=${rec.key}&i=${I.slug}#quote">Get a quote for ${esc(rec.name)}</a></div>
-${K ? `<div class="s-plan s-kit"><p class="s-tagx">Bundle</p><h3><i class="bi ${esc(K.icon)}"></i> ${esc(K.name)}</h3><p class="s-big">${inr(K.price)} <small>plus 18% GST</small></p><p class="s-meta">${esc(K.best)}</p>
+${K ? `<div class="s-plan s-kit"><p class="s-tagx">Bundle</p><h3><i class="bi ${esc(K.icon)}"></i> ${esc(K.name)}</h3><p class="s-big">${U.m(K.price, 'kit.' + K.key)} <small>${GT('plus 18% GST', '')}</small></p><p class="s-meta">${esc(K.best)}</p>
 <ul><li><i class="bi bi-check-lg"></i>${esc(plan(K.plan).name)} website</li>${K.adds.map(k => `<li><i class="bi bi-check-lg"></i>${esc(addon(k).name)}</li>`).join('')}</ul>
-${kitWorth > K.price ? `<p class="s-meta">Bought separately: ${inr(kitWorth)} plus GST.</p>` : ''}<a class="hb pri" href="/pricing?kit=${K.key}&i=${I.slug}#quote">Choose this bundle</a> <a class="hb line" href="/pricing#bundles">See all bundles</a></div>` : ''}
+${kitWorth > K.price ? `<p class="s-meta">Bought separately: ${U.m(kitWorth, kitWorthU)}${GT(' plus GST')}.</p>` : ''}<a class="hb pri" href="/pricing?kit=${K.key}&i=${I.slug}#quote">Choose this bundle</a> <a class="hb line" href="/pricing#bundles">See all bundles</a></div>` : ''}
 </div>
 <h3 class="s-h3">Add-ons for ${esc(I.name)}</h3>
-<div class="s-adds">${adds.map(a => { const minNote = a.o.min && planIdx(a.o.min) > planIdx(recKey) ? ` Available from ${plan(a.o.min).name}.` : ''; const free = a.o.free && planIdx(recKey) >= planIdx(a.o.free) ? ` Free with ${rec.name}.` : ''; return `<div class="s-add"><i class="bi ${esc(a.icon)}"></i><div><h4>${esc(a.name)}</h4><p>${esc((WHY[a.key] || (() => a.desc))(who) + minNote + free)}</p><p class="s-ap">${addPrice(a, rec)} plus GST${a.o.note ? `. ${esc(a.o.note)}` : ''}</p></div></div>`; }).join('')}</div>
+<div class="s-adds">${adds.map(a => { const minNote = a.o.min && planIdx(a.o.min) > planIdx(recKey) ? ` Available from ${plan(a.o.min).name}.` : ''; const free = a.o.free && planIdx(recKey) >= planIdx(a.o.free) ? ` Free with ${rec.name}.` : ''; return `<div class="s-add"><i class="bi ${esc(a.icon)}"></i><div><h4>${esc(a.name)}</h4><p>${esc((WHY[a.key] || (() => a.desc))(who) + minNote + free)}</p><p class="s-ap">${addPrice(a, rec)}${GT(' plus GST')}${a.o.note ? `. ${/₹/.test(a.o.note) ? U.alt(esc(a.o.note), esc(U.note(a.key, a.o.note))) : esc(a.o.note)}` : ''}</p></div></div>`; }).join('')}</div>
 </div></section>
 
 <section class="s-sec"><div class="w">
 <p class="s-eyb">Fixed prices</p>
 <h2>All website plans</h2>
 <p class="lead">The same fixed prices for every business. Pick a plan that fits your business today and add more later.</p>
+<div class="cursw-row l">${U.sw()}</div>
 ${pricingTable(recKey)}
 </div></section>
 
 <section class="s-sec s-soft"><div class="w s-fq">
 <div><p class="s-eyb">Questions</p><h2>${esc(I.name)} website FAQ</h2><p class="lead">Still unsure? Ask us on WhatsApp and we reply within working hours.</p></div>
-<div class="s-faq">${faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
+<div class="s-faq">${faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${own.some(o => o[1] === a) ? esc(a) : U.tx(esc, a)}</p></details>`).join('')}</div>
 </div></section>
 
 ${rel.length ? `<section class="s-sec"><div class="w"><p class="s-eyb">More ${esc(g)} websites</p><h2>Related industries</h2><div class="s-rel">${rel.map(x => { const R = ready[x.slug]; return `<a href="${x.slug}.html"><i class="bi ${esc(R.icon)}"></i><span><b>${esc(x.name)}</b><small>${esc(R.sig && R.sig.kick ? R.sig.kick : R.tagline)}</small></span></a>`; }).join('')}</div><p class="s-more"><a href="index.html">See all ${D.industries.length} industries <i class="bi bi-arrow-right"></i></a></p></div></section>` : ''}
@@ -237,7 +243,7 @@ ${cta(I, `Hi THV, I want a website for my ${I.name} business.`)}`;
 
     const title = `Website for ${I.name} in India from ${inr(LOW)} + GST · The Harsmit Ventures`;
     const desc = `${I.name} website with ${svc.slice(0, 3).map(s => s[0]).join(', ')}${sig.kick ? ', a ' + sig.kick + ' tool' : ''} and WhatsApp enquiries. See 3 live samples. Plans from ${inr(LOW)} plus 18% GST.`;
-    return { path: `websites/${I.slug}.html`, html: shell.page({ title, desc, body, css: ['seo.css'], depth: 1, canonical: url, head: json(ld), image: require('../og.js').industryCard(I.slug), imageAlt: `Website for ${I.name}: a live sample by The Harsmit Ventures` }) };
+    return { path: `websites/${I.slug}.html`, html: shell.page({ title, desc, body, css: ['seo.css'], depth: 1, canonical: url, head: json(ld), script: U.script, image: require('../og.js').industryCard(I.slug), imageAlt: `Website for ${I.name}: a live sample by The Harsmit Ventures` }) };
   }
 
   function directory() {
@@ -245,21 +251,21 @@ ${cta(I, `Hi THV, I want a website for my ${I.name} business.`)}`;
     const body = `
 <section class="s-hero"><div class="w">
 ${crumbs([['Home', '../index.html'], ['Websites by industry', '']])}
-<p class="kick">${all.length} industries · from ${inr(LOW)} plus GST</p>
+<p class="kick">${all.length} industries · from ${mLOW}${GT(' plus GST')}</p>
 <h1>Websites by industry</h1>
-<p class="s-lead">Pick your industry to see what your website will have, three live samples, the plan we suggest and fixed prices. All prices are plus 18% GST.</p>
+<p class="s-lead">Pick your industry to see what your website will have, three live samples, the plan we suggest and fixed prices.${GT(' All prices are plus 18% GST.', 'sp')}</p>
 <nav class="s-jump" aria-label="Industry groups">${GROUPS.map(g => `<a href="#${gslug(g)}">${esc(g)}</a>`).join('')}</nav>
 </div></section>
 <section class="s-sec"><div class="w">
 ${GROUPS.map(g => { const list = D.industries.filter(x => x.group === g && ready[x.slug]); return `<div class="s-dg" id="${gslug(g)}"><h2>${esc(g)} <small>${list.length} industries</small></h2><div class="s-rel">${list.map(x => { const R = ready[x.slug]; return `<a href="${x.slug}.html"><i class="bi ${esc(R.icon)}"></i><span><b>${esc(x.name)}</b><small>${esc(R.sig && R.sig.kick ? R.sig.kick : R.tagline)}</small></span></a>`; }).join('')}</div></div>`; }).join('')}
 </div></section>
-<section class="s-sec s-soft"><div class="w"><p class="s-eyb">Fixed prices</p><h2>Website plans</h2>${pricingTable('')}</div></section>
+<section class="s-sec s-soft"><div class="w"><p class="s-eyb">Fixed prices</p><h2>Website plans</h2><div class="cursw-row l">${U.sw()}</div>${pricingTable('')}</div></section>
 ${cta(null, 'Hi THV, I want to talk about my business website.')}`;
     const ld = { '@context': 'https://schema.org', '@graph': [ORG,
       { '@type': 'CollectionPage', '@id': url + '#page', name: 'Websites by industry', url, about: { '@type': 'Service', name: 'Website design and development', provider: { '@id': SITE + '/#org' }, areaServed: { '@type': 'Country', name: 'India' } },
         mainEntity: { '@type': 'ItemList', itemListElement: all.map((I, i) => ({ '@type': 'ListItem', position: i + 1, name: `Website for ${I.name}`, url: `${SITE}/websites/${I.slug}.html` })) } },
       Object.assign({ '@id': url + '#breadcrumb' }, crumbLd([['Home', SITE + '/'], ['Websites by industry', url]]))] };
-    return { path: 'websites/index.html', html: shell.page({ title: `Business websites for ${all.length} industries in India from ${inr(LOW)} + GST · The Harsmit Ventures`, desc: `Website plans and live samples for ${all.length} industries: shops, clinics, restaurants, schools, factories and more. Fixed prices from ${inr(LOW)} plus 18% GST.`, body, css: ['seo.css'], depth: 1, canonical: url, head: json(ld) }) };
+    return { path: 'websites/index.html', html: shell.page({ title: `Business websites for ${all.length} industries in India from ${inr(LOW)} + GST · The Harsmit Ventures`, desc: `Website plans and live samples for ${all.length} industries: shops, clinics, restaurants, schools, factories and more. Fixed prices from ${inr(LOW)} plus 18% GST.`, body, css: ['seo.css'], depth: 1, canonical: url, head: json(ld), script: U.script }) };
   }
 
   const today = new Date().toISOString().slice(0, 10);

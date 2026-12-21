@@ -2,6 +2,7 @@
 module.exports = ctx => {
   const { D, esc, waLink, ready, shell } = ctx;
   const inr = n => '₹' + Number(n).toLocaleString('en-IN');
+  const U = require('../usd.js');   // ₹ / $ switch for the app prices
   const groups = {};
   D.industries.forEach(x => { if (ready[x.slug]) (groups[x.group] = groups[x.group] || []).push(x); });
   const modeOf = (I, g) => /^(order|start a tiffin)/i.test(I.cta) || (g === 'Retail' && !/^book/i.test(I.cta)) ? 'order' : /^(book|reserve|schedule|plan your visit)/i.test(I.cta) ? 'book' : 'enq';
@@ -14,7 +15,7 @@ module.exports = ctx => {
   const opts = Object.entries(groups).map(([g, list]) => `<optgroup label="${esc(g)}">${list.map(x => `<option value="${x.slug}"${x.slug === 'clinic' ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</optgroup>`).join('');
   const phone = (os, name) => `<figure class="phw"><div class="ph ${os}" data-phone="${os}"><div class="ph-scr"><div class="ph-sb" aria-hidden="true"><span>${os === 'ios' ? '9:41' : '10:24'}</span>${os === 'ios' ? '<i class="ph-isl"></i>' : '<i class="ph-cam"></i>'}<span class="ph-ic"><i class="bi bi-reception-4"></i><i class="bi bi-wifi"></i><i class="bi bi-battery-full"></i></span></div><div class="ph-toast" data-toast role="status" aria-live="polite" hidden></div><div class="ph-app" data-app></div><nav class="ph-tabs" role="tablist" aria-label="${name} app tabs" data-tabs></nav>${os === 'ios' ? '<i class="ph-home" aria-hidden="true"></i>' : ''}</div></div><figcaption><i class="bi ${os === 'ios' ? 'bi-apple' : 'bi-android2'}" aria-hidden="true"></i> ${name}</figcaption></figure>`;
   const A = k => D.addons.find(a => a[0] === k);
-  const card = k => { const [, icon, name, desc, price, , o = {}] = A(k); return `<article class="plan"><h3><i class="bi ${icon}" aria-hidden="true"></i> ${esc(name)}</h3><p class="best">${esc(desc)}</p><p class="amt">${o.from ? '<small>from </small>' : ''}${inr(price)}<small> + GST</small></p><p class="gst">One-time, ${inr(Math.round(price * 1.18))} with 18% GST</p>${o.note ? `<p class="excl"><i class="bi bi-info-circle" aria-hidden="true"></i> ${esc(o.note)}</p>` : ''}<div class="pbtn"><a class="hb gold" href="index.html#quote">Get a quote</a></div></article>`; };
+  const card = k => { const [, icon, name, desc, price, , o = {}] = A(k); return `<article class="plan"><h3><i class="bi ${icon}" aria-hidden="true"></i> ${esc(name)}</h3><p class="best">${esc(desc)}</p><p class="amt">${o.from ? '<small>from </small>' : ''}${U.m(price, 'addon.' + k)}<small>${U.tax(' + GST', 'sp')}</small></p><p class="gst">${U.alt(`One-time, ${inr(Math.round(price * 1.18))} with 18% GST`, 'One-time')}</p>${o.note ? `<p class="excl"><i class="bi bi-info-circle" aria-hidden="true"></i> ${/₹/.test(o.note) ? U.alt(esc(o.note), esc(U.note(k, o.note))) : esc(o.note)}</p>` : ''}<div class="pbtn"><a class="hb gold" href="index.html#quote">Get a quote</a></div></article>`; };
   const steps = [
     ['bi-chat-square-text', 'Tell us what you need', 'Choose Android only, both stores or a custom app. Share your logo, colours and the screens you want.'],
     ['bi-phone', 'We build it', 'Your website becomes an app with your icon, a bottom menu and push notifications. Custom apps get the features agreed in your quotation.'],
@@ -46,7 +47,7 @@ module.exports = ctx => {
 </div>
 </div></section>
 <section class="pricing" id="prices"><div class="w">
-<h2>App prices</h2><p class="lead">Fixed prices, plus 18% GST. Store developer fees are paid by you directly to Google and Apple.</p>
+<h2>App prices</h2>${U.sw()}<p class="lead">Fixed prices${U.tax(', plus 18% GST', 'i')}. Store developer fees are paid by you directly to Google and Apple.</p>
 <div class="pgrid">${['app', 'appboth', 'appcustom'].map(card).join('')}</div>
 <p class="exclbar"><i class="bi bi-exclamation-circle" aria-hidden="true"></i><span><b>Store fees are billed separately.</b> Apple charges USD 99 a year for its developer account. Google Play charges a one-time USD 25. These go straight to Apple and Google, not to us.</span></p>
 </div></section>
@@ -57,7 +58,7 @@ module.exports = ctx => {
 <section class="apcta"><div class="w acta"><div><h2>Want an app for your business?</h2><p>Tell us about your business and we will send a fixed quote.</p></div><div class="abtns"><a class="hb gold" href="index.html#quote">Get a quote</a><a class="hb line" href="${waLink('Hi THV, I saw the mobile app demo and want an app for my business.')}" target="_blank" rel="noopener"><i class="bi bi-whatsapp" aria-hidden="true"></i> Ask on WhatsApp</a></div></div></section>
 <noscript><p class="w afine">Turn on JavaScript to try the sample apps.</p></noscript>
 <script type="application/json" id="appdata">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
-  return [{ path: 'apps.html', html: shell.page({ title: 'Mobile app demo · The Harsmit Ventures', desc: `Try sample Android and iPhone apps for ${D.industries.length} industries, see a store listing, and check fixed app prices from The Harsmit Ventures.`, body, css: ['apps.css'], script: `<script>(${client.toString()})()</script>` }) }];
+  return [{ path: 'apps.html', html: shell.page({ title: 'Mobile app demo · The Harsmit Ventures', desc: `Try sample Android and iPhone apps for ${D.industries.length} industries, see a store listing, and check fixed app prices from The Harsmit Ventures.`, body, css: ['apps.css'], script: `${U.script}<script>(${client.toString()})()</script>` }) }];
 };
 
 // Runs in the browser (inlined into apps.html). Keep it self-contained.

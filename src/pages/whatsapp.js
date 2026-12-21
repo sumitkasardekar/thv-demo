@@ -5,7 +5,8 @@ module.exports = ctx => {
   const { D, esc, waLink, ready, shell } = ctx;
   const wa = D.addons.find(a => a[0] === 'waauto') || [];
   const o = wa[6] || {};
-  const price = typeof wa[4] === 'number' ? `${fmt(wa[4])}${o.setup ? ' setup' : ''} + GST` : '';
+  const U = require('../usd.js');   // ₹ / $ switch
+  const price = typeof wa[4] === 'number' ? `${U.m(wa[4], 'addon.waauto')}${o.setup ? ' setup' : ''}${U.tax(' + GST', 'sp')}` : '';
   const brand = (slug, fb) => (ready && ready[slug] && ready[slug].brand) || fb;
   const inds = [
     ['restaurant', 'Restaurant', 'bi-cup-hot', brand('restaurant', 'Sample Café')],
@@ -54,7 +55,7 @@ ${inds.map(([v, n, i, b], k) => `<button type="button" class="chip" data-ind="${
 <p class="ow-sub">Broadcasts go only to people who agreed to get messages from you, using templates approved by Meta.</p></div>
 
 <div class="ow-card wa-cost"><h3><i class="bi bi-currency-rupee" aria-hidden="true"></i> What it costs</h3>
-<p class="sv-price"><b>${esc(price)}</b><span>One-time</span></p>
+${U.sw()}<p class="sv-price"><b>${price}</b><span>One-time</span></p>
 <p class="sv-note"><i class="bi bi-info-circle" aria-hidden="true"></i> ${esc(o.note || 'Meta charges per WhatsApp conversation, billed separately.')} Meta's rates depend on the type of message and are paid to Meta, not to THV.</p></div>
 </div>
 </div>
@@ -65,5 +66,5 @@ ${inds.map(([v, n, i, b], k) => `<button type="button" class="chip" data-ind="${
 <div class="sv-ctabtn"><a class="hb gold" href="index.html#quote"><i class="bi bi-calculator" aria-hidden="true"></i> Get a quote</a><a class="hb sv-ghost" href="services.html"><i class="bi bi-grid" aria-hidden="true"></i> All CRM and app add-ons</a></div>
 </div></section>`;
 
-  return [{ path: 'whatsapp.html', html: shell.page({ title: 'WhatsApp automation demo: auto-replies, bookings and broadcasts | THV', desc: 'Try a WhatsApp automation demo for restaurants, clinics, shops and coaching classes. See auto-replies, booking flows and broadcast lists. No message is sent.', body, css: ['svc.css'], canonical: D.site + '/whatsapp.html', script: '<script src="assets/svc.js" defer></script>' }) }];
+  return [{ path: 'whatsapp.html', html: shell.page({ title: 'WhatsApp automation demo: auto-replies, bookings and broadcasts | THV', desc: 'Try a WhatsApp automation demo for restaurants, clinics, shops and coaching classes. See auto-replies, booking flows and broadcast lists. No message is sent.', body, css: ['svc.css'], canonical: D.site + '/whatsapp.html', script: U.script + '<script src="assets/svc.js" defer></script>' }) }];
 };

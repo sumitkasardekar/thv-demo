@@ -1,7 +1,8 @@
 // Offline test for the quote API handler (functions/api/quote.js, used by api/quote.js on Vercel).
 // No network: Resend is replaced by a stub that records what would be sent. Run: node scripts/quote-test.mjs
-import { onRequestGet, onRequestPost, makeToken, checkToken, normPhone, MIN_AGE_MS, MAX_AGE_MS, _resetForTests, CUSTOMER_PER_DAY } from '../functions/api/quote.js';
+import { onRequestGet, onRequestPost, makeToken, checkToken, normPhone, normIntlPhone, cleanCurrency, MIN_AGE_MS, MAX_AGE_MS, _resetForTests, CUSTOMER_PER_DAY } from '../functions/api/quote.js';
 import { plain } from '../functions/api/quote-mail.js';
+import { USD } from '../functions/api/usd-config.js';
 const toInbox = () => sent.filter(e => e.body.to.join() === 'inbox@example.test');
 const toVisitor = () => sent.filter(e => e.body.to.join() !== 'inbox@example.test');
 
@@ -97,5 +98,36 @@ sent.length = 0; _resetForTests();
 globalThis.fetch = async (url, init) => { const b = JSON.parse(init.body); sent.push({ url, body: b }); return new Response('{}', { status: b.to.join() === 'inbox@example.test' ? 200 : 500 }); };
 r = await post(good(await makeToken(env, Date.now() - 10000)));
 ok(r.status === 200 && r.j.ok && r.j.copied === false, 'customer copy failing still tells the visitor their request was sent');
+// US dollar quotes (clients outside India, 21 Dec 2026)
+globalThis.fetch = async (url, init) => { sent.push({ url, body: JSON.parse(init.body) }); return new Response('{}', { status: 200 }); };
+for (const [p, want] of [['+44 20 7946 0958', '442079460958'], ['+1 415 555 0100', '14155550100'], ['0044 7700 900123', '447700900123'], ['+91 9123456789', ''], ['4155550100', ''], ['+1 23', ''], ['', '']])
+  ok(normIntlPhone(p) === want, `normIntlPhone(${JSON.stringify(p)}) = ${JSON.stringify(normIntlPhone(p))}`);
+ok(cleanCurrency('USD') === 'USD' && cleanCurrency('usd') === 'INR' && cleanCurrency(undefined) === 'INR' && cleanCurrency('EUR') === 'INR', 'currency is USD only when the form says USD, else INR');
+const usdBody = async () => ({ ...good(await makeToken(env, Date.now() - 10000)), phone: '+1 415 555 0100', currency: 'USD', level: 'Growth ($1,099)',
+  items: [['Growth plan', 1099, ''], ['SEO setup', 99, ''], ['Hosting and SSL', 129, 'yearly']], totals: { sub: 1327, gst: 0, total: 1327, year: 129 } });
+sent.length = 0; _resetForTests();
+r = await post(await usdBody());
+const ua = toInbox()[0], uc = toVisitor()[0];
+ok(r.status === 200 && r.j.ok && ua && uc, `USD request with a +1 number: 200 ok, THV email + customer copy (emails sent = ${sent.length})`);
+ok(ua && /\(USD\)/.test(ua.body.subject) && /Currency: US dollars/.test(ua.body.text) && /Mobile: \+14155550100/.test(ua.body.text), 'THV email: subject says USD, text has the currency and the international number');
+ok(ua && ua.body.html.includes('$1,099') && ua.body.html.includes('$1,327') && !ua.body.html.includes('₹') && !/GST 18%/.test(ua.body.html), 'THV email: dollar amounts, no rupee sign, no GST line');
+ok(ua && ua.body.html.includes(USD.taxNote) && ua.body.html.includes('Client outside India'), `THV email: shows "${USD.taxNote}" and marks the client as outside India`);
+ok(ua && ua.body.html.includes('$929') && ua.body.html.includes('Advance to start (70%)'), 'THV email: 70% advance in dollars ($1,327 x 0.7 = $929)');
+ok(ua && ua.body.html.includes('Renews each year from year 2') && /\$129<\/td>/.test(ua.body.html), 'THV email: yearly renewal in dollars with no GST added ($129)');
+ok(ua && ua.body.html.includes('tel:+14155550100') && ua.body.html.includes('https://wa.me/14155550100'), 'THV email: call and WhatsApp buttons use the international number');
+ok(uc && uc.body.html.includes('$1,327') && uc.body.html.includes('Total (USD)') && uc.body.html.includes(USD.taxNote) && !uc.body.html.includes('₹') && !/GST 18%/.test(uc.body.html), 'customer copy: dollar total, tax line, no rupee sign or GST line');
+ok(uc && uc.body.html.includes('Tax note.') && uc.body.html.includes('zero-rated') && uc.body.html.includes(USD.taxDisclaimerLine) && uc.body.text.includes(USD.taxDisclaimerLine), 'customer copy: the full tax note and the not-tax-advice line in the footer');
+ok(uc && /USD 1,327/.test(uc.body.text) && uc.body.text.includes(USD.taxNote) && !/Rs /.test(uc.body.text), 'customer copy (plain text): USD amounts and the tax note');
+sent.length = 0; _resetForTests();
+r = await post({ ...(await usdBody()), phone: '415 555 0100' });
+ok(r.status === 400 && sent.length === 0 && /country code/.test(r.j.error), `USD request without a country code: ${r.status} "${r.j.error}"`);
+sent.length = 0; _resetForTests();
+r = await post(good(await makeToken(env, Date.now() - 10000)));
+ok(r.status === 200 && toInbox()[0] && !/\(USD\)/.test(toInbox()[0].body.subject) && /Currency: Indian rupees/.test(toInbox()[0].body.text) && /\+91 9123456789/.test(toInbox()[0].body.text), 'rupee request unchanged: no USD in the subject, +91 number kept');
+sent.length = 0; _resetForTests();
+r = await post({ ...good(await makeToken(env, Date.now() - 10000)), items: [['Starter Plus plan', 7499, '']], totals: { sub: 7499, gst: 1350, total: 8849, year: 0 } });
+ok(toInbox()[0] && toInbox()[0].body.html.includes('GST 18%') && toInbox()[0].body.html.includes('₹8,849') && !toInbox()[0].body.html.includes(USD.taxNote), 'rupee email keeps the GST line and rupee amounts');
+// Rendered emails for a visual check (written only when asked): QUOTE_MAIL_OUT=/path node scripts/quote-test.mjs
+if (process.env.QUOTE_MAIL_OUT && ua && uc) { const fs = await import('node:fs'); fs.writeFileSync(process.env.QUOTE_MAIL_OUT + '/usd-mail-admin.html', ua.body.html); fs.writeFileSync(process.env.QUOTE_MAIL_OUT + '/usd-mail-customer.html', uc.body.html); }
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

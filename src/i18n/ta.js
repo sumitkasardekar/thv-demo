@@ -2,6 +2,8 @@
 // Keep it simple, everyday Tamil a shop owner uses. Brand and plan names stay in Latin script.
 module.exports = {
   code: 'ta',
+  // ₹ / $ switch and the short tax line for clients outside India (src/usd.js). The full tax note box stays in English.
+  usd: { prices: 'விலை', inr: 'இந்திய ரூபாய்', usd: 'அமெரிக்க டாலர்', show: 'விலையைக் காட்டு', note: 'Export க்கு Indian GST விதிகள் பொருந்தும். டாக்ஸ் நோட் பாருங்கள்.', link: 'டாக்ஸ் நோட்', noteReady: 'இந்தியாவுக்கு வெளியே உள்ள clients க்கு Indian GST இல்லை (LUT கீழ் export).', boxH: 'டாக்ஸ் நோட்', boxSum: 'இந்தியாவுக்கு வெளியே உள்ள clients: டாக்ஸ்', line: 'இது பொதுவான தகவல், டாக்ஸ் ஆலோசனை அல்ல.', oneTime: 'ஒருமுறை விலை.' },
   name: 'தமிழ்',
   title: 'Sample websites மற்றும் விலைகள் · The Harsmit Ventures',
   desc: n => `${n} வகையான பிசினஸ்களுக்கான sample websites பாருங்கள். நிலையான விலை, ₹4,999 + GST முதல். Domain, hosting போன்ற add-ons விலைகளும் தெளிவாக உள்ளன.`,
@@ -202,7 +204,11 @@ module.exports = {
       ['website எங்களுடையதாக இருக்குமா, பின்னர் வேறு developer வேலை செய்ய முடியுமா?', 'ஆம். Domain உங்கள் பெயரில் வாங்கப்படுகிறது, உங்கள் text, photos மற்றும் logo உங்களுடையவை. Website standard code, எந்த builder உடனோ எங்களுடனோ கட்டப்படவில்லை, எனவே அதை மாற்றலாம் அல்லது பின்னர் வேறு developer மூலம் வேலை செய்யலாம்.'],
       ['என் website பாதுகாப்பானதா?', 'ஒவ்வொரு பக்கத்திலும் பூட்டு குறி (https) உள்ளது. Update செய்ய plugin இல்லாததால் உடையவோ தாக்கப்படவோ வாய்ப்பு மிகக் குறைவு. Website வேகமான, பாதுகாப்பான hosting இல் இயங்குகிறது, yearly maintenance இல் வழக்கமான updates மற்றும் backups கிடைக்கும்.'],
       ['Google மற்றும் AI assistants என் website ஐக் கண்டுபிடிக்குமா?', 'Starter Plus முதல் ஒவ்வொரு plan இலும் Google search setup உள்ளது, business plans இல் search க்கு தயாரான page titles மற்றும் sitemap உம் உண்டு. உங்கள் வணிகத் தகவல் Google மற்றும் AI assistants தெளிவாகப் படிக்கும்படி எழுதப்படுகிறது. Ranking ஐ யாரும் நேர்மையாக உறுதியளிக்க முடியாது, நாங்கள் ஒருபோதும் அளிப்பதில்லை.'],
-      ['login, dashboard அல்லது CRM உருவாக்க முடியுமா?', 'ஆம். Customer login, dashboard மற்றும் THV CRM போன்ற web apps க்கு React மற்றும் Next.js பயன்படுத்துகிறோம், இவை வேகமான, modern web apps க்கு பரவலாகப் பயன்படும் tools. THV CRM உங்கள் data வை இந்தியாவில் உள்ள servers இல் வைக்கிறது.']
+      ['login, dashboard அல்லது CRM உருவாக்க முடியுமா?', 'ஆம். Customer login, dashboard மற்றும் THV CRM போன்ற web apps க்கு React மற்றும் Next.js பயன்படுத்துகிறோம், இவை வேகமான, modern web apps க்கு பரவலாகப் பயன்படும் tools. THV CRM உங்கள் data வை இந்தியாவில் உள்ள servers இல் வைக்கிறது.'],
+      ['இந்தியாவுக்கு வெளியே உள்ள clients உடன் வேலை செய்கிறீர்களா?', 'ஆம். இந்தியாவுக்கு வெளியே உள்ள clients க்கு விலைகள் US dollars இல் காட்டப்படும், renew ஆகும் எதற்கும் ஆண்டுக்கு ஒருமுறை பில் செய்யப்படும். விலைகள் நிலையானவை, ஒவ்வொரு international client க்கும் ஒரே விலை. வேலை online இல் நடக்கும், calls உங்கள் time zone க்கு ஏற்ப திட்டமிடப்படும்.'],
+      ['இந்தியாவுக்கு வெளியே உள்ள clients க்கு GST உண்டா?', 'இந்தியாவிலிருந்து இந்தியாவுக்கு வெளியே உள்ள client க்கு வழங்கும் சேவைகள் Indian GST law படி export, law இன் நிபந்தனைகள் நிறைவேறும்போது zero-rated, bank அல்லது approved payment service மூலம் foreign currency இல் payment உட்பட. நிபந்தனைகள் நிறைவேறாவிட்டால், உதாரணமாக Indian account இலிருந்து ரூபாயில் payment அல்லது இந்தியாவில் billing address, 18% GST சேர்க்கப்படும். உங்கள் நாட்டின் வரிகள், உதாரணமாக VAT அல்லது local GST, நீங்களே கவனித்துக்கொள்வீர்கள். இறுதி வரி உங்கள் proposal மற்றும் invoice இல் காட்டப்படும்.'],
+      ['இந்தியாவில் உள்ள clients க்கு GST எப்படி?', 'ஒவ்வொரு விலைக்கும் 18% GST: Gujarat க்குள் உள்ள clients க்கு 9% CGST மற்றும் 9% SGST, மற்ற மாநில clients க்கு 18% IGST. இது ஒவ்வொரு proposal மற்றும் GST invoice இல் காட்டப்படும்.'],
+      ['இந்தியாவுக்கு வெளியே உள்ள clients எப்படி payment செய்கிறார்கள்?', 'International bank transfer மூலம், அல்லது proposal உடன் அனுப்பும் international payment option மூலம். Payment US dollars இல், renew ஆகும் எதற்கும் ஆண்டுக்கு ஒருமுறை பில் செய்யப்படும்.']
     ]
   },
   cta: {

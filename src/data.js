@@ -110,6 +110,27 @@ module.exports = {
     { key: 'restokit', name: 'Restaurant Kit', icon: 'bi-cup-hot', price: 13999, plan: 'starterplus', adds: ['wa', 'gbp', 'reviews', 'book'], best: 'Restaurants, cafés, bakeries and cloud kitchens' },
     { key: 'schoolkit', name: 'School Kit', icon: 'bi-mortarboard', price: 24999, plan: 'essential', adds: ['gbp', 'waauto', 'crmlite'], best: 'Schools, coaching classes and academies' }
   ],
+  // US dollar prices for clients outside India (owner, 21 Dec 2026). Every USD price on every page, in the proposal and in
+  // the quote emails comes from here (src/usd.js): USD = rupee price / rate * multiplier, then rounded to a clean amount.
+  // Rate fixed on 21 Dec 2026 at 92.38; change it by hand, it does not update itself.
+  // round 'nice': below $1,000 the nearest whole number ending in 9 (162.3 -> 159), from $1,000 the nearest ending in 99
+  // (1,136.6 -> 1,099); a tie rounds up; amounts under $20 round to the nearest whole dollar.
+  // USD is billed yearly only (no monthly option); rupee prices keep their monthly CRM option.
+  // taxNote: the short line shown next to USD prices instead of "+ GST" ("tax note" links to the full note below).
+  // gstExportReady: Sumit sets this to true only after the LUT (Letter of Undertaking for exports without GST) is filed;
+  // then taxNoteReady is shown instead. taxDisclaimer and taxDisclaimerLine: the full "Tax note" box on the prices and
+  // CRM plans pages, in the proposal terms and in the USD customer email.
+  // overrides: set any USD price by hand, by key. Keys: plan.<plan>, plan.<plan>.host, plan.<plan>.amc, addon.<addon>,
+  // addon.<addon>.yr, kit.<bundle>, crm.<plan>.flat | .extra | .setup (per month or one-time), crmaddon.<n>, crmwork.<n>
+  // (n counts from 0 in src/pages/crmplans.js). `node src/usd.js` prints the full table.
+  usd: { rate: 92.38, multiplier: 3, round: 'nice',
+    gstExportReady: false,
+    taxNote: 'Indian GST rules for exports apply. See tax note.',
+    taxNoteReady: 'No Indian GST for clients outside India (export under LUT).',
+    taxDisclaimer: 'For clients in India: all prices are plus 18% GST (9% CGST and 9% SGST within Gujarat, 18% IGST for other states). For clients outside India: services supplied from India to a client outside India count as an export under Indian GST law and are zero-rated when the conditions in the law are met, including payment received in foreign currency through a bank or approved payment service. If these conditions are not met, for example payment in rupees from an Indian account or a billing address in India, 18% GST is added. Taxes in your own country, such as VAT or local GST, are handled by you under your local rules. The final tax on your order is shown on your proposal and invoice.',
+    taxDisclaimerLine: 'This is general information, not tax advice.',
+    // CRM extra users (owner, 21 Dec 2026): $7, $13 and $26 a user a month, billed yearly.
+    overrides: { 'addon.domain': 25, 'crm.essential.extra': 7, 'crm.growth.extra': 13, 'crm.enterprise.extra': 26 } },
   // Online advance payment. Leave empty to hide the button; never put a made-up ID here.
   payment: { upiId: '', upiName: 'The Harsmit Ventures', razorpayLink: '' },
   // Real client work and short videos. Each section stays hidden while its list is empty. Only real, approved items.

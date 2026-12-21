@@ -2,6 +2,8 @@
 // Keep it simple, everyday Bengali a shop owner uses. Brand and plan names stay in Latin script.
 module.exports = {
   code: 'bn',
+  // ₹ / $ switch and the short tax line for clients outside India (src/usd.js). The full tax note box stays in English.
+  usd: { prices: 'দাম', inr: 'ভারতীয় টাকা', usd: 'মার্কিন ডলার', show: 'দাম দেখান', note: 'Export-এর জন্য Indian GST নিয়ম প্রযোজ্য। ট্যাক্স নোট দেখুন।', link: 'ট্যাক্স নোট', noteReady: 'ভারতের বাইরের clients-এর জন্য Indian GST নেই (LUT-এর অধীনে export)।', boxH: 'ট্যাক্স নোট', boxSum: 'ভারতের বাইরের clients: ট্যাক্স', line: 'এটি সাধারণ তথ্য, ট্যাক্স পরামর্শ নয়।', oneTime: 'এককালীন দাম।' },
   name: 'বাংলা',
   title: 'Sample websites আর দাম · The Harsmit Ventures',
   desc: n => `${n} রকমের ব্যবসার sample websites দেখুন। ফিক্সড দাম, ₹4,999 + GST থেকে। Domain, hosting, payment gateway এর মতো add-ons এর দামও পরিষ্কার লেখা আছে।`,
@@ -202,7 +204,11 @@ module.exports = {
       ['website কি আমাদের হবে, আর পরে অন্য developer কি কাজ করতে পারবে?', 'হ্যাঁ। Domain আপনার নামে কেনা হয়, আর আপনার text, photos আর logo আপনারই। Website standard code, কোনো builder বা আমাদের সাথে বাঁধা নয়, তাই আপনি এটা সরাতে পারেন বা পরে অন্য developer কে দিয়ে কাজ করাতে পারেন।'],
       ['আমার website কি নিরাপদ?', 'প্রতিটি পেজে তালার চিহ্ন (https) থাকে। Update করার মতো কোনো plugin নেই, তাই ভাঙার বা আক্রমণের সুযোগ অনেক কম। Website দ্রুত আর নিরাপদ hosting এ চলে, আর yearly maintenance এ নিয়মিত updates আর backups থাকে।'],
       ['Google আর AI assistants কি আমার website খুঁজে পাবে?', 'Starter Plus থেকে প্রতিটি plan এ Google search setup আছে, আর business plans এ search এর জন্য তৈরি page titles আর sitemap ও। আপনার ব্যবসার তথ্য এমনভাবে লেখা হয় যাতে Google আর AI assistants পরিষ্কার পড়তে পারে। Ranking এর প্রতিশ্রুতি কেউ সৎভাবে দিতে পারে না, আর আমরা কখনো দিই না।'],
-      ['আপনারা কি login, dashboard বা CRM বানাতে পারেন?', 'হ্যাঁ। Customer login, dashboard আর THV CRM এর মতো web apps এর জন্য আমরা React আর Next.js ব্যবহার করি, যা দ্রুত আর modern web apps এর জন্য ব্যাপকভাবে ব্যবহৃত tools। THV CRM আপনার data ভারতের servers এ রাখে।']
+      ['আপনারা কি login, dashboard বা CRM বানাতে পারেন?', 'হ্যাঁ। Customer login, dashboard আর THV CRM এর মতো web apps এর জন্য আমরা React আর Next.js ব্যবহার করি, যা দ্রুত আর modern web apps এর জন্য ব্যাপকভাবে ব্যবহৃত tools। THV CRM আপনার data ভারতের servers এ রাখে।'],
+      ['আপনারা কি ভারতের বাইরের clients এর সাথে কাজ করেন?', 'হ্যাঁ। ভারতের বাইরের clients এর জন্য দাম US dollars এ দেখানো হয়, আর যা কিছু renew হয় তার বিল বছরে একবার হয়। দাম নির্দিষ্ট আর প্রত্যেক international client এর জন্য একই। কাজ online এ হয়, আর calls আপনার time zone অনুযায়ী ঠিক করা হয়।'],
+      ['ভারতের বাইরের clients এর থেকে কি GST নেওয়া হয়?', 'ভারত থেকে ভারতের বাইরের client কে দেওয়া পরিষেবা Indian GST law অনুযায়ী export, আর law এর শর্ত পূরণ হলে zero-rated, যার মধ্যে আছে bank বা approved payment service এর মাধ্যমে foreign currency তে payment। শর্ত পূরণ না হলে, যেমন Indian account থেকে টাকায় payment বা ভারতের billing address, 18% GST যোগ হয়। আপনার দেশের কর, যেমন VAT বা local GST, আপনি নিজে দেখেন। চূড়ান্ত কর আপনার proposal আর invoice এ দেখানো হয়।'],
+      ['ভারতের clients এর জন্য GST কীভাবে নেওয়া হয়?', 'প্রতিটি দামের সাথে 18% GST: Gujarat এর মধ্যের clients এর জন্য 9% CGST আর 9% SGST, অন্য রাজ্যের clients এর জন্য 18% IGST। এটি প্রতিটি proposal আর GST invoice এ দেখানো হয়।'],
+      ['ভারতের বাইরের clients কীভাবে payment করেন?', 'International bank transfer এ, বা proposal এর সাথে পাঠানো international payment option এ। Payment হয় US dollars এ, আর যা কিছু renew হয় তার বিল বছরে একবার হয়।']
     ]
   },
   cta: {

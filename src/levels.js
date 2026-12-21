@@ -13,9 +13,11 @@ module.exports = ({ D, esc, waLink, sec, head2, PR, pagesOf, file, label }) => {
   const levelOf = (I, l) => I && I.shop && D.shopLevels && D.shopLevels[l] ? Object.assign({}, D.levels[l], D.shopLevels[l]) : D.levels[l];
   const own = (l, I) => levelOf(I, l).features;
   const adds = (l, I) => own(l, I).filter(f => !/^Everything in /.test(f));
-  const addonName = k => { const a = D.addons.find(x => x[0] === k); return a ? `${a[2]} add-on (${inr(a[4])} + GST)` : ''; };
+  // HTML: the THV price switches with the visitor's currency (assets/cur.js, src/usd.js).
+  const U = require('./usd.js');
+  const addonName = k => { const a = D.addons.find(x => x[0] === k); return a ? `${esc(a[2])} add-on (${U.m(a[4], 'addon.' + k)}${U.tax(' + GST', 'i')})` : ''; };
   // Shops: a real cart and checkout is an add-on on any plan, so say so next to the level lists.
-  const shopNote = I => I && I.shop ? `<p class="lvs lvshop"><i class="bi bi-info-circle" aria-hidden="true"></i> The cart and checkout here are demos. Taking real orders and payments on your website needs the ${esc(addonName('shop'))} and the ${esc(addonName('pay'))}.</p>` : '';
+  const shopNote = I => I && I.shop ? `<p class="lvs lvshop"><i class="bi bi-info-circle" aria-hidden="true"></i> The cart and checkout here are demos. Taking real orders and payments on your website needs the ${addonName('shop')} and the ${addonName('pay')}.</p>` : '';
   const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
   const group = I => (D.industries.find(x => x.slug === I.slug) || {}).group || 'Services';
   const mapsHref = a => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(a);
