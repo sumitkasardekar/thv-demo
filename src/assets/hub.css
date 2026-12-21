@@ -782,3 +782,11 @@ span[data-usd][data-inr]{color:inherit;font:inherit;letter-spacing:inherit;displ
 .taxs{padding-top:8px;padding-bottom:8px}
 [data-tax] a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .cm-swr{justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}.cm-swr h2{margin:0}
+
+.ppctl{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:10px}
+.ppsh>.cursw{align-self:flex-end;flex:0 0 auto}
+.est .taxn td{white-space:normal!important;font-weight:600;line-height:1.45}
+.sum .est{table-layout:fixed}
+.sum .est tr:not(.taxn) td:last-child{width:96px}
+.sumh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.est .taxn a{color:inherit;text-decoration:underline}
