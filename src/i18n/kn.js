@@ -2,6 +2,8 @@
 // Keep it simple, everyday Kannada a shop owner uses. Brand and plan names stay in Latin script.
 module.exports = {
   code: 'kn',
+  // ₹ / $ switch and the short tax line for clients outside India (src/usd.js). The full tax note box stays in English.
+  usd: { prices: 'ಬೆಲೆ', inr: 'ಭಾರತೀಯ ರೂಪಾಯಿ', usd: 'ಅಮೆರಿಕನ್ ಡಾಲರ್', show: 'ಬೆಲೆ ತೋರಿಸಿ', note: 'Export ಗೆ Indian GST ನಿಯಮಗಳು ಅನ್ವಯಿಸುತ್ತವೆ. ಟ್ಯಾಕ್ಸ್ ನೋಟ್ ನೋಡಿ.', link: 'ಟ್ಯಾಕ್ಸ್ ನೋಟ್', noteReady: 'ಭಾರತದ ಹೊರಗಿನ clients ಗೆ Indian GST ಇಲ್ಲ (LUT ಅಡಿಯಲ್ಲಿ export).', boxH: 'ಟ್ಯಾಕ್ಸ್ ನೋಟ್', boxSum: 'ಭಾರತದ ಹೊರಗಿನ clients: ಟ್ಯಾಕ್ಸ್', line: 'ಇದು ಸಾಮಾನ್ಯ ಮಾಹಿತಿ, ಟ್ಯಾಕ್ಸ್ ಸಲಹೆ ಅಲ್ಲ.', oneTime: 'ಒಂದು ಬಾರಿಯ ಬೆಲೆ.' },
   name: 'ಕನ್ನಡ',
   title: 'Sample websites ಮತ್ತು ಬೆಲೆಗಳು · The Harsmit Ventures',
   desc: n => `${n} ಬಗೆಯ ಬಿಸಿನೆಸ್‌ಗಳ sample websites ನೋಡಿ. ಫಿಕ್ಸ್ ಬೆಲೆ, ₹4,999 + GST ಇಂದ. Domain, hosting ಮುಂತಾದ add-ons ಬೆಲೆಗಳೂ ಸ್ಪಷ್ಟವಾಗಿವೆ.`,

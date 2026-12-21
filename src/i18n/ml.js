@@ -2,6 +2,8 @@
 // Keep it simple, everyday Malayalam a shop owner uses. Brand and plan names stay in Latin script.
 module.exports = {
   code: 'ml',
+  // ₹ / $ switch and the short tax line for clients outside India (src/usd.js). The full tax note box stays in English.
+  usd: { prices: 'വില', inr: 'ഇന്ത്യൻ രൂപ', usd: 'യുഎസ് ഡോളർ', show: 'വില കാണിക്കുക', note: 'Export-ന് Indian GST നിയമങ്ങൾ ബാധകമാണ്. ടാക്സ് നോട്ട് കാണുക.', link: 'ടാക്സ് നോട്ട്', noteReady: 'ഇന്ത്യയ്ക്ക് പുറത്തുള്ള clients ന് Indian GST ഇല്ല (LUT പ്രകാരം export).', boxH: 'ടാക്സ് നോട്ട്', boxSum: 'ഇന്ത്യയ്ക്ക് പുറത്തുള്ള clients: ടാക്സ്', line: 'ഇത് പൊതുവായ വിവരമാണ്, ടാക്സ് ഉപദേശമല്ല.', oneTime: 'ഒറ്റത്തവണ വില.' },
   name: 'മലയാളം',
   title: 'Sample websites, വില · The Harsmit Ventures',
   desc: n => `${n} തരം ബിസിനസുകളുടെ sample websites കാണൂ. ഫിക്സഡ് വില, ₹4,999 + GST മുതൽ. Domain, hosting പോലുള്ള add-ons-ന്റെ വിലയും വ്യക്തമാണ്.`,

@@ -129,7 +129,8 @@ module.exports = {
     taxNoteReady: 'No Indian GST for clients outside India (export under LUT).',
     taxDisclaimer: 'For clients in India: all prices are plus 18% GST (9% CGST and 9% SGST within Gujarat, 18% IGST for other states). For clients outside India: services supplied from India to a client outside India count as an export under Indian GST law and are zero-rated when the conditions in the law are met, including payment received in foreign currency through a bank or approved payment service. If these conditions are not met, for example payment in rupees from an Indian account or a billing address in India, 18% GST is added. Taxes in your own country, such as VAT or local GST, are handled by you under your local rules. The final tax on your order is shown on your proposal and invoice.',
     taxDisclaimerLine: 'This is general information, not tax advice.',
-    overrides: { 'addon.domain': 25 } },
+    // CRM extra users (owner, 21 Dec 2026): $7, $13 and $26 a user a month, billed yearly.
+    overrides: { 'addon.domain': 25, 'crm.essential.extra': 7, 'crm.growth.extra': 13, 'crm.enterprise.extra': 26 } },
   // Online advance payment. Leave empty to hide the button; never put a made-up ID here.
   payment: { upiId: '', upiName: 'The Harsmit Ventures', razorpayLink: '' },
   // Real client work and short videos. Each section stays hidden while its list is empty. Only real, approved items.

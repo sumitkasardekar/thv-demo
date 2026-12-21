@@ -16,7 +16,6 @@ module.exports = ctx => {
   // ₹ / $ switch (src/usd.js): visible prices are written so the browser can show them in US dollars.
   const U = require('../usd.js');
   const mp = p => U.m(p.price, 'plan.' + p.key), mLOW = mp(lowPlan), GT = (t, mode = 'i') => U.tax(t, mode);
-  const USDFAQ = U.only('usd', 'These answers give prices in rupees for clients in India. Prices in US dollars for clients outside India are on the prices page.', 'p');
   const json = o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
   const lc = s => String(s).split(' ').map(w => /^[A-Z][A-Z0-9,]+\b/.test(w) || /^[A-Z][a-z]*[A-Z]/.test(w) ? w : w.toLowerCase()).join(' ');
   const GROUPS = [];
@@ -158,9 +157,9 @@ ${D.plans.map(p => `<div class="s-pr${p.key === recKey ? ' s-rec' : ''}" role="r
       ...(sig.title ? [[`Will my website have a tool like the "${sig.kick}" on the samples?`, `It can. The samples show "${sig.title}". ${(sig.sub || '').trim()} We can build a tool like this for your business and confirm the setup and any extra cost in your written quotation.`.replace(/\s+/g, ' ')]] : []),
       ...own,
       [`Will my website have a page for each of my services?`, `Plans from ${plan('starterplus').name} include a services page, and ${plan('essential').name} and above give each main service its own page. For ${I.name}, that can mean pages such as ${svc.slice(0, 3).map(s => s[0]).join(', ')}.`],
-      [`How much does a website for my ${I.name} business cost?`, `Plans start at ${inr(LOW)} plus 18% GST for ${lowPlan.name}. For ${I.name} we usually suggest ${rec.name} at ${inr(rec.price)} plus GST. Plan prices do not include hosting, domain, business email or add-ons, and the final price is in your written quotation.`],
+      [`How much does a website for my ${I.name} business cost?`, `Plans start at ${U.mk(LOW, 'plan.' + lowPlan.key)} plus 18% GST for ${lowPlan.name}. For ${I.name} we usually suggest ${rec.name} at ${U.mk(rec.price, 'plan.' + rec.key)} plus GST. Plan prices do not include hosting, domain, business email or add-ons, and the final price is in your written quotation.`],
       [`How long will it take?`, `${rec.name} is usually ready in ${rec.days} once we have your text and photos. ${alt.name} takes ${lc(alt.days)}.`],
-      [`Is hosting included?`, `No. Hosting and SSL is an add-on at ${inr(rec.host)} a year on ${rec.name}. The domain name is from ${inr(addon('domain').price)} a year and business email setup is ${inr(addon('email').price)}, with mailboxes billed by the provider.`],
+      [`Is hosting included?`, `No. Hosting and SSL is an add-on at ${U.mk(rec.host, 'plan.' + (rec.group === 'small' ? D.plans.find(p => p.group === 'small') : D.plans.find(p => p.group === 'business')).key + '.host')} a year on ${rec.name}. The domain name is from ${U.mk(addon('domain').price, 'addon.domain')} a year and business email setup is ${U.mk(addon('email').price, 'addon.email')}, with mailboxes billed by the provider.`],
       [`Who will own my website and domain?`, `Your domain is bought in your name. Ownership and licence of the website we build are set out in your written quotation, so you know exactly what is yours before you pay.`],
       [`Will a website get me more ${who}?`, `A clear website can help ${who} find you, trust you and contact you. We set up the search basics, but nobody can promise rankings, traffic or sales, and we do not.`]
     ];
@@ -227,8 +226,8 @@ ${pricingTable(recKey)}
 </div></section>
 
 <section class="s-sec s-soft"><div class="w s-fq">
-<div><p class="s-eyb">Questions</p><h2>${esc(I.name)} website FAQ</h2><p class="lead">Still unsure? Ask us on WhatsApp and we reply within working hours.</p>${USDFAQ}</div>
-<div class="s-faq">${faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
+<div><p class="s-eyb">Questions</p><h2>${esc(I.name)} website FAQ</h2><p class="lead">Still unsure? Ask us on WhatsApp and we reply within working hours.</p></div>
+<div class="s-faq">${faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${own.some(o => o[1] === a) ? esc(a) : U.tx(esc, a)}</p></details>`).join('')}</div>
 </div></section>
 
 ${rel.length ? `<section class="s-sec"><div class="w"><p class="s-eyb">More ${esc(g)} websites</p><h2>Related industries</h2><div class="s-rel">${rel.map(x => { const R = ready[x.slug]; return `<a href="${x.slug}.html"><i class="bi ${esc(R.icon)}"></i><span><b>${esc(x.name)}</b><small>${esc(R.sig && R.sig.kick ? R.sig.kick : R.tagline)}</small></span></a>`; }).join('')}</div><p class="s-more"><a href="index.html">See all ${D.industries.length} industries <i class="bi bi-arrow-right"></i></a></p></div></section>` : ''}

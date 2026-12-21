@@ -2,6 +2,8 @@
 // Keep it simple, everyday Marathi a shop owner in Pune or Mumbai uses. Brand and plan names stay in Latin script.
 module.exports = {
   code: 'mr',
+  // ₹ / $ switch and the short tax line for clients outside India (src/usd.js). The full tax note box stays in English.
+  usd: { prices: 'किंमत', inr: 'भारतीय रुपये', usd: 'अमेरिकी डॉलर', show: 'किंमत दाखवा', note: 'Export साठी Indian GST नियम लागू होतात. टॅक्स नोट पाहा.', link: 'टॅक्स नोट', noteReady: 'भारताबाहेरील clients साठी Indian GST नाही (LUT अंतर्गत export).', boxH: 'टॅक्स नोट', boxSum: 'भारताबाहेरील clients: टॅक्स', line: 'ही सामान्य माहिती आहे, टॅक्स सल्ला नाही.', oneTime: 'एकदाच भरायची किंमत.' },
   name: 'मराठी',
   title: 'Sample websites आणि किंमती · The Harsmit Ventures',
   desc: n => `${n} प्रकारच्या बिझनेसच्या sample websites बघा. फिक्स किंमत, ₹4,999 + GST पासून. Domain, hosting सारख्या add-ons च्या किंमतीही स्पष्ट आहेत.`,

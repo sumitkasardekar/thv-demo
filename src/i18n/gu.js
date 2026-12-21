@@ -2,6 +2,8 @@
 // Keep it simple, everyday Gujarati a shop owner uses. Brand and plan names stay in Latin script.
 module.exports = {
   code: 'gu',
+  // ₹ / $ switch and the short tax line for clients outside India (src/usd.js). The full tax note box stays in English.
+  usd: { prices: 'કિંમત', inr: 'ભારતીય રૂપિયા', usd: 'અમેરિકન ડોલર', show: 'કિંમત બતાવો', note: 'Export માટે Indian GST નિયમો લાગુ પડે છે. ટેક્સ નોટ જુઓ.', link: 'ટેક્સ નોટ', noteReady: 'ભારત બહારના clients માટે Indian GST નથી (LUT હેઠળ export).', boxH: 'ટેક્સ નોટ', boxSum: 'ભારત બહારના clients: ટેક્સ', line: 'આ સામાન્ય માહિતી છે, ટેક્સ સલાહ નથી.', oneTime: 'એક વખતની કિંમત.' },
   name: 'ગુજરાતી',
   title: 'Sample websites અને ભાવ · The Harsmit Ventures',
   desc: n => `${n} જાતના બિઝનેસની sample websites જુઓ. ફિક્સ ભાવ, ₹4,999 + GSTથી. Domain, hosting, payment gateway જેવા add-onsના ભાવ પણ સાફ લખેલા છે.`,

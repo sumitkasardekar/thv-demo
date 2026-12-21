@@ -7,7 +7,9 @@ const inr = n => '₹' + Number(n).toLocaleString('en-IN');
 const num = s => parseInt(String(s), 10);
 
 // Values the FAQ answers are filled with, in order, per question.
-function faqArgs(D) {
+function faqArgs(D, mark) {
+  // mark: prices as src/usd.js markers, so a page can switch them to US dollars (JSON-LD and llms.txt keep rupees).
+  const U = require('./usd.js'), inr = mark ? (n, k) => U.mk(n, k) : n => '₹' + Number(n).toLocaleString('en-IN');
   const P = Object.fromEntries(D.plans.map(p => [p.key, p]));
   const small = D.plans.filter(p => p.group === 'small'), big = D.plans.filter(p => p.group === 'business');
   const AD = Object.fromEntries(D.addons.map(a => [a[0], a]));
@@ -16,13 +18,14 @@ function faqArgs(D) {
   const rounds = D.plans.map(p => p.rounds);
   const amcChanges = (String(AD.amc[3]).match(/up to (\d+)/) || [])[1];
   if (new Set(bDays).size !== 1 || !amcChanges) throw new Error('websites-seo: FAQ data no longer matches the answers; update the FAQ');
-  const from = inr(Math.min(...small.map(p => p.price)));
-  const e = inr(P.essential.price), g = inr(P.growth.price), n = inr(P.enterprise.price);
+  const lowP = small.reduce((a, p) => p.price < a.price ? p : a), amcP = D.plans.reduce((a, p) => p.amc < a.amc ? p : a);
+  const from = inr(lowP.price, 'plan.' + lowP.key);
+  const e = inr(P.essential.price, 'plan.essential'), g = inr(P.growth.price, 'plan.growth'), n = inr(P.enterprise.price, 'plan.enterprise');
   return [
     [from, e, g, n],
     [String(Math.min(...sDays)), String(Math.max(...sDays)), String(bDays[0])],
-    [inr(AD.domain[4]), inr(small[0].host), inr(big[0].host), inr(AD.email[4])],
-    [String(Math.min(...rounds)), String(Math.max(...rounds)), inr(Math.min(...D.plans.map(p => p.amc))), amcChanges, inr(AD.cms1[4])],
+    [inr(AD.domain[4], 'addon.domain'), inr(small[0].host, 'plan.' + small[0].key + '.host'), inr(big[0].host, 'plan.' + big[0].key + '.host'), inr(AD.email[4], 'addon.email')],
+    [String(Math.min(...rounds)), String(Math.max(...rounds)), inr(amcP.amc, 'plan.' + amcP.key + '.amc'), amcChanges, inr(AD.cms1[4], 'addon.cms1')],
     [], [],
     [e, g, n, from],
     [], [], [], [], [], [], [], [], []
@@ -53,15 +56,16 @@ const EN_FAQ = {
 };
 
 // [[question, answer]] as plain text, for the page and the JSON-LD alike.
-function faq(D, F = EN_FAQ) {
-  const args = faqArgs(D);
+function faq(D, F = EN_FAQ, mark = false) {
+  const args = faqArgs(D, mark);
   if (F.items.length !== args.length) throw new Error('websites-seo: FAQ needs ' + args.length + ' questions');
   return F.items.map(([q, a], i) => [q, typeof a === 'function' ? a(...args[i]) : a]);
 }
 
-function faqSection(esc, h, items) {
+// aEsc(answer, i): how an answer is written out (src/usd.js tx() for answers that switch to US dollars).
+function faqSection(esc, h, items, aEsc = esc) {
   return `<section class="hfaq" id="faq" aria-labelledby="faq-h"><div class="w"><div class="madeh"><h2 id="faq-h">${esc(h)}</h2></div>
-<div class="pfaq">${items.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></div></section>`;
+<div class="pfaq">${items.map(([q, a], i) => `<details><summary>${esc(q)}</summary><p>${aEsc(a, i)}</p></details>`).join('')}</div></div></section>`;
 }
 
 // One JSON-LD script with an @graph. lang: 'en' or a language code; url: the page's www address; crumb: extra breadcrumb name.

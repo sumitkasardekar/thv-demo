@@ -2,6 +2,8 @@
 // Keep it simple, everyday Odia a shop owner uses. Brand and plan names stay in Latin script.
 module.exports = {
   code: 'or',
+  // ₹ / $ switch and the short tax line for clients outside India (src/usd.js). The full tax note box stays in English.
+  usd: { prices: 'ଦାମ', inr: 'ଭାରତୀୟ ଟଙ୍କା', usd: 'ଆମେରିକୀୟ ଡଲାର', show: 'ଦାମ ଦେଖାନ୍ତୁ', note: 'Export ପାଇଁ Indian GST ନିୟମ ଲାଗୁ ହୁଏ। ଟ୍ୟାକ୍ସ ନୋଟ ଦେଖନ୍ତୁ।', link: 'ଟ୍ୟାକ୍ସ ନୋଟ', noteReady: 'ଭାରତ ବାହାରର clients ଙ୍କ ପାଇଁ Indian GST ନାହିଁ (LUT ଅଧୀନରେ export)।', boxH: 'ଟ୍ୟାକ୍ସ ନୋଟ', boxSum: 'ଭାରତ ବାହାରର clients: ଟ୍ୟାକ୍ସ', line: 'ଏହା ସାଧାରଣ ସୂଚନା, ଟ୍ୟାକ୍ସ ପରାମର୍ଶ ନୁହେଁ।', oneTime: 'ଥରକର ଦାମ।' },
   name: 'ଓଡ଼ିଆ',
   title: 'Sample websites ଓ ଦାମ · The Harsmit Ventures',
   desc: n => `${n} ପ୍ରକାରର ବ୍ୟବସାୟର sample websites ଦେଖନ୍ତୁ। ଫିକ୍ସ ଦାମ, ₹4,999 + GSTରୁ। Domain, hosting, payment gateway ଭଳି add-onsର ଦାମ ମଧ୍ୟ ସ୍ପଷ୍ଟ ଲେଖାଅଛି।`,

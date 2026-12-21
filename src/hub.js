@@ -180,9 +180,9 @@ setSty(['classic','modern','bold'].includes(st)?st:'classic');
 const h=location.hash.slice(1);if(h&&document.getElementById(h)&&document.getElementById(h).classList.contains('panel'))show(h,true);else sync();
 }</script>`;
 
-  const SEO = require('./websites-seo.js'), FAQ = SEO.faq(D);
-  // FAQ answers quote rupee prices (they are also the search answers), so dollar visitors get a pointer to the prices page.
-  const USDFAQ = U.only('usd', 'These answers give prices in rupees for clients in India. Prices in US dollars for clients outside India are on the <a href="/pricing">prices page</a>.', 'p class="usdnote"').replace('</p class="usdnote">', '</p>');
+  const SEO = require('./websites-seo.js'), FAQ = SEO.faq(D, undefined, true);
+  // FAQ answers switch with the currency; the last four (clients outside India, GST) stay as written.
+  const faqA = (a, i) => U.tx(esc, a, i >= FAQ.length - 4);
   const home = head('Websites made for your business · The Harsmit Ventures', `Websites made for your business, not generated. Live samples for ${list.length} industries and fixed prices from ${inr(fromSmall)} plus GST, shown upfront.`, site + '/', SEO.jsonld(D, { url: SEO.WWW + '/websites', items: FAQ })) + `<body>
 ${header('')}
 <main>
@@ -207,7 +207,7 @@ ${made}
 <div class="marq" role="group" aria-label="Industries with sample websites"><div>${[...list, ...list].map((x, i) => `<span${i >= list.length ? ' aria-hidden="true"' : ''}><i class="bi ${ready[x.slug].icon}" aria-hidden="true"></i>${esc(x.name)}</span>`).join('')}</div><button type="button" class="mqp" aria-pressed="false" aria-label="Pause the moving list"><i class="bi bi-pause-fill" aria-hidden="true"></i></button></div>
 <div class="w" id="samples">${panels}</div>
 ${versus}${build}${realWork}${videos}${why}${teaser}
-${SEO.faqSection(esc, SEO.EN_FAQ.h, FAQ).replace('</h2></div>', '</h2>' + USDFAQ + '</div>')}
+${SEO.faqSection(esc, SEO.EN_FAQ.h, FAQ, faqA)}
 </main>
 ${LEGAL.footer()}
 ${U.script}${homeScript}</body></html>`;
@@ -387,7 +387,10 @@ function proposal(){
  const U$=isU(),price=lines.map(([n,a,t])=>row(E(n)+(t?' <small>billed yearly</small>':''),inr(a))).join('')+row('Subtotal',inr(EST.sub),'sub')+(U$?row(E(NOTE),''):row('GST at 18%',inr(EST.gst)))+row(EST.year?'Total for the first year':'Total',inr(EST.total)+(U$?' <small>USD</small>':''),'tot');
  const adv=Math.round(EST.total*0.7),bal=EST.total-adv;
  const sched=row('<b>1. Advance to start</b><small>70%, paid when you accept this proposal</small>',inr(adv))+row('<b>2. Before go-live</b><small>30%, the website goes live after full payment</small>',inr(bal))+(EST.year?row('<b>From year 2, every year</b><small>Renewal of yearly items'+(U$?'':', with GST')+'</small>',inr(withTax(EST.year))):'');
- const inc=['<li><b>'+E(P.n)+' plan</b><span>'+E(P.f.join('. '))+'.</span></li>'].concat(lines.slice(1).map(l=>{const a=AD[l[3]];return '<li><b>'+E(a.n)+'</b><span>'+E(a.d)+'</span></li>'}));
+ const seenK={},inc=['<li><b>'+E(P.n)+' plan</b><span>'+E(P.f.join('. '))+'.</span></li>'];
+ // One line per add-on: a CMS has a setup line and a yearly line in the price table, but is listed once here with both amounts.
+ lines.slice(1).forEach(l=>{const k=l[3];if(seenK[k])return;seenK[k]=1;const a=AD[k],two=lines.filter(x=>x[3]===k);
+  const amt=two.length>1?' <small>('+two.map(x=>inr(x[1])+(x[2]?' a year':' setup')).join(', then ')+')</small>':'';inc.push('<li><b>'+E(a.n)+amt+'</b><span>'+E(a.d)+'</span></li>')});
  if(K)K.adds.forEach(k=>inc.push('<li><b>'+E(AD[k].n)+' <small>(in your bundle)</small></b><span>'+E(AD[k].d)+'</span></li>'));
  const t=TL[plan==='starterpro'?'pro':P.g==='small'?'small':'business'];
  const chosen=k=>lines.some(l=>l[3]===k)||(K&&K.adds.indexOf(k)>-1);const dq=(f.domainOwned||'');

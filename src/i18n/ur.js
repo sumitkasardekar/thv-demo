@@ -2,6 +2,8 @@
 // Keep it simple, everyday Urdu (Perso-Arabic script) a shop owner uses. The page is right-to-left. Brand and plan names stay in Latin script.
 module.exports = {
   code: 'ur',
+  // ₹ / $ switch and the short tax line for clients outside India (src/usd.js). The full tax note box stays in English.
+  usd: { prices: 'قیمت', inr: 'بھارتی روپے', usd: 'امریکی ڈالر', show: 'قیمت دکھائیں', note: 'Export کے لیے Indian GST قوانین لاگو ہوتے ہیں۔ ٹیکس نوٹ دیکھیں۔', link: 'ٹیکس نوٹ', noteReady: 'بھارت سے باہر کے clients کے لیے Indian GST نہیں (LUT کے تحت export)۔', boxH: 'ٹیکس نوٹ', boxSum: 'بھارت سے باہر کے clients: ٹیکس', line: 'یہ عام معلومات ہے، ٹیکس مشورہ نہیں۔', oneTime: 'ایک بار کی قیمت۔' },
   name: 'اردو',
   dir: 'rtl',
   title: 'Sample websites اور قیمتیں · The Harsmit Ventures',

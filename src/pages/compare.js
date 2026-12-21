@@ -7,6 +7,9 @@ module.exports = ctx => {
   const P = k => D.plans.find(p => p.key === k);
   const low = Math.min(...D.plans.map(p => p.price)), high = Math.max(...D.plans.map(p => p.price));
   const host = P('starter').host;
+  // ₹ / $ switch (src/usd.js): THV prices switch to US dollars; market ranges stay in rupees (they are typical costs in India).
+  const U = require('../usd.js'), lowP = D.plans.find(p => p.price === low), highP = D.plans.find(p => p.price === high);
+  const mLow = U.mk(low, 'plan.' + lowP.key), mHigh = U.mk(high, 'plan.' + highP.key);
   const lakh = n => n >= 100000 ? '₹' + (n / 100000).toLocaleString('en-IN') + ' lakh' : inr(n);
 
   const STATEMENTS = [
@@ -21,7 +24,7 @@ module.exports = ctx => {
   const WHO = [
     { k: 'dev', icon: 'bi-person-workspace', name: 'Traditional developer or agency', cost: `${lakh(10000)} to ${lakh(80000)} with a freelancer, ${lakh(60000)} to ${lakh(250000)} with an agency`, time: 'Depends on their schedule and the scope', best: 'Custom projects with a clear brief and a bigger budget.', watch: 'Prices vary widely. Ask for scope, revisions and yearly costs in writing.' },
     { k: 'ai', icon: 'bi-magic', name: 'AI app builders (vibe coding)', cost: 'About US$18 to $25 a month on entry plans, roughly ₹1,500 to ₹2,200, plus usage credits, a domain and your own time', time: 'A first draft in hours. Finishing, testing and launching is up to you', best: 'People who enjoy building and have time to learn and fix things.', watch: 'Results can look generic. Content, security, Google setup and fixes are your job.' },
-    { k: 'thv', icon: 'bi-stars', name: 'The Harsmit Ventures', cost: `${inr(low)} to ${inr(high)} + GST, one fixed price for your plan. Hosting from ${inr(host)} a year`, time: '7 to 15 working days for most plans', best: 'Business owners who want it done properly, at a known price, without learning tech.', watch: 'Enterprise timelines are agreed in writing. Apps, CRM and other add-ons are priced separately.' }
+    { k: 'thv', icon: 'bi-stars', name: 'The Harsmit Ventures', cost: `${mLow} to ${mHigh} + GST, one fixed price for your plan. Hosting from ${U.mk(host, 'plan.starter.host')} a year`, time: '7 to 15 working days for most plans', best: 'Business owners who want it done properly, at a known price, without learning tech.', watch: 'Enterprise timelines are agreed in writing. Apps, CRM and other add-ons are priced separately.' }
   ];
 
   // Range chart, linear scale up to 2.5 lakh. [label, min, max, class, note]
@@ -30,13 +33,13 @@ module.exports = ctx => {
     ['Agency', 60000, 250000, 'dev', 'Typical CMS business website'],
     ['Freelancer', 10000, 80000, 'dev', 'Typical small business website'],
     ['AI app builder', 18000, 26400, 'ai', 'Subscription for a year, before credits and your time'],
-    ['THV', low, high, 'thv', `Starter ${inr(low)} to Enterprise ${inr(high)}, plus GST`]
+    ['THV', low, high, 'thv', `Starter ${mLow} to Enterprise ${mHigh}, plus GST`]
   ];
   const pct = n => (n / MAX * 100).toFixed(2) + '%';
   const ticks = [0, 50000, 100000, 150000, 200000, 250000];
   const chart = `<div class="cmc" data-anim><div class="cmc-row cmc-ax"><span></span><div class="cmc-axis" aria-hidden="true">${ticks.map(t => `<span style="left:${pct(t)}">${t ? lakh(t).replace('₹', '₹ ') : '₹0'}</span>`).join('')}</div></div>
-${BARS.map(([l, a, b, c, n], i) => `<div class="cmc-row ${c}"><p class="cmc-l"><b>${esc(l)}</b><span class="cmc-r">${lakh(a)} to ${lakh(b)}</span><small>${esc(n)}</small></p><div class="cmc-track" aria-hidden="true"><span class="cmc-bar" style="--a:${pct(a)};--w:${((b - a) / MAX * 100).toFixed(2)}%;--d:${i * 160}ms"></span></div></div>`).join('')}
-<p class="cmc-n">First-year cost of the website itself. Approximate ranges; see the sources below.</p></div>`;
+${BARS.map(([l, a, b, c, n], i) => `<div class="cmc-row ${c}"><p class="cmc-l"><b>${esc(l)}</b><span class="cmc-r">${c === 'thv' ? `${mLow} to ${mHigh}` : `${lakh(a)} to ${lakh(b)}`}</span><small>${U.tx(esc, n)}</small></p><div class="cmc-track" aria-hidden="true"><span class="cmc-bar" style="--a:${pct(a)};--w:${((b - a) / MAX * 100).toFixed(2)}%;--d:${i * 160}ms"></span></div></div>`).join('')}
+<p class="cmc-n">First-year cost of the website itself. Approximate ranges; see the sources below.</p><p class="cmc-n" data-cur="usd" hidden>The bars compare typical costs in India, in rupees. The THV row shows our prices in US dollars, for clients outside India.</p></div>`;
 
   // Feature matrix: 2 yes, 1 depends, 0 usually not / you do it
   const ROWS = [
@@ -80,8 +83,8 @@ ${ROWS.map(([t, a, b, c, na, nb, nc], i) => `<tr style="--d:${i * 70}ms"><th sco
 <p class="lead">A traditional developer, an AI app builder or THV. Each can be the right choice for someone. Here is what each usually costs, how long it takes and what you get, so you can choose with confidence.</p>
 <ul class="cm-st">${STATEMENTS.map(([ic, t, d], i) => `<li style="--d:${i * 90}ms"><i class="bi ${ic}" aria-hidden="true"></i><div><b>${esc(t)}</b><span>${esc(d)}</span></div></li>`).join('')}</ul></div></section>
 
-<section class="cm-sec"><div class="w"><h2>Three options at a glance</h2><div class="cm-who" data-anim>${WHO.map((w, i) => `<article class="cm-c ${w.k}" style="--d:${i * 140}ms">${w.k === 'thv' ? '<span class="cm-tag">Our way</span>' : ''}<i class="bi ${w.icon}" aria-hidden="true"></i><h3>${esc(w.name)}</h3>
-<dl><dt>Typical cost</dt><dd>${esc(w.cost)}</dd><dt>Time to go live</dt><dd>${esc(w.time)}</dd><dt>Good for</dt><dd>${esc(w.best)}</dd><dt>Worth knowing</dt><dd>${esc(w.watch)}</dd></dl></article>`).join('')}</div></div></section>
+<section class="cm-sec"><div class="w"><div class="cursw-row cm-swr"><h2>Three options at a glance</h2>${U.sw()}</div><p class="cm-p" data-cur="usd" hidden>Developer and AI app builder costs are typical costs in India, in rupees. THV prices are in US dollars for clients outside India.</p><div class="cm-who" data-anim>${WHO.map((w, i) => `<article class="cm-c ${w.k}" style="--d:${i * 140}ms">${w.k === 'thv' ? '<span class="cm-tag">Our way</span>' : ''}<i class="bi ${w.icon}" aria-hidden="true"></i><h3>${esc(w.name)}</h3>
+<dl><dt>Typical cost</dt><dd>${U.tx(esc, w.cost)}</dd><dt>Time to go live</dt><dd>${esc(w.time)}</dd><dt>Good for</dt><dd>${esc(w.best)}</dd><dt>Worth knowing</dt><dd>${esc(w.watch)}</dd></dl></article>`).join('')}</div></div></section>
 
 <section class="cm-sec alt"><div class="w"><h2>What a website usually costs in the first year</h2><p class="cm-p">Each bar runs from the lowest to the highest typical price. Further right means more expensive.</p>${chart}</div></section>
 
@@ -96,5 +99,5 @@ ${ROWS.map(([t, a, b, c, na, nb, nc], i) => `<tr style="--d:${i * 70}ms"><th sco
   const script = `<script>(()=>{const els=document.querySelectorAll('[data-anim]');const go=el=>{el.classList.add('on');el.querySelectorAll('[data-count]').forEach(b=>{const n=+b.dataset.count;if(matchMedia('(prefers-reduced-motion: reduce)').matches||n<2){b.textContent=n;return}const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1100);b.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};b.textContent=0;requestAnimationFrame(f)})};
 if(!('IntersectionObserver' in window)){els.forEach(go);return}const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){go(e.target);io.unobserve(e.target)}}),{threshold:.2});els.forEach(e=>io.observe(e));})()</script>`;
 
-  return [{ path: 'compare.html', html: shell.page({ title: 'Developer vs AI app builder vs THV: website costs compared · The Harsmit Ventures', desc: 'An honest comparison of a traditional developer or agency, AI app builders and THV: typical first-year costs in India, time to go live and what you get.', body, css: ['compare.css'], canonical: SITE + '/compare', active: '/compare', script }) }];
+  return [{ path: 'compare.html', html: shell.page({ title: 'Developer vs AI app builder vs THV: website costs compared · The Harsmit Ventures', desc: 'An honest comparison of a traditional developer or agency, AI app builders and THV: typical first-year costs in India, time to go live and what you get.', body, css: ['compare.css'], canonical: SITE + '/compare', active: '/compare', script: U.script + script }) }];
 };

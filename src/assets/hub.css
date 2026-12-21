@@ -772,7 +772,8 @@ span[data-usd][data-inr]{color:inherit;font:inherit;letter-spacing:inherit;displ
 /* Tax note (src/usd.js taxBox): an open box in dollars, a closed item in rupees */
 .taxbox{max-width:860px;margin:18px 0 0;font-size:14px;line-height:1.6;color:var(--ink)}
 .taxbox>div[data-cur=usd]{border:1px solid var(--line);border-left:4px solid var(--g);border-radius:12px;background:var(--soft);padding:14px 18px}
-.taxbox h3{font-size:16px;margin:0 0 6px}
+.taxbox h3,.taxbox div[data-cur] h3{font-size:16px;margin:0 0 6px;color:var(--ink)}
+.taxbox summary,.taxbox details{color:var(--ink)}
 .taxbox p{margin:0 0 8px}
 .taxbox .taxbox-l{color:var(--mut);font-size:13px;margin:0}
 .taxbox details{border:1px solid var(--line);border-radius:12px;padding:0 16px;background:var(--card)}
@@ -780,3 +781,4 @@ span[data-usd][data-inr]{color:inherit;font:inherit;letter-spacing:inherit;displ
 .taxbox details[open]{padding-bottom:12px}
 .taxs{padding-top:8px;padding-bottom:8px}
 [data-tax] a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.cm-swr{justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}.cm-swr h2{margin:0}

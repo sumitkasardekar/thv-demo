@@ -2,6 +2,8 @@
 // Keep it simple, everyday Hindi a shop owner uses. Brand and plan names stay in Latin script.
 module.exports = {
   code: 'hi',
+  // ₹ / $ switch and the short tax line for clients outside India (src/usd.js). The full tax note box stays in English.
+  usd: { prices: 'दाम', inr: 'भारतीय रुपये', usd: 'अमेरिकी डॉलर', show: 'दाम इसमें दिखाएँ', note: 'Export के लिए Indian GST नियम लागू होते हैं। टैक्स नोट देखें।', link: 'टैक्स नोट', noteReady: 'भारत के बाहर के clients के लिए Indian GST नहीं (LUT के तहत export)।', boxH: 'टैक्स नोट', boxSum: 'भारत के बाहर के clients: टैक्स', line: 'यह सामान्य जानकारी है, टैक्स सलाह नहीं।', oneTime: 'एक बार का दाम।' },
   name: 'हिन्दी',
   title: 'Sample websites और दाम · The Harsmit Ventures',
   desc: n => `${n} तरह के बिज़नेस की sample websites देखें। फ़िक्स दाम, ₹4,999 + GST से। Domain, hosting, payment gateway जैसे add-ons के दाम भी साफ़ लिखे हैं।`,

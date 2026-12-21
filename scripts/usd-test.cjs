@@ -61,7 +61,42 @@ ok(/9% CGST and 9% SGST within Gujarat, 18% IGST/.test(D.usd.taxDisclaimer) && /
 eq(D.usd.taxDisclaimerLine, 'This is general information, not tax advice.', 'not-tax-advice line');
 const box = U.taxBox(s => s);
 ok(box.includes('id="tax-note"') && box.includes('<details><summary>Clients outside India: taxes</summary>') && box.includes('Tax note</h3>') && box.includes(D.usd.taxDisclaimerLine), 'tax note box: open in dollars, a closed item in rupees, with the not-tax-advice line');
-ok(/<a href="'\+u\+'">tax note<\/a>/.test(U.clientJs()), 'the short line links "tax note" to the box');
+// The short line in the browser: "tax note" (or the page's own words, from <meta name="thv-taxnote">) links to the box.
+function noteIn(meta, box) {
+  const doc = { documentElement: { classList: { toggle() {} } }, querySelectorAll: () => [], addEventListener() {},
+    getElementById: id => (box && id === 'tax-note' ? {} : null), querySelector: q => (q.includes('thv-taxnote') && meta ? { content: meta[0], getAttribute: () => meta[1] } : null) };
+  const win = {};
+  new Function('window', 'document', 'location', 'localStorage', U.clientJs())(win, doc, { search: '?cur=usd' }, undefined);
+  return win.THVCUR.noteHtml();
+}
+eq(noteIn(null, true), 'Indian GST rules for exports apply. See <a href="#tax-note">tax note</a>.', 'the short line links "tax note" to the box on the page');
+eq(noteIn(null, false), 'Indian GST rules for exports apply. See <a href="' + U.TAXURL + '">tax note</a>.', 'without a box, it links to the prices page');
+const hiW = require('../src/i18n/hi.js').usd;
+eq(noteIn([hiW.note, hiW.link], true), hiW.note.replace(hiW.link, '<a href="#tax-note">' + hiW.link + '</a>'), 'a translated page links its own words (Hindi)');
+
+// Translated words, with English as the fallback.
+const swHi = U.sw('', hiW);
+ok(swHi.includes('aria-label="' + hiW.inr + '"') && swHi.includes('>' + hiW.prices + '<') && swHi.includes('aria-pressed="true"'), 'switch label in Hindi');
+ok(U.sw().includes('aria-label="Indian rupees"') && U.sw('', {}).includes('>Prices in<'), 'switch falls back to English');
+ok(U.taxBox(s => s, undefined, hiW).includes(hiW.boxH + '</h3>') && U.taxBox(s => s, undefined, hiW).includes(D.usd.taxDisclaimer), 'tax box: Hindi heading, English note text');
+ok(U.metaNote(s => s, hiW).includes(hiW.note) && U.metaNote(s => s, hiW, ready).includes(hiW.noteReady), 'meta tax line in Hindi, before and after the LUT');
+for (const l of ['bn', 'gu', 'hi', 'kn', 'ml', 'mr', 'or', 'ta', 'te', 'ur']) { const w = require('../src/i18n/' + l + '.js').usd; ok(w && w.note.includes(w.link) && w.noteReady && w.boxH && w.prices && w.inr && w.usd, l + ': switch and tax words present, link words inside the note'); }
+
+// Price markers in text (FAQ answers, translated sentences).
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const t1 = 'Plans start at ' + U.mk(4999, 'plan.starter') + ' plus 18% GST for Starter. All prices are plus 18% GST.';
+eq(U.plain(t1), 'Plans start at ₹4,999 plus 18% GST for Starter. All prices are plus 18% GST.', 'marker: plain text keeps rupees');
+eq(U.usdify(t1).usd, 'Plans start at $159 for Starter.', 'usdify: price in dollars, GST wording dropped');
+const h1 = U.unmark('<p>' + U.tx(esc, t1) + '</p><script>' + t1 + '</script><a href="https://wa.me/1?text=' + encodeURIComponent(t1) + '">x</a>');
+ok(h1.includes('<span data-inr="4999" data-usd="159">₹4,999</span>') && h1.includes('<span data-cur="usd" hidden>Plans start at $159 for Starter.<span data-tax="sp"></span></span>'), 'unmark: switching span and a dollar sentence with the tax line');
+ok(h1.includes('<script>Plans start at ₹4,999 plus 18% GST') && h1.includes(encodeURIComponent('₹4,999')) && !/[\uE000-\uE005]|%EE%80%8/.test(h1), 'unmark: scripts and links keep rupees, no marker left');
+eq(U.usdify('सभी दाम + 18% GST। Kit ' + U.mk(9999, 'kit.godigital') + ' + GST।').usd, 'Kit $329।', 'usdify: Hindi sentence with only GST is dropped');
+eq(U.usdify('Starter ' + U.mk(4999, 'plan.starter') + ' to Enterprise ' + U.mk(74999, 'plan.enterprise') + ', plus GST').usd, 'Starter $159 to Enterprise $2,399', 'usdify: no comma left behind');
+eq(U.tx(esc, 'GST invoices and payment links'), 'GST invoices and payment links', 'tx: a product name with GST is left alone');
+eq(U.tx(esc, 'Every price is plus 18% GST.', true), 'Every price is plus 18% GST.', 'tx: skip keeps the GST answers as written');
+
+// CRM extra users (owner): $7, $13, $26 a user a month, billed yearly.
+eq([U.price(199, 'crm.essential.extra'), U.price(399, 'crm.growth.extra'), U.price(799, 'crm.enterprise.extra')].join(' '), '7 13 26', 'CRM extra users $7 / $13 / $26');
 new Function(js);   // parses
 ok(true, 'cur.js parses');
 

@@ -2,6 +2,8 @@
 // Keep it simple, everyday Bengali a shop owner uses. Brand and plan names stay in Latin script.
 module.exports = {
   code: 'bn',
+  // ₹ / $ switch and the short tax line for clients outside India (src/usd.js). The full tax note box stays in English.
+  usd: { prices: 'দাম', inr: 'ভারতীয় টাকা', usd: 'মার্কিন ডলার', show: 'দাম দেখান', note: 'Export-এর জন্য Indian GST নিয়ম প্রযোজ্য। ট্যাক্স নোট দেখুন।', link: 'ট্যাক্স নোট', noteReady: 'ভারতের বাইরের clients-এর জন্য Indian GST নেই (LUT-এর অধীনে export)।', boxH: 'ট্যাক্স নোট', boxSum: 'ভারতের বাইরের clients: ট্যাক্স', line: 'এটি সাধারণ তথ্য, ট্যাক্স পরামর্শ নয়।', oneTime: 'এককালীন দাম।' },
   name: 'বাংলা',
   title: 'Sample websites আর দাম · The Harsmit Ventures',
   desc: n => `${n} রকমের ব্যবসার sample websites দেখুন। ফিক্সড দাম, ₹4,999 + GST থেকে। Domain, hosting, payment gateway এর মতো add-ons এর দামও পরিষ্কার লেখা আছে।`,

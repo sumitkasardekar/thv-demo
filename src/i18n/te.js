@@ -2,6 +2,8 @@
 // Keep it simple, everyday Telugu a shop owner uses. Brand and plan names stay in Latin script.
 module.exports = {
   code: 'te',
+  // ₹ / $ switch and the short tax line for clients outside India (src/usd.js). The full tax note box stays in English.
+  usd: { prices: 'ధర', inr: 'భారత రూపాయలు', usd: 'అమెరికన్ డాలర్లు', show: 'ధరలు చూపించు', note: 'Export కు Indian GST నియమాలు వర్తిస్తాయి. టాక్స్ నోట్ చూడండి.', link: 'టాక్స్ నోట్', noteReady: 'భారతదేశం బయటి clients కు Indian GST లేదు (LUT కింద export).', boxH: 'టాక్స్ నోట్', boxSum: 'భారతదేశం బయటి clients: టాక్స్', line: 'ఇది సాధారణ సమాచారం, టాక్స్ సలహా కాదు.', oneTime: 'ఒక్కసారి ధర.' },
   name: 'తెలుగు',
   title: 'Sample websites మరియు ధరలు · The Harsmit Ventures',
   desc: n => `${n} రకాల బిజినెస్‌ల sample websites చూడండి. ఫిక్స్‌డ్ ధరలు, ₹4,999 + GST నుంచి. Domain, hosting లాంటి add-ons ధరలు కూడా స్పష్టంగా ఉన్నాయి.`,

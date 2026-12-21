@@ -9,10 +9,13 @@ const C = D.usd;
 const taxShort = (cfg = C) => String(cfg.gstExportReady ? cfg.taxNoteReady : cfg.taxNote);
 // The full "Tax note" box: id tax-note is what the short line links to. In rupees it is a closed details item.
 const TAXURL = 'https://www.theharsmitventures.com/websites/pricing#tax-note';
-const taxBox = (esc, cfg = C) => {
-  const body = `<p>${esc(cfg.taxDisclaimer)}</p><p class="taxbox-l">${esc(cfg.taxDisclaimerLine)}</p>`;
-  return `<div class="taxbox" id="tax-note">${alt(`<details><summary>Clients outside India: taxes</summary>${body}</details>`, `<h3><i class="bi bi-receipt" aria-hidden="true"></i> Tax note</h3>${body}`, 'div')}</div>`;
+const taxBox = (esc, cfg = C, W) => {
+  const w = words(W);
+  const body = `<p>${esc(w.disclaimer || cfg.taxDisclaimer)}</p><p class="taxbox-l">${esc(w.disclaimer ? w.line : cfg.taxDisclaimerLine)}</p>`;
+  return `<div class="taxbox" id="tax-note">${alt(`<details><summary>${esc(w.boxSum)}</summary>${body}</details>`, `<h3><i class="bi bi-receipt" aria-hidden="true"></i> ${esc(w.boxH)}</h3>${body}`, 'div')}</div>`;
 };
+// A translated page tells assets/cur.js its own short tax line and which words in it link to the tax note.
+const metaNote = (esc, W, cfg = C) => { const w = words(W); const n = cfg.gstExportReady ? (w.noteReady || cfg.taxNoteReady) : (w.note || cfg.taxNote); return `<meta name="thv-taxnote" content="${esc(n)}" data-link="${esc(w.link)}">`; };
 
 // The rounding rule (owner, 21 Dec 2026). Below $20: nearest whole dollar. Below $1,000: nearest whole number ending
 // in 9. From $1,000: nearest number ending in 99. A tie rounds up.
@@ -60,7 +63,10 @@ const tax = (text, mode = '') => `<span data-tax="${mode}">${text}</span>`;
 const alt = (inrHtml, usdHtml, tag = 'span') => `<${tag} data-cur="inr">${inrHtml}</${tag}><${tag} data-cur="usd" hidden>${usdHtml}</${tag}>`;
 const only = (cur, html, tag = 'span') => `<${tag} data-cur="${cur}"${cur === 'usd' ? ' hidden' : ''}>${html}</${tag}>`;
 // The ₹ / $ switch. Server-rendered so nothing moves when the script runs.
-const sw = (cls = '') => `<div class="cursw${cls ? ' ' + cls : ''}" role="group" aria-label="Show prices in"><span class="cursw-l" aria-hidden="true">Prices in</span><button type="button" data-cursel="inr" aria-pressed="true" aria-label="Indian rupees">₹ INR</button><button type="button" data-cursel="usd" aria-pressed="false" aria-label="US dollars">$ USD</button></div>`;
+// Words for the switch and the tax note. Translated pages pass their own (src/i18n/<code>.js usd), English is the fallback.
+const EN = { prices: 'Prices in', inr: 'Indian rupees', usd: 'US dollars', show: 'Show prices in', boxH: 'Tax note', boxSum: 'Clients outside India: taxes', link: 'tax note' };
+const words = W => Object.assign({}, EN, W || {});
+const sw = (cls = '', W) => { const w = words(W); return `<div class="cursw${cls ? ' ' + cls : ''}" role="group" aria-label="${w.show}"><span class="cursw-l" aria-hidden="true">${w.prices}</span><button type="button" data-cursel="inr" aria-pressed="true" aria-label="${w.inr}">₹ INR</button><button type="button" data-cursel="usd" aria-pressed="false" aria-label="${w.usd}">$ USD</button></div>`; };
 const script = '<script src="/assets/cur.js"></script>';
 
 // The browser side, written to assets/cur.js by build.js. Picks the currency (URL ?cur=, then the saved choice, then
@@ -75,7 +81,7 @@ var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
 function usd(n){return '$'+Math.round(+n||0).toLocaleString('en-US')}
 function inr(n){return '\\u20b9'+Math.round(+n||0).toLocaleString('en-IN')}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function noteHtml(){var u=document.getElementById('tax-note')?'#tax-note':TAXURL;return esc(NOTE).replace(/tax note/,'<a href="'+u+'">tax note</a>')}
+function noteHtml(){var u=document.getElementById('tax-note')?'#tax-note':TAXURL,mt=document.querySelector('meta[name=thv-taxnote]'),n=mt?mt.content:NOTE,w=mt?mt.getAttribute('data-link')||'tax note':'tax note',e=esc(n),k=esc(w),i=e.indexOf(k);return i<0?e+' <a href="'+u+'">'+k+'</a>':e.slice(0,i)+'<a href="'+u+'">'+k+'</a>'+e.slice(i+k.length)}
 var T={cur:pick(),note:NOTE,usd:usd,inr:inr,
  fmt:function(n){return T.cur==='usd'?usd(n):inr(n)},
  taxHtml:function(mode){return mode==='i'?'':(mode==='sp'?' ':'')+noteHtml()},noteHtml:noteHtml,
@@ -89,6 +95,53 @@ function apply(){var u=T.cur==='usd',d=document;d.documentElement.classList.togg
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-cursel]');if(b){T.set(b.dataset.cursel,true);try{window.va&&window.va('event',{name:'currency_switch',data:{to:b.dataset.cursel}})}catch(x){}}});
 window.THVCUR=T;apply()})();
 `;
+}
+
+// Prices inside plain text (FAQ answers, translated sentences) that is escaped later. mk() leaves a marker that
+// build.js turns into a switching price span in page text, and into the plain rupee price inside tags, scripts
+// and links (JSON-LD, WhatsApp messages, titles). tk() does the same for tax wording (mode as in tax()).
+const mk = (inr, u) => '\uE000' + Math.round(inr) + '\uE001' + (typeof u === 'number' ? u : price(inr, u)) + '\uE002';
+const tk = (text, mode = 'i') => '\uE003' + mode + '\uE004' + text + '\uE005';
+const MK = /\uE000(\d+)\uE001(\d+)\uE002/g, TK = /\uE003([a-z]*)\uE004([^\uE005]*)\uE005/g;
+const plain = s => String(s).replace(MK, (a, i) => fmtInr(+i)).replace(TK, (a, mo, t) => t);
+const usdText = s => String(s).replace(MK, (a, i, u) => fmtUsd(+u)).replace(TK, '');
+// Encoded markers (inside a wa.me link) become the encoded rupee price.
+const E = c => encodeURIComponent(c);
+const MKE = new RegExp(E('\uE000') + '(\\d+)' + E('\uE001') + '(\\d+)' + E('\uE002'), 'g');
+const TKE = new RegExp(E('\uE003') + '([a-z]*)' + E('\uE004') + '(.*?)' + E('\uE005'), 'g');
+function unmark(html) {
+  if (!/[\uE000\uE003]|%EE%80%8[03]/.test(html)) return html;
+  html = html.replace(MKE, (a, i) => E(fmtInr(+i))).replace(TKE, (a, mo, t) => t);
+  return html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<title>[\s\S]*?<\/title>|<textarea[\s\S]*?<\/textarea>|<[^>]+>|[^<]+/g, c => {
+    if (c[0] === '<') return plain(c);
+    return c.replace(MK, (a, i, u) => m(+i, +u)).replace(TK, (a, mo, t) => tax(t, mo));
+  });
+}
+// Translated or English sentences with prices and GST wording, for rupees and for dollars. In dollars a sentence that
+// only states GST (such as "All prices are plus 18% GST.") is left out, "+ 18% GST" or "plus GST" next to a price is
+// dropped, and the short tax line is added once. `skip` keeps the text as it is (the GST questions themselves).
+const GSTRX = /\s*(?:\+|plus)\s*(?:18%\s*)?GST|\s*(?:\(\s*)?18%\s*GST(?:\s*\))?/gi;
+const SENT = /[^.।۔!?]+[.।۔!?]*\s*/g;
+function usdify(text) {
+  const t = String(text);
+  if (!/GST/.test(t)) return { usd: usdText(t), dropped: false };
+  let dropped = false;
+  const out = (t.match(SENT) || [t]).map(x => {
+    const hasTax = /(?:\+|plus)\s*(?:18%\s*)?GST|18%\s*GST/i.test(x), hasPrice = /\uE000|₹/.test(x);
+    if (hasTax && !hasPrice) { dropped = true; return ''; }
+    if (hasTax) { dropped = true; return x.replace(GSTRX, ''); }
+    return x;
+  }).join('').trim().replace(/\s*[,،]\s*(?=[.।۔!?]|$)/g, '');
+  return { usd: usdText(out), dropped };
+}
+// HTML for a sentence: prices switch; if it states GST, a dollar version follows it (with the short tax line).
+function tx(esc, text, skip) {
+  const t = String(text);
+  if (skip || !/GST/.test(t)) return esc(t);
+  const r = usdify(t);
+  if (!r.dropped) return esc(t);
+  const u = r.usd && !/[.।۔!?:]$/.test(r.usd) ? r.usd + '.' : r.usd;
+  return alt(esc(t), esc(u) + tax('', u ? 'sp' : ''));
 }
 
 // Every USD price, for the table in the report and `node src/usd.js`.
@@ -113,7 +166,7 @@ const serverConfig = (cfg = C) => `// Written by src/build.js from the usd setti
 export const USD = ${JSON.stringify({ taxNote: taxShort(cfg), taxDisclaimer: cfg.taxDisclaimer, taxDisclaimerLine: cfg.taxDisclaimerLine, gstExportReady: !!cfg.gstExportReady })};
 `;
 
-module.exports = { cfg: C, taxShort, taxBox, TAXURL, note, nice, raw, round, price, fmtUsd, fmtInr, m, tax, alt, only, sw, script, clientJs, table, serverConfig };
+module.exports = { NOTE_KEY, cfg: C, EN, words, metaNote, mk, tk, plain, usdText, unmark, usdify, tx, taxShort, taxBox, TAXURL, note, nice, raw, round, price, fmtUsd, fmtInr, m, tax, alt, only, sw, script, clientJs, table, serverConfig };
 
 if (require.main === module) {
   console.log(`USD at rate ${C.rate} x ${C.multiplier}`);

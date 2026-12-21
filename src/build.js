@@ -22,7 +22,8 @@ const boldButton = hex => {
   return 1.05 / (lum(hex) + .05) >= 4.5 ? [hex, '#fff'] : [boldAccent(hex), '#0c0f14'];
 };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const wr = (f, s) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, safeGuard(f, s)); };
+// Price and tax markers from src/usd.js (mk, tk) become switching spans in page text and rupee prices elsewhere.
+const wr = (f, s) => { fs.mkdirSync(path.dirname(f), { recursive: true }); if (typeof s === 'string') { s = require('./usd.js').unmark(s); if (/[\uE000-\uE005]/.test(s)) throw new Error('price marker left in ' + f); } fs.writeFileSync(f, safeGuard(f, s)); };
 // ---------- insurance safe mode (see D.safeMode in data.js) ----------
 const SAFE = I => D.safeMode.industries.includes(I.slug);
 const SAFE_NOTE = 'Enquiries are switched off on this sample. It is a made-up insurance office shown only for its design, and the phone number on it is not real.';

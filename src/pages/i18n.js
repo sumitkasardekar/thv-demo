@@ -12,16 +12,22 @@ module.exports = ctx => {
 };
 
 const inr = n => '₹' + Number(n).toLocaleString('en-IN');
+// ₹ / $ switch (src/usd.js): prices are written as markers (U.mk) and switch in the browser; words come from L.usd.
+const U = require('../usd.js');
 const warn = m => console.warn('[i18n] ' + m);
 
 
 // ---------------- localised hub ----------------
 function hubPage(ctx, L) {
   const { D, esc, waLink, ready, shell } = ctx;
+  if (!L.usd) warn(`${L.code}: usd words missing, English used`);
+  const UW = U.words(L.usd);
   const t = (obj, k, fb) => { if (obj && obj[k] !== undefined) return obj[k]; warn(`${L.code}: missing "${k}"`); return fb; };
   const P = Object.fromEntries(D.plans.map(p => [p.key, p]));
   const small = D.plans.filter(p => p.group === 'small'), big = D.plans.filter(p => p.group === 'business');
-  const from = inr(Math.min(...D.plans.map(p => p.price)));
+  const lowP = D.plans.reduce((a, p) => p.price < a.price ? p : a), from = U.mk(lowP.price, 'plan.' + lowP.key);
+  // Text that may hold prices and GST wording: in dollars the GST wording becomes the short tax line.
+  const tx = (x, skip) => U.tx(esc, x, skip);
   const list = D.industries.filter(x => ready[x.slug]);
   const groups = [...new Set(list.map(x => x.group))];
   const first = ready.grocery ? 'grocery' : list[0].slug;
@@ -34,7 +40,7 @@ function hubPage(ctx, L) {
   const opts = groups.map(g => `<optgroup label="${esc(t(L.groups, g, g))}" data-g="${esc(g)}">${list.filter(x => x.group === g).map(x => `<option value="${x.slug}"${x.slug === first ? ' selected' : ''}>${indName(x)}</option>`).join('')}</optgroup>`).join('');
   const lvName = l => `${D.levels[l].name} (${esc(L.levels.items[l].pages)})`;
   const hero = `<section class="intro i-hero" id="samples"><div class="w ig">
-<div><p class="kick">${esc(L.hero.kick(list.length, from))}</p><h1>${esc(L.hero.h1)}</h1><p class="hline">${esc(L.hero.line)}</p><p>${esc(L.hero.p(from))}</p>
+<div><p class="kick">${tx(L.hero.kick(list.length, from))}</p><h1>${esc(L.hero.h1)}</h1><p class="hline">${esc(L.hero.line)}</p><p>${tx(L.hero.p(from))}</p>
 <div class="ibtns"><a class="hb wa2" href="${waLink(L.waMain)}" ${extA}><i class="bi bi-whatsapp"></i> ${esc(L.cta.wa)}</a><a class="hb line" href="#prices">${esc(L.hero.prices)}</a></div></div>
 <form class="finder ipick" data-ipick aria-label="${esc(L.pick.h)}"><p class="ipick-h">${esc(L.pick.h)}</p>
 <label class="fd"><span>${esc(L.pick.cat)}</span><select data-cat><option value="">${esc(L.pick.all)}</option>${groups.map(g => `<option value="${esc(g)}">${esc(t(L.groups, g, g))}</option>`).join('')}</select></label>
@@ -55,7 +61,7 @@ function hubPage(ctx, L) {
 
   const levels = `<section class="ilevels" id="levels"><div class="w"><h2>${esc(L.levels.h)}</h2><p class="lead">${esc(L.levels.lead)}</p><div class="lvgrid">${Object.keys(D.levels).map(l => {
     const T = L.levels.items[l], pl = P[planFor[l]];
-    return `<article class="lv"><div class="lvb"><h3>${esc(D.levels[l].name)}</h3><p class="pr">${inr(pl.price)} <small>+ GST${esc(L.levels.from)}</small></p><p class="pg">${esc(T.pages)}</p><p>${esc(T.blurb)}</p><ul>${T.features.map(f => `<li><i class="bi bi-check2"></i>${esc(f)}</li>`).join('')}</ul>${l === 'basic' ? `<p class="mini"><i class="bi bi-info-circle"></i> ${esc(L.levels.starterNote(from))}</p>` : ''}<div class="lvbtn"><a class="hb ghost" data-lvopen="${l}" href="../${first}/${l}/index.html">${esc(L.levels.open)} <i class="bi bi-box-arrow-up-right"></i></a></div></div></article>`;
+    return `<article class="lv"><div class="lvb"><h3>${esc(D.levels[l].name)}</h3><p class="pr">${U.m(pl.price, 'plan.' + pl.key)} <small>${U.tax('+ GST', 'i')}${esc(L.levels.from)}</small></p><p class="pg">${esc(T.pages)}</p><p>${esc(T.blurb)}</p><ul>${T.features.map(f => `<li><i class="bi bi-check2"></i>${esc(f)}</li>`).join('')}</ul>${l === 'basic' ? `<p class="mini"><i class="bi bi-info-circle"></i> ${tx(L.levels.starterNote(from))}</p>` : ''}<div class="lvbtn"><a class="hb ghost" data-lvopen="${l}" href="../${first}/${l}/index.html">${esc(L.levels.open)} <i class="bi bi-box-arrow-up-right"></i></a></div></div></article>`;
   }).join('')}</div></div></section>`;
 
   const planCard = p => {
@@ -63,17 +69,18 @@ function hubPage(ctx, L) {
     if (!L.plans[p.key]) warn(`${L.code}: plan ${p.key} not translated`);
     const tag = p.tag ? (T.tag || p.tag) : '';
     return `<article class="plan${tag ? ' hot' : ''}">${tag ? `<p class="ptag">${esc(tag)}</p>` : ''}<h3>${esc(p.name)}</h3><p class="best">${esc(T.best || p.best)}</p>
-<p class="amt">${inr(p.price)}<small> + GST</small></p><p class="gst">${esc(L.pricing.withGst(inr(Math.round(p.price * 1.18))))}</p><p class="excl"><i class="bi bi-info-circle"></i> ${esc(L.pricing.planExcl)}</p>
+<p class="amt">${U.m(p.price, 'plan.' + p.key)}<small>${U.tax(' + GST', 'i')}</small></p><p class="gst">${U.alt(esc(L.pricing.withGst(inr(Math.round(p.price * 1.18)))), esc(UW.oneTime) + U.tax('', 'sp'))}</p><p class="excl"><i class="bi bi-info-circle"></i> ${esc(L.pricing.planExcl)}</p>
 <ul class="meta"><li><i class="bi bi-files"></i>${esc(T.pages || p.pages)}</li><li><i class="bi bi-calendar3"></i>${esc(T.days || p.days)}</li></ul>
 <ul class="feat">${(T.features || p.features).map(f => `<li><i class="bi bi-check2"></i>${esc(f)}</li>`).join('')}</ul>
 <div class="pbtn"><a class="hb ${tag ? 'gold' : 'pri'}" href="${waLink(L.pricing.waPlan(p.name, inr(p.price)))}" ${extA}><i class="bi bi-whatsapp"></i> ${esc(L.pricing.ask)}</a></div></article>`;
   };
   const terms = D.terms.map(x => t(L.terms.items, x, x));
   const pricing = `<section class="pricing" id="prices"><div class="w">
-<div class="ptop"><div><h2>${esc(L.pricing.h)}</h2><p class="lead">${esc(L.pricing.lead)}</p></div><p class="exclbar"><i class="bi bi-exclamation-circle"></i><span><b>${esc(L.pricing.exclB)}</b> ${esc(L.pricing.excl)}</span></p></div>
+<div class="ptop"><div><h2>${esc(L.pricing.h)}</h2><p class="lead">${esc(L.pricing.lead)}</p></div>${U.sw('pphsw', UW)}<p class="exclbar"><i class="bi bi-exclamation-circle"></i><span><b>${esc(L.pricing.exclB)}</b> ${esc(L.pricing.excl)}</span></p></div>
 <div class="pgrp"><div class="pgh"><h3>${esc(L.pricing.smallH)}</h3><p>${esc(L.pricing.smallP)}</p></div><div class="pgrid">${small.map(planCard).join('')}</div></div>
 <div class="pgrp"><div class="pgh"><h3>${esc(L.pricing.bigH)}</h3><p>${esc(L.pricing.bigP)}</p></div><div class="pgrid">${big.map(planCard).join('')}</div></div>
-<div class="howpay" id="terms"><h3><i class="bi bi-shield-check"></i> ${esc(L.terms.h)}</h3><ul>${terms.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+<div class="howpay" id="terms"><h3><i class="bi bi-shield-check"></i> ${esc(L.terms.h)}</h3><ul>${terms.map(x => `<li>${tx(x)}</li>`).join('')}</ul></div>
+${U.taxBox(esc, undefined, UW)}
 </div></section>`;
 
   // Kits: fixed bundle price, and what the same things cost one by one.
@@ -81,17 +88,17 @@ function hubPage(ctx, L) {
   const adName = k => { const T = L.addons.items[k]; if (!T) warn(`${L.code}: add-on ${k} not translated`); return T ? T[0] : (AD[k] ? AD[k][2] : k); };
   const kits = `<section class="ikits" id="kits"><div class="w"><h2>${esc(L.kits.h)}</h2><p class="lead">${esc(L.kits.lead)}</p><div class="kgrid">${D.kits.map(k => {
     const pl = P[k.plan], worth = pl.price + k.adds.reduce((s, a) => s + (AD[a] && typeof AD[a][4] === 'number' ? AD[a][4] : 0), 0);
-    return `<article class="kit"><span class="kic" aria-hidden="true"><i class="bi ${k.icon}"></i></span><h3>${esc(k.name)}</h3><p class="kbest">${esc(t(L.kits.items, k.key, k.best))}</p><p class="amt">${inr(k.price)}<small> + GST</small></p>${worth > k.price ? `<p class="kworth">${esc(L.kits.worth(inr(worth)))}</p>` : ''}<p class="kincl">${esc(L.kits.incl)}</p><ul class="feat">${[L.kits.plan(pl.name), ...k.adds.map(adName)].map(x => `<li><i class="bi bi-check2"></i>${esc(x)}</li>`).join('')}</ul><a class="hb line" href="${waLink(L.kits.waKit(k.name, inr(k.price)))}" ${extA}><i class="bi bi-whatsapp"></i> ${esc(L.pricing.ask)}</a></article>`;
-  }).join('')}</div><p class="small">${esc(L.kits.note)}</p></div></section>`;
+    return `<article class="kit"><span class="kic" aria-hidden="true"><i class="bi ${k.icon}"></i></span><h3>${esc(k.name)}</h3><p class="kbest">${esc(t(L.kits.items, k.key, k.best))}</p><p class="amt">${U.m(k.price, 'kit.' + k.key)}<small>${U.tax(' + GST', 'i')}</small></p>${worth > k.price ? `<p class="kworth">${tx(L.kits.worth(U.mk(worth, U.price(pl.price, 'plan.' + pl.key) + k.adds.reduce((s, a) => s + (AD[a] && typeof AD[a][4] === 'number' ? U.price(AD[a][4], 'addon.' + a) : 0), 0))))}</p>` : ''}<p class="kincl">${esc(L.kits.incl)}</p><ul class="feat">${[L.kits.plan(pl.name), ...k.adds.map(adName)].map(x => `<li><i class="bi bi-check2"></i>${esc(x)}</li>`).join('')}</ul><a class="hb line" href="${waLink(L.kits.waKit(k.name, inr(k.price)))}" ${extA}><i class="bi bi-whatsapp"></i> ${esc(L.pricing.ask)}</a></article>`;
+  }).join('')}</div><p class="small">${tx(L.kits.note)}</p></div></section>`;
 
   // Add-on price list, grouped like the English quote builder.
-  const U = L.addons.units;
+  const UN = L.addons.units;
   const addonPrice = a => {
     const [k, , , , price, unit, o = {}] = a;
-    const u = U[unit] || unit;
-    if (price === 'plan') return L.addons.planBased(inr(small[0][k]), inr(big[0][k]), u);
-    const amt = o.from ? L.addons.from(inr(price)) : inr(price);
-    return `${amt}, ${o.setup ? L.addons.setup : u}${o.yr ? ` + ${inr(o.yr)} ${U['per year']}` : ''}`;
+    const u = UN[unit] || unit;
+    if (price === 'plan') return L.addons.planBased(U.mk(small[0][k], 'plan.' + small[0].key + '.' + k), U.mk(big[0][k], 'plan.' + big[0].key + '.' + k), u);
+    const amt = o.from ? L.addons.from(U.mk(price, 'addon.' + k)) : U.mk(price, 'addon.' + k);
+    return `${amt}, ${o.setup ? L.addons.setup : u}${o.yr ? ` + ${U.mk(o.yr, 'addon.' + k + '.yr')} ${UN['per year']}` : ''}`;
   };
   const addonRow = a => {
     const [k, ic, n, d, price, , o = {}] = a;
@@ -99,15 +106,16 @@ function hubPage(ctx, L) {
     if (o.note && T[2] === undefined) warn(`${L.code}: note for add-on ${k} not translated`);
     let note = T[2] !== undefined ? T[2] : o.note;
     if (typeof note === 'function') note = note(inr(price));
-    return `<li class="iad"><span class="iaic" aria-hidden="true"><i class="bi ${ic}"></i></span><div><h4>${esc(T[0])}</h4><p>${esc(T[1])}</p>${note ? `<p class="inote"><i class="bi bi-info-circle"></i> ${esc(note)}</p>` : ''}${o.min && P[o.min] ? `<p class="ineed">${esc(L.addons.min(P[o.min].name))}</p>` : ''}</div><p class="iap">${esc(addonPrice(a))}</p></li>`;
+    const noteHtml = note && /₹/.test(note) ? U.alt(esc(note), esc(U.note(k, note))) : note ? tx(note) : '';
+    return `<li class="iad"><span class="iaic" aria-hidden="true"><i class="bi ${ic}"></i></span><div><h4>${esc(T[0])}</h4><p>${esc(T[1])}</p>${note ? `<p class="inote"><i class="bi bi-info-circle"></i> ${noteHtml}</p>` : ''}${o.min && P[o.min] ? `<p class="ineed">${esc(L.addons.min(P[o.min].name))}</p>` : ''}</div><p class="iap">${esc(addonPrice(a))}</p></li>`;
   };
   const seen = new Set();
   const grouped = D.addonGroups.map(([g, keys]) => { keys.forEach(k => seen.add(k)); return [t(L.addons.groups, g, g), keys.filter(k => AD[k]).map(k => AD[k])]; });
   const rest = D.addons.filter(a => !seen.has(a[0]));
   if (rest.length) grouped.push(['+', rest]);
-  const addons = `<section class="iadds" id="addons"><div class="w"><h2>${esc(L.addons.h)}</h2><p class="lead">${esc(L.addons.lead)}</p><div class="iagrid">${grouped.map(([g, arr]) => `<div class="iag"><h3>${esc(g)}</h3><ul>${arr.map(addonRow).join('')}</ul></div>`).join('')}</div></div></section>`;
+  const addons = `<section class="iadds" id="addons"><div class="w"><h2>${esc(L.addons.h)}</h2><p class="lead">${tx(L.addons.lead)}</p><div class="iagrid">${grouped.map(([g, arr]) => `<div class="iag"><h3>${esc(g)}</h3><ul>${arr.map(addonRow).join('')}</ul></div>`).join('')}</div></div></section>`;
 
-  const cta = `<section class="icta"><div class="w"><div class="ictab"><div><h2>${esc(L.cta.h)}</h2><p>${esc(L.cta.p)}</p></div><div class="ibtns"><a class="hb wa2" href="${waLink(L.waMain)}" ${extA}><i class="bi bi-whatsapp"></i> ${esc(L.cta.wa)}</a><a class="hb gold" href="../index.html#quote" hreflang="en">${esc(L.cta.quote)} <i class="bi bi-arrow-right"></i></a></div><p class="small">${esc(L.cta.quoteNote)} ${esc(L.foot)}</p></div></div></section>`;
+  const cta = `<section class="icta"><div class="w"><div class="ictab"><div><h2>${esc(L.cta.h)}</h2><p>${esc(L.cta.p)}</p></div><div class="ibtns"><a class="hb wa2" href="${waLink(L.waMain)}" ${extA}><i class="bi bi-whatsapp"></i> ${esc(L.cta.wa)}</a><a class="hb gold" href="../index.html#quote" hreflang="en">${esc(L.cta.quote)} <i class="bi bi-arrow-right"></i></a></div><p class="small">${tx(L.cta.quoteNote)} ${tx(L.foot)}</p></div></div></section>`;
 
   const script = `<script>{const $=s=>document.querySelector(s),cat=$('[data-cat]'),ind=$('[data-ind]'),lvl=$('[data-lvl]'),go=$('[data-go]');
 const all=[...ind.querySelectorAll('option')].map(o=>({v:o.value,t:o.textContent,g:o.parentNode.dataset.g,gl:o.parentNode.label}));
@@ -116,12 +124,12 @@ function fill(){const g=cat.value,keep=ind.value;ind.innerHTML='';[...new Set(al
 cat.addEventListener('change',fill);ind.addEventListener('change',upd);lvl.addEventListener('change',upd);$('[data-ipick]').addEventListener('submit',e=>e.preventDefault());upd()}</script>`;
 
   const site = D.site.replace(/\/$/, '');
-  const SEO = require('../websites-seo.js'), FAQ = SEO.faq(D, L.faq);
-  const head = `<link rel="stylesheet" href="/assets/i18n.css">${C.alternates(site)}${SEO.jsonld(D, { lang: L.code, url: `${SEO.WWW}/websites/${L.code}`, crumb: L.name, items: FAQ })}`;
+  const SEO = require('../websites-seo.js'), FAQ = SEO.faq(D, L.faq, true);
+  const head = `${U.metaNote(esc, UW)}<link rel="stylesheet" href="/assets/i18n.css">${C.alternates(site)}${SEO.jsonld(D, { lang: L.code, url: `${SEO.WWW}/websites/${L.code}`, crumb: L.name, items: FAQ })}`;
   const html = shell.page({
     title: L.title, desc: L.desc(list.length), depth: 1, lang: L.code, dir: L.dir, nav: L.nav, canonical: `${site}/${L.code}`, head,
     talk: L.talk, talkHref: waLink(L.waTalk),
-    body: hero + made + sampleBox + levels + pricing + kits + addons + SEO.faqSection(esc, L.faq.h, FAQ) + cta, script
+    body: hero + made + sampleBox + levels + pricing + kits + addons + SEO.faqSection(esc, L.faq.h, FAQ, (a, i) => tx(a, i >= FAQ.length - 4)) + cta, script: U.script + script
   });
   return html;
 }
