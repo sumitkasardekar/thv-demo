@@ -30,7 +30,13 @@ module.exports = {
     'Online shops': 'অনলাইন দোকান',
     'Retail': 'দোকান আর শোরুম', 'Healthcare': 'চিকিৎসা আর ক্লিনিক', 'Food & Hospitality': 'খাবার, হোটেল আর ক্যাফে',
     'Property': 'প্রপার্টি আর কনস্ট্রাকশন', 'Professional': 'প্রফেশনাল সার্ভিস', 'Education': 'পড়াশোনা আর ট্রেনিং',
-    'Lifestyle': 'লাইফস্টাইল আর ফিটনেস', 'Industry & B2B': 'কারখানা আর B2B', 'Services': 'সার্ভিস'
+    'Lifestyle': 'লাইফস্টাইল আর ফিটনেস', 'Industry & B2B': 'কারখানা আর B2B', 'Services': 'সার্ভিস',
+    'Technology & Startups': 'প্রযুক্তি ও স্টার্টআপ',
+    'Creators & Personal Brands': 'ক্রিয়েটর ও পার্সোনাল ব্র্যান্ড',
+    'Media & Entertainment': 'মিডিয়া ও বিনোদন',
+    'Travel & Tourism': 'ভ্রমণ ও পর্যটন',
+    'Agriculture': 'কৃষি',
+    'Automotive': 'গাড়ি ও অটোমোবাইল'
   },
   // Short everyday word shown after the English industry name, only where it helps.
   gloss: {

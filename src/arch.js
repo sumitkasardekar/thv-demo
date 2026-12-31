@@ -3,12 +3,17 @@
 module.exports = ({ D, esc, waLink, scene, sec, head2, cards }) => {
   const FAM = { 'Retail': 'shop', 'Healthcare': 'care', 'Food & Hospitality': 'menu', 'Property': 'estate', 'Professional': 'editorial', 'Education': 'campus', 'Lifestyle': 'studio', 'Industry & B2B': 'industrial', 'Services': 'service' };
   FAM['Online shops'] = 'shop'; // online-shop template, see src/shop.js
+  Object.assign(FAM, { 'Technology & Startups': 'editorial', 'Creators & Personal Brands': 'studio', 'Media & Entertainment': 'studio', 'Travel & Tourism': 'menu', 'Agriculture': 'industrial', 'Automotive': 'shop' }); // new categories, 31 Dec 2026
   const pos = {};
   D.industries.forEach(x => { pos[x.group] = (pos[x.group] || 0); x._v = pos[x.group]++ % 2; });
   const meta = slug => D.industries.find(x => x.slug === slug) || { group: 'Services', _v: 0 };
   const famOf = I => (I.look && I.look.family) || FAM[meta(I.slug).group] || 'service';
   const grp = I => meta(I.slug).group;
-  const native = (I, f) => FAM[grp(I)] === f;
+  // Groups added in Dec 2026 borrow a family's layout but not its wording (no "Practice areas" or "members" for them).
+  const BORROWED = new Set(['Technology & Startups', 'Creators & Personal Brands', 'Media & Entertainment', 'Travel & Tourism', 'Agriculture', 'Automotive']);
+  // Only memberships say "members": gyms, yoga, martial arts, dance and similar.
+  const MEMBERS = /gym|yoga|martial|dance|fitness|club|sports|swim|kidsactivity/;
+  const native = (I, f) => FAM[grp(I)] === f && !BORROWED.has(grp(I));
   const statStrip = I => `<div class="astrip"><div class="wrap">${I.stats.slice(0, 3).map(([n, l]) => `<span><b>${esc(n)}</b> ${esc(l.toLowerCase())}</span>`).join('')}</div></div>`;
   const varOf = I => (I.look && I.look.v !== undefined) ? I.look.v : meta(I.slug)._v;
 
@@ -54,7 +59,7 @@ ${lv !== 'basic' ? stats(I, 'stats chips') : ''}</div></section>`;
     const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], slots = ['10:00 am', '11:30 am', '4:00 pm', '6:30 pm'];
     return `<section class="hero h-care"><div class="wrap hgrid ${varOf(I) ? 'flip' : ''}">
 <div class="htext"><p class="kick"><i class="bi ${I.icon}"></i> ${esc(I.tagline)}</p><h1>${esc(I.brand)}</h1><p class="lead">${esc(I.intro)}</p>
-<ul class="badges"><li><i class="bi bi-shield-plus"></i>Qualified team</li><li><i class="bi bi-clock-history"></i>Short waiting time</li><li><i class="bi bi-geo-alt"></i>${esc(I.city)}</li></ul>${art.pulse()}</div>
+<ul class="badges"><li><i class="bi bi-shield-plus"></i>Qualified team</li><li><i class="bi bi-calendar-check"></i>Book by phone or WhatsApp</li><li><i class="bi bi-geo-alt"></i>${esc(I.city)}</li></ul>${art.pulse()}</div>
 <form class="appt" data-form novalidate><h2>${esc(I.cta)}</h2><label>For<select name="s">${opts(I)}</select></label>
 <fieldset><legend>Day</legend><div class="chips">${days.map((d, i) => `<label class="chip"><input type="radio" name="d" value="${d}"${i ? '' : ' checked'}><span>${d}</span></label>`).join('')}</div></fieldset>
 <fieldset><legend>Time</legend><div class="chips">${slots.map((d, i) => `<label class="chip"><input type="radio" name="t" value="${d}"${i ? '' : ' checked'}><span>${d}</span></label>`).join('')}</div></fieldset>
@@ -143,7 +148,7 @@ ${lv !== 'basic' ? stats(I) : ''}</div>${scene(I, lv)}</div></section>`;
       return `<figure class="card quote ${rv(i)}"><blockquote>“${esc(q)}”</blockquote><figcaption>${esc(w)}</figcaption></figure>`;
     };
     const wrapCls = car ? 'carousel' : ({ menu: 'qstack', studio: 'qstack', editorial: 'qcols', estate: 'qcols', industrial: 'qcols' }[f] || 'grid');
-    const head = f === 'menu' || f === 'studio' ? `<div class="sh rv center"><h2>What guests say</h2></div>`.replace('guests', f === 'studio' ? (native(I, 'studio') ? 'members' : 'clients') : grp(I) !== 'Food & Hospitality' ? 'customers' : 'guests') : head2('What customers say');
+    const head = f === 'menu' || f === 'studio' ? `<div class="sh rv center"><h2>What guests say</h2></div>`.replace('guests', f === 'studio' ? (native(I, 'studio') && MEMBERS.test(I.slug) ? 'members' : 'clients') : grp(I) !== 'Food & Hospitality' ? 'customers' : 'guests') : head2('What customers say');
     return sec(f === 'studio' ? 'dark' : '', head + `<div class="${wrapCls}" ${car ? 'data-car' : ''}>${I.reviews.map(item).join('')}</div>${car ? '<div class="carbtn"><button type="button" data-prev aria-label="Previous review"><i class="bi bi-arrow-left"></i></button><button type="button" data-next aria-label="Next review"><i class="bi bi-arrow-right"></i></button></div>' : ''}<p class="note">Sample reviews for this demo website.</p>`);
   };
 

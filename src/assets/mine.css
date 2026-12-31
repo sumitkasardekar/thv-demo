@@ -150,3 +150,12 @@ html.mine-f body{font-family:var(--mine-bf),Inter,system-ui,sans-serif}
 .mf select:focus-visible{outline:3px solid #E2B85A;outline-offset:2px}
 /* a picked font wins over the Classic (Fraunces) and Bold (Archivo) heading fonts */
 html.mine-f[data-style] :is(h1,h2,h3,h4,.logo){font-family:var(--hf),Inter,system-ui,sans-serif}
+
+/* studio Style picker: every design style from data.js, grouped by price tier */
+.mseg.msty{display:grid;gap:10px}
+.msty .mtier{display:grid;gap:6px;min-width:0}
+.msty .mtn{margin:0;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
+.msty .mtc{display:flex;flex-wrap:wrap;gap:6px}
+.msty .mtc label{flex:1 1 auto}
+.msty .mtc span{padding:8px 10px}
+.msty .mnote{margin-top:2px}

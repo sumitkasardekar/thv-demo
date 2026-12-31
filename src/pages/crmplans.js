@@ -111,7 +111,7 @@ module.exports = ctx => {
   // US dollar prices (src/usd.js). USD is billed yearly only, so the monthly option is hidden in dollars.
   const U = require('../usd.js'), ux = U.price;
   const uf = p => ux(p.flat, 'crm.' + p.key + '.flat'), ue = p => ux(p.extra, 'crm.' + p.key + '.extra');
-  const mf = (n, key) => `<span data-inr="${Math.round(n)}" data-usd="${ux(n, key)}">${fmt(n)}</span>`;
+  const mf = (n, key) => `<span data-inr="${Math.round(n)}" data-usd="${ux(n, key)}" data-pk="${key}">${fmt(n)}</span>`;
   const byKey = Object.fromEntries(PLANS.map(p => [p.key, p]));
   const cell = v => v === 1 ? '<i class="bi bi-check-circle-fill cp-y" aria-hidden="true"></i><span class="vh">Included</span>'
     : v === 0 ? '<i class="bi bi-dash-circle cp-n" aria-hidden="true"></i><span class="vh">Not included</span>'
@@ -204,7 +204,7 @@ ${U.taxBox(esc)}
 <p class="cp-sub">Yearly billing, before GST, from the public Indian pricing pages of well-known CRMs on ${SEEN}. Their prices and offers can change. Each has its own strengths; this table only compares price.</p>
 <div class="cp-tw" tabindex="0" role="region" aria-label="Price comparison, scrolls sideways on small screens"><table class="cp-t cp-cmp">
 <thead><tr><th scope="col">Other CRMs in India</th><th scope="col">10 users a month</th><th scope="col">Compared with</th><th scope="col">THV CRM costs</th></tr></thead>
-<tbody>${RIVALS.map(r => { const p = byKey[r.vs], s = save(r); return `<tr><th scope="row">${esc(r.name)}<small>${esc(r.note)}</small></th><td>${fmt(r.total)}</td><td>THV ${esc(p.name)} ${fmt(p.flat)}</td><td>${s > 0 ? `<b class="cp-save">${s}% less</b>` : `${-s}% more`}</td></tr>`; }).join('')}</tbody></table></div>
+<tbody>${RIVALS.map(r => { const p = byKey[r.vs], s = save(r); return `<tr><th scope="row">${esc(r.name)}<small>${esc(r.note)}</small></th><td>${fmt(r.total)}</td><td>THV ${esc(p.name)} ${U.pin(p.flat, 'crm.' + p.key + '.flat')}</td><td>${s > 0 ? `<b class="cp-save">${s}% less</b>` : `${-s}% more`}</td></tr>`; }).join('')}</tbody></table></div>
 <p class="cp-fine">Setup fees are separate for every provider. Some companies above also offer free plans with limits.</p>
 </div></section>
 
@@ -222,6 +222,8 @@ ${U.script}<script type="application/json" id="cp-data">${JSON.stringify({ plans
 <script>(()=>{const d=JSON.parse(document.getElementById('cp-data').textContent),u=document.getElementById('cp-u'),uo=document.getElementById('cp-uo');
 const f=n=>{const s=String(Math.round(n));if(s.length<=3)return'₹'+s;return'₹'+s.slice(0,-3).replace(/\\B(?=(\\d{2})+(?!\\d))/g,',')+','+s.slice(-3)};
 const T=window.THVCUR,usd=()=>!!T&&T.cur==='usd',fu=n=>'$'+Math.round(n).toLocaleString('en-US');
+// The owner's saved prices (assets/prices.js): thv:prices comes before thv:cur, which runs run() again.
+const live=()=>{const P=window.THVPRICES;if(!P||!P.eff)return;d.plans.forEach(p=>{const f=P.eff['crm.'+p.key+'.flat'],x=P.eff['crm.'+p.key+'.extra'];if(f){p.flat=f.inr;p.uflat=f.usd}if(x){p.extra=x.inr;p.uextra=x.usd}})};live();document.addEventListener('thv:prices',live);
 function run(){const n=+u.value,U=usd(),m=!U&&(document.querySelector('input[name=cpbill]:checked')||{}).value==='m',F=U?fu:f;uo.textContent=n;
 d.plans.forEach(p=>{const c=document.querySelector('[data-plan='+p.key+']');if(!c)return;const fl=U?p.uflat:p.flat,ex=U?p.uextra:p.extra,k=m?1+d.up:1,t=(fl+Math.max(0,n-10)*ex)*k;
 c.querySelector('[data-total]').textContent=F(t);c.querySelector('[data-bill]').textContent=m?'billed monthly':U?'billed yearly ('+F(t*12)+' a year)':'billed yearly';

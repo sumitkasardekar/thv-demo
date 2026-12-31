@@ -30,7 +30,13 @@ module.exports = {
     'Online shops': 'ઓનલાઇન દુકાનો',
     'Retail': 'દુકાન અને શોરૂમ', 'Healthcare': 'હેલ્થકેર અને ક્લિનિક', 'Food & Hospitality': 'ખાણીપીણી, હોટલ અને કૅફે',
     'Property': 'પ્રોપર્ટી અને કન્સ્ટ્રક્શન', 'Professional': 'પ્રોફેશનલ સર્વિસ', 'Education': 'શિક્ષણ અને ટ્રેનિંગ',
-    'Lifestyle': 'લાઇફસ્ટાઇલ અને ફિટનેસ', 'Industry & B2B': 'ફેક્ટરી અને B2B', 'Services': 'સર્વિસ'
+    'Lifestyle': 'લાઇફસ્ટાઇલ અને ફિટનેસ', 'Industry & B2B': 'ફેક્ટરી અને B2B', 'Services': 'સર્વિસ',
+    'Technology & Startups': 'ટેકનોલોજી અને સ્ટાર્ટઅપ',
+    'Creators & Personal Brands': 'ક્રિએટર અને પર્સનલ બ્રાન્ડ',
+    'Media & Entertainment': 'મીડિયા અને મનોરંજન',
+    'Travel & Tourism': 'ટ્રાવેલ અને પ્રવાસન',
+    'Agriculture': 'ખેતી',
+    'Automotive': 'વાહનો અને ઓટોમોબાઇલ'
   },
   gloss: {
     shopsarees: 'સાડી, ઓનલાઇન', shopspices: 'મસાલા, ઓનલાઇન', shophandicraft: 'હસ્તકલા, ઓનલાઇન', shopkids: 'બાળકોની વસ્તુઓ, ઓનલાઇન',

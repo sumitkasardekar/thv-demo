@@ -2,6 +2,7 @@
 // plus sitemap.xml and robots.txt. Prices always come from D.plans, D.kits and D.addons.
 module.exports = ctx => {
   const { D, esc, waLink, ready, shell } = ctx;
+  const SEO = require('../websites-seo.js'), M = SEO.MARKET;
   const SITE = D.site.replace(/\/+$/, '');
   const inr = n => {
     const s = String(Math.round(n)); if (s.length <= 3) return '₹' + s;
@@ -54,6 +55,17 @@ module.exports = ctx => {
     logistics: ['essential', 'growth'], security: ['essential', 'growth'], autodealer: ['starterpro', 'essential']
   };
   PLAN_GROUP['Online shops'] = ['starterpro', 'essential'];
+  // New categories (owner feedback, 31 Dec 2026).
+  Object.assign(WHO, { 'Technology & Startups': 'users and buyers', 'Creators & Personal Brands': 'fans, clients and brands', 'Media & Entertainment': 'viewers and clients', 'Travel & Tourism': 'travellers', 'Agriculture': 'buyers and farmers', 'Automotive': 'drivers and buyers' });
+  Object.assign(GROUP_LINE, {
+    'Technology & Startups': 'Users and investors judge a product by its website first. A clear site explains what you make, shows it working and turns visitors into sign-ups or demo requests.',
+    'Creators & Personal Brands': 'Brands, clients and fans search your name before they reach out. Your own website shows your work, your story and how to book or collaborate, in one place you own.',
+    'Media & Entertainment': 'Clients and audiences want to see your work, dates and how to book. A website puts your showreel, events and enquiry form a tap away.',
+    'Travel & Tourism': 'Travellers compare trips, prices and reviews before they book. A website shows your packages clearly and takes enquiries on WhatsApp.',
+    'Agriculture': 'Buyers, dealers and farmers look for products, prices and contact details online. A simple website lists what you grow or sell and brings enquiries straight to you.',
+    'Automotive': 'Buyers check models, prices, offers and service slots online first. A website shows your range and books test drives and services in a tap.'
+  });
+  Object.assign(PLAN_GROUP, { 'Technology & Startups': ['essential', 'growth'], 'Creators & Personal Brands': ['starterplus', 'starterpro'], 'Media & Entertainment': ['starterpro', 'essential'], 'Travel & Tourism': ['starterpro', 'essential'], 'Agriculture': ['starterplus', 'starterpro'], 'Automotive': ['starterpro', 'essential'] });
   // Relevant ready-made kit per industry.
   const KIT = {
     clinic: 'clinickit', dental: 'clinickit', diagnostics: 'clinickit', physio: 'clinickit', ayurveda: 'clinickit', skinclinic: 'clinickit', petcare: 'clinickit', homecare: 'clinickit', ivf: 'clinickit', eyehospital: 'clinickit',
@@ -90,7 +102,9 @@ module.exports = ctx => {
     studyabroad: ['crmlite', 'waauto', 'bot', 'gbp', 'reviews'], pharmacy: ['wa', 'waauto', 'pay', 'gbp', 'reviews'], grocery: ['wa', 'shop', 'pay', 'waauto', 'gbp']
   };
   ADD_GROUP['Online shops'] = ['shop', 'pay', 'wa', 'waauto', 'reviews'];
-  Object.assign(ADD_SLUG, { shopsarees: ['shop', 'pay', 'wa', 'lang', 'reviews'], shopspices: ['shop', 'pay', 'wa', 'waauto', 'bill'], shophandicraft: ['shop', 'pay', 'wa', 'lang', 'seo'], shopkids: ['shop', 'pay', 'wa', 'waauto', 'reviews'] });
+  Object.assign(ADD_SLUG, { shopsarees: ['shop', 'pay', 'wa', 'lang', 'reviews'], shopspices: ['shop', 'pay', 'wa', 'waauto', 'bill'], shophandicraft: ['shop', 'pay', 'wa', 'lang', 'seo'], shopkids: ['shop', 'pay', 'wa', 'waauto', 'reviews'],
+    shopbeauty: ['shop', 'pay', 'wa', 'reviews', 'seo'], shopgadgets: ['shop', 'pay', 'wa', 'waauto', 'reviews'], shophome: ['shop', 'pay', 'wa', 'lang', 'reviews'],
+    shopjewellery: ['shop', 'pay', 'wa', 'lang', 'reviews'], shopbooks: ['shop', 'pay', 'wa', 'seo', 'reviews'], shoppet: ['shop', 'pay', 'wa', 'waauto', 'reviews'], shopfashion: ['shop', 'pay', 'wa', 'lang', 'reviews'] });
   // Why each add-on helps, written for the people who visit that kind of business.
   const WHY = {
     pay: w => `Let ${w} pay advances, fees or orders by UPI or card on your website.`,
@@ -138,10 +152,106 @@ ${D.plans.map(p => `<div class="s-pr${p.key === recKey ? ' s-rec' : ''}" role="r
   const crumbLd = items => ({ '@type': 'BreadcrumbList', itemListElement: items.map(([n, u], i) => Object.assign({ '@type': 'ListItem', position: i + 1, name: n }, u ? { item: u } : {})) });
   const ORG = { '@type': 'Organization', '@id': SITE + '/#org', name: D.legal.entity, url: SITE + '/', telephone: D.thvPhone, email: D.thvEmail, address: { '@type': 'PostalAddress', addressLocality: 'Ahmedabad', addressRegion: 'Gujarat', addressCountry: 'IN' } };
 
+  // ---------- "How much does a website cost for a <business>?" ----------
+  // One cost section per industry page (id="cost"), answered in the first two sentences from data.js prices, plus the
+  // cost guide page (websites/website-cost.html). No industry x city pages: THV is in Ahmedabad and works across India
+  // and abroad at one price, so that is said in the text instead of in near-duplicate city pages.
+  const recOf = I => PLAN_SLUG[I.slug] || PLAN_GROUP[groupOf(I.slug)] || ['starterplus', 'starterpro'];
+  const P$ = p => U.mk(p.price, 'plan.' + p.key);
+  const hostKey = p => 'plan.' + D.plans.find(x => x.host === p.host).key + '.host';
+  const amcKey = p => 'plan.' + D.plans.find(x => x.amc === p.amc).key + '.amc';
+  const A$ = (k, n) => { const a = addon(k); return U.mk(n == null ? a.price : n, 'addon.' + k + (n == null ? '' : '.yr')); };
+  const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
+  const art = t => /^[aeiou]/i.test(t) ? 'an' : 'a';
+  const andList = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+  const readyIn = p => /\d/.test(p.days) ? `ready in ${p.days}` : 'on a timeline agreed in your quotation';
+  const AMC_CHANGES = (String(addon('amc').desc).match(/up to (\d+)/) || [])[1] || '12';
+  const STD = D.styles.filter(x => x.tier === 'standard');
+  const tierStyles = t => D.styles.filter(x => x.tier === t).map(x => x.name);
+  // Design style line: amounts only once the owner approves D.styleTiers (approved: true).
+  const styleLine = p => {
+    const T = D.styleTiers, tiers = Object.keys(T).filter(k => k !== 'approved' && k !== 'standard');
+    const head = `<b>Design style:</b> the ${STD.length} standard styles are included. `;
+    if (!T.approved) return head + `${tiers.map(t => `${esc(T[t].name)} (${esc(tierStyles(t).join(', '))})`).join(' and ')}: design charge confirmed in your quotation.`;
+    return head + tiers.map(t => `${esc(T[t].name)} (${esc(tierStyles(t).join(', '))}) adds ${U.m(T[t].extra[p.key], 'style.' + t + '.' + p.key)}`).join(', ') + `${GT(' plus GST')}.`;
+  };
+  // Pages a business of this kind usually needs: [name, what goes on it].
+  const pagesFor = I => {
+    const who = WHO[groupOf(I.slug)] || 'customers', svc = I.services.slice(0, 3).map(x => x[0]), seg = (I.segments || []).slice(0, 3).map(x => x[0]);
+    const q = ((I.faqs || [])[0] || [])[0];
+    const faqP = ['FAQ', q ? `Answers to questions such as "${q}"` : `Answers to the questions ${who} ask most`];
+    if (I.shop) return [['Home', `Featured categories and products, with an Order on WhatsApp button`], ['Shop', 'All products with prices, a category filter and sort'], [cap(I.segTitle), andList(seg)], ['About', 'Your story, your team and how you work'], faqP, ['Contact', 'Map, timings, phone, WhatsApp and an enquiry form']];
+    return [['Home', `What you offer, why ${who} choose you, and call and WhatsApp buttons`], ['About', 'Your story, your team and photos'], ['Services', `${andList(svc)}, and your other services`], [cap(I.segTitle), andList(seg)], [I.extraTitle, `A page for your ${I.extraTitle.toLowerCase()}`], faqP, ['Contact', `Map, timings and the "${I.cta}" form`]];
+  };
+  function costOf(I) {
+    const g = groupOf(I.slug), who = WHO[g] || 'customers';
+    const [recKey, altKey] = recOf(I), rec = plan(recKey), alt = plan(altKey);
+    const adds = ADD_SLUG[I.slug] || ADD_GROUP[g] || [];
+    const an = `${art(I.name)} ${I.name}`, PG = pagesFor(I);
+    const s1 = `${cap(an)} website usually costs ${P$(rec)} plus 18% GST with our ${rec.name} plan, a one-time price for making the website.`;
+    const s2 = `That covers ${lc(rec.pages)}, ${rec.rounds} round${rec.rounds > 1 ? 's' : ''} of changes and a design that works on every phone, ${readyIn(rec)}. The domain, hosting and yearly maintenance are extra.`;
+    const s3 = `Plans start at ${P$(lowPlan)} for ${lowPlan.name}, and the price is the same in Ahmedabad or anywhere else in India.`;
+    const d = addon('domain').price;
+    const fyInr = rec.price + d + rec.host, fyUsd = U.price(rec.price, 'plan.' + rec.key) + U.price(d, 'addon.domain') + U.price(rec.host, hostKey(rec));
+    const keepInr = d + rec.host, keepUsd = U.price(d, 'addon.domain') + U.price(rec.host, hostKey(rec));
+    const cms = addon('cms1'), cmsLate = planIdx(cms.o.min) > planIdx(recKey);
+    const time = p => /\d/.test(p.days) ? `${p.name} is usually ready in ${p.days}` : `${p.name} timelines are agreed in your quotation`;
+    let order;
+    if (I.shop || adds.includes('shop')) order = [`Can ${who} order on WhatsApp?`, `Yes. Every product can have an Order on WhatsApp button, and every page has WhatsApp and tap-to-call. For a cart and checkout, the online shop add-on is ${A$('shop')} one-time, available from ${plan(addon('shop').o.min).name}, and it needs the payment gateway add-on at ${A$('pay')}.`];
+    else if (adds.includes('book')) order = [`Can ${who} book on WhatsApp or on the website?`, `Yes. Every page has a WhatsApp button and tap-to-call, so ${who} can message or call you in one tap. For slot booking, the online booking add-on at ${A$('book')} one-time lets ${who} pick a slot on your website, and you get an email and WhatsApp alert for each booking.`];
+    else order = [`Can ${who} enquire on WhatsApp?`, `Yes. Every page has a WhatsApp button and tap-to-call, and the "${I.cta}" form sends their details to you. A WhatsApp catalogue of up to 25 products or services, linked to your website, is ${A$('wa')} one-time.`];
+    const faqs = [
+      [`How much does a website cost for ${an} business?`, `${s1} ${s2} ${s3} The exact scope and price are in your written quotation.`],
+      [`Do I need a website for my ${I.name} business?`, `It is your choice, but it helps. ${GROUP_LINE[g] || `${cap(who)} look you up online before they call.`} A Google profile and WhatsApp help too, and a website brings them together in one place you own.`],
+      [`What pages should ${an} website have?`, `Most need these pages: ${andList(PG.map(([n]) => n))}. ${rec.name} covers ${lc(rec.pages)}, and ${plan('essential').name} and above give each main service its own page.`],
+      [`How long does it take to make ${an} website?`, `${time(rec)}, counted from when we have your advance, text and photos. ${time(alt)}.`],
+      [`Can I edit the website myself?`, `Yes, if you want to. With CMS Edit, at ${A$('cms1')} setup plus ${A$('cms1', cms.o.yr)} a year, you change your own text, photos, prices and timings from your phone${cmsLate ? `; it is available from ${plan(cms.o.min).name}` : ''}. Without it, our team makes the changes: ${rec.name} includes ${rec.rounds} round${rec.rounds > 1 ? 's' : ''} of changes before launch, and yearly maintenance at ${U.mk(rec.amc, amcKey(rec))} a year covers up to ${AMC_CHANGES} small changes.`],
+      order,
+      [`What are the yearly costs after the website is made?`, `To keep it online you pay for hosting with SSL, ${U.mk(rec.host, hostKey(rec))} a year on ${rec.name}, and your domain, from ${A$('domain')} a year. Yearly maintenance is optional at ${U.mk(rec.amc, amcKey(rec))} a year. There is no monthly fee for the website itself; some add-ons, such as CMS, have their own yearly charge. All prices are plus 18% GST.`],
+      [`How does the price compare with a freelancer or an agency?`, `A freelancer usually charges about ${SEO.marketRange('freelancer')} for a small business website in India, and an agency about ${SEO.marketRange('agency')}. Our ${rec.name} plan is ${P$(rec)} plus 18% GST, a fixed published price that is the same for every customer. Market ranges are approximate and vary with city and scope.`]
+    ];
+    const feats = rec.features.filter(f => !/design styles?$/i.test(f));
+    const html = `<section class="s-sec s-cost" id="cost" aria-labelledby="cost-h"><div class="w">
+<p class="s-eyb">Cost</p>
+<h2 id="cost-h">How much does a website cost for ${esc(an)} business?</h2>
+<p class="s-ans">${U.tx(esc, `${s1} ${s2}`)}</p>
+<p class="s-ans2">${U.alt(U.tx(esc, s3), esc(U.usdTextK(`Plans start at ${P$(lowPlan)} for ${lowPlan.name}. Clients outside India pay in US dollars.`)))} THV is based in Ahmedabad, Gujarat, and works with businesses across India and abroad, online and on WhatsApp.</p>
+<div class="cursw-row l">${U.sw()}</div>
+<div class="s-cg">
+<div class="s-cbox s-in"><h3><i class="bi bi-check2-circle" aria-hidden="true"></i> In the ${esc(rec.name)} price</h3><p class="s-big">${mp(rec)} <small>${GT('plus 18% GST', '')}</small></p><ul>
+<li>${esc(rec.pages)}, ${esc(readyIn(rec))}</li><li>${rec.rounds} round${rec.rounds > 1 ? 's' : ''} of changes before it goes live</li>${feats.filter(f => !/rounds? of changes/i.test(f)).map(f => `<li>${esc(f)}</li>`).join('')}</ul></div>
+<div class="s-cbox s-ex"><h3><i class="bi bi-plus-circle" aria-hidden="true"></i> Extra, only if you need it</h3><ul>
+<li><b>Domain name:</b> from ${A$m('domain')} a year, bought in your name</li>
+<li><b>Hosting with SSL:</b> ${U.m(rec.host, hostKey(rec))} a year</li>
+<li><b>Yearly maintenance:</b> ${U.m(rec.amc, amcKey(rec))} a year, optional</li>
+<li><b>Business email setup:</b> ${A$m('email')}; mailboxes are billed by the email provider</li>
+<li>${styleLine(rec)}</li>
+<li><b>Add-ons</b> such as ${esc(andList(adds.slice(0, 3).map(k => addon(k)).filter(Boolean).map(a => a.name)))}, priced below</li></ul></div>
+</div>
+<p class="s-fy"><i class="bi bi-calendar3" aria-hidden="true"></i> <span>${U.tx(esc, `First year with a domain and hosting: from ${U.mk(fyInr, fyUsd, `plan.${rec.key}+addon.domain+${hostKey(rec)}`)} plus 18% GST. After that, from ${U.mk(keepInr, keepUsd, `addon.domain+${hostKey(rec)}`)} a year to keep it online.`)}</span></p>
+<h3 class="s-h3">Compared with a freelancer or an agency</h3>
+<div class="s-cmpg">
+<div class="s-cmp"><p class="s-cmpn">${esc(M.freelancer.name)}</p><p class="s-cmpr">${esc(SEO.marketRange('freelancer'))}</p><p>Price and scope vary. Ask what is included, and the yearly costs, in writing.</p></div>
+<div class="s-cmp"><p class="s-cmpn">${esc(M.agency.name)}</p><p class="s-cmpr">${esc(SEO.marketRange('agency'))}</p><p>More people and process, usually a bigger budget and a longer timeline.</p></div>
+<div class="s-cmp s-cmpt"><p class="s-cmpn">THV ${esc(rec.name)}</p><p class="s-cmpr">${mp(rec)}${GT(' plus GST')}</p><p>One fixed published price, the same for every customer.</p></div>
+</div>
+<p class="s-fine">Approximate ranges for a small business website in India; they vary with city and scope.${U.only('usd', ' Freelancer and agency ranges are typical costs in India, in rupees.')} <a href="/compare">How THV compares</a> · <a href="website-cost.html">What a website costs in India</a></p>
+<h3 class="s-h3">Pages ${esc(an)} website usually needs</h3>
+<ul class="s-pages">${PG.map(([n, t]) => `<li><b>${esc(n)}</b><span>${esc(t)}</span></li>`).join('')}</ul>
+<h3 class="s-h3">Questions people ask about ${esc(I.name)} websites</h3>
+<div class="s-faq">${faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${U.tx(esc, a)}</p></details>`).join('')}</div>
+</div></section>`;
+    const row = { slug: I.slug, name: I.name, group: g, rec, url: `${SEO.WWW}/websites/${I.slug}`, answer: U.plain(`${s1} ${s2} ${s3}`), pages: PG.map(([n]) => n).join(', ') };
+    return { html, faqs, row };
+  }
+  const A$m = k => U.m(addon(k).price, 'addon.' + k);
+  const summary = [];
+
   function landing(I) {
     const g = groupOf(I.slug), who = WHO[g] || 'customers';
-    const [recKey, altKey] = PLAN_SLUG[I.slug] || PLAN_GROUP[g] || ['starterplus', 'starterpro'];
+    const [recKey, altKey] = recOf(I);
     const rec = plan(recKey), alt = plan(altKey);
+    const C = costOf(I); summary.push(C.row);
     const K = kit(KIT[I.slug] || KIT_GROUP[g]);
     const adds = (ADD_SLUG[I.slug] || ADD_GROUP[g] || ['gbp', 'reviews', 'wa']).map(addon).filter(Boolean);
     const sig = I.sig || {};
@@ -156,10 +266,6 @@ ${D.plans.map(p => `<div class="s-pr${p.key === recKey ? ' s-rec' : ''}" role="r
     const faqs = [
       ...(sig.title ? [[`Will my website have a tool like the "${sig.kick}" on the samples?`, `It can. The samples show "${sig.title}". ${(sig.sub || '').trim()} We can build a tool like this for your business and confirm the setup and any extra cost in your written quotation.`.replace(/\s+/g, ' ')]] : []),
       ...own,
-      [`Will my website have a page for each of my services?`, `Plans from ${plan('starterplus').name} include a services page, and ${plan('essential').name} and above give each main service its own page. For ${I.name}, that can mean pages such as ${svc.slice(0, 3).map(s => s[0]).join(', ')}.`],
-      [`How much does a website for my ${I.name} business cost?`, `Plans start at ${U.mk(LOW, 'plan.' + lowPlan.key)} plus 18% GST for ${lowPlan.name}. For ${I.name} we usually suggest ${rec.name} at ${U.mk(rec.price, 'plan.' + rec.key)} plus GST. Plan prices do not include hosting, domain, business email or add-ons, and the final price is in your written quotation.`],
-      [`How long will it take?`, `${rec.name} is usually ready in ${rec.days} once we have your text and photos. ${alt.name} takes ${lc(alt.days)}.`],
-      [`Is hosting included?`, `No. Hosting and SSL is an add-on at ${U.mk(rec.host, 'plan.' + (rec.group === 'small' ? D.plans.find(p => p.group === 'small') : D.plans.find(p => p.group === 'business')).key + '.host')} a year on ${rec.name}. The domain name is from ${U.mk(addon('domain').price, 'addon.domain')} a year and business email setup is ${U.mk(addon('email').price, 'addon.email')}, with mailboxes billed by the provider.`],
       [`Who will own my website and domain?`, `Your domain is bought in your name. Ownership and licence of the website we build are set out in your written quotation, so you know exactly what is yours before you pay.`],
       [`Will a website get me more ${who}?`, `A clear website can help ${who} find you, trust you and contact you. We set up the search basics, but nobody can promise rankings, traffic or sales, and we do not.`]
     ];
@@ -186,7 +292,9 @@ ${['basic', 'mid', 'enterprise'].map(lv => `<a class="s-lv" href="${sample(lv)}"
 <p class="s-tiny">Sample brand, reviews and figures are fictional.</p></div>
 </div></div></section>
 
-<section class="s-sec"><div class="w">
+${C.html}
+
+<section class="s-sec s-soft"><div class="w">
 <p class="s-eyb">What your website will have</p>
 <h2>Built for ${esc(I.name)}</h2>
 <p class="lead">Every business is different, so we start from your services and your ${esc(who)}. Here is what the ${esc(I.name)} samples include, using the services of a typical business in ${esc(I.city)}.</p>
@@ -200,7 +308,7 @@ ${sig.title ? `<div class="s-sig"><span class="s-sigi"><i class="bi bi-stars"></
 </ul></div>
 </div></section>
 
-<section class="s-sec s-soft"><div class="w">
+<section class="s-sec"><div class="w">
 <p class="s-eyb">Recommended for ${esc(I.name)}</p>
 <h2>Our suggestion: ${esc(rec.name)}</h2>
 <div class="cursw-row l">${U.sw()}</div>
@@ -211,13 +319,13 @@ ${sig.title ? `<div class="s-sig"><span class="s-sigi"><i class="bi bi-stars"></
 <a class="hb pri" href="/pricing?plan=${rec.key}&i=${I.slug}#quote">Get a quote for ${esc(rec.name)}</a></div>
 ${K ? `<div class="s-plan s-kit"><p class="s-tagx">Bundle</p><h3><i class="bi ${esc(K.icon)}"></i> ${esc(K.name)}</h3><p class="s-big">${U.m(K.price, 'kit.' + K.key)} <small>${GT('plus 18% GST', '')}</small></p><p class="s-meta">${esc(K.best)}</p>
 <ul><li><i class="bi bi-check-lg"></i>${esc(plan(K.plan).name)} website</li>${K.adds.map(k => `<li><i class="bi bi-check-lg"></i>${esc(addon(k).name)}</li>`).join('')}</ul>
-${kitWorth > K.price ? `<p class="s-meta">Bought separately: ${U.m(kitWorth, kitWorthU)}${GT(' plus GST')}.</p>` : ''}<a class="hb pri" href="/pricing?kit=${K.key}&i=${I.slug}#quote">Choose this bundle</a> <a class="hb line" href="/pricing#bundles">See all bundles</a></div>` : ''}
+${kitWorth > K.price ? `<p class="s-meta">Bought separately: ${U.m(kitWorth, kitWorthU, ['plan.' + K.plan, ...K.adds.filter(k => typeof addon(k).price === 'number').map(k => 'addon.' + k)].join('+'))}${GT(' plus GST')}.</p>` : ''}<a class="hb pri" href="/pricing?kit=${K.key}&i=${I.slug}#quote">Choose this bundle</a> <a class="hb line" href="/pricing#bundles">See all bundles</a></div>` : ''}
 </div>
 <h3 class="s-h3">Add-ons for ${esc(I.name)}</h3>
-<div class="s-adds">${adds.map(a => { const minNote = a.o.min && planIdx(a.o.min) > planIdx(recKey) ? ` Available from ${plan(a.o.min).name}.` : ''; const free = a.o.free && planIdx(recKey) >= planIdx(a.o.free) ? ` Free with ${rec.name}.` : ''; return `<div class="s-add"><i class="bi ${esc(a.icon)}"></i><div><h4>${esc(a.name)}</h4><p>${esc((WHY[a.key] || (() => a.desc))(who) + minNote + free)}</p><p class="s-ap">${addPrice(a, rec)}${GT(' plus GST')}${a.o.note ? `. ${/₹/.test(a.o.note) ? U.alt(esc(a.o.note), esc(U.note(a.key, a.o.note))) : esc(a.o.note)}` : ''}</p></div></div>`; }).join('')}</div>
+<div class="s-adds">${adds.map(a => { const minNote = a.o.min && planIdx(a.o.min) > planIdx(recKey) ? ` Available from ${plan(a.o.min).name}.` : ''; const free = a.o.free && planIdx(recKey) >= planIdx(a.o.free) ? ` Free with ${rec.name}.` : ''; return `<div class="s-add"><i class="bi ${esc(a.icon)}"></i><div><h4>${esc(a.name)}</h4><p>${esc((WHY[a.key] || (() => a.desc))(who) + minNote + free)}</p><p class="s-ap">${addPrice(a, rec)}${GT(' plus GST')}${a.o.note ? `. ${/₹/.test(a.o.note) ? U.noteAlt(esc, a.key, a.o.note) : esc(a.o.note)}` : ''}</p></div></div>`; }).join('')}</div>
 </div></section>
 
-<section class="s-sec"><div class="w">
+<section class="s-sec s-soft"><div class="w">
 <p class="s-eyb">Fixed prices</p>
 <h2>All website plans</h2>
 <p class="lead">The same fixed prices for every business. Pick a plan that fits your business today and add more later.</p>
@@ -225,24 +333,24 @@ ${kitWorth > K.price ? `<p class="s-meta">Bought separately: ${U.m(kitWorth, kit
 ${pricingTable(recKey)}
 </div></section>
 
-<section class="s-sec s-soft"><div class="w s-fq">
+<section class="s-sec"><div class="w s-fq">
 <div><p class="s-eyb">Questions</p><h2>${esc(I.name)} website FAQ</h2><p class="lead">Still unsure? Ask us on WhatsApp and we reply within working hours.</p></div>
 <div class="s-faq">${faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${own.some(o => o[1] === a) ? esc(a) : U.tx(esc, a)}</p></details>`).join('')}</div>
 </div></section>
 
-${rel.length ? `<section class="s-sec"><div class="w"><p class="s-eyb">More ${esc(g)} websites</p><h2>Related industries</h2><div class="s-rel">${rel.map(x => { const R = ready[x.slug]; return `<a href="${x.slug}.html"><i class="bi ${esc(R.icon)}"></i><span><b>${esc(x.name)}</b><small>${esc(R.sig && R.sig.kick ? R.sig.kick : R.tagline)}</small></span></a>`; }).join('')}</div><p class="s-more"><a href="index.html">See all ${D.industries.length} industries <i class="bi bi-arrow-right"></i></a></p></div></section>` : ''}
+${rel.length ? `<section class="s-sec s-soft"><div class="w"><p class="s-eyb">More ${esc(g)} websites</p><h2>Related industries</h2><div class="s-rel">${rel.map(x => { const R = ready[x.slug]; return `<a href="${x.slug}.html"><i class="bi ${esc(R.icon)}"></i><span><b>${esc(x.name)}</b><small>${esc(R.sig && R.sig.kick ? R.sig.kick : R.tagline)}</small></span></a>`; }).join('')}</div><p class="s-more"><a href="index.html">See all ${D.industries.length} industries <i class="bi bi-arrow-right"></i></a></p></div></section>` : ''}
 ${cta(I, `Hi THV, I want a website for my ${I.name} business.`)}`;
 
     const ld = { '@context': 'https://schema.org', '@graph': [
       ORG,
       { '@type': 'Service', '@id': url + '#service', name: `Website design for ${I.name}`, serviceType: 'Website design and development', description: `Websites for ${I.name} businesses in India, with ${svc.slice(0, 3).map(s => s[0]).join(', ')} pages${sig.kick ? ', plus a ' + sig.kick + ' tool' : ''}. Fixed prices plus 18% GST.`, provider: { '@id': SITE + '/#org' }, areaServed: { '@type': 'Country', name: 'India' }, url,
-        offers: D.plans.map(p => ({ '@type': 'Offer', name: `${p.name} website plan`, price: String(p.price), priceCurrency: 'INR', description: `${p.pages}, ${p.days}. Price is plus 18% GST. Hosting, domain, business email and add-ons are extra.`, priceSpecification: { '@type': 'UnitPriceSpecification', price: String(p.price), priceCurrency: 'INR', valueAddedTaxIncluded: false }, url: SITE + '/index.html#pricing' })) },
-      { '@type': 'FAQPage', '@id': url + '#faq', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+        offers: D.plans.map(p => ({ '@type': 'Offer', name: `${p.name} website plan`, price: String(p.price), priceCurrency: 'INR', description: `${p.pages}, ${p.days}. Price is plus 18% GST. Hosting, domain, business email and add-ons are extra.`, priceSpecification: { '@type': 'UnitPriceSpecification', price: String(p.price), priceCurrency: 'INR', valueAddedTaxIncluded: false }, url: SITE + '/pricing' })) },
+      { '@type': 'FAQPage', '@id': url + '#faq', mainEntity: [...C.faqs, ...faqs].map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
       Object.assign({ '@id': url + '#breadcrumb' }, crumbLd([['Home', SITE + '/'], ['Websites by industry', SITE + '/websites/'], [I.name, url]]))
     ] };
 
-    const title = `Website for ${I.name} in India from ${inr(LOW)} + GST · The Harsmit Ventures`;
-    const desc = `${I.name} website with ${svc.slice(0, 3).map(s => s[0]).join(', ')}${sig.kick ? ', a ' + sig.kick + ' tool' : ''} and WhatsApp enquiries. See 3 live samples. Plans from ${inr(LOW)} plus 18% GST.`;
+    const title = `Website for ${I.name} in India: cost and live samples · The Harsmit Ventures`;
+    const desc = `${cap(art(I.name))} ${I.name} website usually costs ${inr(rec.price)} plus GST with our ${rec.name} plan; plans from ${inr(LOW)}. What is included, what is extra, 3 live samples and common questions.`;
     return { path: `websites/${I.slug}.html`, html: shell.page({ title, desc, body, css: ['seo.css'], depth: 1, canonical: url, head: json(ld), script: U.script, image: require('../og.js').industryCard(I.slug), imageAlt: `Website for ${I.name}: a live sample by The Harsmit Ventures` }) };
   }
 
@@ -253,7 +361,7 @@ ${cta(I, `Hi THV, I want a website for my ${I.name} business.`)}`;
 ${crumbs([['Home', '../index.html'], ['Websites by industry', '']])}
 <p class="kick">${all.length} industries · from ${mLOW}${GT(' plus GST')}</p>
 <h1>Websites by industry</h1>
-<p class="s-lead">Pick your industry to see what your website will have, three live samples, the plan we suggest and fixed prices.${GT(' All prices are plus 18% GST.', 'sp')}</p>
+<p class="s-lead">Pick your industry to see what your website will have, what it usually costs, three live samples and the plan we suggest.${GT(' All prices are plus 18% GST.', 'sp')} <a class="s-lk" href="website-cost.html">How much does a website cost in India?</a></p>
 <nav class="s-jump" aria-label="Industry groups">${GROUPS.map(g => `<a href="#${gslug(g)}">${esc(g)}</a>`).join('')}</nav>
 </div></section>
 <section class="s-sec"><div class="w">
@@ -268,12 +376,101 @@ ${cta(null, 'Hi THV, I want to talk about my business website.')}`;
     return { path: 'websites/index.html', html: shell.page({ title: `Business websites for ${all.length} industries in India from ${inr(LOW)} + GST · The Harsmit Ventures`, desc: `Website plans and live samples for ${all.length} industries: shops, clinics, restaurants, schools, factories and more. Fixed prices from ${inr(LOW)} plus 18% GST.`, body, css: ['seo.css'], depth: 1, canonical: url, head: json(ld), script: U.script }) };
   }
 
+  // websites/website-cost.html -> www.theharsmitventures.com/websites/website-cost: the general cost question, answered
+  // from data.js, with the cost for every ready industry (from the cost sections above).
+  function costGuide() {
+    const url = `${SITE}/websites/website-cost.html`;
+    const small = D.plans.filter(p => p.group === 'small'), big = D.plans.filter(p => p.group === 'business');
+    const sp = plan('starterplus'), es = plan('essential'), gr = plan('growth');
+    const HIGH = Math.max(...D.plans.map(p => p.price)), highPlan = D.plans.find(p => p.price === HIGH);
+    const d = addon('domain').price;
+    const fy = p => { const i = p.price + d + p.host, u = U.price(p.price, 'plan.' + p.key) + U.price(d, 'addon.domain') + U.price(p.host, hostKey(p)); return U.mk(i, u, `plan.${p.key}+addon.domain+${hostKey(p)}`); };
+    const s1 = `A business website in India costs ${P$(lowPlan)} to ${P$(highPlan)} plus 18% GST with The Harsmit Ventures, a one-time price for making it, depending on how many pages and features you need.`;
+    const s2 = `Shops, clinics and local services usually fit ${sp.name} at ${P$(sp)}, established firms ${es.name} at ${P$(es)}, and manufacturers, hospitals and schools ${gr.name} at ${P$(gr)}. The domain, hosting and yearly maintenance are extra.`;
+    const sty = D.styleTiers;
+    const faqs = [
+      ['How much does a website cost in India?', `${s1} ${s2} A freelancer usually charges about ${SEO.marketRange('freelancer')} and an agency about ${SEO.marketRange('agency')} for a small business website; these market ranges are approximate.`],
+      ['How much does a small business website cost?', `Our small business plans are ${andList(small.map(p => `${p.name} at ${P$(p)}`))}, each plus 18% GST. They cover ${lc(small[0].pages)} to ${lc(small[small.length - 1].pages)} and are usually ready in ${andList([...new Set(small.map(p => p.days))])}.`],
+      ['Why do website prices vary so much?', `The price depends on the number of pages, who writes the text, how custom the design is, and features such as booking, an online shop, a second language or a content manager. A freelancer, an agency and a fixed-price studio also work in different ways. Ask for the scope, the rounds of changes and the yearly costs in writing.`],
+      ['Is there a monthly fee?', `No. The website itself is a one-time price. To keep it online you pay for hosting with SSL, ${U.mk(small[0].host, hostKey(small[0]))} a year on small business plans and ${U.mk(big[0].host, hostKey(big[0]))} a year on business plans, and for your domain, from ${A$('domain')} a year. Some add-ons, such as CMS, have their own yearly charge. All prices are plus 18% GST.`],
+      ['How much does a website cost in Ahmedabad?', `The same as anywhere else. THV is based in Ahmedabad, Gujarat, and our prices are fixed and the same for every customer in India: from ${P$(lowPlan)} plus 18% GST. We also work with businesses abroad, online, and show their prices in US dollars.`],
+      ['Do I pay everything upfront?', `No. ${D.terms[0]}. The exact scope and price are in your written quotation before you pay.`],
+      ['Does a premium or animated design cost more?', `The ${STD.length} standard design styles are included in every plan. ${sty.approved ? `The Premium and Animated styles add a design charge that depends on the plan, shown on the prices page.` : `The Premium and Animated styles add a design charge, confirmed in your quotation.`} The pages and features stay the same in every style.`],
+      ['Can I start small and add more later?', `Yes. You can start with a small plan and add pages, booking, an online shop, a content manager or a second language later, each at a published price.`]
+    ];
+    const groups = GROUPS.filter(g => summary.some(r => r.group === g));
+    const body = `
+<section class="s-hero"><div class="w">
+${crumbs([['Home', '../index.html'], ['Websites by industry', 'index.html'], ['Website cost', '']])}
+<p class="kick">Website cost guide · updated ${new Date().toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}</p>
+<h1>How much does a website cost in India?</h1>
+<p class="s-lead">${U.tx(esc, `${s1} ${s2}`)}</p>
+<div class="s-btns"><a class="hb gold" href="/pricing#quote"><i class="bi bi-calculator"></i> Get a fixed quote</a><a class="hb s-wa" href="${waLink('Hi THV, I want to know what my website will cost.')}" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> WhatsApp us</a></div>
+</div></section>
+
+<section class="s-sec"><div class="w">
+<p class="s-eyb">Plans</p><h2>Website prices by plan</h2>
+<p class="lead">One fixed price for making the website, the same for every customer.</p>
+<div class="cursw-row l">${U.sw()}</div>
+${pricingTable('')}
+</div></section>
+
+<section class="s-sec s-soft"><div class="w">
+<p class="s-eyb">What is extra</p><h2>What the price does not include</h2>
+<div class="s-cg">
+<div class="s-cbox s-ex"><h3><i class="bi bi-plus-circle" aria-hidden="true"></i> Running costs</h3><ul>
+<li><b>Domain name:</b> from ${A$m('domain')} a year, bought in your name</li>
+<li><b>Hosting with SSL:</b> ${U.m(small[0].host, hostKey(small[0]))} a year on small business plans, ${U.m(big[0].host, hostKey(big[0]))} on business plans</li>
+<li><b>Yearly maintenance:</b> ${U.m(small[0].amc, amcKey(small[0]))} or ${U.m(big[0].amc, amcKey(big[0]))} a year, optional, with up to ${AMC_CHANGES} small changes</li>
+<li><b>Business email setup:</b> ${A$m('email')}; mailboxes are billed by the email provider</li></ul></div>
+<div class="s-cbox s-ex"><h3><i class="bi bi-sliders" aria-hidden="true"></i> Only if you choose them</h3><ul>
+<li>${styleLine(es).replace(/ adds /g, ' adds, on Essential, ')}</li>
+<li><b>Online booking:</b> ${A$m('book')} one-time</li>
+<li><b>Online shop:</b> ${A$m('shop')} one-time, plus the payment gateway at ${A$m('pay')}</li>
+<li><b>Edit it yourself (CMS Edit):</b> ${A$m('cms1')} setup plus ${U.m(addon('cms1').o.yr, 'addon.cms1.yr')} a year</li>
+<li><b>Second language:</b> ${A$m('lang')} a page</li></ul>
+<p class="s-fine"><a href="/pricing#addons">See every add-on and its price</a></p></div>
+</div>
+<h3 class="s-h3">First-year examples</h3>
+<ul class="s-pages">${[sp, es, gr].map(p => `<li><b>${esc(p.name)}</b><span>${U.tx(esc, `${P$(p)} + domain from ${A$('domain')} + hosting ${U.mk(p.host, hostKey(p))} = from ${fy(p)} plus 18% GST in the first year.`)}</span></li>`).join('')}</ul>
+</div></section>
+
+<section class="s-sec"><div class="w">
+<p class="s-eyb">Compared</p><h2>Freelancer, agency or THV</h2>
+<div class="s-cmpg">
+<div class="s-cmp"><p class="s-cmpn">${esc(M.freelancer.name)}</p><p class="s-cmpr">${esc(SEO.marketRange('freelancer'))}</p><p>${esc(M.freelancer.note)}. Price and scope vary; ask what is included in writing.</p></div>
+<div class="s-cmp"><p class="s-cmpn">${esc(M.agency.name)}</p><p class="s-cmpr">${esc(SEO.marketRange('agency'))}</p><p>${esc(M.agency.note)}. More people and process, usually a longer timeline.</p></div>
+<div class="s-cmp s-cmpt"><p class="s-cmpn">THV</p><p class="s-cmpr">${mp(lowPlan)} to ${mp(highPlan)}${GT(' plus GST')}</p><p>One fixed published price for your plan, the same for every customer.</p></div>
+</div>
+<p class="s-fine">Approximate ranges for India from published 2026 cost guides; they vary with city and scope.${U.only('usd', ' Freelancer and agency ranges are typical costs in India, in rupees.')} <a href="/compare">Read the full comparison</a></p>
+</div></section>
+
+<section class="s-sec s-soft"><div class="w">
+<p class="s-eyb">By industry</p><h2>Website cost for your kind of business</h2>
+<p class="lead">The plan we usually suggest for each industry, with its price. Open one to see what is included, the pages it needs and three live samples.</p>
+${groups.map(g => `<div class="s-dg"><h3>${esc(g)}</h3><div class="s-rel s-costl">${summary.filter(r => r.group === g).map(r => `<a href="${r.slug}.html#cost"><span><b>${esc(r.name)}</b><small>${esc(r.rec.name)}: ${mp(r.rec)}</small></span></a>`).join('')}</div></div>`).join('')}
+</div></section>
+
+<section class="s-sec"><div class="w s-fq">
+<div><p class="s-eyb">Questions</p><h2>Website cost questions</h2><p class="lead">Ask us on WhatsApp if your question is not here.</p></div>
+<div class="s-faq">${faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${U.tx(esc, a)}</p></details>`).join('')}</div>
+</div></section>
+${cta(null, 'Hi THV, I want to know what my website will cost.')}`;
+    const ld = { '@context': 'https://schema.org', '@graph': [ORG,
+      { '@type': 'WebPage', '@id': url + '#page', name: 'How much does a website cost in India?', url, description: U.plain(s1), about: { '@id': url + '#service' } },
+      { '@type': 'Service', '@id': url + '#service', name: 'Website design and development', serviceType: 'Website design and development', provider: { '@id': SITE + '/#org' }, areaServed: { '@type': 'Country', name: 'India' }, url,
+        offers: D.plans.map(p => ({ '@type': 'Offer', name: `${p.name} website plan`, price: String(p.price), priceCurrency: 'INR', description: `${p.pages}, ${p.days}. Price is plus 18% GST. Hosting, domain, business email and add-ons are extra.`, priceSpecification: { '@type': 'UnitPriceSpecification', price: String(p.price), priceCurrency: 'INR', valueAddedTaxIncluded: false }, url: SITE + '/pricing' })) },
+      { '@type': 'FAQPage', '@id': url + '#faq', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+      Object.assign({ '@id': url + '#breadcrumb' }, crumbLd([['Home', SITE + '/'], ['Websites by industry', SITE + '/websites/'], ['Website cost', url]]))] };
+    return { path: 'websites/website-cost.html', html: shell.page({ title: `How much does a website cost in India? Prices from ${inr(LOW)} + GST · The Harsmit Ventures`, desc: `A business website costs ${inr(LOW)} to ${inr(HIGH)} plus GST with THV, a one-time price. What is included, what is extra, first-year examples, freelancer and agency ranges, and the cost for ${summary.length} industries.`, body, css: ['seo.css'], depth: 1, canonical: url, head: json(ld), script: U.script }) };
+  }
+
   const today = new Date().toISOString().slice(0, 10);
   const urls = [
     [SITE + '/', '1.0'], [SITE + '/websites/', '0.9'],
     ...all.map(I => [`${SITE}/websites/${I.slug}.html`, '0.8']),
     [SITE + '/pricing', '0.9'],
-    [SITE + '/compare', '0.8'], [SITE + '/care', '0.6'],
+    [SITE + '/websites/website-cost.html', '0.8'], [SITE + '/compare', '0.8'], [SITE + '/care', '0.6'],
     ...['', 'hi/', 'gu/'].flatMap(l => ['', '/google-maps', '/whatsapp-catalogue', '/google-reviews'].map(g => [`${SITE}/${l}guides${g}`, '0.6'])),
     ...['services.html', 'crm.html', 'apps.html', 'whatsapp.html', 'dashboard.html', ...require('../chrome.js').LANGS.filter(l => l.code !== 'en').map(l => l.code + '/index.html')].map(p => [`${SITE}/${p}`, '0.7']),
     ...['privacy.html', 'terms.html', 'disclaimer.html'].map(p => [`${SITE}/${p}`, '0.3'])
@@ -282,5 +479,7 @@ ${cta(null, 'Hi THV, I want to talk about my business website.')}`;
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([u, p]) => `<url><loc>${xe(u)}</loc><lastmod>${today}</lastmod><priority>${p}</priority></url>`).join('\n')}\n</urlset>\n`;
   const robots = `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${SITE}/sitemap.xml\n`;
 
-  return [...all.map(landing), directory(), { path: 'sitemap.xml', html: sitemap }, { path: 'robots.txt', html: robots }];
+  const pages = [...all.map(landing), directory(), costGuide()];
+  module.exports.summary = summary;
+  return [...pages, { path: 'sitemap.xml', html: sitemap }, { path: 'robots.txt', html: robots }];
 };

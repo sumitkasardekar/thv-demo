@@ -43,8 +43,9 @@ function hubPage(ctx, L) {
 <div><p class="kick">${tx(L.hero.kick(list.length, from))}</p><h1>${esc(L.hero.h1)}</h1><p class="hline">${esc(L.hero.line)}</p><p>${tx(L.hero.p(from))}</p>
 <div class="ibtns"><a class="hb wa2" href="${waLink(L.waMain)}" ${extA}><i class="bi bi-whatsapp"></i> ${esc(L.cta.wa)}</a><a class="hb line" href="#prices">${esc(L.hero.prices)}</a></div></div>
 <form class="finder ipick" data-ipick aria-label="${esc(L.pick.h)}"><p class="ipick-h">${esc(L.pick.h)}</p>
-<label class="fd"><span>${esc(L.pick.cat)}</span><select data-cat><option value="">${esc(L.pick.all)}</option>${groups.map(g => `<option value="${esc(g)}">${esc(t(L.groups, g, g))}</option>`).join('')}</select></label>
+<label class="fd"><span>${esc(L.pick.cat)}</span><select data-cat><option value="">${esc(L.pick.all)} (${list.length})</option>${groups.map(g => `<option value="${esc(g)}">${esc(t(L.groups, g, g))} (${list.filter(x => x.group === g).length})</option>`).join('')}</select></label>
 <label class="fd"><span>${esc(L.pick.ind)}</span><select data-ind>${opts}</select></label>
+<label class="fd"><span>${esc(L.pick.sty || 'Design style')}</span><select data-sty>${[...new Set(D.styles.map(x => x.tier))].map(tr => `<optgroup label="${esc((D.styleTiers[tr] || {}).name || tr)}">${D.styles.filter(x => x.tier === tr).map(x => `<option value="${x.key}">${esc(x.name)}</option>`).join('')}</optgroup>`).join('')}</select></label>
 <label class="fd"><span>${esc(L.pick.lvl)}</span><select data-lvl>${Object.keys(D.levels).map(l => `<option value="${l}">${lvName(l)}</option>`).join('')}</select></label>
 <a class="hb gold" data-go href="../${first}/basic/index.html">${esc(L.pick.go)} <i class="bi bi-box-arrow-up-right"></i></a>
 <p class="ipnote"><i class="bi bi-info-circle"></i> ${esc(L.pick.note)}</p>
@@ -69,7 +70,7 @@ function hubPage(ctx, L) {
     if (!L.plans[p.key]) warn(`${L.code}: plan ${p.key} not translated`);
     const tag = p.tag ? (T.tag || p.tag) : '';
     return `<article class="plan${tag ? ' hot' : ''}">${tag ? `<p class="ptag">${esc(tag)}</p>` : ''}<h3>${esc(p.name)}</h3><p class="best">${esc(T.best || p.best)}</p>
-<p class="amt">${U.m(p.price, 'plan.' + p.key)}<small>${U.tax(' + GST', 'i')}</small></p><p class="gst">${U.alt(esc(L.pricing.withGst(inr(Math.round(p.price * 1.18)))), esc(UW.oneTime) + U.tax('', 'sp'))}</p><p class="excl"><i class="bi bi-info-circle"></i> ${esc(L.pricing.planExcl)}</p>
+<p class="amt">${U.m(p.price, 'plan.' + p.key)}<small>${U.tax(' + GST', 'i')}</small></p><p class="gst">${U.alt(esc(L.pricing.withGst('\uE010')).replace('\uE010', U.pin(p.price, 'plan.' + p.key, 1.18)), esc(UW.oneTime) + U.tax('', 'sp'))}</p><p class="excl"><i class="bi bi-info-circle"></i> ${esc(L.pricing.planExcl)}</p>
 <ul class="meta"><li><i class="bi bi-files"></i>${esc(T.pages || p.pages)}</li><li><i class="bi bi-calendar3"></i>${esc(T.days || p.days)}</li></ul>
 <ul class="feat">${(T.features || p.features).map(f => `<li><i class="bi bi-check2"></i>${esc(f)}</li>`).join('')}</ul>
 <div class="pbtn"><a class="hb ${tag ? 'gold' : 'pri'}" href="${waLink(L.pricing.waPlan(p.name, inr(p.price)))}" ${extA}><i class="bi bi-whatsapp"></i> ${esc(L.pricing.ask)}</a></div></article>`;
@@ -88,7 +89,7 @@ ${U.taxBox(esc, undefined, UW)}
   const adName = k => { const T = L.addons.items[k]; if (!T) warn(`${L.code}: add-on ${k} not translated`); return T ? T[0] : (AD[k] ? AD[k][2] : k); };
   const kits = `<section class="ikits" id="kits"><div class="w"><h2>${esc(L.kits.h)}</h2><p class="lead">${esc(L.kits.lead)}</p><div class="kgrid">${D.kits.map(k => {
     const pl = P[k.plan], worth = pl.price + k.adds.reduce((s, a) => s + (AD[a] && typeof AD[a][4] === 'number' ? AD[a][4] : 0), 0);
-    return `<article class="kit"><span class="kic" aria-hidden="true"><i class="bi ${k.icon}"></i></span><h3>${esc(k.name)}</h3><p class="kbest">${esc(t(L.kits.items, k.key, k.best))}</p><p class="amt">${U.m(k.price, 'kit.' + k.key)}<small>${U.tax(' + GST', 'i')}</small></p>${worth > k.price ? `<p class="kworth">${tx(L.kits.worth(U.mk(worth, U.price(pl.price, 'plan.' + pl.key) + k.adds.reduce((s, a) => s + (AD[a] && typeof AD[a][4] === 'number' ? U.price(AD[a][4], 'addon.' + a) : 0), 0))))}</p>` : ''}<p class="kincl">${esc(L.kits.incl)}</p><ul class="feat">${[L.kits.plan(pl.name), ...k.adds.map(adName)].map(x => `<li><i class="bi bi-check2"></i>${esc(x)}</li>`).join('')}</ul><a class="hb line" href="${waLink(L.kits.waKit(k.name, inr(k.price)))}" ${extA}><i class="bi bi-whatsapp"></i> ${esc(L.pricing.ask)}</a></article>`;
+    return `<article class="kit"><span class="kic" aria-hidden="true"><i class="bi ${k.icon}"></i></span><h3>${esc(k.name)}</h3><p class="kbest">${esc(t(L.kits.items, k.key, k.best))}</p><p class="amt">${U.m(k.price, 'kit.' + k.key)}<small>${U.tax(' + GST', 'i')}</small></p>${worth > k.price ? `<p class="kworth">${tx(L.kits.worth(U.mk(worth, U.price(pl.price, 'plan.' + pl.key) + k.adds.reduce((s, a) => s + (AD[a] && typeof AD[a][4] === 'number' ? U.price(AD[a][4], 'addon.' + a) : 0), 0), ['plan.' + pl.key, ...k.adds.filter(a => AD[a] && typeof AD[a][4] === 'number').map(a => 'addon.' + a)].join('+'))))}</p>` : ''}<p class="kincl">${esc(L.kits.incl)}</p><ul class="feat">${[L.kits.plan(pl.name), ...k.adds.map(adName)].map(x => `<li><i class="bi bi-check2"></i>${esc(x)}</li>`).join('')}</ul><a class="hb line" href="${waLink(L.kits.waKit(k.name, inr(k.price)))}" ${extA}><i class="bi bi-whatsapp"></i> ${esc(L.pricing.ask)}</a></article>`;
   }).join('')}</div><p class="small">${tx(L.kits.note)}</p></div></section>`;
 
   // Add-on price list, grouped like the English quote builder.
@@ -106,22 +107,24 @@ ${U.taxBox(esc, undefined, UW)}
     if (o.note && T[2] === undefined) warn(`${L.code}: note for add-on ${k} not translated`);
     let note = T[2] !== undefined ? T[2] : o.note;
     if (typeof note === 'function') note = note(inr(price));
-    const noteHtml = note && /₹/.test(note) ? U.alt(esc(note), esc(U.note(k, note))) : note ? tx(note) : '';
+    const noteHtml = note && /₹/.test(note) ? U.noteAlt(esc, k, note) : note ? tx(note) : '';
     return `<li class="iad"><span class="iaic" aria-hidden="true"><i class="bi ${ic}"></i></span><div><h4>${esc(T[0])}</h4><p>${esc(T[1])}</p>${note ? `<p class="inote"><i class="bi bi-info-circle"></i> ${noteHtml}</p>` : ''}${o.min && P[o.min] ? `<p class="ineed">${esc(L.addons.min(P[o.min].name))}</p>` : ''}</div><p class="iap">${esc(addonPrice(a))}</p></li>`;
   };
   const seen = new Set();
-  const grouped = D.addonGroups.map(([g, keys]) => { keys.forEach(k => seen.add(k)); return [t(L.addons.groups, g, g), keys.filter(k => AD[k]).map(k => AD[k])]; });
-  const rest = D.addons.filter(a => !seen.has(a[0]));
+  const grouped = D.addonGroups.map(([g, keys]) => { keys.forEach(k => seen.add(k)); return [t(L.addons.groups, g, g), keys.filter(k => AD[k] && !(AD[k][6] || {}).proposed).map(k => AD[k])]; });
+  // Add-ons with a proposed price (data.js `proposed: 1`) are left out of translated pages until the price is approved.
+  const rest = D.addons.filter(a => !seen.has(a[0]) && !(a[6] || {}).proposed);
   if (rest.length) grouped.push(['+', rest]);
   const addons = `<section class="iadds" id="addons"><div class="w"><h2>${esc(L.addons.h)}</h2><p class="lead">${tx(L.addons.lead)}</p><div class="iagrid">${grouped.map(([g, arr]) => `<div class="iag"><h3>${esc(g)}</h3><ul>${arr.map(addonRow).join('')}</ul></div>`).join('')}</div></div></section>`;
 
   const cta = `<section class="icta"><div class="w"><div class="ictab"><div><h2>${esc(L.cta.h)}</h2><p>${esc(L.cta.p)}</p></div><div class="ibtns"><a class="hb wa2" href="${waLink(L.waMain)}" ${extA}><i class="bi bi-whatsapp"></i> ${esc(L.cta.wa)}</a><a class="hb gold" href="../index.html#quote" hreflang="en">${esc(L.cta.quote)} <i class="bi bi-arrow-right"></i></a></div><p class="small">${tx(L.cta.quoteNote)} ${tx(L.foot)}</p></div></div></section>`;
 
-  const script = `<script>{const $=s=>document.querySelector(s),cat=$('[data-cat]'),ind=$('[data-ind]'),lvl=$('[data-lvl]'),go=$('[data-go]');
+  const script = `<script>{const $=s=>document.querySelector(s),cat=$('[data-cat]'),ind=$('[data-ind]'),lvl=$('[data-lvl]'),sty=$('[data-sty]'),go=$('[data-go]'),STK=${JSON.stringify(D.styles.map(x => x.key))};
 const all=[...ind.querySelectorAll('option')].map(o=>({v:o.value,t:o.textContent,g:o.parentNode.dataset.g,gl:o.parentNode.label}));
-function upd(){if(!ind.value)return;const LU={basic:'essential',mid:'growth',enterprise:'enterprise'};go.href='__SAMPLES__/'+ind.value+'/'+LU[lvl.value];document.querySelectorAll('[data-lvopen]').forEach(a=>a.href='__SAMPLES__/'+ind.value+'/'+(LU[a.dataset.lvopen]||a.dataset.lvopen))}
+function upd(){if(!ind.value)return;const LU={basic:'essential',mid:'growth',enterprise:'enterprise'},q='?style='+sty.value;try{localStorage.setItem('thvStyle',sty.value)}catch(e){}go.href='__SAMPLES__/'+ind.value+'/'+LU[lvl.value]+q;document.querySelectorAll('[data-lvopen]').forEach(a=>a.href='__SAMPLES__/'+ind.value+'/'+(LU[a.dataset.lvopen]||a.dataset.lvopen)+q)}
+try{const s0=localStorage.getItem('thvStyle');if(STK.includes(s0))sty.value=s0}catch(e){}
 function fill(){const g=cat.value,keep=ind.value;ind.innerHTML='';[...new Set(all.map(a=>a.g))].filter(x=>!g||x===g).forEach(x=>{const og=document.createElement('optgroup');og.label=all.find(a=>a.g===x).gl;og.dataset.g=x;all.filter(a=>a.g===x).forEach(a=>og.append(new Option(a.t,a.v)));ind.append(og)});if(all.some(a=>a.v===keep&&(!g||a.g===g)))ind.value=keep;upd()}
-cat.addEventListener('change',fill);ind.addEventListener('change',upd);lvl.addEventListener('change',upd);$('[data-ipick]').addEventListener('submit',e=>e.preventDefault());upd()}</script>`;
+cat.addEventListener('change',fill);ind.addEventListener('change',upd);lvl.addEventListener('change',upd);sty.addEventListener('change',upd);$('[data-ipick]').addEventListener('submit',e=>e.preventDefault());upd()}</script>`;
 
   const site = D.site.replace(/\/$/, '');
   const SEO = require('../websites-seo.js'), FAQ = SEO.faq(D, L.faq, true);

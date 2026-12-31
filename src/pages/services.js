@@ -44,7 +44,7 @@ module.exports = ctx => {
 <h3>${esc(name)}</h3>
 <p class="sv-desc">${esc(desc)}</p>
 <p class="sv-price"><b>${p.main}</b><span>${esc(p.sub)}</span></p>
-${o.note ? `<p class="sv-note"><i class="bi bi-info-circle" aria-hidden="true"></i> ${/₹/.test(o.note) ? U.alt(esc(o.note), esc(U.note(key, o.note))) : esc(o.note)}</p>` : ''}
+${o.note ? `<p class="sv-note"><i class="bi bi-info-circle" aria-hidden="true"></i> ${/₹/.test(o.note) ? U.noteAlt(esc, key, o.note) : esc(o.note)}</p>` : ''}
 ${href ? `<a class="hb line sv-demo" href="${esc(href)}" aria-label="Try the ${esc(name)} demo"><i class="bi bi-play-circle" aria-hidden="true"></i> Try the demo</a>` : ''}
 </article>`;
   };

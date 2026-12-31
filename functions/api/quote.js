@@ -27,7 +27,8 @@ export const MIN_AGE_MS = 3000;
 export const MAX_AGE_MS = 3 * 60 * 60 * 1000;
 const RATE = { post: { max: 5, windowMs: 10 * 60 * 1000 }, get: { max: 30, windowMs: 10 * 60 * 1000 } };
 import { adminMail, customerMail } from './quote-mail.js';
-import { USD } from './usd-config.js';
+import { USD, STYLES, ADDONS } from './usd-config.js';
+import { livePrices, ADDON_NAMES } from './price-rule.js';
 const THV = { phone: '+91 97121 88122', email: 'support@theharsmitventures.com', wa: 'https://wa.me/919712188122' };
 export const CUSTOMER_PER_DAY = 2;
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
@@ -81,6 +82,69 @@ export function cleanItems(d) {
   const num = v => (Number.isFinite(Number(v)) && Number(v) >= 0 && Number(v) < 1e9 ? Number(v) : null);
   const totals = t && num(t.sub) !== null && num(t.gst) !== null && num(t.total) !== null ? { sub: num(t.sub), gst: num(t.gst), total: num(t.total), year: num(t.year) || 0 } : null;
   return { items, totals };
+}
+// The design style (data.js styles, copied into usd-config.js by build.js). Only a style key from the list is accepted;
+// its tier comes from the list, never from the form. The design charge is worked out here from the price list, for the
+// plan (or the bundle's plan) and currency, and compared with the line the form showed, the same way the other amounts
+// are passed through as shown: a difference is flagged to the team in their email, never shown to the visitor.
+export function checkStyle(d, currency, items, cfg = STYLES) {
+  const key = String(d.styleKey ?? '').trim(), s = cfg.styles[key];
+  if (!s) return null;
+  const tier = s.tier, T = cfg.tiers[tier] || { name: tier, inr: {}, usd: {} };
+  const kitPlan = cfg.kits[String(d.kitKey ?? '')];
+  const plan = kitPlan || (Object.prototype.hasOwnProperty.call(T.inr, String(d.planKey ?? '')) ? String(d.planKey) : '');
+  const paid = tier !== 'standard';
+  // Approved per plan when the owner's saved changes are applied (liveConfig, T.ok), else the one switch in data.js.
+  const approved = T.ok && plan && T.ok[plan] != null ? !!T.ok[plan] : !!cfg.approved;
+  const expected = paid && approved && plan ? (currency === 'USD' ? T.usd : T.inr)[plan] || 0 : 0;
+  const line = paid ? items.find(x => x[0].startsWith(T.name + ' (')) : null;
+  const shown = line ? line[1] : 0;
+  const tierSent = String(d.styleTier ?? '').trim();
+  const issues = [];
+  if (tierSent && tierSent !== tier) issues.push('the form said tier "' + tierSent.slice(0, 20) + '"');
+  if (paid && approved && !plan) issues.push('no plan was sent, so the charge could not be checked');
+  if (shown !== expected && !(paid && approved && !plan)) issues.push('the form showed ' + shown + ', the price list says ' + expected);
+  return { key, name: s.name, tier, tierName: T.name, plan, planName: (cfg.plans || {})[plan] || plan, paid, approved, expected, shown, ok: !issues.length, issues };
+}
+// How the style reads in the emails: name, tier and the charge (or that it is confirmed in the quotation).
+export function styleText(st, money, currency = 'INR') {
+  if (!st) return '';
+  if (!st.paid) return st.name + ' (' + st.tierName + ', included in the plan price)';
+  if (!st.approved) return st.name + ' (' + st.tierName + '). Design charge not yet on the price list: confirm it in the quotation';
+  return st.name + ' (' + st.tierName + '). Design charge ' + money(st.expected) + (currency === 'USD' ? '' : ' plus GST') + (st.plan ? ' on the ' + st.planName + ' plan' : '');
+}
+// Add-ons with a proposed price that is not yet approved (data.js addons, proposed: 1, copied into usd-config.js). The form
+// sends their keys in pendingKeys; only keys on the list are kept, names come from the list. The page adds nothing to
+// the total for them, so a quote line for one with an amount above 0 is flagged to the team.
+export function checkAddons(d, items, cfg = ADDONS) {
+  const list = (cfg && cfg.proposed) || {};
+  const keys = [...new Set((Array.isArray(d.pendingKeys) ? d.pendingKeys : []).slice(0, 20).map(k => String(k).trim()))].filter(k => Object.prototype.hasOwnProperty.call(list, k));
+  const names = keys.map(k => list[k]);
+  const issues = Object.values(list).filter(n => items.some(x => x[0].startsWith(n) && x[1] > 0)).map(n => 'the form showed an amount for ' + n + ', which has no approved price yet');
+  return { keys, names, issues, ok: !issues.length };
+}
+// The owner's saved price changes (main website admin, Website prices; read by price-rule.js livePrices()) applied to
+// the style and add-on lists above, so a quote made at the prices the page showed is accepted. lp: livePrices() result.
+export function liveConfig(lp, styles = STYLES, addons = ADDONS, names = ADDON_NAMES) {
+  if (!lp || !lp.changed) return { styles, addons, plans: lp || null };
+  const st = JSON.parse(JSON.stringify(styles));
+  for (const [t, T] of Object.entries(st.tiers)) {
+    T.ok = {};
+    for (const p of Object.keys(T.inr)) { const e = lp.items['style.' + t + '.' + p]; if (e) { T.inr[p] = e.inr; T.usd[p] = e.usd; T.ok[p] = e.approved; } else T.ok[p] = !!st.approved; }
+  }
+  const was = (addons && addons.proposed) || {}, proposed = {};
+  for (const [k, n] of Object.entries(names)) { const e = lp.items['addon.' + k]; if (e ? !e.approved : Object.prototype.hasOwnProperty.call(was, k)) proposed[k] = n; }
+  return { styles: st, addons: { proposed }, plans: lp };
+}
+// The plan or bundle line (the first quote line) against the price list in force (lp = livePrices(), with the owner's
+// saved changes). Like the design charge, a difference is only flagged to the team, never shown to the visitor.
+export function checkPlan(d, currency, items, lp) {
+  const kit = String(d.kitKey ?? ''), plan = String(d.planKey ?? '');
+  const key = kit ? 'kit.' + kit : plan ? 'plan.' + plan : '';
+  const e = lp && key ? lp.items[key] : null;
+  if (!e || !items.length) return { ok: true, issues: [] };
+  const expected = currency === 'USD' ? e.usd : e.inr, shown = items[0][1];
+  return shown === expected ? { ok: true, issues: [], expected } : { ok: false, expected, shown, issues: ['the form showed ' + shown + ' for the ' + (kit ? 'bundle' : 'plan') + ', the price list says ' + expected] };
 }
 export function _resetForTests() { hits.clear(); used.clear(); sentTo.clear(); }
 const clientIp = request => request.headers.get('cf-connecting-ip') || request.headers.get('x-real-ip') || (request.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'unknown';
@@ -171,18 +235,30 @@ export async function onRequestPost({ request, env }) {
   const accept = f.intent === 'accept';
   const link = /^https:\/\/([a-z0-9-]+\.)*theharsmitventures\.com\//.test(f.quoteLink) ? f.quoteLink : '';
   const { items, totals } = cleanItems(d);
+  const mny = n => currency === 'USD' ? '$' + Math.round(n).toLocaleString('en-US') : 'Rs ' + Math.round(n).toLocaleString('en-IN');
+  // The prices in force: the built list with the owner's saved changes (falls back to the built list in about 2 s).
+  const lp = await livePrices();
+  const LC = liveConfig(lp);
+  const st = checkStyle(d, currency, items, LC.styles);
+  const styleLine = st ? styleText(st, mny, currency) : f.style;
+  const styleCheck = st && !st.ok ? 'CHECK: ' + st.issues.join('; ') + '. Quote from the price list.' : '';
+  const pc = checkPlan(d, currency, items, lp);
+  const planCheck = pc.ok ? '' : 'CHECK: ' + pc.issues.join('; ') + '. Quote from the price list.';
+  const pa = checkAddons(d, items, LC.addons);
+  const pendingLine = pa.names.length ? pa.names.join(', ') + ': price not yet on the price list, confirm it in the quotation' : '';
+  const pendingCheck = pa.ok ? '' : 'CHECK: ' + pa.issues.join('; ') + '. Quote from the price list.';
   const rows = [
     ['Request', accept ? 'ACCEPTED the proposal: call to confirm, then send the 70% advance request' : 'Call to discuss'],
     ['Currency', currency === 'USD' ? 'US dollars (client outside India)' : 'Indian rupees'],
     ['Name', f.name], ['Business', f.business], ['Mobile', phoneShown], ['Email', f.email], ['City', f.city],
-    ['Industry', f.industry], ['Design style', f.style], ['Plan', f.level], ['Proposal no.', f.ref || '-'], ['Add-ons', addons.join('\n') || 'None'], ['Estimate shown', f.estimate || '-'], ['Quote link', link || '-'],
+    ['Industry', f.industry], ['Design style', styleLine || '-'], ...(styleCheck ? [['Design charge check', styleCheck]] : []), ['Plan', f.level], ...(planCheck ? [['Plan price check', planCheck]] : []), ...(pendingLine ? [['Price to confirm', pendingLine]] : []), ...(pendingCheck ? [['Add-on price check', pendingCheck]] : []), ['Proposal no.', f.ref || '-'], ['Add-ons', addons.join('\n') || 'None'], ['Estimate shown', f.estimate || '-'], ['Quote link', link || '-'],
     ['Current website', f.current], ['Domain', f.domainOwned], ['Call slot asked for', f.callTime], ['Notes', f.notes || '-'],
     ['Consent to be contacted', 'Yes, given ' + consentAt + (notice ? ' (Privacy Notice of ' + notice + ')' : '')],
     ['Offers and updates', marketing ? 'Yes, opted in' : 'No, do not send offers'],
   ];
   const text = rows.map(([k, v]) => `${k}: ${v}`).join('\n');
   const q = {
-    accept, currency, name: f.name, business: f.business, digits, dial, phoneShown, email: f.email, city: f.city, industry: f.industry, style: f.style,
+    accept, currency, name: f.name, business: f.business, digits, dial, phoneShown, email: f.email, city: f.city, industry: f.industry, style: styleLine, styleCheck, planCheck, styleName: st ? st.name + ' (' + st.tierName + ')' : '', styleNote: st && st.paid && !st.approved ? 'The design charge for ' + st.tierName + ' is confirmed in your written quotation.' : '', pending: pendingLine, pendingCheck, pendingNote: pa.names.length ? 'The price for ' + pa.names.join(', ') + ' is confirmed in your written quotation.' : '',
     level: f.level, ref: f.ref, items, totals, link, current: f.current, domainOwned: f.domainOwned, callTime: f.callTime,
     notes: f.notes, marketing, page: f.page, when: consentAt,
     consentLine: 'Consent to be contacted: yes, given ' + consentAt + (notice ? ' (Privacy Notice of ' + notice + ')' : '') + '.',
@@ -210,7 +286,7 @@ export async function onRequestPost({ request, env }) {
   let copied = false;
   if (customerAllowed(f.email)) {
     const money = n => currency === 'USD' ? 'USD ' + Math.round(n).toLocaleString('en-US') : 'Rs ' + Math.round(n).toLocaleString('en-IN');
-    const plainText = [`Thank you, we have your ${accept ? 'acceptance' : 'quote request'}.`, `Proposal number: ${f.ref || '-'}`, `Plan: ${f.level || '-'}`,
+    const plainText = [`Thank you, we have your ${accept ? 'acceptance' : 'quote request'}.`, `Proposal number: ${f.ref || '-'}`, `Plan: ${f.level || '-'}`, ...(q.styleName ? [`Design style: ${q.styleName}`] : []), ...(q.styleNote ? [q.styleNote] : []), ...(q.pendingNote ? [q.pendingNote] : []),
       ...items.map(([n, a, t]) => `${n}${t ? ' (' + t + ')' : ''}: ${money(a)}`),
       totals ? (currency === 'USD' ? `Total: ${money(totals.total)}. ${USD.taxNote}` : `Total with GST: ${money(totals.total)}`) : '', '',
       'What happens next: we call you within 2 working hours on working days.', currency === 'USD' ? `Tax note: ${USD.taxDisclaimer} ${USD.taxDisclaimerLine}` : '', `The Harsmit Ventures, ${THV.phone}, ${THV.email}`].filter(x => x !== '').join('\n');

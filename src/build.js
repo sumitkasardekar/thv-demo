@@ -1,6 +1,13 @@
 // THV sample-website engine: node build.js  ->  ../dist
 const fs = require('fs'), path = require('path');
 const D = require('./data.js');
+// Optional: bake the owner's saved price changes (main website admin, Website prices) into this build. Off unless
+// THV_PRICE_OVERRIDES_URL is set to the Supabase project URL (see README.md and src/prices.js).
+if (process.env.THV_PRICE_OVERRIDES_URL) {
+  const PR = require('./prices.js');
+  const log = PR.bake(PR.readOverridesSync(process.env.THV_PRICE_OVERRIDES_URL));
+  console.log(`saved price changes baked in: ${log.length ? '\n  ' + log.join('\n  ') : 'none'}`);
+}
 const OG = require('./og.js');
 const OUT = process.env.THV_OUT || path.join(__dirname, '..', 'dist');
 // Bold style is dark: its accent is lifted towards white until it reads at 4.5:1 or more as text on the darkest
@@ -23,7 +30,7 @@ const boldButton = hex => {
 };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // Price and tax markers from src/usd.js (mk, tk) become switching spans in page text and rupee prices elsewhere.
-const wr = (f, s) => { fs.mkdirSync(path.dirname(f), { recursive: true }); if (typeof s === 'string') { s = require('./usd.js').unmark(s); if (/[\uE000-\uE005]/.test(s)) throw new Error('price marker left in ' + f); } fs.writeFileSync(f, safeGuard(f, s)); };
+const wr = (f, s) => { fs.mkdirSync(path.dirname(f), { recursive: true }); if (typeof s === 'string') { s = require('./usd.js').unmark(s); if (/[\uE000-\uE007]/.test(s)) throw new Error('price marker left in ' + f); } fs.writeFileSync(f, safeGuard(f, s)); };
 // ---------- insurance safe mode (see D.safeMode in data.js) ----------
 const SAFE = I => D.safeMode.industries.includes(I.slug);
 const SAFE_NOTE = 'Enquiries are switched off on this sample. It is a made-up insurance office shown only for its design, and the phone number on it is not real.';
@@ -59,7 +66,23 @@ const LV = ['basic', 'mid', 'enterprise'];
 // Sample addresses use the plan names customers see: /clinic/essential, /clinic/growth, /clinic/enterprise.
 // The keys above stay as they are inside the code. Old /clinic/basic and /clinic/mid links 308 to the new ones (vercel.json).
 const LVURL = { basic: 'essential', mid: 'growth', enterprise: 'enterprise' };
-const STY = [['classic', 'Classic'], ['modern', 'Modern'], ['bold', 'Bold']];
+// Design styles come from D.styles (data.js). STY keeps the [key, name] pairs the hub expects.
+const STY = D.styles.map(st => [st.key, st.name]);
+const STYKEYS = D.styles.map(st => st.key);
+// Dark styles get every Bold dark-mode rule (accent lifted for 4.5:1 text, light text on dark surfaces): the sample
+// stylesheets are written once for html[data-style=bold] and widened to these keys when copied to dist (see below).
+const DARK = ['bold', 'tech'];
+// Extra Google fonts per style, loaded by the head script only when that style is in use (styles.css uses them).
+const STYFONT = { minimal: 'Inter:wght@300;400;500', corporate: 'IBM+Plex+Sans:wght@500;600;700', warm: 'Nunito:wght@700;800;900', elegant: 'Cormorant+Garamond:wght@500;600;700', editorial: 'Playfair+Display:ital,wght@0,700;0,900;1,400;1,700', motion: 'Sora:wght@600;700;800', tech: 'Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500' };
+// Head script: ?style= or the saved style (any D.styles key) is applied before the page paints, and its font loaded.
+const STYHEAD = `<script>try{const r=document.documentElement,K=${JSON.stringify(STYKEYS)},F=${JSON.stringify(STYFONT)},q=new URLSearchParams(location.search).get("style");if(K.includes(q))localStorage.setItem("thvStyle",q);const v=localStorage.getItem("thvStyle");if(K.includes(v))r.dataset.style=v;window.thvStyleFont=function(s){if(!F[s]||document.getElementById("stf-"+s))return;const l=document.createElement("link");l.rel="stylesheet";l.id="stf-"+s;l.href="https://fonts.googleapis.com/css2?family="+F[s]+"&display=swap";document.head.appendChild(l)};thvStyleFont(r.dataset.style);if(self!==top)r.classList.add("framed")}catch(e){}</script>`;
+// THV bar style picker: one button that opens the styles grouped by tier (D.styleTiers). Each style stays a
+// <button data-style="key">Name</button> so existing code (and the Hindi page swap) keeps working.
+const stylePicker = () => {
+  const cur = D.styles[0];
+  const groups = ['standard', 'premium', 'signature'].map(t => [t, D.styles.filter(st => st.tier === t)]).filter(([, l]) => l.length);
+  return `<div class="stsw" role="group" aria-label="Design style"><button type="button" class="stcur" data-stcur aria-expanded="false" aria-controls="stpop"><i class="bi bi-palette" aria-hidden="true"></i><span class="vh">Design style: </span><span data-stname>${esc(cur.name)}</span><i class="bi bi-chevron-down" aria-hidden="true"></i></button><div class="stpop" id="stpop" data-stpop hidden>${groups.map(([t, l]) => `<p class="stg">${esc(D.styleTiers[t].name)}</p><div class="stgb">${l.map(st => `<button type="button" data-note="${esc(st.note)}" data-style="${st.key}">${esc(st.name)}</button>`).join('')}</div>`).join('')}<p class="stq">Same pages and features in every style.${D.styleTiers.approved ? '' : ' Premium and Animated design charge confirmed in your quotation.'}</p></div></div>`;
+};
 const PAGES = {
   basic: ['home', 'about', 'services', 'contact'],
   mid: ['home', 'about', 'services', 'segments', 'extra', 'faq', 'blog', 'contact'],
@@ -158,22 +181,22 @@ function demoPage(I, lv, k) {
   const want = SAFE(I) ? `../../pricing.html?plan=${LVPLAN[lv]}&i=${I.slug}#quote` : waLink(`Hi THV, I saw the ${I.name} ${L.name} sample website and want a website like this for my business.`);
   const ent = lv === 'enterprise';
   const chat = ent ? `<script type="application/json" id="chatdata">${JSON.stringify({ brand: I.brand, short: I.short, city: I.city, icon: I.icon, phone: D.thvPhone, site: D.site, slug: I.slug, wa: waLink(`Hi ${I.short}, I have a question from your website chat`), faqs: I.faqs, services: I.services.slice(0, 6) }).replace(/</g, '\\u003c')}</script><script src="../../assets/chat.js" defer></script>` : '';
-  return `<!DOCTYPE html><html lang="en" data-style="classic" data-brand="${esc(I.brand)}" data-short="${esc(I.short)}" data-city="${esc(I.city)}" data-phone="${esc(D.thvPhone)}" data-ind="${esc(I.name)}"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title>${OG.ogTags(esc, { title: `Sample website for ${I.name} · The Harsmit Ventures`, desc: `A working ${L.name} sample website by The Harsmit Ventures. Click around like a real site, then get yours designed for your business.`, url: `${SITE}/${I.slug}/${lv}/${file(I, k)}`, image: OG.industryCard(I.slug), alt: `Website for ${I.name}: a live sample by The Harsmit Ventures` })}<script>try{const r=document.documentElement,q=new URLSearchParams(location.search).get("style");if(/^(classic|modern|bold)$/.test(q||""))localStorage.setItem("thvStyle",q);const v=localStorage.getItem("thvStyle");if(v)r.dataset.style=v;if(self!==top)r.classList.add("framed")}catch(e){}</script>
+  return `<!DOCTYPE html><html lang="en" data-style="classic" data-brand="${esc(I.brand)}" data-short="${esc(I.short)}" data-city="${esc(I.city)}" data-phone="${esc(D.thvPhone)}" data-ind="${esc(I.name)}"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title>${OG.ogTags(esc, { title: `Sample website for ${I.name} · The Harsmit Ventures`, desc: `A working ${L.name} sample website by The Harsmit Ventures. Click around like a real site, then get yours designed for your business.`, url: `${SITE}/${I.slug}/${lv}/${file(I, k)}`, image: OG.industryCard(I.slug), alt: `Website for ${I.name}: a live sample by The Harsmit Ventures` })}${STYHEAD}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=${encodeURIComponent(I.font)}:wght@500;700;800&family=Inter:wght@400;500;600&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Archivo:wght@700;800;900${ent ? '&family=Noto+Sans+Devanagari:wght@500;700' : ''}&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/demo.css"><link rel="stylesheet" href="../../assets/arch.css"><link rel="stylesheet" href="../../assets/sig.css"><link rel="stylesheet" href="../../assets/prem.css"><link rel="stylesheet" href="../../assets/levels.css"><link rel="stylesheet" href="../../assets/mine.css">${I.shop ? '<link rel="stylesheet" href="../../assets/shop.css">' : ''}${ent ? '<link rel="stylesheet" href="../../assets/chat.css">' : ''}
-<style>:root{--p:${I.p};--s:${I.s};--a:${I.a};--ink:${I.ink};--hf:'${I.font}'}html[data-style=bold]{--a:${boldAccent(I.a)};--pt:${boldAccent(I.p)};--ab:${boldButton(I.a)[0]};--abt:${boldButton(I.a)[1]}}</style><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script><script defer src="/_vercel/insights/script.js"></script></head>
+<link rel="stylesheet" href="../../assets/demo.css"><link rel="stylesheet" href="../../assets/arch.css"><link rel="stylesheet" href="../../assets/sig.css"><link rel="stylesheet" href="../../assets/prem.css"><link rel="stylesheet" href="../../assets/levels.css"><link rel="stylesheet" href="../../assets/mine.css">${I.shop ? '<link rel="stylesheet" href="../../assets/shop.css">' : ''}${ent ? '<link rel="stylesheet" href="../../assets/chat.css">' : ''}<link rel="stylesheet" href="../../assets/styles.css">
+<style>:root{--p:${I.p};--s:${I.s};--a:${I.a};--ink:${I.ink};--hf:'${I.font}'}${DARK.map(k => `html[data-style=${k}]`).join(',')}{--a:${boldAccent(I.a)};--pt:${boldAccent(I.p)};--ab:${boldButton(I.a)[0]};--abt:${boldButton(I.a)[1]}}</style><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script><script defer src="/_vercel/insights/script.js"></script></head>
 <body class="lv-${lv} pg-${k}${PR.has(I) ? ' has-ph' : ''} arch-${A.famOf(I)} v${A.varOf(I)}${I.look && I.look.shape ? ' shape-' + I.look.shape : ''}${I.shop ? ' is-shop' : ''}">
-<div class="thvbar"><div class="wrap tb"><a class="tback" href="../../index.html#${I.slug}"><i class="bi bi-arrow-left"></i> All samples</a><nav class="lvsw" aria-label="Website level">${sw}</nav><button type="button" class="tcmp" data-cmp aria-expanded="false" aria-controls="cmp"><i class="bi bi-layout-three-columns"></i><span class="tl"> Compare levels</span><span class="ts" aria-hidden="true"> Compare</span></button><div class="stsw" role="group" aria-label="Design style">${STY.map(([k, n]) => `<button type="button" data-style="${k}">${n}</button>`).join('')}</div>${ent ? `<a class="tdash" data-dash href="../../dashboard.html?i=${I.slug}"><i class="bi bi-speedometer2"></i><span class="tl"> Owner dashboard</span><span class="ts" aria-hidden="true"> Dashboard</span></a>` : ''}<button type="button" class="tme" data-me aria-expanded="false"><i class="bi bi-stars"></i><span class="tl"> Make it mine</span><span class="ts" aria-hidden="true"> Make it mine</span></button><a class="twant" href="${want}" target="_blank" rel="noopener">I want this website</a></div></div>
+<div class="thvbar"><div class="wrap tb"><a class="tback" href="../../index.html#${I.slug}"><i class="bi bi-arrow-left"></i> All samples</a><nav class="lvsw" aria-label="Website level">${sw}</nav><button type="button" class="tcmp" data-cmp aria-expanded="false" aria-controls="cmp"><i class="bi bi-layout-three-columns"></i><span class="tl"> Compare levels</span><span class="ts" aria-hidden="true"> Compare</span></button>${stylePicker()}${ent ? `<a class="tdash" data-dash href="../../dashboard.html?i=${I.slug}"><i class="bi bi-speedometer2"></i><span class="tl"> Owner dashboard</span><span class="ts" aria-hidden="true"> Dashboard</span></a>` : ''}<button type="button" class="tme" data-me aria-expanded="false"><i class="bi bi-stars"></i><span class="tl"> Make it mine</span><span class="ts" aria-hidden="true"> Make it mine</span></button><a class="twant" href="${want}" target="_blank" rel="noopener">I want this website</a></div></div>
 <dialog class="tpop" data-pop aria-labelledby="tpoph"><div class="tpopb"><span class="tpopi"><i class="bi bi-info-circle" aria-hidden="true"></i></span><h2 id="tpoph">This is a demo website</h2><p>${esc(I.brand)} is a made-up business, shown only to give you ideas. Your own website will be designed for your business, so its look, pages, text, photos and features can be different from this demo.</p><p class="tpops">Reviews, numbers and names here are examples. Forms on this demo do not send or store anything.</p><div class="tpopa"><button type="button" class="tpopok" data-popok>Got it, show me the demo</button><a href="../../disclaimer.html">Read the disclaimer</a></div></div></dialog>
 ${levelPanel(I, lv, k)}<div class="tdisc" data-disc><div class="wrap"><i class="bi bi-info-circle" aria-hidden="true"></i><p><b>This is a sample.</b> <span class="dme">Preview with your details, only you can see it. </span><span class="dl">${esc(I.brand)} is a made-up business. Your website is designed for your business, so its pages, text, photos and features can differ from this sample.</span><span class="ds">Made-up business. Your website can differ.</span> <a href="../../disclaimer.html">Disclaimer</a></p><button type="button" data-discx aria-label="Hide this note"><i class="bi bi-x-lg"></i></button></div></div>
-${I.shop ? SH.strip(I) : A.strip(I)}<header class="top"><div class="wrap hd"><a class="logo" href="index.html"><span><i class="bi ${I.icon}"></i></span>${esc(I.short)}</a><button class="burger" type="button" aria-label="Menu" aria-expanded="false" data-burger><i class="bi bi-list"></i></button><nav class="nav" data-nav>${headNav}</nav>${ent ? LVL.langSwitch : ''}${I.shop ? SH.headEnd(I, lv) : `<a class="btn pri sm hcta" href="contact.html">${esc(I.cta)}</a>`}</div></header>
+${I.shop ? SH.strip(I) : A.strip(I)}<div class="sbar" aria-hidden="true"><div class="wrap"><span class="sbc"><i class="bi bi-geo-alt"></i>${esc(I.city)}</span><span class="sbt"><i class="bi bi-stars"></i>${esc(I.tagline)}</span><span class="sbr"><i class="bi bi-telephone"></i>${esc(D.thvPhone)}</span></div></div><header class="top"><div class="wrap hd"><a class="logo" href="index.html"><span><i class="bi ${I.icon}"></i></span>${esc(I.short)}</a><button class="burger" type="button" aria-label="Menu" aria-expanded="false" data-burger><i class="bi bi-list"></i></button><nav class="nav" data-nav>${headNav}</nav>${ent ? LVL.langSwitch : ''}${I.shop ? SH.headEnd(I, lv) : `<a class="btn pri sm hcta" href="contact.html">${esc(I.cta)}</a>`}</div></header>
 <main>${(m => ent ? LVL.addHi(m, I) : m)(k === 'home' ? body(I, lv, k) : PR.pageHead(body(I, lv, k), I, lv))}</main>
 ${LVL.strip(I, lv, k)}
 <footer class="foot"><div class="wrap fg"><div><a class="logo" href="index.html"><span><i class="bi ${I.icon}"></i></span>${esc(I.short)}</a><p>${esc(I.tagline)}</p></div><div><h3>Pages</h3>${nav}</div><div><h3>Contact</h3><p>${esc(D.thvPhone)}<br>${esc(D.thvEmail)}<br>${esc(I.locations[0][1])}</p></div></div><div class="wrap fb">© 2026 ${esc(I.brand)} (sample) · Website by The Harsmit Ventures<br><span class="legalnote">Fictional sample. Reviews, figures and names are examples, and forms on this page do not send or store anything. <a href="../../disclaimer.html">Disclaimer</a> · <a href="../../privacy.html">Privacy</a> · <a href="../../terms.html">Terms</a>${PR.has(I) ? ' · <a href="../../photo-credits.html">Photo credits</a>' : ''}${ent ? ' · <a href="brochure.html">Brochure</a>' : ''}</span></div></footer>
 ${(N => N ? `<aside class="tnudge" data-nudge hidden aria-label="Compare levels"><p><b>You are viewing ${L.name}.</b> ${esc(N.name)} adds: ${esc(N.text)}.</p><a href="../${N.key}/index.html">Open ${esc(N.name)} <i class="bi bi-arrow-right" aria-hidden="true"></i></a><button type="button" data-nudgex aria-label="Hide this tip"><i class="bi bi-x-lg"></i></button></aside>` : '')(LVL.nudge(lv, I))}<a class="wafloat" href="${waLink(`Hi ${I.short}, I saw your website`)}" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
-${I.shop ? SH.dialogs(I, lv) + SH.data(I, lv) : ''}<script src="../../assets/cur.js"></script><script src="../../assets/mine.js"></script><script src="../../assets/demo.js"></script>${I.shop && lv !== 'basic' ? '<script src="../../assets/shop.js"></script>' : ''}<script src="../../assets/audit-invite.js" defer></script>${chat}</body></html>`;
+${I.shop ? SH.dialogs(I, lv) + SH.data(I, lv) : ''}<script src="../../assets/cur.js"></script><script src="../../assets/prices.js"></script><script src="../../assets/mine.js"></script><script src="../../assets/demo.js"></script>${I.shop && lv !== 'basic' ? '<script src="../../assets/shop.js"></script>' : ''}<script src="../../assets/audit-invite.js" defer></script>${chat}</body></html>`;
 }
 
 // ---------- level comparison panel (THV chrome, not part of the sample) ----------
@@ -267,6 +290,11 @@ for (const f of fs.readdirSync(path.join(__dirname, 'pages')).filter(f => f.ends
 }
 fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true });
 for (const a of fs.readdirSync(path.join(__dirname, 'assets')).filter(a => /\.(css|js)$/.test(a))) fs.copyFileSync(path.join(__dirname, 'assets', a), path.join(OUT, 'assets', a));
+// Sample stylesheets: every html[data-style=bold] rule also applies to the other dark styles in DARK (same specificity).
+for (const a of ['demo.css', 'arch.css', 'sig.css', 'prem.css', 'levels.css', 'mine.css', 'shop.css', 'chat.css']) {
+  const f = path.join(OUT, 'assets', a);
+  fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace(/html\[data-style=bold\]/g, `html:is(${DARK.map(k => `[data-style=${k}]`).join(',')})`));
+}
 fs.copyFileSync(path.join(__dirname, 'assets', 'thv-logo.webp'), path.join(OUT, 'assets', 'thv-logo.webp'));
 // Currency switch (₹ / $) for every page that shows THV prices, written from the USD settings in data.js (src/usd.js).
 // The quote emails read the same tax wording from functions/api/usd-config.js, kept in step here (validate.js checks it).
@@ -275,16 +303,26 @@ fs.copyFileSync(path.join(__dirname, 'assets', 'thv-logo.webp'), path.join(OUT, 
   fs.writeFileSync(path.join(OUT, 'assets', 'cur.js'), U.clientJs());
   const cfgFile = path.join(__dirname, '..', 'functions', 'api', 'usd-config.js'), cfgSrc = U.serverConfig();
   if (!fs.existsSync(cfgFile) || fs.readFileSync(cfgFile, 'utf8') !== cfgSrc) fs.writeFileSync(cfgFile, cfgSrc);
+  // The owner's saved price changes (src/prices.js): the page script, and the same defaults and rule for the quote check.
+  const PR = require('./prices.js');
+  fs.writeFileSync(path.join(OUT, 'assets', 'prices.js'), PR.clientJs());
+  const ruleFile = path.join(__dirname, '..', 'functions', 'api', 'price-rule.js'), ruleSrc = PR.serverJs();
+  if (!fs.existsSync(ruleFile) || fs.readFileSync(ruleFile, 'utf8') !== ruleSrc) fs.writeFileSync(ruleFile, ruleSrc);
 }
 // link preview cards, one per industry (scripts/og-cards.cjs); kept outside assets so they are not copied to www
 fs.cpSync(path.join(__dirname, 'assets', 'og'), path.join(OUT, 'og'), { recursive: true });
 fs.cpSync(path.join(__dirname, 'assets', 'bi'), path.join(OUT, 'assets', 'bi'), { recursive: true });
+// style clips for the finder's "Watch the styles" (scripts/style-videos.cjs); split.js takes them to www, the demo does not need them
+if (fs.existsSync(path.join(__dirname, 'assets', 'sv'))) fs.cpSync(path.join(__dirname, 'assets', 'sv'), path.join(OUT, 'assets', 'sv'), { recursive: true });
 if (fs.existsSync(path.join(__dirname, 'ph'))) fs.cpSync(path.join(__dirname, 'ph'), path.join(OUT, 'ph'), { recursive: true });
 console.log(`built ${Object.keys(ready).length} industries, ${n} pages, ${extra.length} extra pages`);
 console.log(`clean URLs: rewrote links in ${cleanSite(OUT)} pages`);
 // Selling pages go to www.theharsmitventures.com/websites (dist-www); the demo site keeps the samples (dist).
 const SP = require('./split.js')(OUT, path.join(__dirname, '..', 'dist-www'));
 console.log(`split: ${SP.moved} pages for www, ${SP.kept} pages stay on the demo site`);
+// The default prices for the main website's admin (Website prices): www.theharsmitventures.com/websites/prices.json.
+fs.writeFileSync(path.join(__dirname, '..', 'dist-www', 'websites', 'prices.json'), JSON.stringify(require('./prices.js').file(), null, 1) + '\n');
+fs.rmSync(path.join(OUT, 'assets', 'sv'), { recursive: true, force: true });
 // Cache busting: add ?v=<content hash> to every local CSS and JS link, so browsers and the CDN never serve an old
 // stylesheet with new HTML after a release (21 Dec 2026: an old hub.css made the price box overflow on www).
 {
@@ -307,7 +345,12 @@ console.log(`split: ${SP.moved} pages for www, ${SP.kept} pages stay on the demo
   console.log(`cache busting: versioned asset links in ${bumped} pages`);
 }
 // llms.txt for answer engines, copied to the main website with the rest of dist-www (www.theharsmitventures.com/websites/llms.txt)
-fs.writeFileSync(path.join(__dirname, '..', 'dist-www', 'websites', 'llms.txt'), require('./websites-seo.js').llms(D, require('./chrome.js').LANGS.filter(l => l.code !== 'en')));
+{
+  const WS = require('./websites-seo.js'), rows = require('./pages/seo.js').summary;
+  fs.writeFileSync(path.join(__dirname, '..', 'dist-www', 'websites', 'llms.txt'), WS.llms(D, require('./chrome.js').LANGS.filter(l => l.code !== 'en'), rows));
+  // llms-full.txt: the website cost answer for every industry (www.theharsmitventures.com/websites/llms-full.txt)
+  fs.writeFileSync(path.join(__dirname, '..', 'dist-www', 'websites', 'llms-full.txt'), WS.llmsFull(D, rows));
+}
 // llms.txt for answer engines: what the demo site is and how to browse it. Served at demo.theharsmitventures.com/llms.txt.
 {
   const WWW = 'https://www.theharsmitventures.com', DEMO = D.site.replace(/\/$/, '');
@@ -321,8 +364,8 @@ fs.writeFileSync(path.join(__dirname, '..', 'dist-www', 'websites', 'llms.txt'),
 
 ## How to browse
 - Each industry has three sample levels. Open ${DEMO}/<industry>/essential, /growth or /enterprise.
-- Each sample can be switched between 3 design styles (Classic, Modern, Bold) with the bar at the top.
-- "Make it mine" in that bar shows the sample with the visitor's own business name. It is kept only in the visitor's browser.
+- Each sample can be switched between ${D.styles.length} design styles (${D.styles.map(x => x.name).join(', ')}) with the bar at the top. The pages and features stay the same in every style.
+- "Make it mine" in that bar shows the sample with the visitor's own business name, logo, colours and one of ${require('./websites-seo.js').fonts().length} fonts. It is kept only in the visitor's browser and never uploaded.
 
 ## Sample levels
 ${lv}

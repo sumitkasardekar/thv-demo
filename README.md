@@ -1,8 +1,21 @@
 # THV Sample Websites
 
-Sample-website showroom for demo.theharsmitventures.com: sample websites for every industry in `src/data.js`, 3 design styles, 3 levels, a quote form that emails through Resend, and Privacy, Terms and Disclaimer pages.
+Sample-website showroom for demo.theharsmitventures.com: sample websites for every industry in `src/data.js`, 10 design styles (`D.styles`, CSS in `src/assets/styles.css`), 3 levels, a quote form that emails through Resend, and Privacy, Terms and Disclaimer pages.
 
 - Build: `node src/build.js` (writes `dist/`)
 - Check content: `node src/validate.js`
 - Quote form email: `api/quote.js` (Vercel) and `functions/api/quote.js` (shared logic)
 - Deploying and settings: see [DEPLOY.md](DEPLOY.md)
+- Style clips for the finder's "Watch the styles": `node scripts/style-videos.cjs` (after a build; needs ffmpeg) writes `src/assets/sv/<style>.webm`, `.mp4` and `.webp`. The quiz, before and after slider and clips live in `src/finder-appeal.js`.
+
+## Prices changed in the admin (Website prices)
+
+The owner changes prices on the main website: Admin > Website > Website prices (theharsmitventures repo, `docs/website-prices.md`). Code: `src/prices.js`.
+
+- **Defaults.** The build writes `dist-www/websites/prices.json` (served at `www.theharsmitventures.com/websites/prices.json`): every price `node src/usd.js` prints, with its key, group, label, rupee and dollar amount, `approved` (false for add-ons marked `proposed: 1`, and for design charges while `styleTiers.approved` is false) and `usdFixed` (dollar prices set by hand in `usd.overrides`, plus THV CRM as an add-on, which is 12 months of CRM Essential). The admin reads this file.
+- **On the pages.** Every page that shows prices loads `assets/prices.js` (after `assets/cur.js`). It reads the saved changes once from Supabase (`website_prices` and `website_price_settings`, with the publishable key in `data.js` `priceSource`), waits at most 3 seconds and keeps the answer in sessionStorage for 5 minutes. Then it replaces every price marked in the HTML: `data-pk="<key>"` on a ₹ / $ price (written by `usd.js` `m()` and `mk()`), `data-pk-cur="inr"` or `"usd"` for a price in one currency (with `data-pk-x="1.18"` for "including GST"), sums such as first-year totals (`plan.growth+addon.domain+plan.essential.host`), "from" prices (`min:plan.starter,plan.starterplus`), and `data-pk-ok` / `data-pk-no` to show an amount or "Price confirmed in your quotation" when the owner approves or un-approves a price. The quote builder, plan finder, design notes and CRM team calculator take the same prices (event `thv:prices`), so the estimate, totals, proposal and form match the page. If the read fails, or the tables do not exist yet, nothing changes: the prices in the HTML stay.
+- **The rule** (same as `effectivePrice()` in the admin): rupees = saved rupees, else the default; approved = saved, else the default; dollars = the saved exact dollar price, else the built dollar price when the rupee price is unchanged and the rate and multiplier are unchanged (or the price is `usdFixed`), else rupees / rate x multiplier, rounded the usual way. It is one piece of source (`RULE` in `src/prices.js`) used by the build, the pages and the quote check.
+- **Quote check.** `functions/api/quote.js` reads the same tables (`functions/api/price-rule.js`, written by the build: about 2 second timeout, kept for a minute) and checks the plan or bundle price, the design charge and pending add-ons against the prices in force. If the read fails it uses the built prices. Differences are only flagged to the team, never shown to the visitor.
+- **Not updated until the next build:** page titles, meta descriptions, link previews, JSON-LD offer prices, llms.txt, the CRM comparison percentages, the compare chart bar lengths and add-on notes that are written inside a sentence of another add-on. Search engines see the built prices until then.
+- **Bake the saved prices into a build (optional, off by default).** `THV_PRICE_OVERRIDES_URL=https://kcghqyjaeoetyxoeiccu.supabase.co node src/build.js` reads the saved changes and builds with them (data.js and the CRM price lists are changed in memory only), so titles, JSON-LD and the defaults file carry them too. The build stops if the read fails. Design charges are approved together (`styleTiers.approved` in data.js), so a per-plan approval is not baked; the pages still apply it at run time.
+- Tests: `node scripts/usd-test.cjs` and `node scripts/quote-test.mjs` (mocked reads, no network).
