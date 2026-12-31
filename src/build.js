@@ -328,7 +328,12 @@ console.log(`split: ${SP.moved} pages for www, ${SP.kept} pages stay on the demo
   console.log(`cache busting: versioned asset links in ${bumped} pages`);
 }
 // llms.txt for answer engines, copied to the main website with the rest of dist-www (www.theharsmitventures.com/websites/llms.txt)
-fs.writeFileSync(path.join(__dirname, '..', 'dist-www', 'websites', 'llms.txt'), require('./websites-seo.js').llms(D, require('./chrome.js').LANGS.filter(l => l.code !== 'en')));
+{
+  const WS = require('./websites-seo.js'), rows = require('./pages/seo.js').summary;
+  fs.writeFileSync(path.join(__dirname, '..', 'dist-www', 'websites', 'llms.txt'), WS.llms(D, require('./chrome.js').LANGS.filter(l => l.code !== 'en'), rows));
+  // llms-full.txt: the website cost answer for every industry (www.theharsmitventures.com/websites/llms-full.txt)
+  fs.writeFileSync(path.join(__dirname, '..', 'dist-www', 'websites', 'llms-full.txt'), WS.llmsFull(D, rows));
+}
 // llms.txt for answer engines: what the demo site is and how to browse it. Served at demo.theharsmitventures.com/llms.txt.
 {
   const WWW = 'https://www.theharsmitventures.com', DEMO = D.site.replace(/\/$/, '');
@@ -342,8 +347,8 @@ fs.writeFileSync(path.join(__dirname, '..', 'dist-www', 'websites', 'llms.txt'),
 
 ## How to browse
 - Each industry has three sample levels. Open ${DEMO}/<industry>/essential, /growth or /enterprise.
-- Each sample can be switched between 3 design styles (Classic, Modern, Bold) with the bar at the top.
-- "Make it mine" in that bar shows the sample with the visitor's own business name. It is kept only in the visitor's browser.
+- Each sample can be switched between ${D.styles.length} design styles (${D.styles.map(x => x.name).join(', ')}) with the bar at the top. The pages and features stay the same in every style.
+- "Make it mine" in that bar shows the sample with the visitor's own business name, logo, colours and one of ${require('./websites-seo.js').fonts().length} fonts. It is kept only in the visitor's browser and never uploaded.
 
 ## Sample levels
 ${lv}
