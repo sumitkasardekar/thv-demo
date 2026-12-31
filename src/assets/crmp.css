@@ -106,7 +106,13 @@ html[data-theme=dark] .cp-save{color:#4ade80}
 .cp-sc span{color:var(--mut);font-size:14.5px}
 
 /* questions */
-.cp-faqw{max-width:900px}
+/* questions beside the heading on wide screens (it was a narrow centred column) */
+.cp-faqw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:clamp(24px,5vw,72px);align-items:start}
+.cp-faqh{position:sticky;top:100px}
+.cp-faqw .cp-q:first-child{margin-top:0}
+@media (max-width:900px){.cp-faqw{grid-template-columns:1fr;gap:12px}.cp-faqh{position:static}}
+/* an odd last item in a two-column list fills the row instead of leaving a hole */
+@media (min-width:920px){.cp-ads>li:last-child:nth-child(odd){grid-column:1/-1}}
 .cp-q{border:1px solid var(--line);border-radius:14px;background:var(--card);margin-top:10px}
 .cp-q summary{cursor:pointer;min-height:52px;display:flex;align-items:center;padding:12px 18px;font-weight:700;color:var(--tx);list-style:none}
 .cp-q summary::-webkit-details-marker{display:none}
@@ -121,3 +127,6 @@ html[data-theme=dark] .cp-q summary::after{color:var(--g2)}
 @media (min-width:2560px){.cp-sec .w{width:min(1900px,100% - 96px)}.cp-t{font-size:17px}}
 .cp-try{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;font-weight:700;color:var(--tx);text-decoration:underline;text-underline-offset:3px}
 .cp-try:hover{color:#8a6516}
+/* tax note under the plans: full width with the text in two columns on wide screens (it was a half-width box beside empty space) */
+.cp-sec>.w>.taxbox{max-width:none}
+@media (min-width:1000px){.cp-sec>.w>.taxbox>div[data-cur=usd] p:not(.taxbox-l){columns:2;column-gap:44px}}

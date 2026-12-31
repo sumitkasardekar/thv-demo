@@ -355,7 +355,8 @@ ${AP.js()}}</script>`;
   const home = head('Websites made for your business · The Harsmit Ventures', `Websites made for your business, not generated. Live samples for ${list.length} industries and fixed prices from ${inr(fromSmall)} plus GST, shown upfront.`, site + '/', SEO.jsonld(D, { url: SEO.WWW + '/websites', items: FAQ })) + `<body>
 ${header('')}
 <main>
-<section class="intro"><div class="w ig"><div><p class="kick">${list.length} industries · ${STYS.length} design styles · from ${mSmall}</p><h1>Made for your business. <em>Not generated.</em></h1><p class="hline">Your words, your photos, your business. Written, designed and checked by people.</p><p>The Harsmit Ventures (THV) builds websites for small and growing businesses across India, from shops and clinics to schools and factories. Fixed prices from ${mSmall}${U.tax(' plus GST', 'i')}. Pick your industry and open a live sample.</p></div>
+<section class="intro"><div class="w ig"><div><p class="kick">${list.length} industries · ${STYS.length} design styles · from ${mSmall}</p><h1>Made for your business. <em>Not generated.</em></h1><p class="hline">Your words, your photos, your business. Written, designed and checked by people.</p><p>The Harsmit Ventures (THV) builds websites for small and growing businesses across India, from shops and clinics to schools and factories. Fixed prices from ${mSmall}${U.tax(' plus GST', 'i')}. Pick your industry and open a live sample.</p>
+<ol class="isteps" aria-label="How it works"><li><span class="hwn">1</span><span><b>Pick your business</b>Category, industry, design style and level, in the finder.</span></li><li><span class="hwn">2</span><span><b>See it live</b>Open a working sample, or add your name, logo and colours to see it as yours.</span></li><li><span class="hwn">3</span><span><b>Get a fixed price</b>Your proposal in minutes. People write, design and build your website.</span></li></ol></div>
 <form class="finder" data-finder aria-label="Find a sample website">
 <label class="fd"><span>Category</span><select data-cat><option value="">All categories (${list.length})</option>${readyGroups.map(g => `<option value="${esc(g)}">${esc(g)} (${list.filter(i => i.group === g).length})</option>`).join('')}</select></label>
 <label class="fd"><span>Sub-category</span><select data-sub disabled><option value="">All sub-categories</option></select></label>
@@ -387,7 +388,7 @@ ${made}
 <div class="marq" role="group" aria-label="Industries with sample websites"><div>${[...list, ...list].map((x, i) => `<span${i >= list.length ? ' aria-hidden="true"' : ''}><i class="bi ${ready[x.slug].icon}" aria-hidden="true"></i>${esc(x.name)}</span>`).join('')}</div><button type="button" class="mqp" aria-pressed="false" aria-label="Pause the moving list"><i class="bi bi-pause-fill" aria-hidden="true"></i></button></div>
 <div class="w" id="samples">${panels}</div>
 ${versus}${build}${realWork}${videos}${why}${teaser}
-${SEO.faqSection(esc, SEO.EN_FAQ.h, FAQ, faqA)}
+${SEO.faqSection(esc, SEO.EN_FAQ.h, FAQ, faqA, `<p class="lead">Your question is not here? Ask us on WhatsApp or call ${esc(D.thvPhone)}. We reply within working hours.</p><a class="hb line" href="${waLink('Hi THV, I have a question about getting a website.')}" target="_blank" rel="noopener"><i class="bi bi-whatsapp" aria-hidden="true"></i> Ask on WhatsApp</a>`)}
 </main>
 ${LEGAL.footer()}
 ${U.script}${homeScript}</body></html>`;
@@ -738,11 +739,17 @@ openTo(location.hash);
   const pricing = head('Website Prices · The Harsmit Ventures', `Fixed website prices from ${inr(fromSmall)} plus GST. Small business and business plans, bundles, add-ons and yearly costs, with an instant proposal for exactly what you choose.`, site + '/pricing') + `<body class="prc">
 ${header('/pricing')}
 <main>
-<section class="pph"><div class="w">
+<section class="pph"><div class="w hsplit"><div>
 <p class="kick">Website prices</p><h1>Simple, <em>fixed prices.</em></h1><p class="lead">One fixed, one-time price to design and build your website. Every customer pays the same, and you get a full proposal the moment you choose.</p>
 ${U.sw('pphsw')}
 <div class="pphb"><a class="hb gold ppfind" href="#help"><i class="bi bi-signpost-split" aria-hidden="true"></i> Not sure what to choose? Answer 4 questions</a><a class="ppcmp" href="/compare"><i class="bi bi-bar-chart-line" aria-hidden="true"></i> How do these prices compare with a developer or an app builder?</a></div>
-</div></section>
+</div>
+<aside class="hx" aria-label="Prices at a glance"><p class="hxh">At a glance</p>
+<a class="hxr" href="#plans"><span class="hxi" aria-hidden="true"><i class="bi bi-shop"></i></span><span><small>Small business plans</small><b>from ${mSmall}</b><em>Up to 12 pages · live in 7 to 10 working days</em></span><i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+<a class="hxr" href="/pricing?group=business#plans"><span class="hxi" aria-hidden="true"><i class="bi bi-building"></i></span><span><small>Business plans</small><b>from ${mBig}</b><em>20 to 80+ pages · custom design</em></span><i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+<a class="hxr" href="#bundles"><span class="hxi" aria-hidden="true"><i class="bi bi-gift"></i></span><span><small>Bundles</small><b>from ${mKit}</b><em>A website plus the add-ons you need, for one price</em></span><i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+<p class="hxn"><i class="bi bi-info-circle" aria-hidden="true"></i> <span>These prices are for making the website only. Domain, hosting and other running costs are extra: <a href="#running">see running costs</a>.</span></p>
+</aside></div></section>
 
 <section class="pps howp" id="how" aria-labelledby="how-h"><div class="w">
 <h2 id="how-h">How your price is worked out</h2>

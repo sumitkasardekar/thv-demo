@@ -18,8 +18,9 @@ h2{letter-spacing:-.025em}
 :is(.intro,.pph,.s-hero,.cm-hero,.gl-hero) :is(p:not(.kick),.lead,.s-lead){font-size:clamp(17px,1.6vw,20px)}
 :is(.intro,.pph,.s-hero,.cm-hero,.gl-hero) .kick{color:var(--tx)!important}
 /* eyebrow: the main site's label with the short gold line */
-.kick{display:flex;align-items:center;gap:12px;font-size:13px!important;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--tx)!important;margin-bottom:24px}
-.kick::before{content:"";width:24px;height:2px;background:var(--g);flex:none}
+/* block, not flex: a price inside the eyebrow (a <span>) stays in the sentence instead of being pushed to the far end */
+.kick{display:block;font-size:13px!important;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--tx)!important;margin-bottom:24px}
+.kick::before{content:"";display:inline-block;vertical-align:middle;width:24px;height:2px;background:var(--g);margin:-2px 12px 0 0}
 .s-pricel{color:var(--mut)}
 .s-pricel b{color:var(--hl)}
 .s-bc li{color:var(--mut)}
@@ -115,3 +116,7 @@ html:not([data-theme=dark]) :is(.s-cta,.s-sig,.ictab,.sv-cta,.svclink,.apcta,.cm
 html[data-www-chrome]{--hdrh:96px;scroll-padding-top:calc(var(--banner-h,0px) + var(--hdrh) + 16px)}
 @media (max-width:860px){html[data-www-chrome]{--hdrh:76px}}
 html[data-www-chrome] :is(.sum,.toc){top:calc(var(--banner-h,0px) + var(--hdrh) + 16px)}
+
+/* ---- big screens: wider content and slightly larger text, so pages do not look small with wide empty sides on full HD, QHD and TVs ---- */
+@media (min-width:1680px){.w{width:min(1340px,100% - 80px)}body{font-size:18px}}
+@media (min-width:2200px){.w{width:min(1560px,100% - 120px)}body{font-size:19px}}

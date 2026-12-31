@@ -82,8 +82,9 @@ function faq(D, F = EN_FAQ, mark = false) {
 }
 
 // aEsc(answer, i): how an answer is written out (src/usd.js tx() for answers that switch to US dollars).
-function faqSection(esc, h, items, aEsc = esc) {
-  return `<section class="hfaq" id="faq" aria-labelledby="faq-h"><div class="w"><div class="madeh"><h2 id="faq-h">${esc(h)}</h2></div>
+// side: optional HTML under the heading (left column on wide screens).
+function faqSection(esc, h, items, aEsc = esc, side = '') {
+  return `<section class="hfaq" id="faq" aria-labelledby="faq-h"><div class="w hfaqw"><div class="madeh"><h2 id="faq-h">${esc(h)}</h2>${side}</div>
 <div class="pfaq">${items.map(([q, a], i) => `<details><summary>${esc(q)}</summary><p>${aEsc(a, i)}</p></details>`).join('')}</div></div></section>`;
 }
 

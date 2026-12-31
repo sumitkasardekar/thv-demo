@@ -80,9 +80,15 @@ ${ROWS.map(([t, a, b, c, na, nb, nc], i) => `<tr style="--d:${i * 70}ms"><th sco
     'Three published 2026 pricing reviews of popular AI app builders, on their entry plans'
   ];
 
-  const body = `<script>document.documentElement.classList.add('cm-js')</script><section class="cm-hero"><div class="w"><p class="kick">How we compare</p><h1>Three ways to get a website. <em>Here is the honest picture.</em></h1>
+  const body = `<script>document.documentElement.classList.add('cm-js')</script><section class="cm-hero"><div class="w"><div class="hsplit"><div><p class="kick">How we compare</p><h1>Three ways to get a website. <em>Here is the honest picture.</em></h1>
 <p class="lead">A traditional developer, an AI app builder or THV. Each can be the right choice for someone. Here is what each usually costs, how long it takes and what you get, so you can choose with confidence.</p>
-<p class="lead cm-ans"><b>In short:</b> ${U.tx(esc, `For a small business website in India, a freelancer usually charges about ${lakh(M.freelancer.min)} to ${lakh(M.freelancer.max)} and an agency about ${lakh(M.agency.min)} to ${lakh(M.agency.max)}. THV plans are ${mLow} to ${mHigh} plus 18% GST, one fixed price for making the website. Domain and hosting are extra.`)} <a href="/websites/website-cost">What a website costs</a></p>
+</div>
+<aside class="hx" aria-label="In short"><p class="hxh">In short: a small business website in India</p>
+<div class="hxr"><span class="hxi" aria-hidden="true"><i class="bi bi-person-workspace"></i></span><span><small>Freelancer</small><b>${esc(lakh(M.freelancer.min))} to ${esc(lakh(M.freelancer.max))}</b><em>Typical price; scope and timing vary</em></span><span></span></div>
+<div class="hxr"><span class="hxi" aria-hidden="true"><i class="bi bi-buildings"></i></span><span><small>Agency</small><b>${esc(lakh(M.agency.min))} to ${esc(lakh(M.agency.max))}</b><em>Typical price; more people and process</em></span><span></span></div>
+<div class="hxr"><span class="hxi" aria-hidden="true"><i class="bi bi-people"></i></span><span><small>The Harsmit Ventures</small><b>${mLow} to ${mHigh}</b><em>One fixed published price for making the website</em></span><span></span></div>
+<p class="hxn"><i class="bi bi-info-circle" aria-hidden="true"></i> <span>${U.tx(esc, 'THV prices are plus 18% GST.')} Domain and hosting are extra. <a href="/websites/website-cost">What a website costs</a></span></p>
+</aside></div>
 <ul class="cm-st">${STATEMENTS.map(([ic, t, d], i) => `<li style="--d:${i * 90}ms"><i class="bi ${ic}" aria-hidden="true"></i><div><b>${esc(t)}</b><span>${esc(d)}</span></div></li>`).join('')}</ul></div></section>
 
 <section class="cm-sec"><div class="w"><div class="cursw-row cm-swr"><h2>Three options at a glance</h2>${U.sw()}</div><p class="cm-p" data-cur="usd" hidden>Developer and AI app builder costs are typical costs in India, in rupees. THV prices are in US dollars for clients outside India.</p><div class="cm-who" data-anim>${WHO.map((w, i) => `<article class="cm-c ${w.k}" style="--d:${i * 140}ms">${w.k === 'thv' ? '<span class="cm-tag">Our way</span>' : ''}<i class="bi ${w.icon}" aria-hidden="true"></i><h3>${esc(w.name)}</h3>

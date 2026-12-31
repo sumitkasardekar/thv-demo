@@ -277,6 +277,7 @@ ${D.plans.map(p => `<div class="s-pr${p.key === recKey ? ' s-rec' : ''}" role="r
     const kitWorth = K ? plan(K.plan).price + K.adds.reduce((s, k) => s + (typeof addon(k).price === 'number' ? addon(k).price : 0), 0) : 0;
     const kitWorthU = K ? U.price(plan(K.plan).price, 'plan.' + K.plan) + K.adds.reduce((s, k) => s + (typeof addon(k).price === 'number' ? U.price(addon(k).price, 'addon.' + k) : 0), 0) : 0;
 
+    const addsList = adds.map(a => { const minNote = a.o.min && planIdx(a.o.min) > planIdx(recKey) ? ` Available from ${plan(a.o.min).name}.` : ''; const free = a.o.free && planIdx(recKey) >= planIdx(a.o.free) ? ` Free with ${rec.name}.` : ''; return `<div class="s-add"><i class="bi ${esc(a.icon)}"></i><div><h4>${esc(a.name)}</h4><p>${esc((WHY[a.key] || (() => a.desc))(who) + minNote + free)}</p><p class="s-ap">${addPrice(a, rec)}${GT(' plus GST')}${a.o.note ? `. ${/₹/.test(a.o.note) ? U.noteAlt(esc, a.key, a.o.note) : esc(a.o.note)}` : ''}</p></div></div>`; }).join('');
     const body = `
 <section class="s-hero"><div class="w">
 ${crumbs([['Home', '../index.html'], ['Websites by industry', 'index.html'], [I.name, '']])}
@@ -319,10 +320,10 @@ ${sig.title ? `<div class="s-sig"><span class="s-sigi"><i class="bi bi-stars"></
 <a class="hb pri" href="/pricing?plan=${rec.key}&i=${I.slug}#quote">Get a quote for ${esc(rec.name)}</a></div>
 ${K ? `<div class="s-plan s-kit"><p class="s-tagx">Bundle</p><h3><i class="bi ${esc(K.icon)}"></i> ${esc(K.name)}</h3><p class="s-big">${U.m(K.price, 'kit.' + K.key)} <small>${GT('plus 18% GST', '')}</small></p><p class="s-meta">${esc(K.best)}</p>
 <ul><li><i class="bi bi-check-lg"></i>${esc(plan(K.plan).name)} website</li>${K.adds.map(k => `<li><i class="bi bi-check-lg"></i>${esc(addon(k).name)}</li>`).join('')}</ul>
-${kitWorth > K.price ? `<p class="s-meta">Bought separately: ${U.m(kitWorth, kitWorthU, ['plan.' + K.plan, ...K.adds.filter(k => typeof addon(k).price === 'number').map(k => 'addon.' + k)].join('+'))}${GT(' plus GST')}.</p>` : ''}<a class="hb pri" href="/pricing?kit=${K.key}&i=${I.slug}#quote">Choose this bundle</a> <a class="hb line" href="/pricing#bundles">See all bundles</a></div>` : ''}
+${kitWorth > K.price ? `<p class="s-meta">Bought separately: ${U.m(kitWorth, kitWorthU, ['plan.' + K.plan, ...K.adds.filter(k => typeof addon(k).price === 'number').map(k => 'addon.' + k)].join('+'))}${GT(' plus GST')}.</p>` : ''}<a class="hb pri" href="/pricing?kit=${K.key}&i=${I.slug}#quote">Choose this bundle</a> <a class="hb line" href="/pricing#bundles">See all bundles</a></div>` : `<div class="s-rgadd"><h3 class="s-h3">Add-ons for ${esc(I.name)}</h3><div class="s-adds s-adds1">${addsList}</div></div>`}
 </div>
-<h3 class="s-h3">Add-ons for ${esc(I.name)}</h3>
-<div class="s-adds">${adds.map(a => { const minNote = a.o.min && planIdx(a.o.min) > planIdx(recKey) ? ` Available from ${plan(a.o.min).name}.` : ''; const free = a.o.free && planIdx(recKey) >= planIdx(a.o.free) ? ` Free with ${rec.name}.` : ''; return `<div class="s-add"><i class="bi ${esc(a.icon)}"></i><div><h4>${esc(a.name)}</h4><p>${esc((WHY[a.key] || (() => a.desc))(who) + minNote + free)}</p><p class="s-ap">${addPrice(a, rec)}${GT(' plus GST')}${a.o.note ? `. ${/₹/.test(a.o.note) ? U.noteAlt(esc, a.key, a.o.note) : esc(a.o.note)}` : ''}</p></div></div>`; }).join('')}</div>
+${K ? `<h3 class="s-h3">Add-ons for ${esc(I.name)}</h3>
+<div class="s-adds">${addsList}</div>` : ''}
 </div></section>
 
 <section class="s-sec s-soft"><div class="w">
@@ -402,21 +403,29 @@ ${cta(null, 'Hi THV, I want to talk about my business website.')}`;
     const body = `
 <section class="s-hero"><div class="w">
 ${crumbs([['Home', '../index.html'], ['Websites by industry', 'index.html'], ['Website cost', '']])}
+<div class="hsplit"><div>
 <p class="kick">Website cost guide · updated ${new Date().toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}</p>
 <h1>How much does a website cost in India?</h1>
 <p class="s-lead">${U.tx(esc, `${s1} ${s2}`)}</p>
 <div class="s-btns"><a class="hb gold" href="/pricing#quote"><i class="bi bi-calculator"></i> Get a fixed quote</a><a class="hb s-wa" href="${waLink('Hi THV, I want to know what my website will cost.')}" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> WhatsApp us</a></div>
+</div>
+<aside class="hx" aria-label="The plan most businesses choose"><p class="hxh">The plan most businesses choose</p>
+<a class="hxr" href="#plans-h"><span class="hxi" aria-hidden="true"><i class="bi bi-shop"></i></span><span><small>Shops, clinics and local services</small><b>${esc(sp.name)}: ${mp(sp)}</b><em>${esc(sp.pages)}</em></span><i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+<a class="hxr" href="#plans-h"><span class="hxi" aria-hidden="true"><i class="bi bi-briefcase"></i></span><span><small>Established firms</small><b>${esc(es.name)}: ${mp(es)}</b><em>${esc(es.pages)}</em></span><i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+<a class="hxr" href="#plans-h"><span class="hxi" aria-hidden="true"><i class="bi bi-buildings"></i></span><span><small>Manufacturers, hospitals and schools</small><b>${esc(gr.name)}: ${mp(gr)}</b><em>${esc(gr.pages)}</em></span><i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+<p class="hxn"><i class="bi bi-info-circle" aria-hidden="true"></i> <span>${U.tx(esc, 'Prices are plus 18% GST.')} One-time, for making the website. Domain, hosting and yearly costs are extra: <a href="#extra-h">see what is extra</a>.</span></p>
+</aside></div>
 </div></section>
 
 <section class="s-sec"><div class="w">
-<p class="s-eyb">Plans</p><h2>Website prices by plan</h2>
+<p class="s-eyb">Plans</p><h2 id="plans-h">Website prices by plan</h2>
 <p class="lead">One fixed price for making the website, the same for every customer.</p>
 <div class="cursw-row l">${U.sw()}</div>
 ${pricingTable('')}
 </div></section>
 
 <section class="s-sec s-soft"><div class="w">
-<p class="s-eyb">What is extra</p><h2>What the price does not include</h2>
+<p class="s-eyb">What is extra</p><h2 id="extra-h">What the price does not include</h2>
 <div class="s-cg">
 <div class="s-cbox s-ex"><h3><i class="bi bi-plus-circle" aria-hidden="true"></i> Running costs</h3><ul>
 <li><b>Domain name:</b> from ${A$m('domain')} a year, bought in your name</li>
