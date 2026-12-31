@@ -300,12 +300,15 @@ fs.copyFileSync(path.join(__dirname, 'assets', 'thv-logo.webp'), path.join(OUT, 
 // link preview cards, one per industry (scripts/og-cards.cjs); kept outside assets so they are not copied to www
 fs.cpSync(path.join(__dirname, 'assets', 'og'), path.join(OUT, 'og'), { recursive: true });
 fs.cpSync(path.join(__dirname, 'assets', 'bi'), path.join(OUT, 'assets', 'bi'), { recursive: true });
+// style clips for the finder's "Watch the styles" (scripts/style-videos.cjs); split.js takes them to www, the demo does not need them
+if (fs.existsSync(path.join(__dirname, 'assets', 'sv'))) fs.cpSync(path.join(__dirname, 'assets', 'sv'), path.join(OUT, 'assets', 'sv'), { recursive: true });
 if (fs.existsSync(path.join(__dirname, 'ph'))) fs.cpSync(path.join(__dirname, 'ph'), path.join(OUT, 'ph'), { recursive: true });
 console.log(`built ${Object.keys(ready).length} industries, ${n} pages, ${extra.length} extra pages`);
 console.log(`clean URLs: rewrote links in ${cleanSite(OUT)} pages`);
 // Selling pages go to www.theharsmitventures.com/websites (dist-www); the demo site keeps the samples (dist).
 const SP = require('./split.js')(OUT, path.join(__dirname, '..', 'dist-www'));
 console.log(`split: ${SP.moved} pages for www, ${SP.kept} pages stay on the demo site`);
+fs.rmSync(path.join(OUT, 'assets', 'sv'), { recursive: true, force: true });
 // Cache busting: add ?v=<content hash> to every local CSS and JS link, so browsers and the CDN never serve an old
 // stylesheet with new HTML after a release (21 Dec 2026: an old hub.css made the price box overflow on www).
 {

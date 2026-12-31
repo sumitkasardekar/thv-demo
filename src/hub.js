@@ -12,6 +12,8 @@ module.exports = function hubPages(ctx, ready) {
   const groups = [...new Set(D.industries.map(i => i.group))];
   const list = D.industries.filter(x => ready[x.slug]);
   const first = ready.appliances ? 'appliances' : list[0].slug;
+  // style quiz, before and after slider, style clips (src/finder-appeal.js)
+  const AP = require('./finder-appeal.js')({ D, esc, list, ready });
   // Design styles and their price tiers (data.js). While D.styleTiers.approved is false no style amount is shown anywhere.
   const STYS = D.styles, TIERS = D.styleTiers, tierKeys = [...new Set(STYS.map(x => x.tier))];
   const readyGroups = groups.filter(g => list.some(i => i.group === g));
@@ -247,7 +249,7 @@ function subs(){const g=cat.value,keep=sub.value;sub.innerHTML='';if(!g){sub.app
 function fill(){const g=cat.value,sb=sub.value,keep=cur,pick=all.filter(a=>(!g||a.g===g)&&(!sb||a.s===sb));ind.innerHTML='';
  [...new Set(pick.map(a=>g?a.s:a.g))].forEach(x=>{const og=document.createElement('optgroup');og.label=x;pick.filter(a=>(g?a.s:a.g)===x).forEach(a=>{const o=new Option(a.t,a.v);o.dataset.sub=a.s;og.append(o)});ind.append(og)});
  if(pick.some(a=>a.v===keep))ind.value=keep;else if(pick.length){ind.selectedIndex=0;show(ind.value)}}
-function show(s,scroll){cur=s;ind.value=s;$$('.panel').forEach(p=>p.hidden=p.id!==s);sync();if(scroll)$('#samples').scrollIntoView({behavior:smooth()})}
+function show(s,scroll){cur=s;ind.value=s;$$('.panel').forEach(p=>p.hidden=p.id!==s);sync();baDraw();if(scroll)$('#samples').scrollIntoView({behavior:smooth()})}
 const ro=new ResizeObserver(es=>es.forEach(e=>fit(e.target)));
 function fit(b){b.style.setProperty('--k',b.clientWidth/+b.dataset.w)}
 // Samples may live on another domain, so the preview is told the style, name, colours, font and logo by postMessage,
@@ -298,11 +300,11 @@ function compare(){const box=$('#compare-levels');if(!box)return;const l=lvl.val
   const x=styleNote(k).x,xs=c.querySelector('[data-lvx]');xs.textContent=x;xs.hidden=!x;frame(c.querySelector('[data-lvthumb]'),SB+'/'+cur+'/'+LU[k])})}
 $$('[data-lvpick]').forEach(b=>b.addEventListener('click',()=>{lvl.value=b.dataset.lvpick;sync();const st=$('.stage');if(st&&st.getBoundingClientRect().bottom<0)$('.intro').scrollIntoView({behavior:smooth()})}));
 document.addEventListener('thv:cur',()=>{noteSty();compare()});
-function noteSty(){const n=$('[data-stynote] span');if(n)n.textContent=styleNote(lvl.value).t}
+function noteSty(){const n=$('[data-stynote] span');if(n)n.textContent=styleNote(lvl.value).t;if(window.thvQuizTier)thvQuizTier()}
 function sync(){const p=document.getElementById(cur),l=lvl.value;$$('[data-hero]').forEach(b=>frame(b,SB+'/'+cur+'/'+LU[l]));const u=$('[data-url]');if(u)u.textContent=p.querySelector('.shot span').textContent;p.querySelectorAll('.vp[data-src]').forEach(b=>frame(b,b.dataset.src));
  p.querySelectorAll('.lv').forEach(c=>c.classList.toggle('on',c.dataset.lv===l));go.href=p.querySelector('[data-open="'+l+'"]').getAttribute('href');noteSty();compare()}
 // Your name, logo, colours and font in the live preview: kept only in this browser, read by the sample pages.
-function save(patch){const m=raw();Object.keys(patch).forEach(k=>{if(patch[k])m[k]=patch[k];else delete m[k]});try{if(Object.keys(m).length)sessionStorage.setItem('thvMe',JSON.stringify(m));else sessionStorage.removeItem('thvMe')}catch(e){}mySum();paintAll()}
+function save(patch){const m=raw();Object.keys(patch).forEach(k=>{if(patch[k])m[k]=patch[k];else delete m[k]});try{if(Object.keys(m).length)sessionStorage.setItem('thvMe',JSON.stringify(m));else sessionStorage.removeItem('thvMe')}catch(e){}mySum();paintAll();baDraw()}
 (function(){const mn=$('[data-myname]');if(!mn)return;const me=raw();if(me.name)mn.value=me.name;let t;
  mn.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(()=>save({name:mn.value.replace(/[<>]/g,'').trim().slice(0,40)}),350)})})();
 // Make it yours: logo, colours and font, before Make it mine. Reuses the studio's logo reader, fonts and colour checks (assets/mine.js).
@@ -327,7 +329,7 @@ if(my&&M){const q=x=>my.querySelector(x),c1=q('[data-c1]'),c2=q('[data-c2]'),fs=
   catch(err){lm.textContent=typeof err==='string'&&err!=='none'?err:'This file could not be read. Please try another one.'}e.target.value=''});
  q('[data-lrm]').addEventListener('click',()=>{memLogo='';try{sessionStorage.removeItem('thvMeLogo')}catch(x){}lm.textContent='Logo removed.';lp();save({})});
  lp();cmsg();mySum()}
-function setSty(v){sty.value=v;try{localStorage.setItem('thvStyle',v)}catch(e){}paintAll();noteSty();compare()}
+function setSty(v){sty.value=v;try{localStorage.setItem('thvStyle',v)}catch(e){}paintAll();noteSty();compare();styOn()}
 cat.addEventListener('change',()=>{subs();fill()});
 sub.addEventListener('change',fill);
 ind.addEventListener('change',()=>{history.replaceState(null,'','#'+ind.value);show(ind.value)});
@@ -338,7 +340,7 @@ let st=Object.keys(STY)[0]||'classic';try{st=localStorage.getItem('thvStyle')||s
 const lv=new URLSearchParams(location.search).get('level'),LK={essential:'basic',growth:'mid'};if(['basic','mid','enterprise','essential','growth'].includes(lv))lvl.value=LK[lv]||lv;
 sty.value=STY[st]?st:Object.keys(STY)[0];
 const h=location.hash.slice(1);if(h&&document.getElementById(h)&&document.getElementById(h).classList.contains('panel'))show(h,true);else sync();
-}</script>`;
+${AP.js()}}</script>`;
 
   const SEO = require('./websites-seo.js'), FAQ = SEO.faq(D, undefined, true);
   // FAQ answers switch with the currency; the last four (clients outside India, GST) stay as written.
@@ -353,13 +355,14 @@ ${header('')}
 <label class="fd fwide"><span>Industry</span><select data-ind>${opts(first)}</select></label>
 <label class="fd"><span>Design style</span><select data-sty>${tierKeys.map(t => `<optgroup label="${esc(TIERS[t] ? TIERS[t].name : t)}">${STYS.filter(x => x.tier === t).map(x => `<option value="${x.key}">${esc(x.name)} (${esc(x.note)})</option>`).join('')}</optgroup>`).join('')}</select></label>
 <label class="fd"><span>Level</span><select data-lvl>${LV.map(l => `<option value="${l}"${l === 'mid' ? ' selected' : ''}>${D.levels[l].name} (${D.levels[l].pages.toLowerCase()})</option>`).join('')}</select></label>
-<p class="fsty" data-stynote><i class="bi bi-palette" aria-hidden="true"></i><span>${esc(TIERS.standard.name)}: ${esc(TIERS.standard.blurb)}</span></p>
+<p class="fsty" data-stynote><i class="bi bi-palette" aria-hidden="true"></i><span>${esc(TIERS.standard.name)}: ${esc(TIERS.standard.blurb)}</span> <a class="fquiz" href="#style-quiz">Not sure? Take the 3 question style quiz</a></p>
 <label class="fd fme"><span>Your business name <small>(optional, to see the sample with your name)</small></span><input data-myname maxlength="40" autocomplete="organization" placeholder="For example, Patil Dental Care"></label>
 <details class="fmy" data-my><summary><span class="fmyh"><i class="bi bi-brush" aria-hidden="true"></i> Make it yours <small>Logo, colours and font</small></span><span class="fmys" data-mysum aria-hidden="true"></span><i class="bi bi-chevron-down fmyc" aria-hidden="true"></i></summary>
 <div class="fmyb">
 <div class="fmlogo"><span class="fmlp" data-lprev aria-hidden="true"><i class="bi bi-image"></i></span><div class="fmlr"><label class="fmb fmfile"><input type="file" data-logo accept="image/png,image/jpeg,image/svg+xml,image/webp,.png,.jpg,.jpeg,.svg,.webp"><i class="bi bi-upload" aria-hidden="true"></i> <span data-lbl>Upload your logo</span></label><button type="button" class="fmb fml" data-lrm hidden>Remove</button></div><p class="fmsg" data-lmsg role="status">PNG, JPG, SVG or WebP, up to 3 MB. It stays on your device.</p></div>
 <label class="fd ffont"><span>Font</span><select data-font><option value="">Sample font</option></select></label>
 <fieldset class="fmcol"><legend>Brand colours</legend><div class="fmcr"><label class="fcp"><input type="color" data-c1 value="#0b5394"><span>Main</span></label><label class="fcp"><input type="color" data-c2 value="#c89930"><span>Second <small>(optional)</small></span></label><button type="button" class="fmb fml" data-creset>Sample colours</button></div><p class="fmsg" data-cmsg role="status">The sample colours are on.</p></fieldset>
+<a class="fmba" href="#before-after"><i class="bi bi-layout-split" aria-hidden="true"></i> See before and after</a>
 </div></details>
 <div class="fbtn"><a class="hb gold" data-mine href="/make-it-mine"><i class="bi bi-stars"></i> Make it mine</a><a class="hb line" href="/pricing">See prices</a></div>
 <p class="fas">Make it mine opens the studio with your name, logo, colours and font, on a phone, tablet or laptop. Or <a data-go href="/${first}/mid">open the sample as it is <i class="bi bi-box-arrow-up-right"></i></a></p>
@@ -371,6 +374,7 @@ ${header('')}
 <section class="prom" aria-label="Our promise"><div class="w"><ul class="promu"><li><i class="bi bi-brush" aria-hidden="true"></i><b>Hand-crafted, no AI-template feel</b></li><li><i class="bi bi-shield-check" aria-hidden="true"></i><b>Secure by default</b></li><li><i class="bi bi-phone" aria-hidden="true"></i><b>Easy on every phone</b></li><li><i class="bi bi-tag" aria-hidden="true"></i><b>One fixed price${U.only('inr', ', GST upfront')}</b></li><li><i class="bi bi-key" aria-hidden="true"></i><b>Your domain, in your name</b></li></ul>
 <p class="promc"><a href="/compare">Developer vs AI app builder vs THV: see how we compare <i class="bi bi-arrow-right" aria-hidden="true"></i></a><a href="/guides">Free guides: Google Maps, WhatsApp, reviews <i class="bi bi-arrow-right" aria-hidden="true"></i></a></p></div></section>
 </section>
+${AP.html()}
 ${compare}
 ${made}
 <div class="marq" role="group" aria-label="Industries with sample websites"><div>${[...list, ...list].map((x, i) => `<span${i >= list.length ? ' aria-hidden="true"' : ''}><i class="bi ${ready[x.slug].icon}" aria-hidden="true"></i>${esc(x.name)}</span>`).join('')}</div><button type="button" class="mqp" aria-pressed="false" aria-label="Pause the moving list"><i class="bi bi-pause-fill" aria-hidden="true"></i></button></div>
