@@ -54,14 +54,14 @@ module.exports = {
     { key: 'motion', name: 'Animated', note: 'Moving hero, scroll effects and motion', tier: 'signature', icon: 'bi-magic' },
     { key: 'tech', name: 'Tech', note: 'Dark glass, glow and gradients', tier: 'signature', icon: 'bi-cpu' }
   ],
-  // Design charge per tier, in rupees plus GST, added once to the plan price. PROPOSED, NOT YET APPROVED BY THE OWNER.
+  // Design charge per tier, in rupees plus GST, added once to the plan price. Approved by the owner, 31 Dec 2026.
   // Market check (31 Dec 2026): custom design adds 30 to 50% over a template; an animated site costs about Rs 25,000 to
   // Rs 75,000 with a freelancer and Rs 60,000 to Rs 2,50,000+ with an agency. These charges keep THV at roughly half the
   // usual custom-design markup, so plan + style stays below a freelancer's custom price and far below an agency's.
-  // keep `approved: false` until Sumit says yes to these amounts; while false, the finders show the style but say
+  // Approved by Sumit on 31 Dec 2026. While approved is false, the finders show the style but say
   // "design charge confirmed in your quotation" instead of an amount, and the quote builder adds no charge.
   styleTiers: {
-    approved: false,
+    approved: true,
     standard: { name: 'Standard design', blurb: 'Included in the plan price.', extra: {} },
     premium: { name: 'Premium design', blurb: 'Custom type, finer details and more design time on every page.',
       extra: { starter: 1499, starterplus: 1999, starterpro: 2499, essential: 3999, growth: 7999, enterprise: 11999 } },
