@@ -9,7 +9,9 @@ module.exports = ({ D, esc, waLink, scene, sec, head2, cards }) => {
   const meta = slug => D.industries.find(x => x.slug === slug) || { group: 'Services', _v: 0 };
   const famOf = I => (I.look && I.look.family) || FAM[meta(I.slug).group] || 'service';
   const grp = I => meta(I.slug).group;
-  const native = (I, f) => FAM[grp(I)] === f;
+  // Groups added in Dec 2026 borrow a family's layout but not its wording (no "Practice areas" or "members" for them).
+  const BORROWED = new Set(['Technology & Startups', 'Creators & Personal Brands', 'Media & Entertainment', 'Travel & Tourism', 'Agriculture', 'Automotive']);
+  const native = (I, f) => FAM[grp(I)] === f && !BORROWED.has(grp(I));
   const statStrip = I => `<div class="astrip"><div class="wrap">${I.stats.slice(0, 3).map(([n, l]) => `<span><b>${esc(n)}</b> ${esc(l.toLowerCase())}</span>`).join('')}</div></div>`;
   const varOf = I => (I.look && I.look.v !== undefined) ? I.look.v : meta(I.slug)._v;
 
