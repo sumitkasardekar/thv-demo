@@ -1,8 +1,8 @@
 // Offline test for the quote API handler (functions/api/quote.js, used by api/quote.js on Vercel).
 // No network: Resend is replaced by a stub that records what would be sent. Run: node scripts/quote-test.mjs
-import { onRequestGet, onRequestPost, checkStyle, makeToken, checkToken, normPhone, normIntlPhone, cleanCurrency, MIN_AGE_MS, MAX_AGE_MS, _resetForTests, CUSTOMER_PER_DAY } from '../functions/api/quote.js';
+import { onRequestGet, onRequestPost, checkStyle, checkAddons, makeToken, checkToken, normPhone, normIntlPhone, cleanCurrency, MIN_AGE_MS, MAX_AGE_MS, _resetForTests, CUSTOMER_PER_DAY } from '../functions/api/quote.js';
 import { plain } from '../functions/api/quote-mail.js';
-import { USD, STYLES } from '../functions/api/usd-config.js';
+import { USD, STYLES, ADDONS } from '../functions/api/usd-config.js';
 const toInbox = () => sent.filter(e => e.body.to.join() === 'inbox@example.test');
 const toVisitor = () => sent.filter(e => e.body.to.join() !== 'inbox@example.test');
 
@@ -161,6 +161,22 @@ ok(r.status === 200 && sa && /Design charge check: CHECK/.test(sa.body.text) && 
 sent.length = 0; _resetForTests();
 r = await post(await styleBody({ styleKey: '<script>', style: 'Hacked' }));
 ok(r.status === 200 && toInbox()[0] && !toVisitor()[0].body.html.includes('Hacked') && !toVisitor()[0].body.html.includes('<script>'), 'a style key not on the list is ignored and never reaches the customer copy');
+// Add-ons with a proposed price not yet approved (data.js proposed: 1): listed, no amount, price confirmed in the quotation.
+const FK = ADDONS.proposed.festival;
+let ca = checkAddons({ pendingKeys: ['festival', 'nope', '<b>', 'festival'] }, [['Growth plan', 34999, '']]);
+ok(FK && ca.keys.join() === 'festival' && ca.names.join() === FK && ca.ok, 'only proposed add-on keys from the list are kept, once, with the name from the list');
+ca = checkAddons({ pendingKeys: 'festival' }, []);
+ok(ca.keys.length === 0 && ca.ok, 'pendingKeys that is not a list is ignored');
+ca = checkAddons({ pendingKeys: ['festival'] }, [[FK, 2499, '']]);
+ok(!ca.ok && /no approved price yet/.test(ca.issues[0]), 'an amount shown for a proposed add-on is flagged');
+sent.length = 0; _resetForTests();
+r = await post({ ...good(await makeToken(env, Date.now() - 10000)), pendingKeys: ['festival', 'langpack'], addons: [FK + ': price confirmed in your quotation'] });
+let pa = toInbox()[0], pc = toVisitor()[0];
+ok(r.status === 200 && pa && /Price to confirm: Festival and offer banner kit, Language pack/.test(pa.body.text) && pa.body.html.includes('confirm it in the quotation') && !/Add-on price check/.test(pa.body.text), 'THV email lists the add-ons whose price is confirmed in the quotation');
+ok(pc && pc.body.html.includes('is confirmed in your written quotation') && pc.body.text.includes('The price for Festival and offer banner kit, Language pack (whole website) is confirmed in your written quotation.'), 'customer copy says the price is confirmed in the written quotation');
+sent.length = 0; _resetForTests();
+r = await post({ ...good(await makeToken(env, Date.now() - 10000)), pendingKeys: ['festival'], items: [['Starter plan', 4999, ''], [FK, 2499, '']] });
+ok(r.status === 200 && /Add-on price check: CHECK/.test(toInbox()[0].body.text) && !toVisitor()[0].body.html.includes('CHECK'), 'an amount for a proposed add-on is flagged to THV only');
 // Rendered emails for a visual check (written only when asked): QUOTE_MAIL_OUT=/path node scripts/quote-test.mjs
 if (process.env.QUOTE_MAIL_OUT && ua && uc) { const fs = await import('node:fs'); fs.writeFileSync(process.env.QUOTE_MAIL_OUT + '/usd-mail-admin.html', ua.body.html); fs.writeFileSync(process.env.QUOTE_MAIL_OUT + '/usd-mail-customer.html', uc.body.html); }
 console.log(`\n${pass} passed, ${fail} failed`);

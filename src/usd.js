@@ -66,7 +66,14 @@ const only = (cur, html, tag = 'span') => `<${tag} data-cur="${cur}"${cur === 'u
 // Words for the switch and the tax note. Translated pages pass their own (src/i18n/<code>.js usd), English is the fallback.
 const EN = { prices: 'Prices in', inr: 'Indian rupees', usd: 'US dollars', show: 'Show prices in', boxH: 'Tax note', boxSum: 'Clients outside India: taxes', link: 'tax note' };
 const words = W => Object.assign({}, EN, W || {});
-const sw = (cls = '', W) => { const w = words(W); return `<div class="cursw${cls ? ' ' + cls : ''}" role="group" aria-label="${w.show}"><span class="cursw-l" aria-hidden="true">${w.prices}</span><button type="button" data-cursel="inr" aria-pressed="true" aria-label="${w.inr}">₹ INR</button><button type="button" data-cursel="usd" aria-pressed="false" aria-label="${w.usd}">$ USD</button></div>`; };
+// Small inline SVG flags next to "₹ INR" and "$ USD" (emoji flags do not show on Windows). Decorative: the button label
+// already says the currency, so the flags are aria-hidden.
+const US_STRIPES = Array.from({ length: 7 }, (_, i) => `<rect y="${(i * 24 / 13).toFixed(2)}" width="18" height="0.92" fill="#b22234"/>`).join('');
+const FLAG = {
+  inr: '<svg class="flg" viewBox="0 0 18 12" width="18" height="12" aria-hidden="true" focusable="false"><rect width="18" height="4" fill="#f93"/><rect y="4" width="18" height="4" fill="#fff"/><rect y="8" width="18" height="4" fill="#138808"/><circle cx="9" cy="6" r="1.5" fill="none" stroke="#000080" stroke-width=".5"/></svg>',
+  usd: `<svg class="flg" viewBox="0 0 18 12" width="18" height="12" aria-hidden="true" focusable="false"><rect width="18" height="12" fill="#fff"/>${US_STRIPES}<rect width="7.6" height="6.46" fill="#3c3b6e"/></svg>`
+};
+const sw = (cls = '', W) => { const w = words(W); return `<div class="cursw${cls ? ' ' + cls : ''}" role="group" aria-label="${w.show}"><span class="cursw-l" aria-hidden="true">${w.prices}</span><button type="button" data-cursel="inr" aria-pressed="true" aria-label="${w.inr}">${FLAG.inr}₹ INR</button><button type="button" data-cursel="usd" aria-pressed="false" aria-label="${w.usd}">${FLAG.usd}$ USD</button></div>`; };
 const script = '<script src="/assets/cur.js"></script>';
 
 // The browser side, written to assets/cur.js by build.js. Picks the currency (URL ?cur=, then the saved choice, then
@@ -156,7 +163,7 @@ function table(cfg = C) {
   for (const p of D.plans) add('Plan', p.name, p.price, 'plan.' + p.key, 'one-time');
   const seen = new Set();
   for (const p of D.plans) for (const f of ['host', 'amc']) { const id = f + p[f]; if (seen.has(id)) continue; seen.add(id); add('Yearly', (f === 'host' ? 'Hosting and SSL' : 'Yearly maintenance') + ' (' + p.group + ' plans)', p[f], 'plan.' + p.key + '.' + f, 'a year'); }
-  for (const a of D.addons) { const [k, , n, , pr, unit, o = {}] = a; if (typeof pr !== 'number') continue; add('Add-on', n, pr, 'addon.' + k, (o.from ? 'from, ' : '') + (o.setup ? 'setup' : unit)); if (o.yr) add('Add-on', n + ' yearly charge', o.yr, 'addon.' + k + '.yr', 'a year'); }
+  for (const a of D.addons) { const [k, , n, , pr, unit, o = {}] = a; if (typeof pr !== 'number') continue; add('Add-on', n, pr, 'addon.' + k, (o.from ? 'from, ' : '') + (o.setup ? 'setup' : unit) + (o.proposed ? ', not yet approved' : '')); if (o.yr) add('Add-on', n + ' yearly charge', o.yr, 'addon.' + k + '.yr', 'a year'); }
   for (const k of D.kits) add('Bundle', k.name, k.price, 'kit.' + k.key, 'one-time');
   // Design charge per style tier and plan (data.js styleTiers): listed even while the amounts await approval, so the
   // dollar prices are ready the day styleTiers.approved is set to true.
@@ -175,13 +182,18 @@ function table(cfg = C) {
 const styleConfig = (cfg = C) => ({ approved: !!D.styleTiers.approved, styles: Object.fromEntries(D.styles.map(s => [s.key, { name: s.name, tier: s.tier }])),
   tiers: Object.fromEntries(styleTiers().map(([t, T]) => [t, { name: T.name, inr: Object.fromEntries(D.plans.map(p => [p.key, styleExtra(t, p.key)])), usd: Object.fromEntries(D.plans.map(p => [p.key, styleUsd(t, p.key, cfg)])) }])),
   kits: Object.fromEntries(D.kits.map(k => [k.key, k.plan])), plans: Object.fromEntries(D.plans.map(p => [p.key, p.name])) });
+// Add-ons whose price the owner has not approved yet (data.js addons, `proposed: 1`): key -> name. The quote API accepts
+// these keys, expects no amount for them and tells the team and the visitor the price is confirmed in the quotation.
+const proposedAddons = () => Object.fromEntries(D.addons.filter(a => (a[6] || {}).proposed).map(a => [a[0], a[2]]));
 const serverConfig = (cfg = C) => `// Written by src/build.js from the usd settings in src/data.js. Change it there, then run node src/build.js.
 export const USD = ${JSON.stringify({ taxNote: taxShort(cfg), taxDisclaimer: cfg.taxDisclaimer, taxDisclaimerLine: cfg.taxDisclaimerLine, gstExportReady: !!cfg.gstExportReady })};
 // Design styles and their charges (data.js styles and styleTiers), for the check in quote.js.
 export const STYLES = ${JSON.stringify(styleConfig(cfg))};
+// Add-ons with a proposed price that is not yet approved (data.js addons, proposed: 1), for the check in quote.js.
+export const ADDONS = ${JSON.stringify({ proposed: proposedAddons() })};
 `;
 
-module.exports = { styleTiers, styleExtra, styleUsd, styleConfig, NOTE_KEY, cfg: C, EN, words, metaNote, mk, tk, plain, usdText, unmark, usdify, tx, taxShort, taxBox, TAXURL, note, nice, raw, round, price, fmtUsd, fmtInr, m, tax, alt, only, sw, script, clientJs, table, serverConfig };
+module.exports = { FLAG, proposedAddons, styleTiers, styleExtra, styleUsd, styleConfig, NOTE_KEY, cfg: C, EN, words, metaNote, mk, tk, plain, usdText, unmark, usdify, tx, taxShort, taxBox, TAXURL, note, nice, raw, round, price, fmtUsd, fmtInr, m, tax, alt, only, sw, script, clientJs, table, serverConfig };
 
 if (require.main === module) {
   console.log(`USD at rate ${C.rate} x ${C.multiplier}`);

@@ -382,10 +382,15 @@ ${LEGAL.footer()}
 ${U.script}${homeScript}</body></html>`;
 
   // ================= PRICING =================
+  // The design charge for a plan, shown on the plan card (data.js styleTiers). Amounts only once styleTiers.approved is true.
+  const planDesign = p => `<dl class="pcdes" aria-label="Design look for ${p.name}, one-time"><div><dt>Standard design</dt><dd>Included</dd></div>${STON
+    ? `<div><dt>Premium design</dt><dd>+ ${m(styleX('premium', p.key), styleU('premium', p.key))}</dd></div><div><dt>Animated design</dt><dd>+ ${m(styleX('signature', p.key), styleU('signature', p.key))}</dd></div>`
+    : `<div><dt>Premium or Animated</dt><dd>Confirmed in your quotation</dd></div>`}</dl>`;
   const planCard = p => `<article class="pc${p.tag ? ' hot' : ''}" data-pc="${p.key}">${p.tag ? `<p class="pctag">${esc(p.tag)}</p>` : ''}<h3>${p.name}</h3><p class="pcbest">${esc(p.best)}</p>
 <p class="pcamt"><b>${m(p.price, 'plan.' + p.key)}</b><span>${U.tax('+ GST', 'i')}</span></p><p class="pcgst">${U.alt(inr(Math.round(p.price * 1.18)) + ' including 18% GST · one-time', 'One-time.' + U.tax('', 'sp'))}</p>
-<ul class="pcmeta"><li><i class="bi bi-files" aria-hidden="true"></i>${p.pages}</li><li><i class="bi bi-calendar-check" aria-hidden="true"></i>${p.days}</li></ul>
-<ul class="pcfeat">${p.features.map(f => `<li><i class="bi bi-check2" aria-hidden="true"></i>${esc(f)}</li>`).join('')}</ul>
+<ul class="pcmeta"><li><i class="bi bi-files" aria-hidden="true"></i>${p.pages}</li><li><i class="bi bi-calendar-check" aria-hidden="true"></i>${p.days}</li><li><i class="bi bi-arrow-repeat" aria-hidden="true"></i>${p.rounds} ${p.rounds > 1 ? 'rounds' : 'round'} of changes</li></ul>
+${planDesign(p)}
+<ul class="pcfeat">${p.features.filter(f => !/rounds? of changes/.test(f)).map(f => `<li><i class="bi bi-check2" aria-hidden="true"></i>${esc(f)}</li>`).join('')}</ul>
 <div class="pcbtn"><button type="button" class="hb ${p.tag ? 'gold' : 'pri'}" data-plan="${p.key}">Choose ${p.name}</button><a class="pclink" href="/?level=${{ basic: 'essential', mid: 'growth' }[p.sample] || p.sample}#samples">See a sample design <i class="bi bi-arrow-right"></i></a></div></article>`;
 
   const bundle = k => {
@@ -399,13 +404,16 @@ ${U.script}${homeScript}</body></html>`;
   const addonPrice = a => {
     const [k, , , , price, unit, o = {}] = a;
     if (price === 'plan') return `<span data-planprice="${k}">${inr(P[defaultPlan][k])}</span> ${unit}`;
+    // A proposed price the owner has not approved yet (data.js `proposed: 1`): no amount, only the note.
+    if (o.proposed) return `<span class="adpq">Price confirmed in your quotation</span>${unit === 'per month' ? ' · billed monthly' : ''}`;
     return `${o.from ? 'from ' : ''}${m(price, 'addon.' + k)} ${o.setup ? 'setup' : unit}${o.yr ? ` + ${m(o.yr, 'addon.' + k + '.yr')} per year` : ''}${o.free ? `<span class="free" data-free="${o.free}"> · free with ${P[o.free].name} and above</span>` : ''}`;
   };
   const addonRow = a => {
     const [k, ic, n, d, , unit, o = {}] = a;
     return `<label class="ad" data-ad="${k}"${o.min ? ` data-min="${o.min}"` : ''}${o.one ? ` data-one="${o.one}"` : ''}><input type="checkbox" value="${k}" data-add="${esc(n)}"><i class="bi ${ic}" aria-hidden="true"></i><span><b>${n}</b><small>${esc(d)}</small><em class="ap">${addonPrice(a)}</em>${unit === 'per page' ? `<span class="qty">Pages <input type="number" min="1" max="60" value="1" inputmode="numeric" data-qty aria-label="Number of pages for ${esc(n)}"></span>` : ''}${o.min ? `<span class="need">From ${P[o.min].name} plan</span>` : ''}<span class="inkit">Included in your bundle</span>${o.demo ? `<a class="seedemo" href="${demoHref(o.demo)}" ${ext}>See demo <i class="bi bi-box-arrow-up-right"></i></a>` : ''}</span></label>`;
   };
-  const groupsHtml = (D.addonGroups || [['Add-ons', D.addons.map(a => a[0])]]).map(([g, ks]) => `<div class="adg"><p class="adgh">${esc(g)}</p>${ks.map(k => addonRow(AD[k])).join('')}</div>`).join('');
+  // Each add-on group folds away (details), so the quote builder stays short; a group with chosen add-ons shows a count.
+  const groupsHtml = (D.addonGroups || [['Add-ons', D.addons.map(a => a[0])]]).map(([g, ks]) => `<details class="adg" data-adg><summary class="adgh"><span>${esc(g)}</span><small>${ks.length} add-ons</small><em data-adgn hidden></em></summary><div class="adgb">${ks.map(k => addonRow(AD[k])).join('')}</div></details>`).join('');
   // Edit-it-yourself (CMS): three levels from the add-on list, a small try-it editor and what stays with THV.
   const CMSX = { cms1: ['Owners who only change prices, photos, offers and timings', ['Edit text and photos on every page', 'Prices, offers banner and opening hours', 'Team, reviews and contact details', 'Works on your phone', '1 login']],
     cms2: ['Businesses that post news, blogs or job openings every month', ['Everything in CMS Edit', 'Add blog posts, news and gallery albums', 'Add FAQs, job openings and offer pages from ready layouts', 'Draft, preview and schedule for later', 'Google title and description for each page', '3 logins']],
@@ -415,8 +423,7 @@ ${U.script}${homeScript}</body></html>`;
 <ul class="bdlist">${list.map(x => `<li><span>${esc(x)}</span></li>`).join('')}</ul>
 <div class="bdtot"><p class="bdp"><span>Setup</span><b>${m(price, 'addon.' + k)} <small>${U.tax('+ GST', 'i')}</small></b></p><p><span>Logins, backups and updates</span><b>${m(o.yr, 'addon.' + k + '.yr')} a year</b></p><p class="cmmin">From the ${P[o.min].name} plan</p></div>
 <button type="button" class="hb pri" data-cmsadd="${k}">Add ${n} to my quote</button></article>`; };
-  const cmsHtml = `<section class="pps alt" id="cms" aria-labelledby="cms-h"><div class="w">
-<div class="ppsh"><div><h2 id="cms-h">Edit your website yourself (CMS)</h2><p>A CMS is a private, simple editing screen for your website. Log in from your phone or laptop and change things yourself, without waiting for us. Choose the level that matches what you will change. Your website works the same without one.</p></div>${U.sw()}</div>
+  const cmsHtml = `<p class="mop">A CMS is a private, simple editing screen for your website. Log in from your phone or laptop and change things yourself, without waiting for us. Choose the level that matches what you will change. Your website works the same without one.</p>
 <div class="bdgrid">${['cms1', 'cms2', 'cms3'].map(cmsCard).join('')}</div>
 <p class="ppn">${U.tax('All prices plus 18% GST.', 's')}</p>
 <div class="cmg">
@@ -426,7 +433,7 @@ ${U.script}${homeScript}</body></html>`;
 <div class="cmno"><h3>Included with every CMS</h3><ul class="cmok"><li>A 1 hour training call and a short how-to video</li><li>Every change saved, with undo</li><li>Only you and the people you add can log in</li></ul>
 <h3>What a CMS does not change</h3><ul class="cmx"><li>The design and layout of your pages</li><li>New features or new kinds of pages</li><li>Speed and security settings</li></ul><p class="small">We keep these with THV so an edit cannot spoil your design. Ask us, or use your yearly maintenance.</p>
 <p class="small"><b>Which one?</b> Only prices, photos and timings: CMS Edit. Posts every month: CMS Publish. Many products, branches or editors: CMS Catalogue.</p></div>
-</div></div></section>`;
+</div>`;
   const planRadio = p => `<label><input type="radio" name="plan" value="${p.key}"${p.key === defaultPlan ? ' checked' : ''}><span><b>${p.name}</b><small>${p.pages}</small><em>${m(p.price, 'plan.' + p.key)}</em></span></label>`;
   // Design styles and their price tier (data.js styles / styleTiers). The level (pages and features) is the same in every
   // style; a premium or animated style adds the tier's design charge for the chosen plan. While styleTiers.approved is
@@ -447,11 +454,9 @@ ${U.script}${homeScript}</body></html>`;
 <p class="bdlab">Styles</p><ul class="bdlist">${D.styles.filter(s => s.tier === t).map(s => `<li><span><a href="/restaurant/growth?style=${s.key}" ${ext}>${esc(s.name)}</a> <small>${esc(s.note)}</small></span></li>`).join('')}</ul>
 <div class="bdtot">${amounts}</div>${paid && STON ? `<p class="ppn stn">${U.tax('Plus 18% GST, added once to the plan price.', 's')}</p>` : ''}</article>`;
   };
-  const stylesHtml = `<section class="pps" id="styles" aria-labelledby="styles-h"><div class="w">
-<div class="ppsh"><div><h2 id="styles-h">Design styles and price</h2><p>Every plan comes in any design style. The pages and features stay the same; only the look changes. A premium or animated style takes more design time, so it adds a design charge to the plan price.${STON ? '' : ' The exact charge for your plan is confirmed in your written quotation.'}</p></div>${STON ? U.sw() : ''}</div>
+  const stylesHtml = `<p class="mop">Every plan comes in any design style. The pages and features stay the same; only the look changes. A premium or animated style takes more design time, so it adds a one-time design charge to the plan price.${STON ? ' The charge for each plan is also shown on the plan cards.' : ' The exact charge for your plan is confirmed in your written quotation.'}</p>
 <div class="bdgrid">${PTIERS.map(styleCard).join('')}</div>
-<p class="ppn">Tap a style name to see it on a sample website. Choose your style in the quote below.</p>
-</div></section>`;
+<p class="ppn">Tap a style name to see it on a sample website. Choose your style in the quote builder.</p>`;
 
   const steps = {
     small: [['Day 1', 'Call, plan and 70% advance', 'bi-telephone'], ['Day 2', 'You send text and photos', 'bi-images'], ['Days 3 to 5', 'Design and build', 'bi-brush'], ['Day 6', 'Your review and changes', 'bi-chat-square-text'], ['Day 7', 'Final payment and go live', 'bi-rocket-takeoff']],
@@ -482,7 +487,7 @@ ${U.script}${homeScript}</body></html>`;
   // `u` holds the USD prices (src/usd.js), so the estimate, the proposal and the form add up the same numbers the page shows.
   const usdNote = U.note;
   const PJS = JSON.stringify(Object.fromEntries(D.plans.map(p => [p.key, { n: p.name, price: p.price, host: p.host, amc: p.amc, u: { price: ux(p.price, 'plan.' + p.key), host: ux(p.host, 'plan.' + p.key + '.host'), amc: ux(p.amc, 'plan.' + p.key + '.amc') }, i: D.plans.indexOf(p), g: p.group, pages: p.pages, days: p.days, f: p.features }])));
-  const AJS = JSON.stringify(Object.fromEntries(D.addons.map(([k, , n, d, price, unit, o = {}]) => [k, { n, d, price, unit, u: typeof price === 'number' ? ux(price, 'addon.' + k) : 0, from: !!o.from, setup: !!o.setup, min: o.min || '', free: o.free || '', note: o.note || '', unote: usdNote(k, o.note), yr: o.yr || 0, uyr: o.yr ? ux(o.yr, 'addon.' + k + '.yr') : 0 }])));
+  const AJS = JSON.stringify(Object.fromEntries(D.addons.map(([k, , n, d, price, unit, o = {}]) => [k, { n, d, price, unit, u: typeof price === 'number' ? ux(price, 'addon.' + k) : 0, from: !!o.from, setup: !!o.setup, min: o.min || '', free: o.free || '', note: o.note || '', unote: usdNote(k, o.note), yr: o.yr || 0, uyr: o.yr ? ux(o.yr, 'addon.' + k + '.yr') : 0, p: !!o.proposed }])));
   const KJS = JSON.stringify(Object.fromEntries(D.kits.map(k => [k.key, { n: k.name, price: k.price, u: ux(k.price, 'kit.' + k.key), plan: k.plan, adds: k.adds }])));
   const IJS = JSON.stringify(Object.fromEntries(list.map(x => { const I = ready[x.slug]; return [x.slug, [I.brand, I.city, x.group, x.name]]; })));
   // The tax term in dollars (the other terms are the same in both currencies).
@@ -519,7 +524,7 @@ const CUR=window.THVCUR||{cur:'inr',note:''},isU=()=>CUR.cur==='usd',NOTE=CUR.no
 const pp=(P,f)=>isU()?P.u[f||'price']:P[f||'price'],ap=a=>isU()?a.u:a.price,ayr=a=>isU()?a.uyr:a.yr,kp=K=>isU()?K.u:K.price,anote=a=>isU()?a.unote:a.note;
 const inr=n=>isU()?'$'+Math.round(n).toLocaleString('en-US'):'₹'+Math.round(n).toLocaleString('en-IN'),withTax=n=>Math.round(n*(1+GSTR())),E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ind=$('[data-ind]'),sty=$('[data-sty]');
-let plan='${defaultPlan}',kit='',lines=[],EST={once:0,year:0,sub:0,gst:0,total:0,from:false,notes:[]};
+let plan='${defaultPlan}',kit='',lines=[],EST={once:0,year:0,sub:0,gst:0,total:0,from:false,notes:[],pend:[]};
 const now=new Date(),REF='THV-'+now.toISOString().slice(2,10).replace(/-/g,'')+'-'+String(Math.floor(Math.random()*900+100));
 const smooth=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
 function group(g){$$('[data-pg]').forEach(b=>b.setAttribute('aria-selected',b.dataset.pg===g));$$('[data-pgp]').forEach(p=>p.hidden=p.dataset.pgp!==g)}
@@ -531,7 +536,7 @@ function setPlan(k,fromKit){plan=k;if(!fromKit&&kit)setKit('',true);$$('input[na
 function setKit(k,quiet){const prev=kit?KT[kit].adds:[];kit=k;
  $$('[data-ad]').forEach(l=>{const c=l.querySelector('[data-add]'),inK=!!k&&KT[k].adds.includes(l.dataset.ad);l.classList.toggle('kitin',inK);if(inK){c.checked=true;c.disabled=true}else if(prev.includes(l.dataset.ad)){c.checked=false;c.disabled=l.classList.contains('off')}});
  const on=$('[data-kiton]');on.hidden=!k;if(k){$('[data-kitname]').textContent=KT[k].n;$('[data-kitdesc]').textContent=PL[KT[k].plan].n+' plan with '+KT[k].adds.map(a=>AD[a].n).join(', ')+', for '+inr(kp(KT[k]))+(isU()?'. '+NOTE:' + GST.')}
- if(k)setPlan(KT[k].plan,true);else if(!quiet)sync()}
+ if(k){setPlan(KT[k].plan,true);openChosen()}else if(!quiet)sync()}
 function indName(){return ind.value&&IN[ind.value]?IN[ind.value][3]:'Not chosen yet'}
 function styName(){return sty.options[sty.selectedIndex].text.replace(/ \\(.*/,'')}
 // The chosen style's tier: its design charge for the plan (or the bundle's plan) when approved; else only a note.
@@ -542,27 +547,30 @@ function styNote(){const t=styT();return t!=='standard'&&!SS.on?'Design charge f
 function styShown(){const t=styT();return styName()+(t==='standard'?'':' ('+SS.t[t].n+')')}
 function sync(){
  $('[data-s-ind]').textContent=indName();$('[data-s-sty]').textContent=styShown();
- const P=PL[plan],K=kit?KT[kit]:null;let once=K?kp(K):pp(P),year=0,from=false;const notes=new Set();
+ const P=PL[plan],K=kit?KT[kit]:null;let once=K?kp(K):pp(P),year=0,from=false;const notes=new Set(),pend=[];
  lines=[K?[K.n+' ('+P.n+' plan + '+K.adds.map(x=>AD[x].n).join(', ')+')',kp(K),'']:[P.n+' plan',pp(P),'']];
  const sa=SS.on?styAmt():0;if(sa){once+=sa;lines.push([styLabel(),sa,'',''])}
- $$('[data-add]:checked').forEach(c=>{const k=c.value,a=AD[k];if(K&&K.adds.includes(k))return;const q=Math.max(1,Math.min(60,parseInt(c.closest('[data-ad]').querySelector('[data-qty]')?.value||'1',10)||1));
-  const free=a.free&&P.i>=PL[a.free].i,unit=free?0:a.price==='plan'?pp(P,k):ap(a),amt=a.unit==='per page'?unit*q:unit;
-  if(a.unit==='per year')year+=amt;else once+=amt;if(a.from)from=true;if(anote(a))notes.add(anote(a));
-  lines.push([a.n+(a.unit==='per page'?' ('+q+(q>1?' pages':' page')+')':'')+(free?' (free with '+P.n+')':'')+(a.yr?' setup':''),amt,a.unit==='per year'?'yearly':'',k]);
+ $$('[data-add]:checked').forEach(c=>{const k=c.value,a=AD[k];if(K&&K.adds.includes(k))return;
+  // A proposed price not yet approved: listed with a note, nothing added to the total.
+  if(a.p){pend.push([a.n,k]);return}const q=Math.max(1,Math.min(60,parseInt(c.closest('[data-ad]').querySelector('[data-qty]')?.value||'1',10)||1));
+  const free=a.free&&P.i>=PL[a.free].i,unit=free?0:a.price==='plan'?pp(P,k):ap(a),mo=a.unit==='per month',amt=a.unit==='per page'?unit*q:mo?unit*12:unit;
+  if(a.unit==='per year'||mo)year+=amt;else once+=amt;if(a.from)from=true;if(anote(a))notes.add(anote(a));
+  lines.push([a.n+(a.unit==='per page'?' ('+q+(q>1?' pages':' page')+')':'')+(mo?' (12 months)':'')+(free?' (free with '+P.n+')':'')+(a.yr?' setup':''),amt,a.unit==='per year'||mo?'yearly':'',k]);
   if(a.yr&&!free){year+=ayr(a);lines.push([a.n+' logins, backups and updates',ayr(a),'yearly',k])}});
  const sub=once+year,gst=Math.round(sub*GSTR());
- $('[data-est]').innerHTML=lines.map(([n,a,t])=>'<tr><td>'+E(n)+(t?' <small>'+t+'</small>':'')+'</td><td>'+inr(a)+'</td></tr>').join('')+(styNote()?'<tr class="stnote"><td colspan="2">'+E(styNote())+'</td></tr>':'')+
+ $('[data-est]').innerHTML=lines.map(([n,a,t])=>'<tr><td>'+E(n)+(t?' <small>'+t+'</small>':'')+'</td><td>'+inr(a)+'</td></tr>').join('')+(styNote()?'<tr class="stnote"><td colspan="2">'+E(styNote())+'</td></tr>':'')+pend.map(([n])=>'<tr class="stnote"><td colspan="2">'+E(n)+': price confirmed in your quotation</td></tr>').join('')+
   '<tr class="sub"><td>Subtotal</td><td>'+inr(sub)+'</td></tr>'+(isU()?'<tr class="taxn"><td colspan="2">'+NOTEH()+'</td></tr>':'<tr><td>GST 18%</td><td>'+inr(gst)+'</td></tr>')+'<tr class="tot"><td>'+(year?'Total, first year':'Total')+'</td><td>'+inr(sub+gst)+'</td></tr>'+
   (year?'<tr class="ren"><td>Renews each year from year 2</td><td>'+inr(withTax(year))+'</td></tr>':'');
  $('[data-estnote]').textContent=[from?'Prices marked "from" are starting prices; the final cost is confirmed in writing.':'',...notes,'Advance to start: '+inr((sub+gst)*0.7)+' (70%).'].filter(Boolean).join(' ');
- EST={once,year,sub,gst,total:sub+gst,from,notes:[...notes],cur:isU()?'USD':'INR'};
+ EST={once,year,sub,gst,total:sub+gst,from,notes:[...notes],pend,cur:isU()?'USD':'INR'};
+ $$('[data-adg]').forEach(g=>{const n=g.querySelectorAll('[data-add]:checked').length,e=g.querySelector('[data-adgn]');e.hidden=!n;e.textContent=n+' chosen'});
 }
 // Timeline tabs and plan-group tabs.
 document.addEventListener('click',e=>{
  const pb=e.target.closest('[data-plan]');if(pb){setPlan(pb.dataset.plan);$('#quote').scrollIntoView({behavior:smooth()})}
  const kb=e.target.closest('[data-kit]');if(kb){setKit(kb.dataset.kit);track('bundle_chosen',{kit:kb.dataset.kit});$('#quote').scrollIntoView({behavior:smooth()})}
  if(e.target.closest('[data-kitoff]'))setKit('');
- const cb=e.target.closest('[data-cmsadd]');if(cb){const l=$('[data-ad="'+cb.dataset.cmsadd+'"]'),c=l.querySelector('[data-add]');if(c.disabled&&l.dataset.min&&PL[plan].i<PL[l.dataset.min].i){if(kit)setKit('',true);setPlan(l.dataset.min)}if(!c.disabled){c.checked=true;c.dispatchEvent(new Event('change'))}track('cms_chosen',{level:cb.dataset.cmsadd});$('#addons').scrollIntoView({behavior:smooth()})}
+ const cb=e.target.closest('[data-cmsadd]');if(cb){const l=$('[data-ad="'+cb.dataset.cmsadd+'"]'),c=l.querySelector('[data-add]');if(c.disabled&&l.dataset.min&&PL[plan].i<PL[l.dataset.min].i){if(kit)setKit('',true);setPlan(l.dataset.min)}if(!c.disabled){c.checked=true;c.dispatchEvent(new Event('change'))}track('cms_chosen',{level:cb.dataset.cmsadd});l.closest('details').open=true;$('#addons').scrollIntoView({behavior:smooth()})}
  if(e.target.closest('[data-pdf]')){proposal();track('proposal_download',{plan:kit||plan,cur:EST.cur,total:isU()?(EST.total<500?'under $500':EST.total<1300?'$500 to $1,300':'$1,300 plus'):EST.total<15000?'under 15k':EST.total<40000?'15k to 40k':'40k plus'})}
  const gb=e.target.closest('[data-pg]');if(gb)group(gb.dataset.pg);
  const tb=e.target.closest('[data-tlb]');if(tb){$$('[data-tlb]').forEach(x=>x.setAttribute('aria-selected',x===tb));$$('[data-tl]').forEach(o=>o.hidden=o.dataset.tl!==tb.dataset.tlb)}
@@ -584,7 +592,7 @@ function proposal(){
  const P=PL[plan],K=kit?KT[kit]:null,v=new Date(now.getTime()+15*864e5),fd=o=>o.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
  const who=f.business||'Your business',sub2=[f.name,f.city].filter(Boolean).join(', ');
  const row=(a,b,c)=>'<tr'+(c?' class="'+c+'"':'')+'><td>'+a+'</td><td>'+b+'</td></tr>';
- const U$=isU(),price=lines.map(([n,a,t])=>row(E(n)+(t?' <small>billed yearly</small>':''),inr(a))).join('')+(styNote()?row(E(styNote()),'','pqsn'):'')+row('Subtotal',inr(EST.sub),'sub')+(U$?row(E(NOTE),''):row('GST at 18%',inr(EST.gst)))+row(EST.year?'Total for the first year':'Total',inr(EST.total)+(U$?' <small>USD</small>':''),'tot');
+ const U$=isU(),price=lines.map(([n,a,t])=>row(E(n)+(t?' <small>billed yearly</small>':''),inr(a))).join('')+(styNote()?row(E(styNote()),'','pqsn'):'')+EST.pend.map(([n])=>row(E(n)+': price confirmed in your quotation','','pqsn')).join('')+row('Subtotal',inr(EST.sub),'sub')+(U$?row(E(NOTE),''):row('GST at 18%',inr(EST.gst)))+row(EST.year?'Total for the first year':'Total',inr(EST.total)+(U$?' <small>USD</small>':''),'tot');
  const adv=Math.round(EST.total*0.7),bal=EST.total-adv;
  const sched=row('<b>1. Advance to start</b><small>70%, paid when you accept this proposal</small>',inr(adv))+row('<b>2. Before go-live</b><small>30%, the website goes live after full payment</small>',inr(bal))+(EST.year?row('<b>From year 2, every year</b><small>Renewal of yearly items'+(U$?'':', with GST')+'</small>',inr(withTax(EST.year))):'');
  const seenK={},inc=['<li><b>'+E(P.n)+' plan</b><span>'+E(P.f.join('. '))+'.</span></li>'];
@@ -592,6 +600,7 @@ function proposal(){
  lines.slice(1).forEach(l=>{const k=l[3];if(!k||seenK[k])return;seenK[k]=1;const a=AD[k],two=lines.filter(x=>x[3]===k);
   const amt=two.length>1?' <small>('+two.map(x=>inr(x[1])+(x[2]?' a year':' setup')).join(', then ')+')</small>':'';inc.push('<li><b>'+E(a.n)+amt+'</b><span>'+E(a.d)+'</span></li>')});
  if(styT()!=='standard')inc.push('<li><b>'+E(styLabel())+(SS.on?'':' <small>(charge confirmed in your quotation)</small>')+'</b><span>'+E(SS.t[styT()].b)+' The pages and features are the same as in every style.</span></li>');
+ EST.pend.forEach(([n,k])=>inc.push('<li><b>'+E(n)+' <small>(price confirmed in your quotation)</small></b><span>'+E(AD[k].d)+'</span></li>'));
  if(K)K.adds.forEach(k=>inc.push('<li><b>'+E(AD[k].n)+' <small>(in your bundle)</small></b><span>'+E(AD[k].d)+'</span></li>'));
  const t=TL[plan==='starterpro'?'pro':P.g==='small'?'small':'business'];
  const chosen=k=>lines.some(l=>l[3]===k)||(K&&K.adds.indexOf(k)>-1);const dq=(f.domainOwned||'');
@@ -631,7 +640,7 @@ qf.addEventListener('submit',async e=>{e.preventDefault();qerr.hidden=true;qf.qu
  if(!mob(f.phone)&&!intl(f.phone))return bad(isU()?'Please enter your phone number with the country code, starting with +.':'Please enter a 10-digit mobile number.',qf.elements.phone);
  if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(f.email))return bad('Please check your email address.',qf.elements.email);
  if(!f.consent)return bad('Please tick the box to agree to how we use your details.',qf.elements.consent);
- Object.assign(f,{currency:EST.cur,items:lines.map(([n,a,t])=>[n,a,t]),totals:{sub:EST.sub,gst:EST.gst,total:EST.total,year:EST.year},intent:f.intent==='accept'?'accept':'call',quoteLink:quoteLink(),industry:indName(),style:styShown(),styleKey:sty.value,styleTier:styT(),planKey:plan,kitKey:kit,designCharge:SS.on?styAmt():0,ref:REF,level:kit?KT[kit].n+' ('+inr(kp(KT[kit]))+') on '+PL[plan].n:PL[plan].n+' ('+inr(pp(PL[plan]))+')',addons:lines.slice(1).map(([n,a,t])=>n+': '+inr(a)+(t?' '+t:'')),estimate:[...$$('[data-est] tr')].slice(lines.length).map(r=>r.cells[1]?r.cells[0].textContent+': '+r.cells[1].textContent:r.cells[0].textContent).join('; '),page:location.href.split('#')[0],consent:f.consent==='yes',marketing:f.marketing==='yes',noticeVersion:'${L.updated}'});
+ Object.assign(f,{currency:EST.cur,items:lines.map(([n,a,t])=>[n,a,t]),totals:{sub:EST.sub,gst:EST.gst,total:EST.total,year:EST.year},intent:f.intent==='accept'?'accept':'call',quoteLink:quoteLink(),industry:indName(),style:styShown(),styleKey:sty.value,styleTier:styT(),planKey:plan,kitKey:kit,designCharge:SS.on?styAmt():0,ref:REF,level:kit?KT[kit].n+' ('+inr(kp(KT[kit]))+') on '+PL[plan].n:PL[plan].n+' ('+inr(pp(PL[plan]))+')',addons:lines.slice(1).map(([n,a,t])=>n+': '+inr(a)+(t?' '+t:'')).concat(EST.pend.map(([n])=>n+': price confirmed in your quotation')),pendingKeys:EST.pend.map(p=>p[1]),estimate:[...$$('[data-est] tr')].slice(lines.length).map(r=>r.cells[1]?r.cells[0].textContent+': '+r.cells[1].textContent:r.cells[0].textContent).join('; '),page:location.href.split('#')[0],consent:f.consent==='yes',marketing:f.marketing==='yes',noticeVersion:'${L.updated}'});
  qbtn.disabled=true;qbtn.textContent='Sending...';
  try{if(!qtok||Date.now()-qtokAt>9e6)await getTok();const w=qtokAt+3300-Date.now();if(w>0)await new Promise(r=>setTimeout(r,w));f.token=qtok;
   const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(f)});const j=await r.json().catch(()=>({}));
@@ -672,10 +681,16 @@ function applyQuote(k,p,adds,qty){setKit('',true);$$('[data-add]').forEach(c=>{i
  if(k&&KT[k])setKit(k);else setPlan(PL[p]?p:plan);
  (adds||[]).forEach(a=>{const c=$('[data-add][value="'+a+'"]');if(c&&!c.disabled)c.checked=true});
  if(qty)for(const a in qty){const q=$('[data-ad="'+a+'"] [data-qty]');if(q)q.value=Math.max(1,Math.min(60,+qty[a]||1))}
- group(PL[plan].g==='business'?'business':'small');sync()}
+ group(PL[plan].g==='business'?'business':'small');sync();openChosen()}
+// Unfold the add-on groups that hold a chosen add-on (after a bundle, the finder or a shared link fills the quote).
+function openChosen(){$$('[data-adg]').forEach(g=>{if(g.querySelector('[data-add]:checked'))g.open=true})}
+// Folded sections (details): a link or address ending in #bundles, #styles, #cms, #tax-note or #addons opens what holds it.
+function openTo(h){if(!h||h.length<2)return;let t=null;try{t=document.querySelector(h)}catch(e){return}if(!t)return;let o=false;for(let d=t.closest('details');d;d=d.parentElement?d.parentElement.closest('details'):null)if(!d.open){d.open=true;o=true}if(o)setTimeout(()=>t.scrollIntoView({behavior:smooth()}),30)}
+window.addEventListener('hashchange',()=>openTo(location.hash));
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a)openTo(a.getAttribute('href'))});
 // Share: a link that reopens exactly this quote.
 function quoteLink(){const u=new URL(location.origin+location.pathname);u.searchParams.set(kit?'kit':'plan',kit||plan);
- const ad=lines.slice(1).map(l=>l[3]).filter(Boolean);if(ad.length)u.searchParams.set('add',ad.join(','));
+ const ad=lines.slice(1).map(l=>l[3]).filter(Boolean).concat(EST.pend.map(p=>p[1]));if(ad.length)u.searchParams.set('add',ad.join(','));
  const q=$$('[data-qty]').map(i=>{const k=i.closest('[data-ad]').dataset.ad;return ad.includes(k)&&+i.value>1?k+':'+(+i.value):''}).filter(Boolean);if(q.length)u.searchParams.set('q',q.join(','));
  if(ind.value)u.searchParams.set('i',ind.value);if(sty.value!=='classic')u.searchParams.set('style',sty.value);if(isU())u.searchParams.set('cur','usd');return u.toString()+'#quote'}
 document.addEventListener('click',e=>{
@@ -694,50 +709,59 @@ const qp=Q.get('plan'),qk=Q.get('kit');
 const qa=(Q.get('add')||'').split(',').filter(a=>AD[a]),qq={};(Q.get('q')||'').split(',').forEach(x=>{const [a,n]=x.split(':');if(AD[a])qq[a]=n});
 if(qa.length||Object.keys(qq).length)applyQuote(KT[qk]?qk:'',qp,qa,qq);else if(qk&&KT[qk])setKit(qk);else setPlan(PL[qp]?qp:plan);
 group(Q.get('group')==='business'||(PL[qp]&&PL[qp].g==='business')?'business':'small');
+openTo(location.hash);
 }</script>`;
 
   const pricing = head('Website Prices · The Harsmit Ventures', `Fixed website prices from ${inr(fromSmall)} plus GST. Small business and business plans, bundles, add-ons and yearly costs, with an instant proposal for exactly what you choose.`, site + '/pricing') + `<body class="prc">
 ${header('/pricing')}
 <main>
 <section class="pph"><div class="w">
-<p class="kick">Website prices</p><h1>Simple, <em>fixed prices.</em></h1><p class="lead">The price you see is the price you pay. Every customer pays the same${U.only('inr', ', GST is shown upfront,')}${U.only('usd', ', clients outside India see prices in US dollars,')} and you get a full proposal the moment you choose.</p>
+<p class="kick">Website prices</p><h1>Simple, <em>fixed prices.</em></h1><p class="lead">One fixed, one-time price to design and build your website. Every customer pays the same, and you get a full proposal the moment you choose.</p>
 ${U.sw('pphsw')}
-<ul class="pppro"><li><i class="bi bi-tag" aria-hidden="true"></i>Same price for everyone</li><li><i class="bi bi-receipt" aria-hidden="true"></i>${U.alt('GST shown on every price', 'US dollar prices outside India')}</li><li><i class="bi bi-file-earmark-text" aria-hidden="true"></i>Instant proposal PDF</li><li><i class="bi bi-calendar-check" aria-hidden="true"></i>Fixed delivery dates</li></ul>
-<a class="hb gold ppfind" href="#help"><i class="bi bi-signpost-split" aria-hidden="true"></i> Not sure what to choose? Answer 4 questions</a><a class="ppcmp" href="/compare"><i class="bi bi-bar-chart-line" aria-hidden="true"></i> How do these prices compare with a developer or an AI app builder?</a>
+<div class="pphb"><a class="hb gold ppfind" href="#help"><i class="bi bi-signpost-split" aria-hidden="true"></i> Not sure what to choose? Answer 4 questions</a><a class="ppcmp" href="/compare"><i class="bi bi-bar-chart-line" aria-hidden="true"></i> How do these prices compare with a developer or an app builder?</a></div>
 </div></section>
-${finderHtml}
 
-<section class="pps" id="plans"><div class="w">
-<div class="ppsh"><div><h2>Choose your plan</h2><p>Plan prices are one-time and cover designing and building your website. Hosting, domain and add-ons are listed separately below.</p></div>
-<div class="ppctl">${U.sw()}<div class="seg pptabs" role="tablist" aria-label="Plan type"><button type="button" role="tab" aria-selected="true" data-pg="small">Small business · from ${mSmall}</button><button type="button" role="tab" aria-selected="false" data-pg="business">Business · from ${mBig}</button></div></div></div>
+<section class="pps howp" id="how" aria-labelledby="how-h"><div class="w">
+<h2 id="how-h">How your price is worked out</h2>
+<div class="hwf">
+<div class="hwc"><span class="hwn">1</span><b>Website plan</b><small>Pick a plan by the number of pages you need.</small><em>from ${mSmall}</em></div>
+<span class="hwo" aria-hidden="true">+</span>
+<div class="hwc"><span class="hwn">2</span><b>Design look</b><small>Standard styles are included. Premium or Animated adds a one-time design charge.</small><em>${STON ? `Premium from + ${m(styleX('premium', small[0].key), styleU('premium', small[0].key))}` : 'Standard included'}</em></div>
+<span class="hwo" aria-hidden="true">+</span>
+<div class="hwc"><span class="hwn">3</span><b>Add-ons</b><small>Only if you want them, such as online booking or an online shop.</small><em>Optional</em></div>
+<span class="hwo" aria-hidden="true">=</span>
+<div class="hwc hwt"><i class="bi bi-receipt" aria-hidden="true"></i><b>Your website price</b><small>Paid once.${U.only('inr', ' Plus 18% GST.')} 70% to start, 30% before go-live.</small><em>One-time</em></div>
+</div>
+<div class="runbox" id="running" aria-labelledby="run-h"><div class="rbh"><i class="bi bi-exclamation-circle" aria-hidden="true"></i><div><h3 id="run-h">Not included in the website price: running costs</h3><p>The website price is for designing and building your website only. These are paid separately to keep it online. Skip any you already have.</p></div></div>
+<ul class="rbl">
+<li><b>Domain name</b><span>from ${m(dom, 'addon.domain')} a year</span></li>
+<li><b>Hosting and SSL</b><span>${m(small[0].host, 'plan.' + small[0].key + '.host')} a year for small business plans, ${m(big[0].host, 'plan.' + big[0].key + '.host')} a year for business plans</span></li>
+<li><b>Yearly maintenance <small>optional</small></b><span>${m(small[0].amc, 'plan.' + small[0].key + '.amc')} or ${m(big[0].amc, 'plan.' + big[0].key + '.amc')} a year: updates, backups and small changes</span></li>
+<li><b>Business email</b><span>Mailboxes billed by the email provider at their rates (we set it up for ${m(AD.email[4], 'addon.email')} one-time)</span></li>
+<li><b>Payment gateway fees</b><span>Charged by the gateway on each payment, only if you take online payments</span></li>
+<li><b>App store fees</b><span>Google Play $25 once, Apple $99 a year, only if you take an app</span></li>
+<li><b>WhatsApp and chat usage</b><span>Charged by use, only with WhatsApp automation or the chat assistant</span></li>
+<li><b>Changes after go-live</b><span>Charged separately, or covered by yearly maintenance</span></li>
+</ul>
+<p class="ppn">${U.tax('Our amounts are plus 18% GST.', 's')}</p>
+</div>
+</div></section>
+
+<section class="pps alt" id="plans"><div class="w">
+<div class="ppsh"><div><h2>Choose your plan</h2><p>Each price is one-time and covers designing and building your website.</p></div>
+<div class="seg pptabs" role="tablist" aria-label="Plan type"><button type="button" role="tab" aria-selected="true" data-pg="small">Small business · from ${mSmall}</button><button type="button" role="tab" aria-selected="false" data-pg="business">Business · from ${mBig}</button></div></div>
 <div class="pcgrid" data-pgp="small" role="tabpanel" aria-label="Small business plans"><p class="pcfor">For cafés, restaurants, salons, shops and local services getting online, many for the first time.</p>${small.map(planCard).join('')}</div>
 <div class="pcgrid" data-pgp="business" role="tabpanel" aria-label="Business plans" hidden><p class="pcfor">For established firms, factories, hospitals, schools and brands that need more pages and a custom design.</p>${big.map(planCard).join('')}</div>
 <div class="every"><h3>Included in every plan</h3><ul><li><i class="bi bi-phone" aria-hidden="true"></i>Works on every phone and computer</li><li><i class="bi bi-whatsapp" aria-hidden="true"></i>WhatsApp, call and enquiry buttons</li><li><i class="bi bi-geo-alt" aria-hidden="true"></i>Google Maps and opening hours</li><li><i class="bi bi-calendar-check" aria-hidden="true"></i>A fixed price and delivery date</li></ul></div>
 </div></section>
 
-<section class="pps alt" id="running"><div class="w">
-<div class="ppsh"><div><h2>Yearly costs to stay online</h2><p>After your website is built, these are the only regular costs. Each is optional if you already have it.</p></div></div>
-<div class="scroll"><table class="runt"><thead><tr><th>Item</th><th>Small business plans</th><th>Business plans</th></tr></thead><tbody>${run.map(([n, d, a, b, u]) => `<tr><td><b>${n}</b><small>${d}</small></td><td data-l="Small business">${a} <small>${u}</small></td><td data-l="Business">${b} <small>${u}</small></td></tr>`).join('')}</tbody></table></div>
-<p class="ppn">${U.tax('All plus 18% GST.', 's')} Some add-ons, such as WhatsApp automation, also have running costs paid to the provider; these are shown next to each add-on below.</p>
-</div></section>
-
-<section class="pps" id="bundles"><div class="w">
-<div class="ppsh"><div><h2>Bundles: a website plus the add-ons you need</h2><p>Each bundle is a plan and the add-ons most businesses of that kind need, for one lower price. Choose one and your quote below is filled in for you.</p></div>${U.sw()}</div>
-<div class="bdgrid">${D.kits.map(bundle).join('')}</div>
-<p class="ppn">Bundles do not include hosting or a domain. ${U.tax('All prices plus 18% GST.', 's')}</p>
-</div></section>
-
-${stylesHtml}
-
-${cmsHtml}
-
-<section class="pps taxs" aria-label="Taxes"><div class="w">${U.taxBox(esc)}</div></section>
+${finderHtml}
 
 <section class="quote" id="quote"><div class="w qg">
 <div><h2>Build your quote and get your proposal</h2><p class="lead">Pick your plan and any add-ons. The total${U.only('inr', ' with GST')} updates as you go, and you can download a complete proposal at any time.</p>
 <div class="bdon" data-kiton hidden><i class="bi bi-gift" aria-hidden="true"></i><div><b><span data-kitname></span> applied</b><span data-kitdesc></span></div><button type="button" class="hb line" data-kitoff>Remove bundle</button></div>
 <fieldset class="qplan"><legend><span class="qn">1</span> Your plan</legend><p class="qgl">Small business</p><div class="qpl">${small.map(planRadio).join('')}</div><p class="qgl">Business</p><div class="qpl">${big.map(planRadio).join('')}</div></fieldset>
-<fieldset class="adds" id="addons"><legend><span class="qn">2</span> Add-ons (optional${U.only('inr', ', prices plus GST')})</legend><div class="cursw-row l">${U.sw()}</div>${groupsHtml}</fieldset>
+<fieldset class="adds" id="addons"><legend><span class="qn">2</span> Add-ons (optional${U.only('inr', ', prices plus GST')})</legend><p class="small adhint">Tap a group to see its add-ons.</p>${groupsHtml}</fieldset>
 <form class="qf" id="details" data-qform novalidate><fieldset><legend><span class="qn">3</span> Your details</legend><p class="small" style="margin:-4px 0 14px">Add your details to put your name on your proposal. Send it to us and we email you a copy, or just download it.</p><div class="qfg">
 <label class="fd"><span>Your name *</span><input name="name" autocomplete="name" required maxlength="80"></label>
 <label class="fd"><span>Business name *</span><input name="business" autocomplete="organization" required maxlength="120"></label>
@@ -770,10 +794,20 @@ ${cmsHtml}
 ${payOn ? `<div class="paybox" data-cur="inr"><h4><i class="bi bi-shield-lock"></i> Accepted our written quotation?</h4><p class="small">Pay the 70% advance online. Please pay only the amount written in your quotation.</p>${PAY.upiId ? `<label class="fd"><span>Amount in your quotation (₹)</span><input type="number" min="1" inputmode="numeric" data-upiamt></label><a class="hb gold" data-upi="${esc(PAY.upiId)}" data-upin="${esc(PAY.upiName || L.entity)}" href="#">Pay by UPI app</a><p class="small">UPI ID: <b>${esc(PAY.upiId)}</b></p>` : ''}${PAY.razorpayLink ? `<a class="hb line" href="${esc(PAY.razorpayLink)}" ${ext}>Pay by card or net banking</a>` : ''}</div>` : ''}</aside>
 </div></section>
 
+<section class="pps alt" id="more" aria-labelledby="more-h"><div class="w">
+<div class="ppsh"><div><h2 id="more-h">More options</h2><p>Open any item for the details. You can pick all of them in the quote builder above.</p></div></div>
+<div class="mopts">
+<details class="mo" id="bundles"><summary><span class="moi"><i class="bi bi-gift" aria-hidden="true"></i></span><span class="mot"><b>Bundles: a plan plus add-ons for one lower price</b><small>From ${mKit}. Ready-made for shops, clinics, restaurants and schools.</small></span></summary><div class="mob">
+<div class="bdgrid">${D.kits.map(bundle).join('')}</div>
+<p class="ppn">Bundles do not include hosting or a domain. ${U.tax('All prices plus 18% GST.', 's')}</p></div></details>
+<details class="mo" id="styles"><summary><span class="moi"><i class="bi bi-palette2" aria-hidden="true"></i></span><span class="mot"><b>Design styles: Standard, Premium and Animated</b><small>Which of the ${D.styles.length} styles is in which group, and what it adds.</small></span></summary><div class="mob">${stylesHtml}</div></details>
+<details class="mo" id="cms"><summary><span class="moi"><i class="bi bi-pencil-square" aria-hidden="true"></i></span><span class="mot"><b>Edit your website yourself (CMS)</b><small>Three levels, from ${m(AD.cms1[4], 'addon.cms1')} setup. Try the sample editor.</small></span></summary><div class="mob">${cmsHtml}</div></details>
+</div></div></section>
+
 <section class="pps" id="timeline"><div class="w"><div class="tlw"><div class="tlh"><h2>From yes to live</h2><div class="seg" role="tablist" aria-label="Delivery time"><button type="button" role="tab" aria-selected="true" data-tlb="small">Small business plans · 7 working days</button><button type="button" role="tab" aria-selected="false" data-tlb="business">Essential and Growth · 15 working days</button></div></div>${tl('small')}${tl('business')}<p class="rnote">The clock starts when we have your advance, text and photos. Enterprise timelines are agreed in your quotation. Starter Pro takes up to 10 working days.</p></div></div></section>
 
 <section class="pps alt" id="terms"><div class="w two2">
-<div class="howpay2"><h2>How payment works</h2><ul>${D.terms.map(t => `<li><i class="bi bi-check2-circle" aria-hidden="true"></i>${/GST/.test(t) ? U.alt(esc(t), esc(TERM_USD)) : esc(t)}</li>`).join('')}</ul></div>
+<div class="howpay2"><h2>How payment works</h2><ul>${D.terms.map(t => `<li><i class="bi bi-check2-circle" aria-hidden="true"></i>${/GST/.test(t) ? U.alt(esc(t), esc(TERM_USD)) : esc(t)}</li>`).join('')}</ul>${U.taxBox(esc)}</div>
 <div class="pfaq"><h2>Questions about prices</h2>${faqs.map(([q, a, c]) => `<details${c ? ` data-cur="${c}"${c === 'usd' ? ' hidden' : ''}` : ''}><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>
 </div></section>
 
