@@ -1,5 +1,5 @@
 module.exports = {
- look: { motif: 'chevron', shape: 'sharp', divider: 'zigzag' },
+ look: { motif: 'chevron', shape: 'sharp', divider: 'zigzag', family: 'shop' },
  sig: {
   type: 'calc', kick: 'Tractor loan EMI', title: 'What will your tractor instalment be?',
   sub: 'Pick a tractor price, your down payment and how you want to repay. Many farmers repay every six months after each harvest.',

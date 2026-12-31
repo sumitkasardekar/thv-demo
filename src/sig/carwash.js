@@ -7,7 +7,6 @@ module.exports = {
   cols: [
    { name: 'Quick Foam', price: '₹499', vals: ['yes', 'yes', 'no', 'no', 'no', 'no', '45 minutes'] },
    { name: 'Full Clean', price: '₹1,299', tag: 'Most chosen', vals: ['yes', 'yes', 'yes', 'no', 'yes', 'no', '2 hours'] },
-   { name: 'Deep Detail', price: '₹3,499', vals: ['yes', 'yes', 'yes', 'yes', 'yes', 'no', '4 hours'] },
    { name: 'Shine & Protect', price: '₹6,999', vals: ['yes', 'yes', 'yes', 'yes', 'yes', 'yes', '1 day'] }
   ],
   note: 'Sample prices for this demo website, before GST. Very dirty interiors or pet hair may cost extra; we tell you before we start.',
