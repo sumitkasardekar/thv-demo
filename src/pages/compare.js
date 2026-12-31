@@ -1,7 +1,8 @@
 // /compare: a respectful, sourced comparison of a traditional developer or agency, AI app builders and THV.
 // Market ranges are approximate and cited on the page. THV prices always come from D.plans.
 module.exports = ctx => {
-  const { D, esc, waLink, shell } = ctx;
+  const { D, esc, waLink, shell, ready = {} } = ctx;
+  const M = require('../websites-seo.js').MARKET;
   const SITE = D.site.replace(/\/+$/, '');
   const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
   const P = k => D.plans.find(p => p.key === k);
@@ -22,7 +23,7 @@ module.exports = ctx => {
   ];
 
   const WHO = [
-    { k: 'dev', icon: 'bi-person-workspace', name: 'Traditional developer or agency', cost: `${lakh(10000)} to ${lakh(80000)} with a freelancer, ${lakh(60000)} to ${lakh(250000)} with an agency`, time: 'Depends on their schedule and the scope', best: 'Custom projects with a clear brief and a bigger budget.', watch: 'Prices vary widely. Ask for scope, revisions and yearly costs in writing.' },
+    { k: 'dev', icon: 'bi-person-workspace', name: 'Traditional developer or agency', cost: `${lakh(M.freelancer.min)} to ${lakh(M.freelancer.max)} with a freelancer, ${lakh(M.agency.min)} to ${lakh(M.agency.max)} with an agency`, time: 'Depends on their schedule and the scope', best: 'Custom projects with a clear brief and a bigger budget.', watch: 'Prices vary widely. Ask for scope, revisions and yearly costs in writing.' },
     { k: 'ai', icon: 'bi-magic', name: 'AI app builders (vibe coding)', cost: 'About US$18 to $25 a month on entry plans, roughly ₹1,500 to ₹2,200, plus usage credits, a domain and your own time', time: 'A first draft in hours. Finishing, testing and launching is up to you', best: 'People who enjoy building and have time to learn and fix things.', watch: 'Results can look generic. Content, security, Google setup and fixes are your job.' },
     { k: 'thv', icon: 'bi-stars', name: 'The Harsmit Ventures', cost: `${mLow} to ${mHigh} + GST, one fixed price for your plan. Hosting from ${U.mk(host, 'plan.starter.host')} a year`, time: '7 to 15 working days for most plans', best: 'Business owners who want it done properly, at a known price, without learning tech.', watch: 'Enterprise timelines are agreed in writing. Apps, CRM and other add-ons are priced separately.' }
   ];
@@ -30,8 +31,8 @@ module.exports = ctx => {
   // Range chart, linear scale up to 2.5 lakh. [label, min, max, class, note]
   const MAX = 250000;
   const BARS = [
-    ['Agency', 60000, 250000, 'dev', 'Typical CMS business website'],
-    ['Freelancer', 10000, 80000, 'dev', 'Typical small business website'],
+    [M.agency.name, M.agency.min, M.agency.max, 'dev', M.agency.note],
+    [M.freelancer.name, M.freelancer.min, M.freelancer.max, 'dev', M.freelancer.note],
     ['AI app builder', 18000, 26400, 'ai', 'Subscription for a year, before credits and your time'],
     ['THV', low, high, 'thv', `Starter ${mLow} to Enterprise ${mHigh}, plus GST`]
   ];
@@ -61,7 +62,7 @@ ${ROWS.map(([t, a, b, c, na, nb, nc], i) => `<tr style="--d:${i * 70}ms"><th sco
 <tr class="cmm-time" style="--d:${ROWS.length * 70}ms"><th scope="row">Your time needed</th><td data-h="Developer or agency"><span class="cmm-meter" style="--m:55%"></span><small>Some: briefs, reviews, follow-ups</small></td><td data-h="AI app builder"><span class="cmm-meter" style="--m:95%"></span><small>A lot: you build, test and fix</small></td><td data-h="THV"><span class="cmm-meter thv" style="--m:20%"></span><small>A little: share details, approve</small></td></tr>
 </tbody></table></div><p class="cmm-key"><span><i class="bi bi-check-circle-fill"></i> Yes</span><span><i class="bi bi-dash-circle"></i> Depends on who or how</span><span><i class="bi bi-x-circle"></i> Usually not, or you do it yourself</span></p>`;
 
-  const COUNTS = [[D.industries.length, '', 'industries with live samples'], [3, '', 'design styles to choose from'], [11, '', 'languages on this site'], [7, ' days', 'to go live on Starter plans'], [1, '', 'fixed price for everyone']];
+  const COUNTS = [[Object.keys(ready).length || D.industries.length, '', 'industries with live samples'], [D.styles.length, '', 'design styles to choose from'], [11, '', 'languages on this site'], [7, ' days', 'to go live on Starter plans'], [1, '', 'fixed price for everyone']];
   const counters = `<div class="cmk" data-anim>${COUNTS.map(([n, u, l]) => `<div><b data-count="${n}">${n}</b><span>${esc(u)}</span><p>${esc(l)}</p></div>`).join('')}</div>`;
 
   const CAN = [
@@ -81,6 +82,7 @@ ${ROWS.map(([t, a, b, c, na, nb, nc], i) => `<tr style="--d:${i * 70}ms"><th sco
 
   const body = `<script>document.documentElement.classList.add('cm-js')</script><section class="cm-hero"><div class="w"><p class="kick">How we compare</p><h1>Three ways to get a website. <em>Here is the honest picture.</em></h1>
 <p class="lead">A traditional developer, an AI app builder or THV. Each can be the right choice for someone. Here is what each usually costs, how long it takes and what you get, so you can choose with confidence.</p>
+<p class="lead cm-ans"><b>In short:</b> ${U.tx(esc, `For a small business website in India, a freelancer usually charges about ${lakh(M.freelancer.min)} to ${lakh(M.freelancer.max)} and an agency about ${lakh(M.agency.min)} to ${lakh(M.agency.max)}. THV plans are ${mLow} to ${mHigh} plus 18% GST, one fixed price for making the website. Domain and hosting are extra.`)} <a href="/websites/website-cost">What a website costs</a></p>
 <ul class="cm-st">${STATEMENTS.map(([ic, t, d], i) => `<li style="--d:${i * 90}ms"><i class="bi ${ic}" aria-hidden="true"></i><div><b>${esc(t)}</b><span>${esc(d)}</span></div></li>`).join('')}</ul></div></section>
 
 <section class="cm-sec"><div class="w"><div class="cursw-row cm-swr"><h2>Three options at a glance</h2>${U.sw()}</div><p class="cm-p" data-cur="usd" hidden>Developer and AI app builder costs are typical costs in India, in rupees. THV prices are in US dollars for clients outside India.</p><div class="cm-who" data-anim>${WHO.map((w, i) => `<article class="cm-c ${w.k}" style="--d:${i * 140}ms">${w.k === 'thv' ? '<span class="cm-tag">Our way</span>' : ''}<i class="bi ${w.icon}" aria-hidden="true"></i><h3>${esc(w.name)}</h3>

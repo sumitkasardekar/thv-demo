@@ -6,6 +6,25 @@ const WWW = 'https://www.theharsmitventures.com';
 const inr = n => '₹' + Number(n).toLocaleString('en-IN');
 const num = s => parseInt(String(s), 10);
 
+// Typical market prices in India for a small business website, in rupees: one source for /compare, the cost section on
+// every industry page, the cost guide and llms.txt. Approximate ranges from published 2026 cost guides (see /compare).
+// Never name another provider.
+const MARKET = {
+  freelancer: { name: 'Freelancer', min: 10000, max: 80000, note: 'Typical small business website' },
+  agency: { name: 'Agency', min: 60000, max: 250000, note: 'Typical CMS business website' }
+};
+const lakh = n => n >= 100000 ? '₹' + (n / 100000).toLocaleString('en-IN') + ' lakh' : inr(n);
+const marketRange = k => lakh(MARKET[k].min) + ' to ' + lakh(MARKET[k].max);
+
+// The fonts offered in "Make it yours" (THVMine.FONTS in src/assets/mine.js): [key, name, description].
+function fonts() {
+  const src = require('fs').readFileSync(require('path').join(__dirname, 'assets', 'mine.js'), 'utf8');
+  const block = (src.match(/const FONTS = \{([\s\S]*?)\n\s*\};/) || [])[1] || '';
+  return [...block.matchAll(/^\s*(\w+): \['([^']+)', '[^']+', '[^']+', '([^']+)'\]/gm)].map(m => [m[1], m[2], m[3]]);
+}
+// Industries that have sample websites (src/industries/<slug>.js exists), when build.js does not pass them.
+const readyCount = D => D.industries.filter(x => require('fs').existsSync(require('path').join(__dirname, 'industries', x.slug + '.js'))).length;
+
 // Values the FAQ answers are filled with, in order, per question.
 function faqArgs(D, mark) {
   // mark: prices as src/usd.js markers, so a page can switch them to US dollars (JSON-LD and llms.txt keep rupees).
@@ -100,7 +119,8 @@ function jsonld(D, { lang = 'en', url, crumb, items }) {
 }
 
 // Plain Markdown summary for answer engines, served at www.theharsmitventures.com/websites/llms.txt.
-function llms(D, langs) {
+// rows: the cost summary per industry from src/pages/seo.js (seo.summary), for the industry count.
+function llms(D, langs, rows) {
   const small = D.plans.filter(p => p.group === 'small'), big = D.plans.filter(p => p.group === 'business');
   const plan = p => `- ${p.name}: ${inr(p.price)} plus 18% GST, ${p.pages.toLowerCase()}, ${/\d/.test(p.days) ? p.days.toLowerCase() : "timeline " + p.days.toLowerCase()}. For ${p.best.charAt(0).toLowerCase() + p.best.slice(1)}.`;
   const items = faq(D);
@@ -110,7 +130,8 @@ function llms(D, langs) {
 
 ## What we build
 - Websites for shops, clinics, restaurants, schools, professional firms, factories and service businesses.
-- Live sample websites for ${D.industries.length} industries, in 3 levels and 3 design styles. All sample businesses are made up.
+- Live sample websites for ${rows ? rows.length : readyCount(D)} industries, in 3 levels and ${D.styles.length} design styles. All sample businesses are made up.
+- Every sample can be tried with your own business name, logo, colours and one of ${fonts().length} fonts. This stays in your browser and is never uploaded.
 - Add-ons such as domain, hosting, business email, Google Business Profile, online booking, online shop, payment gateway, CRM, WhatsApp automation and mobile apps, each priced separately.
 
 ## Plans and prices (plus 18% GST)
@@ -121,6 +142,19 @@ Business plans (the three sample levels):
 ${big.map(plan).join('\n')}
 
 ${designStyles(D, inr)}
+
+${fontList()}
+
+## What the price covers, and what is extra
+- The plan price is for making the website: design, pages, text setup and the rounds of changes in the plan. It is a one-time price.
+- Extra, and paid only if you need them: domain name (from ${inr(AD(D).domain[4])} a year, bought in your name), hosting with SSL (yearly), yearly maintenance (optional), business email setup (${inr(AD(D).email[4])}; mailboxes are billed by the email provider), Premium or Animated design styles, and add-ons.
+- First year example: ${firstYear(D, 'starterplus')}. Another: ${firstYear(D, 'essential')}.
+
+## How the price compares
+Approximate ranges for a small business website in India: a freelancer usually charges ${marketRange('freelancer')}, and an agency ${marketRange('agency')}. THV plans are ${inr(Math.min(...D.plans.map(p => p.price)))} to ${inr(Math.max(...D.plans.map(p => p.price)))} plus 18% GST, one fixed published price for every customer. Ranges vary by city and scope; details on the compare page.
+
+## Where we work
+THV is based in Ahmedabad, Gujarat, India, and makes websites for businesses across India and abroad. The work is done online, on calls, video and WhatsApp, so the price and the process are the same wherever you are.
 
 Hosting with SSL is ${inr(small[0].host)} a year on small business plans and ${inr(big[0].host)} a year on business plans. Payment terms: 70% advance to start and 30% before the website goes live.
 
@@ -138,10 +172,13 @@ ${items.map(([q, a]) => `### ${q}\n${a}`).join('\n\n')}
 - [Sample websites and prices](${WWW}/websites)
 - [All industries](${WWW}/websites/industries)
 - [Plans, add-ons and quote builder](${WWW}/websites/pricing)
+- [How much does a website cost in India?](${WWW}/websites/website-cost)
 - [How THV compares](${WWW}/websites/compare)
 - [Care and maintenance](${WWW}/websites/care)
 - [Guides](${WWW}/websites/guides)
 - [CRM and apps](${WWW}/websites/crm-and-apps)
+
+- [Website cost for every industry (full text)](${WWW}/websites/llms-full.txt)
 
 ## Other languages
 ${langs.map(l => `- [${l.en} (${l.name})](${WWW}/websites/${l.code})`).join('\n')}
@@ -150,6 +187,35 @@ ${langs.map(l => `- [${l.en} (${l.name})](${WWW}/websites/${l.code})`).join('\n'
 - Phone and WhatsApp: ${D.thvPhone}
 - Email: ${D.thvEmail}
 - Website: ${WWW}
+`;
+}
+
+const AD = D => Object.fromEntries(D.addons.map(a => [a[0], a]));
+// "Starter Plus ₹7,499 + domain from ₹1,999 + hosting ₹2,499 = from ₹11,997 plus 18% GST": a sum of data.js prices.
+function firstYear(D, key) {
+  const p = D.plans.find(x => x.key === key), d = AD(D).domain[4];
+  return `${p.name} ${inr(p.price)} + domain from ${inr(d)} + hosting ${inr(p.host)} = from ${inr(p.price + d + p.host)} plus 18% GST in the first year, then from ${inr(d + p.host)} a year to keep it online`;
+}
+function fontList() {
+  const F = fonts();
+  return `Fonts: ${F.length} font styles to choose from, each described in plain words:\n` + F.map(([, n, d]) => `- ${n}: ${d}.`).join('\n');
+}
+
+// llms-full.txt: the cost answer for every industry with sample websites, one short block each (rows from seo.summary).
+function llmsFull(D, rows) {
+  const groups = [...new Set(rows.map(r => r.group))];
+  return `# The Harsmit Ventures: website cost by industry
+
+> What a website usually costs with The Harsmit Ventures (THV), Ahmedabad, Gujarat, India, for each kind of business we have live samples for. Prices are fixed, plus 18% GST, and are for making the website only: domain, hosting, yearly maintenance and add-ons are extra. All sample businesses are made up.
+
+Plans: ${D.plans.map(p => `${p.name} ${inr(p.price)}`).join(', ')}, each plus 18% GST. ${MARKET.freelancer.name}s usually charge ${marketRange('freelancer')} and agencies ${marketRange('agency')} for a small business website in India (approximate ranges).
+
+${groups.map(g => `## ${g}\n\n` + rows.filter(r => r.group === g).map(r => `### ${r.name}\n${r.answer}\nPages it usually needs: ${r.pages}.\nMore: ${r.url}`).join('\n\n')).join('\n\n')}
+
+## Contact
+- Phone and WhatsApp: ${D.thvPhone}
+- Email: ${D.thvEmail}
+- Website: ${WWW}/websites
 `;
 }
 
@@ -164,4 +230,4 @@ function designStyles(D, inr) {
   }).join('\n');
 }
 
-module.exports = { WWW, faq, faqSection, jsonld, llms, EN_FAQ };
+module.exports = { WWW, MARKET, lakh, marketRange, fonts, faq, faqSection, jsonld, llms, llmsFull, firstYear, EN_FAQ };
