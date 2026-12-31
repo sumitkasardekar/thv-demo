@@ -54,7 +54,7 @@
 .sv-grp+.sv-grp{margin-top:clamp(36px,4vw,56px)}
 .sv-gh{margin-bottom:18px}
 .sv-gh p{color:var(--mut);margin:0}
-.sv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.sv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(max(min(100%,300px),calc((100% - 36px) / 3)),1fr));gap:18px}
 .sv-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:2px;transition:box-shadow .2s,border-color .2s}
 .sv-card:hover{border-color:#c9cfd9;box-shadow:0 20px 40px -28px rgba(11,31,58,.35)}
 .sv-card:target{border-color:var(--g);box-shadow:0 0 0 3px rgba(200,153,48,.3)}

@@ -57,7 +57,7 @@ main .hb{white-space:normal;text-align:center;line-height:1.25;padding-block:10p
 .s-big small{font-size:14px;color:var(--mut);font-weight:600}
 .s-meta{font-size:14px;color:var(--mut)}
 .s-h3{margin-top:36px;font-size:20px}
-.s-adds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.s-adds{display:grid;grid-template-columns:repeat(auto-fit,minmax(max(min(100%,300px),calc((100% - 28px) / 3)),1fr));gap:14px}
 /* no bundle for this industry: the add-ons sit beside the suggested plan, one under another */
 .s-adds.s-adds1{grid-template-columns:1fr;gap:10px}
 .s-rgadd>.s-h3{margin-top:0}
@@ -165,7 +165,7 @@ main .hb{white-space:normal;text-align:center;line-height:1.25;padding-block:10p
 .s-cmp .s-cmpn{font-weight:700;color:var(--tx);font-size:15px}
 .s-cmp .s-cmpr{font-size:22px;font-weight:800;color:var(--tx);margin:4px 0 6px}
 .s-cmp.s-cmpt{border:1.5px solid var(--g);box-shadow:0 0 0 3px rgba(200,153,48,.12)}
-.s-pages{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px}
+.s-pages{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(max(min(100%,280px),calc((100% - 30px) / 4)),1fr));gap:10px}
 .s-pages li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;display:grid;gap:2px}
 .s-pages b{color:var(--tx)}
 .s-pages span{font-size:14px;color:var(--mut);overflow-wrap:anywhere}

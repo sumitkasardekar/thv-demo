@@ -68,7 +68,7 @@ html[data-style=bold] .ctb button[aria-pressed=true]{background:var(--a);border-
 .cts i{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--mut)}
 .cts input{padding-left:40px;min-height:44px}
 .ctc{font-size:13.5px;color:var(--mut);margin:0 0 14px}
-.ctg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
+.ctg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(max(min(100%,260px),calc((100% - 42px) / 4)),1fr));gap:14px}
 .ctit{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;display:flex;flex-direction:column;gap:2px}
 .ctit h3{font-size:17px;margin:6px 0 4px}
 .ctit p{font-size:14.5px;color:var(--mut);margin:0}
