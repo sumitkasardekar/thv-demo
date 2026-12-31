@@ -121,15 +121,15 @@ module.exports = {
     ['app', 'bi-android2', 'Android app from your website', 'Your website as an Android app on the Play Store, with your icon and push notifications.', 24999, 'one-time', { demo: 'apps.html', note: 'Google Play charges a one-time USD 25 developer fee, billed separately.' }],
     ['appboth', 'bi-phone', 'Android and iOS app', 'Your website as apps on the Play Store and the App Store, with push notifications.', 44999, 'one-time', { demo: 'apps.html', note: 'Apple charges USD 99 a year and Google Play a one-time USD 25 developer fee, billed separately.' }],
     ['appcustom', 'bi-app-indicator', 'Custom app', 'A custom Android and iOS app with login, orders or bookings and an admin panel. Scope and price confirmed in your quotation.', 74999, 'one-time', { from: 1, demo: 'apps.html', note: 'A custom app is priced from ₹74,999; the final price is in your quotation.' }],
-    // New add-ons (owner approved the idea on 31 Dec 2026). PROPOSED PRICES, NOT YET APPROVED BY THE OWNER: `proposed: 1`
+    // New add-ons, prices approved by the owner on 31 Dec 2026. `proposed: 1` on an add-on means a proposed price not yet approved:
     // hides the amount everywhere ("Price confirmed in your quotation"), the quote builder lists the add-on with that note
-    // and adds nothing to the total, and translated pages leave it out. Remove `proposed: 1` once Sumit approves a price.
-    ['festival', 'bi-stars', 'Festival and offer banner kit', 'Ready-made banners for Diwali, Navratri, Eid, Christmas and sale days, in your colours, set up on your website with copies for WhatsApp and social posts.', 2499, 'one-time', { proposed: 1 }],
-    ['greviews', 'bi-google', 'Google reviews on your website', 'Shows your Google star rating and recent Google reviews on your website. Reviews booster helps you collect reviews; this shows them on your site.', 1999, 'one-time', { proposed: 1 }],
-    ['catalogue', 'bi-file-earmark-pdf', 'Product catalogue PDF', 'A downloadable PDF catalogue made from your products or services page, with your logo, photos and prices.', 2999, 'one-time', { proposed: 1 }],
-    ['waorder', 'bi-whatsapp', 'WhatsApp order button', 'An order button on each product or service that opens WhatsApp with the item name and price already typed.', 1499, 'one-time', { proposed: 1 }],
-    ['care', 'bi-wrench-adjustable', 'Website care monthly plan', 'Up to 3 small changes each month, plus updates and backups, billed monthly. Take this or yearly maintenance, not both.', 999, 'per month', { proposed: 1, one: 'care', note: 'Website care is billed monthly. Clients outside India are billed yearly.' }],
-    ['langpack', 'bi-translate', 'Language pack (whole website)', 'Your whole website, up to 20 pages, in Hindi or Gujarati with a language switch. Second language is priced per page; the pack covers the whole site for one price.', 5999, 'one-time', { proposed: 1 }]
+    // and adds nothing to the total, and translated pages leave it out. The owner can also un-approve or approve any add-on in the main site's admin (Website prices).
+    ['festival', 'bi-stars', 'Festival and offer banner kit', 'Ready-made banners for Diwali, Navratri, Eid, Christmas and sale days, in your colours, set up on your website with copies for WhatsApp and social posts.', 2499, 'one-time'],
+    ['greviews', 'bi-google', 'Google reviews on your website', 'Shows your Google star rating and recent Google reviews on your website. Reviews booster helps you collect reviews; this shows them on your site.', 1999, 'one-time'],
+    ['catalogue', 'bi-file-earmark-pdf', 'Product catalogue PDF', 'A downloadable PDF catalogue made from your products or services page, with your logo, photos and prices.', 2999, 'one-time'],
+    ['waorder', 'bi-whatsapp', 'WhatsApp order button', 'An order button on each product or service that opens WhatsApp with the item name and price already typed.', 1499, 'one-time'],
+    ['care', 'bi-wrench-adjustable', 'Website care monthly plan', 'Up to 3 small changes each month, plus updates and backups, billed monthly. Take this or yearly maintenance, not both.', 999, 'per month', { one: 'care', note: 'Website care is billed monthly. Clients outside India are billed yearly.' }],
+    ['langpack', 'bi-translate', 'Language pack (whole website)', 'Your whole website, up to 20 pages, in Hindi or Gujarati with a language switch. Second language is priced per page; the pack covers the whole site for one price.', 5999, 'one-time']
   ],
   // Order and headings for add-ons in the quote builder.
   addonGroups: [

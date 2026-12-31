@@ -59,13 +59,11 @@ const SC = U.styleConfig();
 ok(SC.approved === !!D.styleTiers.approved && SC.styles.elegant.tier === 'premium' && SC.tiers.signature.usd.growth === U.styleUsd('signature', 'growth') && SC.kits.schoolkit === 'essential', 'email config: styles, tiers in both currencies, bundle plans');
 ok(U.serverConfig().includes('export const STYLES = ') && U.serverConfig().includes('"approved":' + !!D.styleTiers.approved), 'usd-config.js carries the styles and the approved switch');
 
-// New add-ons with a proposed price (data.js `proposed: 1`, 31 Dec 2026): in the USD table marked not yet approved,
-// and listed for the quote API in usd-config.js.
+// New add-ons (31 Dec 2026), prices approved by the owner: priced in the USD table, none waiting for approval.
 const PA = U.proposedAddons();
-ok(['festival', 'greviews', 'catalogue', 'waorder', 'care', 'langpack'].every(k => PA[k]), 'proposed add-ons: festival, Google reviews, catalogue, WhatsApp order, care plan, language pack');
-ok(Object.keys(PA).every(k => T.some(r => r.key === 'addon.' + k && /not yet approved/.test(r.unit))), 'proposed add-ons are in the USD table, marked not yet approved');
-ok(U.serverConfig().includes('export const ADDONS = ') && U.serverConfig().includes('"festival":"Festival and offer banner kit"'), 'usd-config.js lists the proposed add-ons');
-ok(D.addonGroups.flatMap(g => g[1]).filter(k => PA[k]).length === Object.keys(PA).length, 'every proposed add-on is in an add-on group');
+ok(Object.keys(PA).length === 0, 'no add-on is waiting for price approval');
+ok(['festival', 'greviews', 'catalogue', 'waorder', 'care', 'langpack'].every(k => T.some(r => r.key === 'addon.' + k && r.usd > 0 && !/not yet approved/.test(r.unit))), 'the six new add-ons are in the USD table with a dollar price');
+ok(U.serverConfig().includes('export const ADDONS = {"proposed":{}}'), 'usd-config.js lists no pending add-ons');
 // The switch shows an India flag and a US flag (inline SVG, hidden from screen readers) next to the labels.
 const swH = U.sw();
 ok((swH.match(/<svg class="flg"[^>]*aria-hidden="true"/g) || []).length === 2 && swH.includes('</svg>₹ INR') && swH.includes('</svg>$ USD'), 'switch: two decorative SVG flags before ₹ INR and $ USD');
@@ -205,10 +203,10 @@ ok(pg.P.done && !pg.P.changed && pg.span.textContent === '₹34,999' && !pg.even
 // THV_PRICE_OVERRIDES_URL: bake the saved changes into a build (child process, so this test's data.js stays as it is).
 const { execFileSync } = require('child_process');
 const out = JSON.parse(execFileSync(process.execPath, ['-e', `const PR=require(${JSON.stringify(require.resolve('../src/prices.js'))}),U=require(${JSON.stringify(require.resolve('../src/usd.js'))});
-const log=PR.bake({rows:[{key:'plan.growth',inr:39999},{key:'addon.festival',approved:true},{key:'crm.growth.flat',inr:4499},{key:'plan.essential.host',usd:150}],set:{rate:90}});
+const log=PR.bake({rows:[{key:'plan.growth',inr:39999},{key:'addon.festival',approved:false},{key:'crm.growth.flat',inr:4499},{key:'plan.essential.host',usd:150}],set:{rate:90}});
 const f=PR.file(),g=k=>f.items.find(i=>i.key===k);process.stdout.write(JSON.stringify({log,growth:g('plan.growth'),fest:g('addon.festival'),crm:g('crm.growth.flat'),host:g('plan.essential.host'),starter:g('plan.starter'),xtra:g('crm.growth.extra'),prop:U.proposedAddons()}))`], { encoding: 'utf8' }));
 ok(out.growth.inr === 39999 && out.growth.usd === U.nice(39999 / 90 * 3), 'bake: changed rupee price and rate go into the build');
-ok(out.fest.approved === true && !out.prop.festival, 'bake: newly approved add-on is no longer proposed');
+ok(out.fest.approved === false && !!out.prop.festival, 'bake: an add-on the owner un-approves goes back to proposed');
 ok(out.crm.inr === 4499 && out.host.usd === 150 && out.starter.usd === U.nice(4999 / 90 * 3) && out.xtra.usd === 13, 'bake: CRM price, exact dollar price, rate and usdFixed prices');
 ok(out.log.length >= 4, 'bake: lists what changed');
 
