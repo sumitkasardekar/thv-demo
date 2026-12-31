@@ -6,3 +6,4 @@ Sample-website showroom for demo.theharsmitventures.com: sample websites for eve
 - Check content: `node src/validate.js`
 - Quote form email: `api/quote.js` (Vercel) and `functions/api/quote.js` (shared logic)
 - Deploying and settings: see [DEPLOY.md](DEPLOY.md)
+- Style clips for the finder's "Watch the styles": `node scripts/style-videos.cjs` (after a build; needs ffmpeg) writes `src/assets/sv/<style>.webm`, `.mp4` and `.webp`. The quiz, before and after slider and clips live in `src/finder-appeal.js`.
