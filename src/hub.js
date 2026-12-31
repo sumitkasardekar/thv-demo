@@ -27,7 +27,11 @@ module.exports = function hubPages(ctx, ready) {
   const fromSmall = Math.min(...small.map(p => p.price)), fromBig = Math.min(...big.map(p => p.price)), fromKit = Math.min(...D.kits.map(k => k.price));
   // the same "from" prices in dollars, from each item's own USD price
   const uSmall = Math.min(...small.map(p => ux(p.price, 'plan.' + p.key))), uBig = Math.min(...big.map(p => ux(p.price, 'plan.' + p.key))), uKit = Math.min(...D.kits.map(k => ux(k.price, 'kit.' + k.key)));
-  const mSmall = m(fromSmall, uSmall), mBig = m(fromBig, uBig), mKit = m(fromKit, uKit);
+  // pk: the price names for the owner's saved changes (src/prices.js); "min:" = the lowest of them.
+  const minPk = (arr, pre) => 'min:' + arr.map(x => pre + x.key).join(',');
+  const mSmall = m(fromSmall, uSmall, minPk(small, 'plan.')), mBig = m(fromBig, uBig, minPk(big, 'plan.')), mKit = m(fromKit, uKit, minPk(D.kits, 'kit.'));
+  const addonPk = (k, plan) => AD[k][4] === 'plan' ? 'plan.' + plan + '.' + k : 'addon.' + k;
+  const kitWorthPk = k => ['plan.' + k.plan, ...k.adds.map(a => addonPk(a, k.plan))].join('+');
   const addonAmt = (k, plan) => { const a = AD[k]; return a[4] === 'plan' ? P[plan][k] : a[4]; };
   const addonUsd = (k, plan) => { const a = AD[k]; return a[4] === 'plan' ? ux(P[plan][k], 'plan.' + plan + '.' + k) : ux(a[4], 'addon.' + k); };
   const kitWorthUsd = k => ux(P[k.plan].price, 'plan.' + k.plan) + k.adds.reduce((t, a) => t + addonUsd(a, k.plan), 0);
@@ -238,6 +242,9 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 // Old links to sections that moved to /pricing still land in the right place.
 const MOVED={'#quote':'#quote','#pricing':'','#kits':'#bundles','#details':'#details'};if(location.hash in MOVED)location.replace('/pricing'+MOVED[location.hash]);if(location.hash==='#roi')history.replaceState(null,'','#why');
 const HD=${HJ(homeData)},STY=window.THV_STYLES||{},M=window.THVMine;
+// The owner's saved design charges (assets/prices.js): thv:prices comes before thv:cur, which redraws the notes.
+function livePrices(){const T=window.THVPRICES;if(!T||!T.eff)return;for(const t in HD.tiers){const D=HD.tiers[t];D.ok=D.ok||{};for(const p in D.x){const e=T.eff['style.'+t+'.'+p];if(e){D.x[p]=e.inr;D.u[p]=e.usd;D.ok[p]=e.approved}}}}
+livePrices();document.addEventListener('thv:prices',livePrices);
 const cat=$('[data-cat]'),sub=$('[data-sub]'),ind=$('[data-ind]'),sty=$('[data-sty]'),lvl=$('[data-lvl]'),go=$('[data-go]'),LU={basic:'essential',mid:'growth',enterprise:'enterprise'};
 const all=$$('[data-ind] option').map(o=>({v:o.value,t:o.textContent,g:o.parentNode.label,s:o.dataset.sub||'Other'}));
 let cur=ind.value;
@@ -288,7 +295,7 @@ function frame(b,src,now){let f=b.querySelector('iframe');if(!f&&!now&&near&&!b.
 // "What do I get at each level?": same industry and style, three levels side by side, the current level highlighted.
 const fmt=n=>window.THVCUR?window.THVCUR.fmt(n):'\\u20b9'+Math.round(n).toLocaleString('en-IN'),isU=()=>window.THVCUR&&window.THVCUR.cur==='usd',PK={basic:'essential',mid:'growth',enterprise:'enterprise'};
 function styleNote(l){const S=STY[sty.value]||{},T=HD.tiers[S.tier]||{};if(S.tier==='standard'||!T.x)return {t:(T.name||'Standard design')+': '+(T.blurb||'Included in the plan price.'),x:''};
- const X=isU()?T.u[PK[l]]:T.x[PK[l]];if(HD.approved&&X)return {t:T.name+': + '+fmt(X)+' on '+HD.lvn[l]+'. '+T.blurb,x:'+ '+fmt(X)+' for '+T.name};
+ const X=isU()?T.u[PK[l]]:T.x[PK[l]];if((T.ok&&T.ok[PK[l]]!=null?T.ok[PK[l]]:HD.approved)&&X)return {t:T.name+': + '+fmt(X)+' on '+HD.lvn[l]+'. '+T.blurb,x:'+ '+fmt(X)+' for '+T.name};
  return {t:T.name+': Premium and Animated designs have a design charge, confirmed in your quotation.',x:T.name+': design charge in your quotation'}}
 function compare(){const box=$('#compare-levels');if(!box)return;const l=lvl.value,o=ind.options[ind.selectedIndex],sh=HD.shop.includes(cur),nc=HD.nocalc.includes(cur),S=STY[sty.value]||{};
  box.querySelector('[data-lvcind]').textContent=o?o.textContent:'';box.querySelector('[data-lvcsty]').textContent=S.name||sty.value;
@@ -387,11 +394,11 @@ ${U.script}${homeScript}</body></html>`;
 
   // ================= PRICING =================
   // The design charge for a plan, shown on the plan card (data.js styleTiers). Amounts only once styleTiers.approved is true.
-  const planDesign = p => `<dl class="pcdes" aria-label="Design look for ${p.name}, one-time"><div><dt>Standard design</dt><dd>Included</dd></div>${STON
-    ? `<div><dt>Premium design</dt><dd>+ ${m(styleX('premium', p.key), styleU('premium', p.key))}</dd></div><div><dt>Animated design</dt><dd>+ ${m(styleX('signature', p.key), styleU('signature', p.key))}</dd></div>`
-    : `<div><dt>Premium or Animated</dt><dd>Confirmed in your quotation</dd></div>`}</dl>`;
+  // Both versions are written; assets/prices.js swaps them if the owner approves or un-approves a charge (data-pk-ok/-no).
+  const sk = (t, pk) => 'style.' + t + '.' + pk;
+  const planDesign = p => `<dl class="pcdes" aria-label="Design look for ${p.name}, one-time"><div><dt>Standard design</dt><dd>Included</dd></div>${['premium', 'signature'].map(t => `<div data-pk-ok="${sk(t, p.key)}"${STON ? '' : ' hidden'}><dt>${esc(ST[t].name)}</dt><dd>+ ${m(styleX(t, p.key), styleU(t, p.key), sk(t, p.key))}</dd></div>`).join('')}<div data-pk-no="${sk('premium', p.key)}"${STON ? ' hidden' : ''}><dt>Premium or Animated</dt><dd>Confirmed in your quotation</dd></div></dl>`;
   const planCard = p => `<article class="pc${p.tag ? ' hot' : ''}" data-pc="${p.key}">${p.tag ? `<p class="pctag">${esc(p.tag)}</p>` : ''}<h3>${p.name}</h3><p class="pcbest">${esc(p.best)}</p>
-<p class="pcamt"><b>${m(p.price, 'plan.' + p.key)}</b><span>${U.tax('+ GST', 'i')}</span></p><p class="pcgst">${U.alt(inr(Math.round(p.price * 1.18)) + ' including 18% GST · one-time', 'One-time.' + U.tax('', 'sp'))}</p>
+<p class="pcamt"><b>${m(p.price, 'plan.' + p.key)}</b><span>${U.tax('+ GST', 'i')}</span></p><p class="pcgst">${U.alt(U.pin(p.price, 'plan.' + p.key, 1.18) + ' including 18% GST · one-time', 'One-time.' + U.tax('', 'sp'))}</p>
 <ul class="pcmeta"><li><i class="bi bi-files" aria-hidden="true"></i>${p.pages}</li><li><i class="bi bi-calendar-check" aria-hidden="true"></i>${p.days}</li><li><i class="bi bi-arrow-repeat" aria-hidden="true"></i>${p.rounds} ${p.rounds > 1 ? 'rounds' : 'round'} of changes</li></ul>
 ${planDesign(p)}
 <ul class="pcfeat">${p.features.filter(f => !/rounds? of changes/.test(f)).map(f => `<li><i class="bi bi-check2" aria-hidden="true"></i>${esc(f)}</li>`).join('')}</ul>
@@ -400,8 +407,8 @@ ${planDesign(p)}
   const bundle = k => {
     const w = kitWorth(k), pl = P[k.plan], wu = kitWorthUsd(k), ku = ux(k.price, 'kit.' + k.key);
     return `<article class="bd"><div class="bdh"><span class="bdi"><i class="bi ${k.icon}" aria-hidden="true"></i></span><div><h3>${esc(k.name)}</h3><p>${esc(k.best)}</p></div></div>
-<p class="bdlab">What you get</p><ul class="bdlist"><li><span><b>${pl.name} website</b> · ${pl.pages.toLowerCase()}</span><em>${m(pl.price, 'plan.' + pl.key)}</em></li>${k.adds.map(a => `<li><span>${esc(AD[a][2])}</span><em>${m(addonAmt(a, k.plan), addonUsd(a, k.plan))}</em></li>`).join('')}</ul>
-<div class="bdtot"><p><span>If bought separately</span><s>${m(w, wu)}</s></p><p class="bdp"><span>Bundle price</span><b>${m(k.price, ku)} <small>${U.tax('+ GST', 'i')}</small></b></p><p class="bdsave"><i class="bi bi-piggy-bank" aria-hidden="true"></i> You save ${m(w - k.price, wu - ku)}</p></div>
+<p class="bdlab">What you get</p><ul class="bdlist"><li><span><b>${pl.name} website</b> · ${pl.pages.toLowerCase()}</span><em>${m(pl.price, 'plan.' + pl.key)}</em></li>${k.adds.map(a => `<li><span>${esc(AD[a][2])}</span><em>${m(addonAmt(a, k.plan), addonUsd(a, k.plan), addonPk(a, k.plan))}</em></li>`).join('')}</ul>
+<div class="bdtot"><p><span>If bought separately</span><s>${m(w, wu, kitWorthPk(k))}</s></p><p class="bdp"><span>Bundle price</span><b>${m(k.price, ku, 'kit.' + k.key)} <small>${U.tax('+ GST', 'i')}</small></b></p><p class="bdsave"><i class="bi bi-piggy-bank" aria-hidden="true"></i> You save ${m(w - k.price, wu - ku, kitWorthPk(k) + '+-kit.' + k.key)}</p></div>
 <button type="button" class="hb pri" data-kit="${k.key}">Choose this bundle</button></article>`;
   };
 
@@ -409,8 +416,9 @@ ${planDesign(p)}
     const [k, , , , price, unit, o = {}] = a;
     if (price === 'plan') return `<span data-planprice="${k}">${inr(P[defaultPlan][k])}</span> ${unit}`;
     // A proposed price the owner has not approved yet (data.js `proposed: 1`): no amount, only the note.
-    if (o.proposed) return `<span class="adpq">Price confirmed in your quotation</span>${unit === 'per month' ? ' · billed monthly' : ''}`;
-    return `${o.from ? 'from ' : ''}${m(price, 'addon.' + k)} ${o.setup ? 'setup' : unit}${o.yr ? ` + ${m(o.yr, 'addon.' + k + '.yr')} per year` : ''}${o.free ? `<span class="free" data-free="${o.free}"> · free with ${P[o.free].name} and above</span>` : ''}`;
+    // Both versions are written; assets/prices.js shows the amount once the owner approves the price in the admin.
+    const q = `<span class="adpq" data-pk-no="addon.${k}"${o.proposed ? '' : ' hidden'}>Price confirmed in your quotation${unit === 'per month' ? ' · billed monthly' : ''}</span>`;
+    return q + `<span data-pk-ok="addon.${k}"${o.proposed ? ' hidden' : ''}>${o.from ? 'from ' : ''}${m(price, 'addon.' + k)} ${o.setup ? 'setup' : unit}${o.yr ? ` + ${m(o.yr, 'addon.' + k + '.yr')} per year` : ''}${o.free ? `<span class="free" data-free="${o.free}"> · free with ${P[o.free].name} and above</span>` : ''}</span>`;
   };
   const addonRow = a => {
     const [k, ic, n, d, , unit, o = {}] = a;
@@ -448,11 +456,11 @@ ${planDesign(p)}
   const styleU = (t, pk) => styleX(t, pk) ? ux(styleX(t, pk), 'style.' + t + '.' + pk) : 0;
   const styleOpts = PTIERS.map(t => `<optgroup label="${esc(ST[t].name)}${t === 'standard' ? ' (included)' : ''}">${D.styles.filter(s => s.tier === t).map(s => `<option value="${s.key}">${esc(s.name)} (${esc(s.note)})</option>`).join('')}</optgroup>`).join('');
   const SJS = JSON.stringify({ on: STON, s: Object.fromEntries(D.styles.map(s => [s.key, { n: s.name, t: s.tier }])),
-    t: Object.fromEntries(PTIERS.map(t => [t, { n: ST[t].name, b: ST[t].blurb, x: Object.fromEntries(D.plans.map(p => [p.key, styleX(t, p.key)])), u: Object.fromEntries(D.plans.map(p => [p.key, styleU(t, p.key)])) }])) });
+    t: Object.fromEntries(PTIERS.map(t => [t, { n: ST[t].name, b: ST[t].blurb, x: Object.fromEntries(D.plans.map(p => [p.key, styleX(t, p.key)])), u: Object.fromEntries(D.plans.map(p => [p.key, styleU(t, p.key)])), ok: Object.fromEntries(D.plans.map(p => [p.key, STON])) }])) });
   const styleCard = t => {
     const T = ST[t], paid = t !== 'standard', sm = Math.min(...small.map(p => styleX(t, p.key)).filter(Boolean));
     const amounts = !paid ? `<p class="bdp"><span>Design charge</span><b>Included</b></p><p>In every plan price</p>`
-      : STON ? big.map(p => `<p><span>${p.name} · ${p.pages.toLowerCase()}</span><b>+ ${m(styleX(t, p.key), 'style.' + t + '.' + p.key)}</b></p>`).join('') + (sm ? `<p><span>Small business plans</span><b>from + ${m(sm, styleU(t, small.find(p => styleX(t, p.key) === sm).key))}</b></p>` : '')
+      : STON ? big.map(p => `<p><span>${p.name} · ${p.pages.toLowerCase()}</span><b>+ ${m(styleX(t, p.key), 'style.' + t + '.' + p.key)}</b></p>`).join('') + (sm ? `<p><span>Small business plans</span><b>from + ${m(sm, styleU(t, small.find(p => styleX(t, p.key) === sm).key), minPk(small.filter(p => styleX(t, p.key)), 'style.' + t + '.'))}</b></p>` : '')
         : `<p class="bdp"><span>Design charge</span><b class="stq">Confirmed in your quotation</b></p>`;
     return `<article class="bd sttier" data-tier="${t}"><div class="bdh"><span class="bdi"><i class="bi ${paid ? (t === 'premium' ? 'bi-gem' : 'bi-magic') : 'bi-check2-square'}" aria-hidden="true"></i></span><div><h3>${esc(T.name)}</h3><p>${esc(T.blurb)}</p></div></div>
 <p class="bdlab">Styles</p><ul class="bdlist">${D.styles.filter(s => s.tier === t).map(s => `<li><span><a href="/restaurant/growth?style=${s.key}" ${ext}>${esc(s.name)}</a> <small>${esc(s.note)}</small></span></li>`).join('')}</ul>
@@ -490,7 +498,9 @@ ${planDesign(p)}
   // Client-side data: only what the estimate and the proposal need.
   // `u` holds the USD prices (src/usd.js), so the estimate, the proposal and the form add up the same numbers the page shows.
   const usdNote = U.note;
-  const PJS = JSON.stringify(Object.fromEntries(D.plans.map(p => [p.key, { n: p.name, price: p.price, host: p.host, amc: p.amc, u: { price: ux(p.price, 'plan.' + p.key), host: ux(p.host, 'plan.' + p.key + '.host'), amc: ux(p.amc, 'plan.' + p.key + '.amc') }, i: D.plans.indexOf(p), g: p.group, pages: p.pages, days: p.days, f: p.features }])));
+  // hk, ak: the price keys of the plan's hosting and maintenance (one key per plan group, see src/usd.js table()).
+  const yk = (p, f) => 'plan.' + D.plans.find(q => q.group === p.group && q[f] === p[f]).key + '.' + f;
+  const PJS = JSON.stringify(Object.fromEntries(D.plans.map(p => [p.key, { n: p.name, price: p.price, host: p.host, amc: p.amc, hk: yk(p, 'host'), ak: yk(p, 'amc'), u: { price: ux(p.price, 'plan.' + p.key), host: ux(p.host, 'plan.' + p.key + '.host'), amc: ux(p.amc, 'plan.' + p.key + '.amc') }, i: D.plans.indexOf(p), g: p.group, pages: p.pages, days: p.days, f: p.features }])));
   const AJS = JSON.stringify(Object.fromEntries(D.addons.map(([k, , n, d, price, unit, o = {}]) => [k, { n, d, price, unit, u: typeof price === 'number' ? ux(price, 'addon.' + k) : 0, from: !!o.from, setup: !!o.setup, min: o.min || '', free: o.free || '', note: o.note || '', unote: usdNote(k, o.note), yr: o.yr || 0, uyr: o.yr ? ux(o.yr, 'addon.' + k + '.yr') : 0, p: !!o.proposed }])));
   const KJS = JSON.stringify(Object.fromEntries(D.kits.map(k => [k.key, { n: k.name, price: k.price, u: ux(k.price, 'kit.' + k.key), plan: k.plan, adds: k.adds }])));
   const IJS = JSON.stringify(Object.fromEntries(list.map(x => { const I = ready[x.slug]; return [x.slug, [I.brand, I.city, x.group, x.name]]; })));
@@ -528,6 +538,14 @@ const CUR=window.THVCUR||{cur:'inr',note:''},isU=()=>CUR.cur==='usd',NOTE=CUR.no
 const pp=(P,f)=>isU()?P.u[f||'price']:P[f||'price'],ap=a=>isU()?a.u:a.price,ayr=a=>isU()?a.uyr:a.yr,kp=K=>isU()?K.u:K.price,anote=a=>isU()?a.unote:a.note;
 const inr=n=>isU()?'$'+Math.round(n).toLocaleString('en-US'):'₹'+Math.round(n).toLocaleString('en-IN'),withTax=n=>Math.round(n*(1+GSTR())),E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ind=$('[data-ind]'),sty=$('[data-sty]');
+// The owner's saved price changes (assets/prices.js, src/prices.js): the same prices the page shows, for the estimate,
+// the totals, the proposal and the form. prices.js sends thv:prices, then thv:cur, which redraws everything below.
+function livePrices(){const T=window.THVPRICES;if(!T||!T.eff)return;const g=k=>T.eff[k];let e;
+ for(const k in PL){const P=PL[k];if(e=g('plan.'+k)){P.price=e.inr;P.u.price=e.usd}if(e=g(P.hk)){P.host=e.inr;P.u.host=e.usd}if(e=g(P.ak)){P.amc=e.inr;P.u.amc=e.usd}}
+ for(const k in AD){const a=AD[k];if(typeof a.price==='number'&&(e=g('addon.'+k))){a.price=e.inr;a.u=e.usd;a.p=!e.approved}if(a.yr&&(e=g('addon.'+k+'.yr'))){a.yr=e.inr;a.uyr=e.usd}}
+ for(const k in KT)if(e=g('kit.'+k)){KT[k].price=e.inr;KT[k].u=e.usd}
+ for(const t in SS.t)for(const p in SS.t[t].x)if(e=g('style.'+t+'.'+p)){SS.t[t].x[p]=e.inr;SS.t[t].u[p]=e.usd;SS.t[t].ok[p]=e.approved}}
+livePrices();document.addEventListener('thv:prices',livePrices);
 let plan='${defaultPlan}',kit='',lines=[],EST={once:0,year:0,sub:0,gst:0,total:0,from:false,notes:[],pend:[]};
 const now=new Date(),REF='THV-'+now.toISOString().slice(2,10).replace(/-/g,'')+'-'+String(Math.floor(Math.random()*900+100));
 const smooth=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
@@ -545,15 +563,16 @@ function indName(){return ind.value&&IN[ind.value]?IN[ind.value][3]:'Not chosen 
 function styName(){return sty.options[sty.selectedIndex].text.replace(/ \\(.*/,'')}
 // The chosen style's tier: its design charge for the plan (or the bundle's plan) when approved; else only a note.
 function styT(){const s=SS.s[sty.value]||{t:'standard'};return s.t}
-function styAmt(){const t=styT();return t==='standard'?0:isU()?SS.t[t].u[plan]:SS.t[t].x[plan]}
+function styOn(){const t=styT();return t==='standard'||!!SS.t[t].ok[plan]}
+function styAmt(){const t=styT();return t==='standard'||!styOn()?0:isU()?SS.t[t].u[plan]:SS.t[t].x[plan]}
 function styLabel(){return SS.t[styT()].n+' ('+styName()+')'}
-function styNote(){const t=styT();return t!=='standard'&&!SS.on?'Design charge for '+SS.t[t].n+': confirmed in your quotation':''}
+function styNote(){const t=styT();return t!=='standard'&&!styOn()?'Design charge for '+SS.t[t].n+': confirmed in your quotation':''}
 function styShown(){const t=styT();return styName()+(t==='standard'?'':' ('+SS.t[t].n+')')}
 function sync(){
  $('[data-s-ind]').textContent=indName();$('[data-s-sty]').textContent=styShown();
  const P=PL[plan],K=kit?KT[kit]:null;let once=K?kp(K):pp(P),year=0,from=false;const notes=new Set(),pend=[];
  lines=[K?[K.n+' ('+P.n+' plan + '+K.adds.map(x=>AD[x].n).join(', ')+')',kp(K),'']:[P.n+' plan',pp(P),'']];
- const sa=SS.on?styAmt():0;if(sa){once+=sa;lines.push([styLabel(),sa,'',''])}
+ const sa=styAmt();if(sa){once+=sa;lines.push([styLabel(),sa,'',''])}
  $$('[data-add]:checked').forEach(c=>{const k=c.value,a=AD[k];if(K&&K.adds.includes(k))return;
   // A proposed price not yet approved: listed with a note, nothing added to the total.
   if(a.p){pend.push([a.n,k]);return}const q=Math.max(1,Math.min(60,parseInt(c.closest('[data-ad]').querySelector('[data-qty]')?.value||'1',10)||1));
@@ -603,7 +622,7 @@ function proposal(){
  // One line per add-on: a CMS has a setup line and a yearly line in the price table, but is listed once here with both amounts.
  lines.slice(1).forEach(l=>{const k=l[3];if(!k||seenK[k])return;seenK[k]=1;const a=AD[k],two=lines.filter(x=>x[3]===k);
   const amt=two.length>1?' <small>('+two.map(x=>inr(x[1])+(x[2]?' a year':' setup')).join(', then ')+')</small>':'';inc.push('<li><b>'+E(a.n)+amt+'</b><span>'+E(a.d)+'</span></li>')});
- if(styT()!=='standard')inc.push('<li><b>'+E(styLabel())+(SS.on?'':' <small>(charge confirmed in your quotation)</small>')+'</b><span>'+E(SS.t[styT()].b)+' The pages and features are the same as in every style.</span></li>');
+ if(styT()!=='standard')inc.push('<li><b>'+E(styLabel())+(styOn()?'':' <small>(charge confirmed in your quotation)</small>')+'</b><span>'+E(SS.t[styT()].b)+' The pages and features are the same as in every style.</span></li>');
  EST.pend.forEach(([n,k])=>inc.push('<li><b>'+E(n)+' <small>(price confirmed in your quotation)</small></b><span>'+E(AD[k].d)+'</span></li>'));
  if(K)K.adds.forEach(k=>inc.push('<li><b>'+E(AD[k].n)+' <small>(in your bundle)</small></b><span>'+E(AD[k].d)+'</span></li>'));
  const t=TL[plan==='starterpro'?'pro':P.g==='small'?'small':'business'];
@@ -644,7 +663,7 @@ qf.addEventListener('submit',async e=>{e.preventDefault();qerr.hidden=true;qf.qu
  if(!mob(f.phone)&&!intl(f.phone))return bad(isU()?'Please enter your phone number with the country code, starting with +.':'Please enter a 10-digit mobile number.',qf.elements.phone);
  if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(f.email))return bad('Please check your email address.',qf.elements.email);
  if(!f.consent)return bad('Please tick the box to agree to how we use your details.',qf.elements.consent);
- Object.assign(f,{currency:EST.cur,items:lines.map(([n,a,t])=>[n,a,t]),totals:{sub:EST.sub,gst:EST.gst,total:EST.total,year:EST.year},intent:f.intent==='accept'?'accept':'call',quoteLink:quoteLink(),industry:indName(),style:styShown(),styleKey:sty.value,styleTier:styT(),planKey:plan,kitKey:kit,designCharge:SS.on?styAmt():0,ref:REF,level:kit?KT[kit].n+' ('+inr(kp(KT[kit]))+') on '+PL[plan].n:PL[plan].n+' ('+inr(pp(PL[plan]))+')',addons:lines.slice(1).map(([n,a,t])=>n+': '+inr(a)+(t?' '+t:'')).concat(EST.pend.map(([n])=>n+': price confirmed in your quotation')),pendingKeys:EST.pend.map(p=>p[1]),estimate:[...$$('[data-est] tr')].slice(lines.length).map(r=>r.cells[1]?r.cells[0].textContent+': '+r.cells[1].textContent:r.cells[0].textContent).join('; '),page:location.href.split('#')[0],consent:f.consent==='yes',marketing:f.marketing==='yes',noticeVersion:'${L.updated}'});
+ Object.assign(f,{currency:EST.cur,items:lines.map(([n,a,t])=>[n,a,t]),totals:{sub:EST.sub,gst:EST.gst,total:EST.total,year:EST.year},intent:f.intent==='accept'?'accept':'call',quoteLink:quoteLink(),industry:indName(),style:styShown(),styleKey:sty.value,styleTier:styT(),planKey:plan,kitKey:kit,designCharge:styAmt(),ref:REF,level:kit?KT[kit].n+' ('+inr(kp(KT[kit]))+') on '+PL[plan].n:PL[plan].n+' ('+inr(pp(PL[plan]))+')',addons:lines.slice(1).map(([n,a,t])=>n+': '+inr(a)+(t?' '+t:'')).concat(EST.pend.map(([n])=>n+': price confirmed in your quotation')),pendingKeys:EST.pend.map(p=>p[1]),estimate:[...$$('[data-est] tr')].slice(lines.length).map(r=>r.cells[1]?r.cells[0].textContent+': '+r.cells[1].textContent:r.cells[0].textContent).join('; '),page:location.href.split('#')[0],consent:f.consent==='yes',marketing:f.marketing==='yes',noticeVersion:'${L.updated}'});
  qbtn.disabled=true;qbtn.textContent='Sending...';
  try{if(!qtok||Date.now()-qtokAt>9e6)await getTok();const w=qtokAt+3300-Date.now();if(w>0)await new Promise(r=>setTimeout(r,w));f.token=qtok;
   const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(f)});const j=await r.json().catch(()=>({}));
@@ -730,7 +749,7 @@ ${U.sw('pphsw')}
 <div class="hwf">
 <div class="hwc"><span class="hwn">1</span><b>Website plan</b><small>Pick a plan by the number of pages you need.</small><em>from ${mSmall}</em></div>
 <span class="hwo" aria-hidden="true">+</span>
-<div class="hwc"><span class="hwn">2</span><b>Design look</b><small>Standard styles are included. Premium or Animated adds a one-time design charge.</small><em>${STON ? `Premium from + ${m(styleX('premium', small[0].key), styleU('premium', small[0].key))}` : 'Standard included'}</em></div>
+<div class="hwc"><span class="hwn">2</span><b>Design look</b><small>Standard styles are included. Premium or Animated adds a one-time design charge.</small><em>${STON ? `Premium from + ${m(styleX('premium', small[0].key), styleU('premium', small[0].key), sk('premium', small[0].key))}` : 'Standard included'}</em></div>
 <span class="hwo" aria-hidden="true">+</span>
 <div class="hwc"><span class="hwn">3</span><b>Add-ons</b><small>Only if you want them, such as online booking or an online shop.</small><em>Optional</em></div>
 <span class="hwo" aria-hidden="true">=</span>

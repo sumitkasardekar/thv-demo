@@ -213,7 +213,7 @@ ${D.plans.map(p => `<div class="s-pr${p.key === recKey ? ' s-rec' : ''}" role="r
 <p class="s-eyb">Cost</p>
 <h2 id="cost-h">How much does a website cost for ${esc(an)} business?</h2>
 <p class="s-ans">${U.tx(esc, `${s1} ${s2}`)}</p>
-<p class="s-ans2">${U.alt(U.tx(esc, s3), esc(U.usdText(`Plans start at ${P$(lowPlan)} for ${lowPlan.name}. Clients outside India pay in US dollars.`)))} THV is based in Ahmedabad, Gujarat, and works with businesses across India and abroad, online and on WhatsApp.</p>
+<p class="s-ans2">${U.alt(U.tx(esc, s3), esc(U.usdTextK(`Plans start at ${P$(lowPlan)} for ${lowPlan.name}. Clients outside India pay in US dollars.`)))} THV is based in Ahmedabad, Gujarat, and works with businesses across India and abroad, online and on WhatsApp.</p>
 <div class="cursw-row l">${U.sw()}</div>
 <div class="s-cg">
 <div class="s-cbox s-in"><h3><i class="bi bi-check2-circle" aria-hidden="true"></i> In the ${esc(rec.name)} price</h3><p class="s-big">${mp(rec)} <small>${GT('plus 18% GST', '')}</small></p><ul>
@@ -226,7 +226,7 @@ ${D.plans.map(p => `<div class="s-pr${p.key === recKey ? ' s-rec' : ''}" role="r
 <li>${styleLine(rec)}</li>
 <li><b>Add-ons</b> such as ${esc(andList(adds.slice(0, 3).map(k => addon(k)).filter(Boolean).map(a => a.name)))}, priced below</li></ul></div>
 </div>
-<p class="s-fy"><i class="bi bi-calendar3" aria-hidden="true"></i> <span>${U.tx(esc, `First year with a domain and hosting: from ${U.mk(fyInr, fyUsd)} plus 18% GST. After that, from ${U.mk(keepInr, keepUsd)} a year to keep it online.`)}</span></p>
+<p class="s-fy"><i class="bi bi-calendar3" aria-hidden="true"></i> <span>${U.tx(esc, `First year with a domain and hosting: from ${U.mk(fyInr, fyUsd, `plan.${rec.key}+addon.domain+${hostKey(rec)}`)} plus 18% GST. After that, from ${U.mk(keepInr, keepUsd, `addon.domain+${hostKey(rec)}`)} a year to keep it online.`)}</span></p>
 <h3 class="s-h3">Compared with a freelancer or an agency</h3>
 <div class="s-cmpg">
 <div class="s-cmp"><p class="s-cmpn">${esc(M.freelancer.name)}</p><p class="s-cmpr">${esc(SEO.marketRange('freelancer'))}</p><p>Price and scope vary. Ask what is included, and the yearly costs, in writing.</p></div>
@@ -317,10 +317,10 @@ ${sig.title ? `<div class="s-sig"><span class="s-sigi"><i class="bi bi-stars"></
 <a class="hb pri" href="/pricing?plan=${rec.key}&i=${I.slug}#quote">Get a quote for ${esc(rec.name)}</a></div>
 ${K ? `<div class="s-plan s-kit"><p class="s-tagx">Bundle</p><h3><i class="bi ${esc(K.icon)}"></i> ${esc(K.name)}</h3><p class="s-big">${U.m(K.price, 'kit.' + K.key)} <small>${GT('plus 18% GST', '')}</small></p><p class="s-meta">${esc(K.best)}</p>
 <ul><li><i class="bi bi-check-lg"></i>${esc(plan(K.plan).name)} website</li>${K.adds.map(k => `<li><i class="bi bi-check-lg"></i>${esc(addon(k).name)}</li>`).join('')}</ul>
-${kitWorth > K.price ? `<p class="s-meta">Bought separately: ${U.m(kitWorth, kitWorthU)}${GT(' plus GST')}.</p>` : ''}<a class="hb pri" href="/pricing?kit=${K.key}&i=${I.slug}#quote">Choose this bundle</a> <a class="hb line" href="/pricing#bundles">See all bundles</a></div>` : ''}
+${kitWorth > K.price ? `<p class="s-meta">Bought separately: ${U.m(kitWorth, kitWorthU, ['plan.' + K.plan, ...K.adds.filter(k => typeof addon(k).price === 'number').map(k => 'addon.' + k)].join('+'))}${GT(' plus GST')}.</p>` : ''}<a class="hb pri" href="/pricing?kit=${K.key}&i=${I.slug}#quote">Choose this bundle</a> <a class="hb line" href="/pricing#bundles">See all bundles</a></div>` : ''}
 </div>
 <h3 class="s-h3">Add-ons for ${esc(I.name)}</h3>
-<div class="s-adds">${adds.map(a => { const minNote = a.o.min && planIdx(a.o.min) > planIdx(recKey) ? ` Available from ${plan(a.o.min).name}.` : ''; const free = a.o.free && planIdx(recKey) >= planIdx(a.o.free) ? ` Free with ${rec.name}.` : ''; return `<div class="s-add"><i class="bi ${esc(a.icon)}"></i><div><h4>${esc(a.name)}</h4><p>${esc((WHY[a.key] || (() => a.desc))(who) + minNote + free)}</p><p class="s-ap">${addPrice(a, rec)}${GT(' plus GST')}${a.o.note ? `. ${/₹/.test(a.o.note) ? U.alt(esc(a.o.note), esc(U.note(a.key, a.o.note))) : esc(a.o.note)}` : ''}</p></div></div>`; }).join('')}</div>
+<div class="s-adds">${adds.map(a => { const minNote = a.o.min && planIdx(a.o.min) > planIdx(recKey) ? ` Available from ${plan(a.o.min).name}.` : ''; const free = a.o.free && planIdx(recKey) >= planIdx(a.o.free) ? ` Free with ${rec.name}.` : ''; return `<div class="s-add"><i class="bi ${esc(a.icon)}"></i><div><h4>${esc(a.name)}</h4><p>${esc((WHY[a.key] || (() => a.desc))(who) + minNote + free)}</p><p class="s-ap">${addPrice(a, rec)}${GT(' plus GST')}${a.o.note ? `. ${/₹/.test(a.o.note) ? U.noteAlt(esc, a.key, a.o.note) : esc(a.o.note)}` : ''}</p></div></div>`; }).join('')}</div>
 </div></section>
 
 <section class="s-sec s-soft"><div class="w">
@@ -382,7 +382,7 @@ ${cta(null, 'Hi THV, I want to talk about my business website.')}`;
     const sp = plan('starterplus'), es = plan('essential'), gr = plan('growth');
     const HIGH = Math.max(...D.plans.map(p => p.price)), highPlan = D.plans.find(p => p.price === HIGH);
     const d = addon('domain').price;
-    const fy = p => { const i = p.price + d + p.host, u = U.price(p.price, 'plan.' + p.key) + U.price(d, 'addon.domain') + U.price(p.host, hostKey(p)); return U.mk(i, u); };
+    const fy = p => { const i = p.price + d + p.host, u = U.price(p.price, 'plan.' + p.key) + U.price(d, 'addon.domain') + U.price(p.host, hostKey(p)); return U.mk(i, u, `plan.${p.key}+addon.domain+${hostKey(p)}`); };
     const s1 = `A business website in India costs ${P$(lowPlan)} to ${P$(highPlan)} plus 18% GST with The Harsmit Ventures, a one-time price for making it, depending on how many pages and features you need.`;
     const s2 = `Shops, clinics and local services usually fit ${sp.name} at ${P$(sp)}, established firms ${es.name} at ${P$(es)}, and manufacturers, hospitals and schools ${gr.name} at ${P$(gr)}. The domain, hosting and yearly maintenance are extra.`;
     const sty = D.styleTiers;

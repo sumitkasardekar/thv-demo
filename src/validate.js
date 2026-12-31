@@ -54,4 +54,10 @@ if(!want.length){const U=require('./usd.js'),cf=path.join(__dirname,'..','functi
  const c=D.usd||{};if(!(c.rate>0)||!(c.multiplier>0)||['taxNote','taxNoteReady','taxDisclaimer','taxDisclaimerLine'].some(k=>typeof c[k]!=='string'||!c[k].trim())||typeof c.gstExportReady!=='boolean')bad.push('data.js usd needs rate, multiplier, gstExportReady (true or false), taxNote, taxNoteReady, taxDisclaimer and taxDisclaimerLine');
  if(/[–—]/.test(JSON.stringify(c)))bad.push('data.js usd: no en or em dashes');
  const keys=new Set(U.table().map(r=>r.key));for(const [k,v] of Object.entries(c.overrides||{})){if(!(Number(v)>0))bad.push('data.js usd.overrides.'+k+' must be a price above 0');if(!keys.has(k))bad.push('data.js usd.overrides.'+k+' is not a known price key (see node src/usd.js)')}}
+// Saved price changes (src/prices.js): the quote check reads its defaults and rule from functions/api/price-rule.js.
+if(!want.length){const PR=require('./prices.js'),rf=path.join(__dirname,'..','functions','api','price-rule.js');
+ if(!fs.existsSync(rf)||fs.readFileSync(rf,'utf8')!==PR.serverJs())bad.push('functions/api/price-rule.js is out of date: run node src/build.js');
+ const S=D.priceSource||{};if(!/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(S.url||'')||!/^eyJ[\w-]+\.[\w-]+\.[\w-]+$/.test(S.key||'')||!(S.timeoutMs>0)||!(S.cacheMs>0))bad.push('data.js priceSource needs url, key (the publishable key), timeoutMs and cacheMs');
+ try{const r=JSON.parse(Buffer.from(String(S.key).split('.')[1],'base64url').toString());if(r.role!=='anon')bad.push('data.js priceSource.key must be the publishable (anon) key, never a secret key')}catch(e){bad.push('data.js priceSource.key is not readable')}
+ const ks=PR.items().map(i=>i.key);if(new Set(ks).size!==ks.length)bad.push('src/prices.js: two prices share a key');}
 console.log(bad.length?bad.join('\n'):'all good');process.exitCode=bad.length?1:0;

@@ -1,6 +1,13 @@
 // THV sample-website engine: node build.js  ->  ../dist
 const fs = require('fs'), path = require('path');
 const D = require('./data.js');
+// Optional: bake the owner's saved price changes (main website admin, Website prices) into this build. Off unless
+// THV_PRICE_OVERRIDES_URL is set to the Supabase project URL (see README.md and src/prices.js).
+if (process.env.THV_PRICE_OVERRIDES_URL) {
+  const PR = require('./prices.js');
+  const log = PR.bake(PR.readOverridesSync(process.env.THV_PRICE_OVERRIDES_URL));
+  console.log(`saved price changes baked in: ${log.length ? '\n  ' + log.join('\n  ') : 'none'}`);
+}
 const OG = require('./og.js');
 const OUT = process.env.THV_OUT || path.join(__dirname, '..', 'dist');
 // Bold style is dark: its accent is lifted towards white until it reads at 4.5:1 or more as text on the darkest
@@ -23,7 +30,7 @@ const boldButton = hex => {
 };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // Price and tax markers from src/usd.js (mk, tk) become switching spans in page text and rupee prices elsewhere.
-const wr = (f, s) => { fs.mkdirSync(path.dirname(f), { recursive: true }); if (typeof s === 'string') { s = require('./usd.js').unmark(s); if (/[\uE000-\uE005]/.test(s)) throw new Error('price marker left in ' + f); } fs.writeFileSync(f, safeGuard(f, s)); };
+const wr = (f, s) => { fs.mkdirSync(path.dirname(f), { recursive: true }); if (typeof s === 'string') { s = require('./usd.js').unmark(s); if (/[\uE000-\uE007]/.test(s)) throw new Error('price marker left in ' + f); } fs.writeFileSync(f, safeGuard(f, s)); };
 // ---------- insurance safe mode (see D.safeMode in data.js) ----------
 const SAFE = I => D.safeMode.industries.includes(I.slug);
 const SAFE_NOTE = 'Enquiries are switched off on this sample. It is a made-up insurance office shown only for its design, and the phone number on it is not real.';
@@ -189,7 +196,7 @@ ${I.shop ? SH.strip(I) : A.strip(I)}<div class="sbar" aria-hidden="true"><div cl
 ${LVL.strip(I, lv, k)}
 <footer class="foot"><div class="wrap fg"><div><a class="logo" href="index.html"><span><i class="bi ${I.icon}"></i></span>${esc(I.short)}</a><p>${esc(I.tagline)}</p></div><div><h3>Pages</h3>${nav}</div><div><h3>Contact</h3><p>${esc(D.thvPhone)}<br>${esc(D.thvEmail)}<br>${esc(I.locations[0][1])}</p></div></div><div class="wrap fb">© 2026 ${esc(I.brand)} (sample) · Website by The Harsmit Ventures<br><span class="legalnote">Fictional sample. Reviews, figures and names are examples, and forms on this page do not send or store anything. <a href="../../disclaimer.html">Disclaimer</a> · <a href="../../privacy.html">Privacy</a> · <a href="../../terms.html">Terms</a>${PR.has(I) ? ' · <a href="../../photo-credits.html">Photo credits</a>' : ''}${ent ? ' · <a href="brochure.html">Brochure</a>' : ''}</span></div></footer>
 ${(N => N ? `<aside class="tnudge" data-nudge hidden aria-label="Compare levels"><p><b>You are viewing ${L.name}.</b> ${esc(N.name)} adds: ${esc(N.text)}.</p><a href="../${N.key}/index.html">Open ${esc(N.name)} <i class="bi bi-arrow-right" aria-hidden="true"></i></a><button type="button" data-nudgex aria-label="Hide this tip"><i class="bi bi-x-lg"></i></button></aside>` : '')(LVL.nudge(lv, I))}<a class="wafloat" href="${waLink(`Hi ${I.short}, I saw your website`)}" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
-${I.shop ? SH.dialogs(I, lv) + SH.data(I, lv) : ''}<script src="../../assets/cur.js"></script><script src="../../assets/mine.js"></script><script src="../../assets/demo.js"></script>${I.shop && lv !== 'basic' ? '<script src="../../assets/shop.js"></script>' : ''}<script src="../../assets/audit-invite.js" defer></script>${chat}</body></html>`;
+${I.shop ? SH.dialogs(I, lv) + SH.data(I, lv) : ''}<script src="../../assets/cur.js"></script><script src="../../assets/prices.js"></script><script src="../../assets/mine.js"></script><script src="../../assets/demo.js"></script>${I.shop && lv !== 'basic' ? '<script src="../../assets/shop.js"></script>' : ''}<script src="../../assets/audit-invite.js" defer></script>${chat}</body></html>`;
 }
 
 // ---------- level comparison panel (THV chrome, not part of the sample) ----------
@@ -296,6 +303,11 @@ fs.copyFileSync(path.join(__dirname, 'assets', 'thv-logo.webp'), path.join(OUT, 
   fs.writeFileSync(path.join(OUT, 'assets', 'cur.js'), U.clientJs());
   const cfgFile = path.join(__dirname, '..', 'functions', 'api', 'usd-config.js'), cfgSrc = U.serverConfig();
   if (!fs.existsSync(cfgFile) || fs.readFileSync(cfgFile, 'utf8') !== cfgSrc) fs.writeFileSync(cfgFile, cfgSrc);
+  // The owner's saved price changes (src/prices.js): the page script, and the same defaults and rule for the quote check.
+  const PR = require('./prices.js');
+  fs.writeFileSync(path.join(OUT, 'assets', 'prices.js'), PR.clientJs());
+  const ruleFile = path.join(__dirname, '..', 'functions', 'api', 'price-rule.js'), ruleSrc = PR.serverJs();
+  if (!fs.existsSync(ruleFile) || fs.readFileSync(ruleFile, 'utf8') !== ruleSrc) fs.writeFileSync(ruleFile, ruleSrc);
 }
 // link preview cards, one per industry (scripts/og-cards.cjs); kept outside assets so they are not copied to www
 fs.cpSync(path.join(__dirname, 'assets', 'og'), path.join(OUT, 'og'), { recursive: true });
@@ -308,6 +320,8 @@ console.log(`clean URLs: rewrote links in ${cleanSite(OUT)} pages`);
 // Selling pages go to www.theharsmitventures.com/websites (dist-www); the demo site keeps the samples (dist).
 const SP = require('./split.js')(OUT, path.join(__dirname, '..', 'dist-www'));
 console.log(`split: ${SP.moved} pages for www, ${SP.kept} pages stay on the demo site`);
+// The default prices for the main website's admin (Website prices): www.theharsmitventures.com/websites/prices.json.
+fs.writeFileSync(path.join(__dirname, '..', 'dist-www', 'websites', 'prices.json'), JSON.stringify(require('./prices.js').file(), null, 1) + '\n');
 fs.rmSync(path.join(OUT, 'assets', 'sv'), { recursive: true, force: true });
 // Cache busting: add ?v=<content hash> to every local CSS and JS link, so browsers and the CDN never serve an old
 // stylesheet with new HTML after a release (21 Dec 2026: an old hub.css made the price box overflow on www).

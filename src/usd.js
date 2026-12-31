@@ -46,14 +46,39 @@ function price(inr, key, cfg = C) {
 // An add-on note that names a rupee price, in dollars (the price it names is looked up by key so the numbers agree).
 const NOTE_KEY = { thvcrm: 'crm.essential.setup', appcustom: 'addon.appcustom' };
 const note = (k, text) => text ? String(text).replace(/₹([\d,]+)/g, (all, n) => fmtUsd(price(+n.replace(/,/g, ''), NOTE_KEY[k]))) : '';
+// The same note as HTML for both currencies, its amount marked for the owner's saved changes (src/prices.js).
+function noteAlt(esc, k, text) {
+  const key = NOTE_KEY[k];
+  if (!key) return alt(esc(text), esc(note(k, text)));
+  const i = esc(text).replace(/₹([\d,]+)/g, (all, n) => pin(+n.replace(/,/g, ''), key));
+  const u = esc(String(text)).replace(/₹([\d,]+)/g, (all, n) => pus(price(+n.replace(/,/g, ''), key), key));
+  return alt(i, u);
+}
 const fmtUsd = n => '$' + Math.round(Number(n) || 0).toLocaleString('en-US');
 const fmtInr = n => '₹' + Math.round(Number(n) || 0).toLocaleString('en-IN');
 
 // A price that switches with the currency. `u` is a key (string) or the USD amount itself (number).
-function m(inr, u) {
-  const usd = typeof u === 'number' ? u : price(inr, u);
-  return `<span data-inr="${Math.round(inr)}" data-usd="${usd}">${fmtInr(inr)}</span>`;
+// `pk` names the price for the owner's saved changes (src/prices.js, assets/prices.js): a key, a sum such as
+// "plan.growth+addon.domain" or "min:plan.starter,plan.essential". When `u` is a key it is used as `pk` too.
+// Hosting and maintenance have one price per plan group (table() lists plan.<first plan of the group>.host): any plan's
+// key is turned into that one, so plan.growth.host and plan.essential.host name the same price.
+function canon(k) {
+  const m = /^plan\.([a-z]+)\.(host|amc)$/.exec(k);
+  if (!m) return k;
+  const p = D.plans.find(x => x.key === m[1]);
+  const f = p && D.plans.find(x => x.group === p.group && x[m[2]] === p[m[2]]);
+  return f ? 'plan.' + f.key + '.' + m[2] : k;
 }
+const pkOf = (u, pk) => (pk || (typeof u === 'string' ? u : '')).split('+').map(t => t.replace(/[a-z][a-z0-9.]*$/, canon)).join('+');
+const pkAttr = pk => pk ? ` data-pk="${pk}"` : '';
+function m(inr, u, pk) {
+  const usd = typeof u === 'number' ? u : price(inr, u);
+  return `<span data-inr="${Math.round(inr)}" data-usd="${usd}"${pkAttr(pkOf(u, pk))}>${fmtInr(inr)}</span>`;
+}
+// A price in one currency only (plain text inside a rupee-only or dollar-only sentence), still marked for the saved
+// changes. `x` multiplies the rupee amount, for example 1.18 for the price with GST.
+const pin = (inr, pk, x) => `<span data-pk="${pk}" data-pk-cur="inr"${x && x !== 1 ? ` data-pk-x="${x}"` : ''}>${fmtInr(Math.round(inr * (x || 1)))}</span>`;
+const pus = (usd, pk) => `<span data-pk="${pk}" data-pk-cur="usd">${fmtUsd(usd)}</span>`;
 // Tax wording: shown as written for rupees; in dollars it becomes the taxNote.
 //   mode '' or 's' -> the short tax line        mode 'sp' -> a space, then the short tax line
 //   mode 'i' -> nothing (rupee wording in the middle of a sentence, such as " plus GST"; put its leading space inside)
@@ -74,7 +99,8 @@ const FLAG = {
   usd: `<svg class="flg" viewBox="0 0 18 12" width="18" height="12" aria-hidden="true" focusable="false"><rect width="18" height="12" fill="#fff"/>${US_STRIPES}<rect width="7.6" height="6.46" fill="#3c3b6e"/></svg>`
 };
 const sw = (cls = '', W) => { const w = words(W); return `<div class="cursw${cls ? ' ' + cls : ''}" role="group" aria-label="${w.show}"><span class="cursw-l" aria-hidden="true">${w.prices}</span><button type="button" data-cursel="inr" aria-pressed="true" aria-label="${w.inr}">${FLAG.inr}₹ INR</button><button type="button" data-cursel="usd" aria-pressed="false" aria-label="${w.usd}">${FLAG.usd}$ USD</button></div>`; };
-const script = '<script src="/assets/cur.js"></script>';
+// cur.js, then prices.js (the owner's saved price changes, src/prices.js), which needs the currency switch first.
+const script = '<script src="/assets/cur.js"></script><script src="/assets/prices.js"></script>';
 
 // The browser side, written to assets/cur.js by build.js. Picks the currency (URL ?cur=, then the saved choice, then
 // the time zone: Asia/Kolkata or Asia/Calcutta means rupees), applies it and tells page scripts with a thv:cur event.
@@ -107,21 +133,30 @@ window.THVCUR=T;apply()})();
 // Prices inside plain text (FAQ answers, translated sentences) that is escaped later. mk() leaves a marker that
 // build.js turns into a switching price span in page text, and into the plain rupee price inside tags, scripts
 // and links (JSON-LD, WhatsApp messages, titles). tk() does the same for tax wording (mode as in tax()).
-const mk = (inr, u) => '\uE000' + Math.round(inr) + '\uE001' + (typeof u === 'number' ? u : price(inr, u)) + '\uE002';
+// A third part (after \uE006) carries the price key for the saved changes (see m()). In dollar-only text (usdText) the
+// marker becomes \uE007<usd>\uE006<key>\uE002, a dollar amount that the saved changes can still replace.
+const mk = (inr, u, pk) => { const k = pkOf(u, pk); return '\uE000' + Math.round(inr) + '\uE001' + (typeof u === 'number' ? u : price(inr, u)) + (k ? '\uE006' + k.replace(/\./g, '_') : '') + '\uE002'; };
 const tk = (text, mode = 'i') => '\uE003' + mode + '\uE004' + text + '\uE005';
-const MK = /\uE000(\d+)\uE001(\d+)\uE002/g, TK = /\uE003([a-z]*)\uE004([^\uE005]*)\uE005/g;
-const plain = s => String(s).replace(MK, (a, i) => fmtInr(+i)).replace(TK, (a, mo, t) => t);
+const MK = /\uE000(\d+)\uE001(\d+)(?:\uE006([^\uE002]*))?\uE002/g, TK = /\uE003([a-z]*)\uE004([^\uE005]*)\uE005/g;
+const UK = /\uE007(\d+)\uE006([^\uE002]*)\uE002/g;
+// Inside a marker the dots of a key are written as _ (sentences are split at dots in usdify()); dk() puts them back.
+const dk = k => k ? k.replace(/_/g, '.') : k;
+const plain = s => String(s).replace(MK, (a, i) => fmtInr(+i)).replace(UK, (a, u) => fmtUsd(+u)).replace(TK, (a, mo, t) => t);
 const usdText = s => String(s).replace(MK, (a, i, u) => fmtUsd(+u)).replace(TK, '');
+// The same for page text: a marked price stays marked (\uE007), so unmark() writes it as a dollar span the owner's
+// saved changes can replace.
+const usdTextK = s => String(s).replace(MK, (a, i, u, k) => k ? '\uE007' + u + '\uE006' + k + '\uE002' : fmtUsd(+u)).replace(TK, '');
 // Encoded markers (inside a wa.me link) become the encoded rupee price.
 const E = c => encodeURIComponent(c);
-const MKE = new RegExp(E('\uE000') + '(\\d+)' + E('\uE001') + '(\\d+)' + E('\uE002'), 'g');
+const MKE = new RegExp(E('\uE000') + '(\\d+)' + E('\uE001') + '(\\d+)' + '(?:' + E('\uE006') + '.*?)?' + E('\uE002'), 'g');
+const UKE = new RegExp(E('\uE007') + '(\\d+)' + E('\uE006') + '.*?' + E('\uE002'), 'g');
 const TKE = new RegExp(E('\uE003') + '([a-z]*)' + E('\uE004') + '(.*?)' + E('\uE005'), 'g');
 function unmark(html) {
-  if (!/[\uE000\uE003]|%EE%80%8[03]/.test(html)) return html;
-  html = html.replace(MKE, (a, i) => E(fmtInr(+i))).replace(TKE, (a, mo, t) => t);
+  if (!/[\uE000\uE003\uE007]|%EE%80%8[037]/.test(html)) return html;
+  html = html.replace(MKE, (a, i) => E(fmtInr(+i))).replace(UKE, (a, u) => E(fmtUsd(+u))).replace(TKE, (a, mo, t) => t);
   return html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<title>[\s\S]*?<\/title>|<textarea[\s\S]*?<\/textarea>|<[^>]+>|[^<]+/g, c => {
     if (c[0] === '<') return plain(c);
-    return c.replace(MK, (a, i, u) => m(+i, +u)).replace(TK, (a, mo, t) => tax(t, mo));
+    return c.replace(MK, (a, i, u, k) => m(+i, +u, dk(k))).replace(UK, (a, u, k) => pus(+u, dk(k))).replace(TK, (a, mo, t) => tax(t, mo));
   });
 }
 // Translated or English sentences with prices and GST wording, for rupees and for dollars. In dollars a sentence that
@@ -131,7 +166,7 @@ const GSTRX = /\s*(?:\+|plus)\s*(?:18%\s*)?GST|\s*(?:\(\s*)?18%\s*GST(?:\s*\))?/
 const SENT = /[^.।۔!?]+[.।۔!?]*\s*/g;
 function usdify(text) {
   const t = String(text);
-  if (!/GST/.test(t)) return { usd: usdText(t), dropped: false };
+  if (!/GST/.test(t)) return { usd: usdText(t), usdK: usdTextK(t), dropped: false };
   let dropped = false;
   const out = (t.match(SENT) || [t]).map(x => {
     const hasTax = /(?:\+|plus)\s*(?:18%\s*)?GST|18%\s*GST/i.test(x), hasPrice = /\uE000|₹/.test(x);
@@ -139,7 +174,7 @@ function usdify(text) {
     if (hasTax) { dropped = true; return x.replace(GSTRX, ''); }
     return x;
   }).join('').trim().replace(/\s*[,،]\s*(?=[.।۔!?]|$)/g, '');
-  return { usd: usdText(out), dropped };
+  return { usd: usdText(out), usdK: usdTextK(out), dropped };
 }
 // HTML for a sentence: prices switch; if it states GST, a dollar version follows it (with the short tax line).
 function tx(esc, text, skip) {
@@ -147,7 +182,7 @@ function tx(esc, text, skip) {
   if (skip || !/GST/.test(t)) return esc(t);
   const r = usdify(t);
   if (!r.dropped) return esc(t);
-  const u = r.usd && !/[.।۔!?:]$/.test(r.usd) ? r.usd + '.' : r.usd;
+  const u = r.usdK && !/[.।۔!?:]$/.test(r.usd) ? r.usdK + '.' : r.usdK;
   return alt(esc(t), esc(u) + tax('', u ? 'sp' : ''));
 }
 
@@ -193,7 +228,7 @@ export const STYLES = ${JSON.stringify(styleConfig(cfg))};
 export const ADDONS = ${JSON.stringify({ proposed: proposedAddons() })};
 `;
 
-module.exports = { FLAG, proposedAddons, styleTiers, styleExtra, styleUsd, styleConfig, NOTE_KEY, cfg: C, EN, words, metaNote, mk, tk, plain, usdText, unmark, usdify, tx, taxShort, taxBox, TAXURL, note, nice, raw, round, price, fmtUsd, fmtInr, m, tax, alt, only, sw, script, clientJs, table, serverConfig };
+module.exports = { usdTextK, canon, noteAlt, pin, pus, pkOf, FLAG, proposedAddons, styleTiers, styleExtra, styleUsd, styleConfig, NOTE_KEY, cfg: C, EN, words, metaNote, mk, tk, plain, usdText, unmark, usdify, tx, taxShort, taxBox, TAXURL, note, nice, raw, round, price, fmtUsd, fmtInr, m, tax, alt, only, sw, script, clientJs, table, serverConfig };
 
 if (require.main === module) {
   console.log(`USD at rate ${C.rate} x ${C.multiplier}`);

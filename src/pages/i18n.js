@@ -70,7 +70,7 @@ function hubPage(ctx, L) {
     if (!L.plans[p.key]) warn(`${L.code}: plan ${p.key} not translated`);
     const tag = p.tag ? (T.tag || p.tag) : '';
     return `<article class="plan${tag ? ' hot' : ''}">${tag ? `<p class="ptag">${esc(tag)}</p>` : ''}<h3>${esc(p.name)}</h3><p class="best">${esc(T.best || p.best)}</p>
-<p class="amt">${U.m(p.price, 'plan.' + p.key)}<small>${U.tax(' + GST', 'i')}</small></p><p class="gst">${U.alt(esc(L.pricing.withGst(inr(Math.round(p.price * 1.18)))), esc(UW.oneTime) + U.tax('', 'sp'))}</p><p class="excl"><i class="bi bi-info-circle"></i> ${esc(L.pricing.planExcl)}</p>
+<p class="amt">${U.m(p.price, 'plan.' + p.key)}<small>${U.tax(' + GST', 'i')}</small></p><p class="gst">${U.alt(esc(L.pricing.withGst('\uE010')).replace('\uE010', U.pin(p.price, 'plan.' + p.key, 1.18)), esc(UW.oneTime) + U.tax('', 'sp'))}</p><p class="excl"><i class="bi bi-info-circle"></i> ${esc(L.pricing.planExcl)}</p>
 <ul class="meta"><li><i class="bi bi-files"></i>${esc(T.pages || p.pages)}</li><li><i class="bi bi-calendar3"></i>${esc(T.days || p.days)}</li></ul>
 <ul class="feat">${(T.features || p.features).map(f => `<li><i class="bi bi-check2"></i>${esc(f)}</li>`).join('')}</ul>
 <div class="pbtn"><a class="hb ${tag ? 'gold' : 'pri'}" href="${waLink(L.pricing.waPlan(p.name, inr(p.price)))}" ${extA}><i class="bi bi-whatsapp"></i> ${esc(L.pricing.ask)}</a></div></article>`;
@@ -89,7 +89,7 @@ ${U.taxBox(esc, undefined, UW)}
   const adName = k => { const T = L.addons.items[k]; if (!T) warn(`${L.code}: add-on ${k} not translated`); return T ? T[0] : (AD[k] ? AD[k][2] : k); };
   const kits = `<section class="ikits" id="kits"><div class="w"><h2>${esc(L.kits.h)}</h2><p class="lead">${esc(L.kits.lead)}</p><div class="kgrid">${D.kits.map(k => {
     const pl = P[k.plan], worth = pl.price + k.adds.reduce((s, a) => s + (AD[a] && typeof AD[a][4] === 'number' ? AD[a][4] : 0), 0);
-    return `<article class="kit"><span class="kic" aria-hidden="true"><i class="bi ${k.icon}"></i></span><h3>${esc(k.name)}</h3><p class="kbest">${esc(t(L.kits.items, k.key, k.best))}</p><p class="amt">${U.m(k.price, 'kit.' + k.key)}<small>${U.tax(' + GST', 'i')}</small></p>${worth > k.price ? `<p class="kworth">${tx(L.kits.worth(U.mk(worth, U.price(pl.price, 'plan.' + pl.key) + k.adds.reduce((s, a) => s + (AD[a] && typeof AD[a][4] === 'number' ? U.price(AD[a][4], 'addon.' + a) : 0), 0))))}</p>` : ''}<p class="kincl">${esc(L.kits.incl)}</p><ul class="feat">${[L.kits.plan(pl.name), ...k.adds.map(adName)].map(x => `<li><i class="bi bi-check2"></i>${esc(x)}</li>`).join('')}</ul><a class="hb line" href="${waLink(L.kits.waKit(k.name, inr(k.price)))}" ${extA}><i class="bi bi-whatsapp"></i> ${esc(L.pricing.ask)}</a></article>`;
+    return `<article class="kit"><span class="kic" aria-hidden="true"><i class="bi ${k.icon}"></i></span><h3>${esc(k.name)}</h3><p class="kbest">${esc(t(L.kits.items, k.key, k.best))}</p><p class="amt">${U.m(k.price, 'kit.' + k.key)}<small>${U.tax(' + GST', 'i')}</small></p>${worth > k.price ? `<p class="kworth">${tx(L.kits.worth(U.mk(worth, U.price(pl.price, 'plan.' + pl.key) + k.adds.reduce((s, a) => s + (AD[a] && typeof AD[a][4] === 'number' ? U.price(AD[a][4], 'addon.' + a) : 0), 0), ['plan.' + pl.key, ...k.adds.filter(a => AD[a] && typeof AD[a][4] === 'number').map(a => 'addon.' + a)].join('+'))))}</p>` : ''}<p class="kincl">${esc(L.kits.incl)}</p><ul class="feat">${[L.kits.plan(pl.name), ...k.adds.map(adName)].map(x => `<li><i class="bi bi-check2"></i>${esc(x)}</li>`).join('')}</ul><a class="hb line" href="${waLink(L.kits.waKit(k.name, inr(k.price)))}" ${extA}><i class="bi bi-whatsapp"></i> ${esc(L.pricing.ask)}</a></article>`;
   }).join('')}</div><p class="small">${tx(L.kits.note)}</p></div></section>`;
 
   // Add-on price list, grouped like the English quote builder.
@@ -107,7 +107,7 @@ ${U.taxBox(esc, undefined, UW)}
     if (o.note && T[2] === undefined) warn(`${L.code}: note for add-on ${k} not translated`);
     let note = T[2] !== undefined ? T[2] : o.note;
     if (typeof note === 'function') note = note(inr(price));
-    const noteHtml = note && /₹/.test(note) ? U.alt(esc(note), esc(U.note(k, note))) : note ? tx(note) : '';
+    const noteHtml = note && /₹/.test(note) ? U.noteAlt(esc, k, note) : note ? tx(note) : '';
     return `<li class="iad"><span class="iaic" aria-hidden="true"><i class="bi ${ic}"></i></span><div><h4>${esc(T[0])}</h4><p>${esc(T[1])}</p>${note ? `<p class="inote"><i class="bi bi-info-circle"></i> ${noteHtml}</p>` : ''}${o.min && P[o.min] ? `<p class="ineed">${esc(L.addons.min(P[o.min].name))}</p>` : ''}</div><p class="iap">${esc(addonPrice(a))}</p></li>`;
   };
   const seen = new Set();

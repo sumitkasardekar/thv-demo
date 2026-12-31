@@ -34,7 +34,7 @@ eq(U.price(P.growth.price, 'plan.growth', cfgO), 1000, 'a hand-set override is u
 // Formats.
 eq(U.fmtUsd(1199), '$1,199', 'USD format uses en-US grouping');
 eq(U.fmtInr(123456), '₹1,23,456', 'rupee format keeps Indian grouping');
-ok(/data-inr="34999" data-usd="1099">₹34,999</.test(U.m(34999, 'plan.growth')), 'm() writes the rupee price with its USD value');
+ok(/data-inr="34999" data-usd="1099" data-pk="plan.growth">₹34,999</.test(U.m(34999, 'plan.growth')), 'm() writes the rupee price with its USD value and its price key');
 
 // Every table row is a whole number of dollars above 0.
 const T = U.table();
@@ -114,7 +114,7 @@ const t1 = 'Plans start at ' + U.mk(4999, 'plan.starter') + ' plus 18% GST for S
 eq(U.plain(t1), 'Plans start at ₹4,999 plus 18% GST for Starter. All prices are plus 18% GST.', 'marker: plain text keeps rupees');
 eq(U.usdify(t1).usd, 'Plans start at $159 for Starter.', 'usdify: price in dollars, GST wording dropped');
 const h1 = U.unmark('<p>' + U.tx(esc, t1) + '</p><script>' + t1 + '</script><a href="https://wa.me/1?text=' + encodeURIComponent(t1) + '">x</a>');
-ok(h1.includes('<span data-inr="4999" data-usd="159">₹4,999</span>') && h1.includes('<span data-cur="usd" hidden>Plans start at $159 for Starter.<span data-tax="sp"></span></span>'), 'unmark: switching span and a dollar sentence with the tax line');
+ok(h1.includes('<span data-inr="4999" data-usd="159" data-pk="plan.starter">₹4,999</span>') && h1.includes('<span data-cur="usd" hidden>Plans start at <span data-pk="plan.starter" data-pk-cur="usd">$159</span> for Starter.<span data-tax="sp"></span></span>'), 'unmark: switching span and a dollar sentence (price marked for saved changes) with the tax line');
 ok(h1.includes('<script>Plans start at ₹4,999 plus 18% GST') && h1.includes(encodeURIComponent('₹4,999')) && !/[\uE000-\uE005]|%EE%80%8/.test(h1), 'unmark: scripts and links keep rupees, no marker left');
 eq(U.usdify('सभी दाम + 18% GST। Kit ' + U.mk(9999, 'kit.godigital') + ' + GST।').usd, 'Kit $329।', 'usdify: Hindi sentence with only GST is dropped');
 eq(U.usdify('Starter ' + U.mk(4999, 'plan.starter') + ' to Enterprise ' + U.mk(74999, 'plan.enterprise') + ', plus GST').usd, 'Starter $159 to Enterprise $2,399', 'usdify: no comma left behind');
@@ -126,5 +126,93 @@ eq([U.price(199, 'crm.essential.extra'), U.price(399, 'crm.growth.extra'), U.pri
 new Function(js);   // parses
 ok(true, 'cur.js parses');
 
+// ---------------------------------------------------------------------------------------------------------------------
+// The owner's saved price changes (src/prices.js): defaults file, the rule, the page script and the optional build bake.
+// No network: every read of the saved prices is a mocked fetch.
+(async () => {
+const PR = require('../src/prices.js');
+const F = PR.file(), C = PR.compact();
+const keys = F.items.map(i => i.key);
+ok(F.version === 1 && F.usd.rate === D.usd.rate && F.usd.multiplier === D.usd.multiplier && F.usd.round === 'nice', 'prices.json: version 1 and the usd settings');
+ok(new Set(keys).size === keys.length && keys.length === U.table().length, `prices.json: one item per price in node src/usd.js (${keys.length})`);
+ok(JSON.stringify([...new Set(F.items.map(i => i.group))]) === JSON.stringify(['Plans', 'Yearly running costs', 'Design charges', 'Add-ons', 'Bundles', 'CMS', 'CRM']), 'prices.json: the seven groups, in the admin order');
+ok(F.items.every(i => typeof i.inr === 'number' && typeof i.usd === 'number' && typeof i.label === 'string' && typeof i.unit === 'string' && typeof i.approved === 'boolean'), 'prices.json: every item has key, group, label, inr, unit, usd, approved');
+const byK = Object.fromEntries(F.items.map(i => [i.key, i]));
+ok(Object.keys(U.proposedAddons()).every(k => byK['addon.' + k].approved === false), 'prices.json: proposed add-ons are not approved');
+ok(F.items.filter(i => i.group === 'Design charges').every(i => i.approved === !!D.styleTiers.approved), 'prices.json: design charges follow styleTiers.approved');
+ok(['addon.domain', 'addon.thvcrm', 'crm.essential.extra', 'crm.growth.extra', 'crm.enterprise.extra'].every(k => byK[k].usdFixed === true) && F.items.filter(i => i.usdFixed).length === 5, 'prices.json: usdFixed on the hand-set dollar prices only');
+ok(byK['crmaddon.0'].label === 'CRM add-on: WhatsApp Business API' && byK['addon.cms1'].group === 'CMS' && !/not yet approved/.test(byK['addon.festival'].unit), 'prices.json: labels and units as the admin lists them');
+
+const E = (rows, set) => PR.rule.effective(C, rows, set);
+let r = E([], null);
+ok(!r.changed && r.items['plan.growth'].inr === 34999 && r.items['plan.growth'].usd === 1099, 'rule: no saved changes = the built prices');
+r = E([{ key: 'plan.growth', inr: 39999, usd: null, approved: null }], null);
+eq(r.items['plan.growth'].inr + ' ' + r.items['plan.growth'].usd, '39999 1299', 'rule: changed rupee price, dollars worked out again');
+ok(r.changed && r.items['plan.starter'].usd === 159, 'rule: other prices stay');
+r = E([{ key: 'plan.growth', inr: 39999, usd: 1250, approved: null }], null);
+eq(r.items['plan.growth'].usd, 1250, 'rule: exact dollar price wins');
+r = E([], { rate: 90, multiplier: null });
+eq(r.items['plan.starter'].usd + ' ' + r.items['plan.growth'].usd, '169 1199', 'rule: changed rate 90, dollars worked out with it');
+eq(r.items['crm.growth.extra'].usd + ' ' + r.items['addon.domain'].usd + ' ' + r.items['addon.thvcrm'].usd, '13 25 828', 'rule: usdFixed prices keep their dollars when the rate changes');
+r = E([{ key: 'addon.domain', inr: 2499 }], null);
+eq(r.items['addon.domain'].usd, U.nice(2499 / D.usd.rate * D.usd.multiplier), 'rule: usdFixed price with a changed rupee price is worked out');
+r = E([{ key: 'addon.festival', approved: true }, { key: 'addon.pay', approved: false }], null);
+ok(r.items['addon.festival'].approved === true && r.items['addon.pay'].approved === false && r.items['addon.festival'].inr === 2499, 'rule: newly approved add-on, and an un-approved one');
+r = E([{ key: 'plan.growth', inr: 'abc', usd: -5 }, { key: 'nope', inr: 1 }, null, { key: 'plan.starter', inr: '5999' }], { rate: 'x', multiplier: 0 });
+ok(r.items['plan.growth'].inr === 34999 && r.items['plan.growth'].usd === 1099 && r.items['plan.starter'].inr === 5999 && !r.items.nope && r.settings.rate === D.usd.rate, 'rule: bad values and unknown keys are ignored');
+
+// The page script (assets/prices.js) in a sandbox with a mocked fetch.
+const vm = require('vm');
+const js2 = PR.clientJs();
+const page = async (fetchImpl, store = {}) => {
+  const els = [];
+  const mk = (attrs, text) => { const e = { attrs: Object.assign({}, attrs), textContent: text, hidden: false, dataset: {}, getAttribute(k) { return this.attrs[k] ?? null; }, setAttribute(k, v) { this.attrs[k] = String(v); }, hasAttribute(k) { return k in this.attrs; } }; els.push(e); return e; };
+  const span = mk({ 'data-pk': 'plan.growth', 'data-inr': '34999', 'data-usd': '1099' }, '₹34,999');
+  const gst = mk({ 'data-pk': 'plan.growth', 'data-pk-cur': 'inr', 'data-pk-x': '1.18' }, '₹41,299');
+  const sum = mk({ 'data-pk': 'plan.growth+addon.domain+plan.essential.host', 'data-pk-cur': 'usd' }, '$1,253');
+  const ok1 = mk({ 'data-pk-ok': 'addon.festival' }, ''); ok1.hidden = true;
+  const events = [];
+  const sel = q => q === '[data-pk]' ? els.filter(e => 'data-pk' in e.attrs) : els.filter(e => 'data-pk-ok' in e.attrs || 'data-pk-no' in e.attrs);
+  const sb = { window: {}, document: { readyState: 'complete', querySelectorAll: q => sel(q), dispatchEvent: e => events.push(e.type), addEventListener() {} },
+    sessionStorage: { getItem: k => store[k] ?? null, setItem: (k, v) => { store[k] = v; } }, fetch: fetchImpl, AbortController, setTimeout, clearTimeout, Promise, JSON, Date, Math, Number, String, Array, Error, isFinite, Infinity,
+    CustomEvent: function (type) { this.type = type; } };
+  sb.window = sb; sb.window.THVCUR = { cur: 'inr', set() { events.push('cur'); } };
+  vm.runInNewContext(js2, sb);
+  await new Promise(res => setTimeout(res, 20));
+  return { P: sb.THVPRICES, span, gst, sum, ok1, events, store };
+};
+const resp = body => Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(body) });
+const calls = [];
+let pg = await page((url, init) => { calls.push([url, init.headers.apikey]); return /website_prices\?/.test(url) ? resp([{ key: 'plan.growth', inr: 39999, usd: null, approved: null, updated_at: 'x' }, { key: 'addon.festival', inr: null, usd: null, approved: true }]) : resp([{ rate: 90, multiplier: null }]); });
+ok(calls.length === 2 && calls.every(c => c[1] === D.priceSource.key) && calls.some(c => c[0] === 'https://kcghqyjaeoetyxoeiccu.supabase.co/rest/v1/website_prices?select=key,inr,usd,approved,updated_at') && calls.some(c => c[0] === 'https://kcghqyjaeoetyxoeiccu.supabase.co/rest/v1/website_price_settings?select=rate,multiplier,updated_at&id=eq.1'), 'page script: reads the two tables with the publishable key');
+ok(pg.P.changed && pg.P.get('plan.growth').inr === 39999 && pg.P.get('plan.growth').usd === U.nice(39999 / 90 * 3), 'page script: Growth ₹39,999 at rate 90');
+ok(pg.span.attrs['data-inr'] === '39999' && pg.span.textContent === '₹39,999' && pg.span.attrs['data-usd'] === String(U.nice(39999 / 90 * 3)), 'page script: switching price span replaced');
+eq(pg.gst.textContent, '₹47,199', 'page script: price with GST replaced');
+eq(pg.sum.textContent, '$' + (U.nice(39999 / 90 * 3) + 25 + U.nice(3999 / 90 * 3)).toLocaleString('en-US'), 'page script: first-year sum in dollars replaced');
+ok(pg.ok1.hidden === false, 'page script: newly approved add-on amount shown');
+ok(pg.events.join() === 'thv:prices,cur', 'page script: thv:prices, then the currency is applied again');
+ok(JSON.parse(pg.store.thvPrices1).rows.length === 2, 'page script: kept in sessionStorage');
+const cachedStore = pg.store; calls.length = 0;
+pg = await page(() => { calls.push(1); return Promise.reject(new Error('no')); }, cachedStore);
+ok(calls.length === 0 && pg.P.get('plan.growth').inr === 39999, 'page script: a second page within 5 minutes uses the cache, no request');
+pg = await page(() => Promise.reject(new Error('offline')));
+ok(!pg.P.done && pg.span.textContent === '₹34,999' && pg.gst.textContent === '₹41,299' && pg.ok1.hidden === true && !pg.events.length, 'page script: fetch failure changes nothing');
+pg = await page(() => Promise.resolve({ ok: false, status: 404, json: () => Promise.resolve({ message: 'relation does not exist' }) }));
+ok(!pg.P.done && pg.span.textContent === '₹34,999' && !pg.events.length, 'page script: table missing (404) changes nothing');
+pg = await page(() => resp([]));
+ok(pg.P.done && !pg.P.changed && pg.span.textContent === '₹34,999' && !pg.events.length, 'page script: no saved changes, nothing touched');
+
+// THV_PRICE_OVERRIDES_URL: bake the saved changes into a build (child process, so this test's data.js stays as it is).
+const { execFileSync } = require('child_process');
+const out = JSON.parse(execFileSync(process.execPath, ['-e', `const PR=require(${JSON.stringify(require.resolve('../src/prices.js'))}),U=require(${JSON.stringify(require.resolve('../src/usd.js'))});
+const log=PR.bake({rows:[{key:'plan.growth',inr:39999},{key:'addon.festival',approved:true},{key:'crm.growth.flat',inr:4499},{key:'plan.essential.host',usd:150}],set:{rate:90}});
+const f=PR.file(),g=k=>f.items.find(i=>i.key===k);process.stdout.write(JSON.stringify({log,growth:g('plan.growth'),fest:g('addon.festival'),crm:g('crm.growth.flat'),host:g('plan.essential.host'),starter:g('plan.starter'),xtra:g('crm.growth.extra'),prop:U.proposedAddons()}))`], { encoding: 'utf8' }));
+ok(out.growth.inr === 39999 && out.growth.usd === U.nice(39999 / 90 * 3), 'bake: changed rupee price and rate go into the build');
+ok(out.fest.approved === true && !out.prop.festival, 'bake: newly approved add-on is no longer proposed');
+ok(out.crm.inr === 4499 && out.host.usd === 150 && out.starter.usd === U.nice(4999 / 90 * 3) && out.xtra.usd === 13, 'bake: CRM price, exact dollar price, rate and usdFixed prices');
+ok(out.log.length >= 4, 'bake: lists what changed');
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
+})();
+

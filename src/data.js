@@ -169,6 +169,11 @@ module.exports = {
     taxDisclaimerLine: 'This is general information, not tax advice.',
     // CRM extra users (owner, 21 Dec 2026): $7, $13 and $26 a user a month, billed yearly.
     overrides: { 'addon.domain': 25, 'crm.essential.extra': 7, 'crm.growth.extra': 13, 'crm.enterprise.extra': 26 } },
+  // Prices the owner changes in the main website's admin (Admin > Website > Website prices). The pages and the quote check
+  // read the saved changes from these Supabase tables (src/prices.js). `key` is the main website's publishable (anon)
+  // key: public, meant for browsers, read-only on the price columns. timeoutMs and cacheMs: how long the pages wait for
+  // the read and how long they keep it (sessionStorage).
+  priceSource: { url: 'https://kcghqyjaeoetyxoeiccu.supabase.co', key: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtjZ2hxeWphZW9ldHl4b2VpY2N1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ0NzgzNjAsImV4cCI6MjExMDA1NDM2MH0.Wn16VmgcsrDATQlbSN4zuPbgLTiv63SATLf_VgQAqiE', timeoutMs: 3000, cacheMs: 300000 },
   // Online advance payment. Leave empty to hide the button; never put a made-up ID here.
   payment: { upiId: '', upiName: 'The Harsmit Ventures', razorpayLink: '' },
   // Real client work and short videos. Each section stays hidden while its list is empty. Only real, approved items.

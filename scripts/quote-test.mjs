@@ -1,14 +1,19 @@
 // Offline test for the quote API handler (functions/api/quote.js, used by api/quote.js on Vercel).
 // No network: Resend is replaced by a stub that records what would be sent. Run: node scripts/quote-test.mjs
-import { onRequestGet, onRequestPost, checkStyle, checkAddons, makeToken, checkToken, normPhone, normIntlPhone, cleanCurrency, MIN_AGE_MS, MAX_AGE_MS, _resetForTests, CUSTOMER_PER_DAY } from '../functions/api/quote.js';
+import { onRequestGet, onRequestPost, checkStyle, checkAddons, checkPlan, liveConfig, makeToken, checkToken, normPhone, normIntlPhone, cleanCurrency, MIN_AGE_MS, MAX_AGE_MS, _resetForTests, CUSTOMER_PER_DAY } from '../functions/api/quote.js';
 import { plain } from '../functions/api/quote-mail.js';
 import { USD, STYLES, ADDONS } from '../functions/api/usd-config.js';
+import { livePrices, _resetPriceCache, PRICE_DEFAULTS, PRICE_URLS, PRICE_KEY } from '../functions/api/price-rule.js';
 const toInbox = () => sent.filter(e => e.body.to.join() === 'inbox@example.test');
 const toVisitor = () => sent.filter(e => e.body.to.join() !== 'inbox@example.test');
 
 const env = { RESEND_API_KEY: 're_test_dummy', QUOTE_TO: 'inbox@example.test', QUOTE_FROM: 'THV <quotes@example.test>', SEND_COPY: 'yes', ALLOWED_ORIGIN: 'https://demo.theharsmitventures.com' };
 const sent = [];
-globalThis.fetch = async (url, init) => { sent.push({ url, body: JSON.parse(init.body) }); return new Response('{}', { status: 200 }); };
+// The owner's saved prices (Supabase) are never read for real: priceMock answers them, null = the read fails.
+let priceMock = null; const priceCalls = [];
+const supa = async (url, init) => { priceCalls.push([String(url), init && init.headers && init.headers.apikey]); if (!priceMock) throw new Error('offline'); return new Response(JSON.stringify(/website_prices\?/.test(url) ? priceMock.rows : priceMock.set), { status: priceMock.status || 200 }); };
+const isSupa = url => String(url).includes('.supabase.co/');
+globalThis.fetch = async (url, init) => { if (isSupa(url)) return supa(url, init); sent.push({ url, body: JSON.parse(init.body) }); return new Response('{}', { status: 200 }); };
 
 let pass = 0, fail = 0;
 const ok = (cond, name) => { if (cond) pass++; else fail++; console.log((cond ? 'PASS ' : 'FAIL ') + name); };
@@ -95,11 +100,11 @@ ok(r.status === 200 && toVisitor().length === 1 && !/spam-site|x\.co|Cheap loans
 ok(toInbox()[0] && toInbox()[0].body.html.includes('spam-site'), 'THV still sees exactly what was typed');
 ok(plain('Shree Ganesh Sweets & Co.') === 'Shree Ganesh Sweets & Co.' && plain('शुभ स्वीट्स') === 'शुभ स्वीट्स' && plain('go to abc.in') === '', 'plain() keeps names in any script and drops web addresses');
 sent.length = 0; _resetForTests();
-globalThis.fetch = async (url, init) => { const b = JSON.parse(init.body); sent.push({ url, body: b }); return new Response('{}', { status: b.to.join() === 'inbox@example.test' ? 200 : 500 }); };
+globalThis.fetch = async (url, init) => { if (isSupa(url)) return supa(url, init); const b = JSON.parse(init.body); sent.push({ url, body: b }); return new Response('{}', { status: b.to.join() === 'inbox@example.test' ? 200 : 500 }); };
 r = await post(good(await makeToken(env, Date.now() - 10000)));
 ok(r.status === 200 && r.j.ok && r.j.copied === false, 'customer copy failing still tells the visitor their request was sent');
 // US dollar quotes (clients outside India, 21 Dec 2026)
-globalThis.fetch = async (url, init) => { sent.push({ url, body: JSON.parse(init.body) }); return new Response('{}', { status: 200 }); };
+globalThis.fetch = async (url, init) => { if (isSupa(url)) return supa(url, init); sent.push({ url, body: JSON.parse(init.body) }); return new Response('{}', { status: 200 }); };
 for (const [p, want] of [['+44 20 7946 0958', '442079460958'], ['+1 415 555 0100', '14155550100'], ['0044 7700 900123', '447700900123'], ['+91 9123456789', ''], ['4155550100', ''], ['+1 23', ''], ['', '']])
   ok(normIntlPhone(p) === want, `normIntlPhone(${JSON.stringify(p)}) = ${JSON.stringify(normIntlPhone(p))}`);
 ok(cleanCurrency('USD') === 'USD' && cleanCurrency('usd') === 'INR' && cleanCurrency(undefined) === 'INR' && cleanCurrency('EUR') === 'INR', 'currency is USD only when the form says USD, else INR');
@@ -177,6 +182,55 @@ ok(pc && pc.body.html.includes('is confirmed in your written quotation') && pc.b
 sent.length = 0; _resetForTests();
 r = await post({ ...good(await makeToken(env, Date.now() - 10000)), pendingKeys: ['festival'], items: [['Starter plan', 4999, ''], [FK, 2499, '']] });
 ok(r.status === 200 && /Add-on price check: CHECK/.test(toInbox()[0].body.text) && !toVisitor()[0].body.html.includes('CHECK'), 'an amount for a proposed add-on is flagged to THV only');
+
+// ---------------------------------------------------------------------------------------------------------------------
+// The owner's saved price changes (functions/api/price-rule.js livePrices, quote.js liveConfig and checkPlan).
+const nice = x => { const up = v => Math.floor(v + 0.5 + 1e-9); if (x < 20) return Math.max(1, up(x)); if (x < 1000) return up((x - 9) / 10) * 10 + 9; return up((x - 99) / 100) * 100 + 99; };
+_resetPriceCache(); priceCalls.length = 0;
+priceMock = { rows: [{ key: 'plan.growth', inr: 39999, usd: null, approved: null }, { key: 'kit.godigital', inr: 10999, usd: 349, approved: null }, { key: 'addon.festival', inr: null, usd: null, approved: true }, { key: 'style.premium.growth', inr: 8999, usd: null, approved: null }, { key: 'style.signature.growth', inr: null, usd: null, approved: false }], set: [{ rate: 90, multiplier: null }] };
+let lp = await livePrices();
+ok(lp.live && priceCalls.length === 2 && priceCalls.every(c => c[1] === PRICE_KEY) && priceCalls.map(c => c[0]).sort().join() === [PRICE_URLS.prices, PRICE_URLS.settings].sort().join(), 'livePrices reads the two tables with the publishable key');
+ok(lp.items['plan.growth'].inr === 39999 && lp.items['plan.growth'].usd === nice(39999 / 90 * 3), 'livePrices: changed rupee price with the changed rate');
+ok(lp.items['kit.godigital'].usd === 349, 'livePrices: exact dollar price');
+ok(lp.items['plan.starter'].usd === nice(4999 / 90 * 3), 'livePrices: changed rate works out the other dollar prices');
+ok(lp.items['crm.growth.extra'].usd === 13 && lp.items['addon.domain'].usd === 25, 'livePrices: usdFixed dollar prices stay');
+ok(lp.items['addon.festival'].approved === true, 'livePrices: newly approved add-on');
+await livePrices();
+ok(priceCalls.length === 2, 'livePrices: kept for a minute (no second read)');
+const LC = liveConfig(lp);
+ok(!('festival' in LC.addons.proposed) && 'care' in LC.addons.proposed, 'liveConfig: approved add-on is no longer pending, the others still are');
+ok(checkAddons({ pendingKeys: ['festival'] }, [['Festival and offer banner kit', 2499, '']], LC.addons).ok, 'checkAddons: an amount for a newly approved add-on is accepted');
+ok(!checkAddons({}, [['Festival and offer banner kit', 2499, '']]).ok, 'checkAddons: the same amount with the built list is flagged');
+let st2 = checkStyle({ styleKey: 'elegant', planKey: 'growth' }, 'INR', [['Growth plan', 39999, ''], ['Premium design (Elegant)', 8999, '']], LC.styles);
+ok(st2.ok && st2.expected === 8999, 'checkStyle: changed design charge accepted');
+st2 = checkStyle({ styleKey: 'elegant', planKey: 'growth' }, 'USD', [['Growth plan', 1, ''], ['Premium design (Elegant)', nice(8999 / 90 * 3), '']], LC.styles);
+ok(st2.ok, 'checkStyle: changed design charge in dollars accepted');
+st2 = checkStyle({ styleKey: 'tech', planKey: 'growth' }, 'INR', [['Growth plan', 39999, '']], LC.styles);
+ok(st2.ok && st2.approved === false && st2.expected === 0, 'checkStyle: an un-approved design charge expects no amount');
+ok(checkPlan({ planKey: 'growth' }, 'INR', [['Growth plan', 39999, '']], lp).ok && !checkPlan({ planKey: 'growth' }, 'INR', [['Growth plan', 34999, '']], lp).ok, 'checkPlan: the changed plan price is accepted, the old one flagged');
+ok(checkPlan({ planKey: 'starter', kitKey: 'godigital' }, 'USD', [['Go Digital Kit', 349, '']], lp).ok, 'checkPlan: bundle at the exact dollar price accepted');
+
+// A whole request made at the changed prices: no checks in the team email.
+sent.length = 0; _resetForTests(); _resetPriceCache();
+r = await post({ ...good(await makeToken(env, Date.now() - 10000)), planKey: 'growth', styleKey: 'elegant', styleTier: 'premium', level: 'Growth (₹39,999)', items: [['Growth plan', 39999, ''], ['Premium design (Elegant)', 8999, ''], ['Festival and offer banner kit', 2499, '']], totals: { sub: 51497, gst: 9269, total: 60766, year: 0 } });
+ok(r.status === 200 && !/CHECK/.test(toInbox()[0].body.text), 'quote at the changed prices: accepted with no price check');
+// The read fails: the built prices are used, so the same quote is flagged to the team (never refused).
+sent.length = 0; _resetForTests(); _resetPriceCache(); priceMock = null;
+lp = await livePrices();
+ok(!lp.live && !lp.changed && lp.items['plan.growth'].inr === PRICE_DEFAULTS.items['plan.growth'][0], 'livePrices: read fails, built prices');
+_resetPriceCache();
+r = await post({ ...good(await makeToken(env, Date.now() - 10000)), planKey: 'growth', styleKey: 'elegant', styleTier: 'premium', items: [['Growth plan', 39999, ''], ['Premium design (Elegant)', 8999, '']], totals: { sub: 48998, gst: 8820, total: 57818, year: 0 } });
+ok(r.status === 200 && r.j.ok && /Plan price check: CHECK/.test(toInbox()[0].body.text) && /Design charge check: CHECK/.test(toInbox()[0].body.text) && !toVisitor()[0].body.html.includes('CHECK'), 'read fails: quote still sent, differences flagged to THV only');
+// A read that hangs is cut off (timeout) and the built prices are used.
+_resetPriceCache();
+const t0 = Date.now();
+lp = await livePrices({ fetcher: (u, init) => new Promise((res, rej) => init.signal.addEventListener('abort', () => rej(new Error('aborted')))), timeoutMs: 60 });
+ok(!lp.live && Date.now() - t0 < 1000, 'livePrices: a read that hangs is stopped by the timeout');
+// Table not there yet (migration not applied): 404 = built prices.
+_resetPriceCache(); priceMock = { status: 404, rows: { message: 'not found' }, set: { message: 'not found' } };
+lp = await livePrices();
+ok(!lp.live && !lp.changed, 'livePrices: tables missing (404), built prices');
+priceMock = null; _resetPriceCache();
 // Rendered emails for a visual check (written only when asked): QUOTE_MAIL_OUT=/path node scripts/quote-test.mjs
 if (process.env.QUOTE_MAIL_OUT && ua && uc) { const fs = await import('node:fs'); fs.writeFileSync(process.env.QUOTE_MAIL_OUT + '/usd-mail-admin.html', ua.body.html); fs.writeFileSync(process.env.QUOTE_MAIL_OUT + '/usd-mail-customer.html', uc.body.html); }
 console.log(`\n${pass} passed, ${fail} failed`);

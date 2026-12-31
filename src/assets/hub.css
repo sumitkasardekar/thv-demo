@@ -1067,3 +1067,6 @@ html[data-theme=dark] .sqo i{color:var(--g2)}
 html[data-theme=dark] :is(.sqc.main .sqtag,.svtier.t-premium){background:#2b2414;color:#f1dca8}
 html[data-theme=dark] .svtier.t-signature{background:#2a2147;color:#d9ccff}
 html[data-theme=dark] .sqdone{color:#5fd08f}
+
+/* Prices the owner approves or un-approves in the admin (assets/prices.js): only one version shows. */
+[data-pk-ok][hidden],[data-pk-no][hidden]{display:none!important}
