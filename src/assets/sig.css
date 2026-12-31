@@ -180,3 +180,5 @@ html[data-style=bold] .qres h3{color:var(--a)}
 .sig-cmp td.hot::before{color:var(--p)}
 .cmpwrap{overflow:visible}
 }
+/* Phones: notes and captions at least 14px. */
+@media (max-width:600px){.signote,.tpops,.lvs{font-size:14px!important;line-height:1.5}}
