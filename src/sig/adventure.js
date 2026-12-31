@@ -1,5 +1,5 @@
 module.exports = {
- look: { motif: 'chevron', shape: 'sharp', divider: 'zigzag', family: 'industrial' },
+ look: { motif: 'chevron', shape: 'sharp', divider: 'zigzag' },
  sig: {
   type: 'schedule', kick: 'Trek dates', title: 'Upcoming batches with seats left',
   sub: 'Small groups of up to 16 trekkers with two trek leaders. Pick a month to see open batches from Dehradun.',

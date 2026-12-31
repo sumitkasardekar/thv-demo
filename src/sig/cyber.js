@@ -1,5 +1,5 @@
 module.exports = {
- look: { motif: 'hex', shape: 'sharp', divider: 'zigzag', family: 'industrial' },
+ look: { motif: 'hex', shape: 'sharp', divider: 'zigzag', family: 'service' },
  sig: {
   type: 'quiz', kick: 'Quick security check', title: 'How exposed is your business?',
   sub: 'Four questions most attackers already know the answer to. See where you stand in under a minute.',
