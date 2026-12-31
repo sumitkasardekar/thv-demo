@@ -17,16 +17,20 @@ module.exports = ctx => {
     // index
     out.push({ path: (L === 'en' ? '' : L + '/') + 'guides/index.html', html: shell.page({
       title: `${U.index} · The Harsmit Ventures`, desc: U.indexLead, lang: L, canonical: SITE + base(L), css: L === 'en' ? ['seo.css'] : ['seo.css', 'i18n.css'], head: alt(''),
-      body: `<section class="gl-hero"><div class="w"><p class="kick">${esc(U.kick)}</p><h1>${esc(U.index)}</h1><p class="lead">${esc(U.indexLead)}</p>${langSw('')}</div></section>
-<section class="gl-sec"><div class="w"><div class="gl-grid">${G.guides.map(g => card(g, 'h2')).join('')}</div>${help(null)}</div></section>` }) });
+      body: `<section class="gl-hero"><div class="w hsplit"><div><p class="kick">${esc(U.kick)}</p><h1>${esc(U.index)}</h1><p class="lead">${esc(U.indexLead)}</p>${langSw('')}</div>
+<aside class="hx gl-x"><p class="hxh">${esc(U.helpTitle)}</p><p class="gl-xp">${esc(U.helpText)}</p><div class="gl-btns"><a class="hb gold" href="/pricing#quote">${esc(U.helpBtn)}</a><a class="hb line" href="${waLink('Hi THV, I read your free guides. Can you help me set this up?')}" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> ${esc(U.waBtn)}</a></div></aside></div></section>
+<section class="gl-sec"><div class="w"><div class="gl-grid">${G.guides.map(g => card(g, 'h2')).join('')}</div></div></section>` }) });
     for (const g of G.guides) {
       const ld = { '@context': 'https://schema.org', '@type': 'HowTo', name: g.title, description: g.desc, inLanguage: L, step: g.steps.map(([n, t], i) => ({ '@type': 'HowToStep', position: i + 1, name: n, text: t })) };
       out.push({ path: (L === 'en' ? '' : L + '/') + `guides/${g.slug}.html`, html: shell.page({
         title: `${g.title} · The Harsmit Ventures`, desc: g.desc, lang: L, canonical: SITE + base(L) + '/' + g.slug, css: L === 'en' ? ['seo.css'] : ['seo.css', 'i18n.css'], head: alt(g.slug) + json(ld),
-        body: `<section class="gl-hero"><div class="w"><p class="gl-bc"><a href="${base(L)}">${esc(U.index)}</a></p><p class="kick"><i class="bi ${g.icon}" aria-hidden="true"></i> ${esc(U.kick)}</p><h1>${esc(g.title)}</h1><p class="lead">${esc(g.intro)}</p><p class="gl-time"><i class="bi bi-clock" aria-hidden="true"></i> <b>${esc(U.time)}:</b> ${esc(g.time)}</p>${langSw(g.slug)}</div></section>
+        body: `<section class="gl-hero"><div class="w"><p class="gl-bc"><a href="${base(L)}">${esc(U.index)}</a></p><div class="hsplit"><div><p class="kick"><i class="bi ${g.icon}" aria-hidden="true"></i> ${esc(U.kick)}</p><h1>${esc(g.title)}</h1><p class="lead">${esc(g.intro)}</p></div>
+<aside class="hx gl-x"><div class="hxr"><span class="hxi" aria-hidden="true"><i class="bi bi-clock"></i></span><span><small>${esc(U.time)}</small><p>${esc(g.time)}</p></span><span></span></div>
+<a class="hxr" href="#gl-tips"><span class="hxi" aria-hidden="true"><i class="bi bi-lightbulb"></i></span><span><small>${esc(U.tips)}</small><p>${esc(g.tips[0])}</p></span><i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+${langSw(g.slug)}</aside></div></div></section>
 <section class="gl-sec"><div class="w gl-two"><div><h2>${esc(U.steps)}</h2><ol class="gl-steps">${g.steps.map(([n, t]) => `<li><h3>${esc(n)}</h3><p>${esc(t)}</p></li>`).join('')}</ol></div>
-<aside class="gl-side"><div class="gl-box ok"><h2><i class="bi bi-lightbulb" aria-hidden="true"></i> ${esc(U.tips)}</h2><ul>${g.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div><div class="gl-box no"><h2><i class="bi bi-exclamation-triangle" aria-hidden="true"></i> ${esc(U.donts)}</h2><ul>${g.donts.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div><p class="small">${esc(U.note)}</p></aside></div>
-<div class="w">${help(g)}<h2 class="gl-more">${esc(U.other)}</h2><div class="gl-grid">${G.guides.filter(x => x !== g).map(card).join('')}</div></div></section>` }) });
+<aside class="gl-side" id="gl-tips"><div class="gl-box ok"><h2><i class="bi bi-lightbulb" aria-hidden="true"></i> ${esc(U.tips)}</h2><ul>${g.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div><div class="gl-box no"><h2><i class="bi bi-exclamation-triangle" aria-hidden="true"></i> ${esc(U.donts)}</h2><ul>${g.donts.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div><p class="small">${esc(U.note)}</p></aside></div>
+<div class="w">${help(g)}<h2 class="gl-more">${esc(U.other)}</h2><div class="gl-grid">${G.guides.filter(x => x !== g).map(x => card(x)).join('')}</div></div></section>` }) });
     }
   }
   return out;

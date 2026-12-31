@@ -114,7 +114,7 @@ const A = require('./arch.js')({ D, esc, waLink, scene, sec, head2, cards });
 const SG = require('./sig.js')({ esc });
 const PR = require('./premium.js')({ esc, waLink, sec, head2 });
 const LVL = require('./levels.js')({ D, esc, waLink, sec, head2, PR, pagesOf, file, label });
-const SH = require('./shop.js')({ D, esc, waLink, sec, head2, PR, A, SG, LVL, faq: (I, n) => faq(I, n) });
+const SH = require('./shop.js')({ D, esc, waLink, sec, head2, PR, A, SG, LVL, faq: (I, n) => faq(I, n), faqSec: (...a) => faqSec(...a) });
 function hero(I, lv) {
   const p = PAGES[lv];
   return `<section class="hero"><div class="wrap hgrid">
@@ -127,6 +127,9 @@ const steps = I => sec('alt', head2('How it works') + `<ol class="steps">${I.ste
 const reviews = (I, lv) => sec('', head2('What customers say') + `<div class="${lv === 'enterprise' ? 'carousel' : 'grid'}" ${lv === 'enterprise' ? 'data-car' : ''}>${I.reviews.map(([q, w], i) => `<figure class="card quote rv" style="--d:${i * 60}ms"><blockquote>“${esc(q)}”</blockquote><figcaption>${esc(w)}</figcaption></figure>`).join('')}</div>${lv === 'enterprise' ? '<div class="carbtn"><button type="button" data-prev aria-label="Previous review"><i class="bi bi-arrow-left"></i></button><button type="button" data-next aria-label="Next review"><i class="bi bi-arrow-right"></i></button></div>' : ''}<p class="note">Sample reviews for this demo website.</p>`);
 const cases = (I, home) => sec('', (home ? head2('Case studies') : '') + `<div class="grid three">${I.cases.map(([t, w, r], i) => `<div class="card case rv" style="--d:${i * 60}ms"><h3>${esc(t)}</h3><p>${esc(w)}</p><p class="res"><i class="bi bi-graph-up-arrow"></i> ${esc(r)}</p></div>`).join('')}</div>${home ? '<p class="note">Sample case studies for this demo website.</p>' : ''}`);
 const faq = (I, n) => `<div class="faq">${I.faqs.slice(0, n).map(([q, a]) => `<details class="rv"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>`;
+// Common questions in two columns on wide screens: heading and a short "ask us" note on the left, the questions on the right,
+// so the section does not leave half the page empty. Stacks on phones and tablets.
+const faqSec = (I, n, cls = '', title = 'Common questions') => `<section class="band ${cls}"><div class="wrap faqw"><div class="sh rv"><h2>${esc(title)}</h2><p>Your question is not here? Call or WhatsApp ${esc(D.thvPhone)} and we reply within working hours.</p><a class="btn sec" href="${waLink(`Hi ${I.short}, I have a question`)}" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> Ask on WhatsApp</a></div>${faq(I, n)}</div></section>`;
 const ctaBand = I => `<section class="band cta"><div class="wrap ctaw"><div><h2>${esc(I.cta)} today</h2><p>Call or WhatsApp ${esc(D.thvPhone)} and we reply within working hours.</p></div><div class="btns"><a class="btn light" href="contact.html">${esc(I.cta)}</a><a class="btn ghost" href="tel:+919712188122"><i class="bi bi-telephone"></i> ${esc(D.thvPhone)}</a></div></div></section>`;
 const pageHead = (t, p) => `<section class="phead"><div class="wrap"><h1>${esc(t)}</h1>${p ? `<p class="lead">${esc(p)}</p>` : ''}</div></section>`;
 const form = I => `<form class="form" data-form novalidate><label>Your name<input name="n" required autocomplete="name"></label><label>Phone number<input name="p" type="tel" required autocomplete="tel"></label><label>What do you need?<select name="s">${I.services.map(s => `<option>${esc(s[0])}</option>`).join('')}</select></label><label>Message<textarea name="m" rows="3"></textarea></label><button class="btn pri" type="submit">${esc(I.cta)}</button><p class="fmsg" role="status" hidden>Thank you. On a real website this goes straight to the owner's email and WhatsApp.</p></form>`;
@@ -138,21 +141,21 @@ function body(I, lv, k) {
     case 'home':
       if (lv === 'basic') return PR.hero(SG.decorate(A.hero(I, lv), I), I, lv) + SG.section(I) + A.services(I, lv, svc) + (PR.has(I) ? PR.about(I, lv) : sec('alt', head2('Why choose us') + cards(I.stats.slice(0, 3).map(([n, l]) => [n, l]), null, 'three'))) + ctaBand(I);
       if (lv === 'mid') return PR.hero(SG.decorate(A.hero(I, lv), I), I, lv) + SG.section(I) + PR.featured(I, lv) + A.services(I, lv, svc) +
-        PR.about(I, lv) + LVL.gallery(I) + A.segments(I) + steps(I) + A.reviews(I, lv) + (SAFE(I) ? '' : LVL.enquiry(I)) + sec('', head2('Common questions') + faq(I, 3)) + LVL.blogTeaser(I) + ctaBand(I);
+        PR.about(I, lv) + LVL.gallery(I) + A.segments(I) + steps(I) + A.reviews(I, lv) + (SAFE(I) ? '' : LVL.enquiry(I)) + faqSec(I, 3) + LVL.blogTeaser(I) + ctaBand(I);
       // Enterprise: everything in Growth, with the catalogue in place of the plain service list, plus the premium pieces
       return PR.hero(SG.decorate(A.hero(I, lv), I), I, lv) + LVL.logos(I) + SG.section(I) + PR.featured(I, lv) + LVL.catalogue(I) + LVL.calculator(I) +
         PR.about(I, lv) + (PR.has(I) ? PR.gallery(I, lv) : LVL.gallery(I)) + A.segments(I) + steps(I) + cases(I, true) +
-        PR.statement(I, lv) + A.reviews(I, lv) + (SAFE(I) ? '' : LVL.enquiry(I)) + sec('', head2('Common questions') + faq(I, 3)) + LVL.blogTeaser(I) + LVL.more(I) + ctaBand(I);
+        PR.statement(I, lv) + A.reviews(I, lv) + (SAFE(I) ? '' : LVL.enquiry(I)) + faqSec(I, 3) + LVL.blogTeaser(I) + LVL.more(I) + ctaBand(I);
     case 'about':
       return pageHead('About ' + I.short, I.intro) + sec('', `<div class="two"><div class="rv"><h2>Who we are</h2><p>${esc(I.brand)} started with one promise: ${esc(I.tagline.toLowerCase())}. Today our team serves homes and businesses across ${esc(I.city)} with honest prices, trained people and quick replies.</p><p>Every customer gets one point of contact, clear pricing and work that is checked before we leave.</p></div><div class="stats big rv">${I.stats.map(([n, l]) => `<div><b class="num">${esc(n)}</b><span>${esc(l)}</span></div>`).join('')}</div></div>`) + (lv === 'basic' ? '' : steps(I)) + ctaBand(I);
     case 'services':
-      return pageHead('Services', I.tagline) + A.services(I, lv, svc, true) + (lv === 'basic' ? '' : sec('alt', head2('Common questions') + faq(I, 4))) + ctaBand(I);
+      return pageHead('Services', I.tagline) + A.services(I, lv, svc, true) + (lv === 'basic' ? '' : faqSec(I, 4, 'alt')) + ctaBand(I);
     case 'segments':
       return pageHead(I.segTitle) + A.segments(I, true) + ctaBand(I);
     case 'extra':
       return pageHead(I.extraTitle) + sec('', `<div class="list">${I.jobs.map(([t, w, x], i) => `<div class="row rv" style="--d:${i * 50}ms"><div><h3>${esc(t)}</h3><p>${esc(w)}</p></div><span class="tag">${esc(x)}</span><a class="btn sm" href="${waLink(`Hi ${I.short}, I am interested in: ${t}`)}" target="_blank" rel="noopener">Ask on WhatsApp</a></div>`).join('')}</div>`) + ctaBand(I);
     case 'faq':
-      return pageHead('Frequently asked questions') + sec('', faq(I, 9)) + ctaBand(I);
+      return pageHead('Frequently asked questions') + sec('', faq(I, 9).replace('class="faq"', 'class="faq mid"')) + ctaBand(I);
     case 'blog':
       return pageHead('Blog', 'Helpful guides from our team.') + sec('', `<div class="grid three">${I.posts.map(([t, d], i) => `<article class="card post rv" style="--d:${i * 60}ms"><span class="thumb"><i class="bi ${I.icon}"></i></span><h3>${esc(t)}</h3><p>${esc(d)}</p><span class="more">Read article <i class="bi bi-arrow-right"></i></span></article>`).join('')}</div>`) + ctaBand(I);
     case 'cases':

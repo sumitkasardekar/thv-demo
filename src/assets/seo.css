@@ -57,7 +57,10 @@ main .hb{white-space:normal;text-align:center;line-height:1.25;padding-block:10p
 .s-big small{font-size:14px;color:var(--mut);font-weight:600}
 .s-meta{font-size:14px;color:var(--mut)}
 .s-h3{margin-top:36px;font-size:20px}
-.s-adds{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.s-adds{display:grid;grid-template-columns:repeat(auto-fit,minmax(max(min(100%,300px),calc((100% - 28px) / 3)),1fr));gap:14px}
+/* no bundle for this industry: the add-ons sit beside the suggested plan, one under another */
+.s-adds.s-adds1{grid-template-columns:1fr;gap:10px}
+.s-rgadd>.s-h3{margin-top:0}
 .s-add{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
 .s-add>i{width:42px;height:42px;border-radius:10px;background:var(--soft);color:var(--tx);display:grid;place-items:center;font-size:20px}
 .s-add h4{margin:0 0 4px;color:var(--tx);font-size:16px}
@@ -162,7 +165,7 @@ main .hb{white-space:normal;text-align:center;line-height:1.25;padding-block:10p
 .s-cmp .s-cmpn{font-weight:700;color:var(--tx);font-size:15px}
 .s-cmp .s-cmpr{font-size:22px;font-weight:800;color:var(--tx);margin:4px 0 6px}
 .s-cmp.s-cmpt{border:1.5px solid var(--g);box-shadow:0 0 0 3px rgba(200,153,48,.12)}
-.s-pages{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:10px}
+.s-pages{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(max(min(100%,280px),calc((100% - 30px) / 4)),1fr));gap:10px}
 .s-pages li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;display:grid;gap:2px}
 .s-pages b{color:var(--tx)}
 .s-pages span{font-size:14px;color:var(--mut);overflow-wrap:anywhere}
@@ -173,3 +176,9 @@ main .hb{white-space:normal;text-align:center;line-height:1.25;padding-block:10p
 .s-dg h3{font-size:18px}
 @media (max-width:900px){.s-cg{grid-template-columns:1fr}.s-cmpg{grid-template-columns:1fr}}
 @media (min-width:1800px){.s-ans{max-width:80ch}}
+/* guide tops: time, a first tip and the language choice in a side card (the right side was empty on laptops) */
+.gl-x .gl-l{margin:4px 0 0;padding:4px 2px 0}
+.gl-x .gl-l span{flex-basis:100%;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.gl-x .hxr p{color:var(--ink)}
+.gl-xp{margin:0 0 6px!important;color:var(--mut);font-size:16px!important;max-width:none!important}
+.gl-x .gl-btns .hb{flex:1 1 auto}

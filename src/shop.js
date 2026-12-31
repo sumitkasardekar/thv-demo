@@ -29,7 +29,7 @@ const FOOTONLY = ['checkout', 'catalogue', 'careers', 'cases', 'locations'];
 const SHIP = { free: 999, fee: 79, cod: 49, pin: '' };
 const COUPON = { code: 'WELCOME10', pct: 10 };
 
-const factory = ({ D, esc, waLink, sec, head2, PR, A, SG, LVL, faq }) => {
+const factory = ({ D, esc, waLink, sec, head2, PR, A, SG, LVL, faq, faqSec }) => {
   const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
   const slugify = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48);
   const NOTE = 'Sample prices for this demo shop.';
@@ -114,7 +114,7 @@ const factory = ({ D, esc, waLink, sec, head2, PR, A, SG, LVL, faq }) => {
   }
   const ctaBand = (I, lv) => `<section class="band cta"><div class="wrap ctaw"><div><h2>Need help choosing?</h2><p>WhatsApp ${esc(D.thvPhone)} and our team helps you pick, with photos and videos.</p></div><div class="btns"><a class="btn light" href="${waLink(`Hi ${I.short}, I need help choosing from your shop`)}" target="_blank" rel="noopener"><i class="bi bi-whatsapp" aria-hidden="true"></i> Order on WhatsApp</a>${lv === 'basic' ? `<a class="btn ghost" href="contact.html">Contact us</a>` : `<a class="btn ghost" href="shop.html">Browse the shop</a>`}</div></div></section>`;
   const pageHead = (t, p) => `<section class="phead"><div class="wrap"><h1>${esc(t)}</h1>${p ? `<p class="lead">${esc(p)}</p>` : ''}</div></section>`;
-  const faqBlock = (I, n) => sec('', head2('Shipping, returns and payment') + faq(I, n));
+  const faqBlock = (I, n) => faqSec(I, n, '', 'Shipping, returns and payment');
 
   // ---------- shop page ----------
   function shopPage(I, lv) {

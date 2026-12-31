@@ -148,12 +148,15 @@ ${p.pop ? '<p class="cp-badge"><i class="bi bi-star-fill" aria-hidden="true"></i
 
   const users0 = 10;
   const body = `
-<section class="intro cp-hero"><div class="w">
+<section class="intro cp-hero"><div class="w hsplit"><div>
 <p class="kick">THV CRM</p>
 <h1>A CRM built for Indian small businesses, <em>at a small business price.</em></h1>
 <p class="cp-lead">One flat monthly price for up to 10 users, set up for your industry in days, with your own team trained. Pick the modules you need today and add more as you grow.</p>
 <ul class="cp-chips"><li><i class="bi bi-people" aria-hidden="true"></i> One price up to 10 users</li><li><i class="bi bi-puzzle" aria-hidden="true"></i> Ready packs for 12 industries</li><li data-cur="inr"><i class="bi bi-percent" aria-hidden="true"></i> ${lo}% to ${hi}% less than similar plans</li></ul>
 <div class="cp-hbtn"><a class="hb gold" href="#plans"><i class="bi bi-grid-3x3-gap" aria-hidden="true"></i> See the plans</a><a class="hb sv-ghost" href="crm.html"><i class="bi bi-play-circle" aria-hidden="true"></i> Try the clickable demo</a></div>
+</div>
+<aside class="hx" aria-labelledby="cp-every-h"><h2 class="hxh" id="cp-every-h">In every plan</h2><ul class="hxl"><li class="hxr"><span class="hxi" aria-hidden="true"><i class="bi bi-person-lines-fill"></i></span><span><b class="hxt">Leads, customers and companies</b><p>One list for everyone, with Excel import and export</p></span><span></span></li><li class="hxr"><span class="hxi" aria-hidden="true"><i class="bi bi-alarm"></i></span><span><b class="hxt">Follow-up reminders and My day</b><p>Each person sees who to call today</p></span><span></span></li><li class="hxr"><span class="hxi" aria-hidden="true"><i class="bi bi-whatsapp"></i></span><span><b class="hxt">One-tap call and WhatsApp</b><p>From every lead, on the phone app too</p></span><span></span></li><li class="hxr"><span class="hxi" aria-hidden="true"><i class="bi bi-globe2"></i></span><span><b class="hxt">Website enquiries saved</b><p>Straight into the CRM, nobody types them in</p></span><span></span></li></ul>
+<p class="hxn"><i class="bi bi-info-circle" aria-hidden="true"></i> <span>Every plan starts with a one-time setup: your industry pack, your contacts brought in from Excel and a training session for your team.</span></p></aside>
 </div></section>
 
 <section class="cp-sec" id="plans" aria-labelledby="plans-h"><div class="w">
@@ -208,10 +211,10 @@ ${U.taxBox(esc)}
 <p class="cp-fine">Setup fees are separate for every provider. Some companies above also offer free plans with limits.</p>
 </div></section>
 
-<section class="cp-sec alt" id="faq" aria-labelledby="faq-h"><div class="w cp-faqw">
-<p class="kick2">Questions</p><h2 id="faq-h">Common questions</h2>
+<section class="cp-sec alt" id="faq" aria-labelledby="faq-h"><div class="w cp-faqw"><div class="cp-faqh">
+<p class="kick2">Questions</p><h2 id="faq-h">Common questions</h2><p class="cp-sub">Your question is not here? Ask us on WhatsApp and we reply within working hours.</p><a class="hb line" href="${waLink('Hi THV, I have a question about THV CRM.')}" target="_blank" rel="noopener"><i class="bi bi-whatsapp" aria-hidden="true"></i> Ask on WhatsApp</a></div><div>
 ${faqs.map(([q, a, c]) => `<details class="cp-q"${c ? ` data-cur="${c}"${c === 'usd' ? ' hidden' : ''}` : ''}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}
-</div></section>
+</div></div></section>
 
 <section class="sv-cta"><div class="w sv-ctab">
 <div><h2>See THV CRM set up for your business</h2><p>A free 30 minute demo on video call, using your own industry pack. No payment details needed.</p></div>

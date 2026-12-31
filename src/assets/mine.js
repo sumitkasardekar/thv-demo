@@ -442,3 +442,29 @@ window.THV_MINE = 1;
     });
   }
 })();
+
+// Home hero text stays in view beside the tall finder: start it just below whatever header is stuck at the top
+// (the main site's header is taller than this page's own), and only when the text fits the screen, so nothing is covered or cut off.
+(function () {
+  var t = document.querySelector('.intro .ig > div:first-child');
+  if (!t) return;
+  function fit() {
+    var hb = 0;
+    document.querySelectorAll('header, nav, [class*="header"], [class*="topbar"], [class*="subnav"], .wmn').forEach(function (h) {
+      if (t.contains(h) || h.contains(t)) return;
+      var s = getComputedStyle(h);
+      if (s.position !== 'sticky' && s.position !== 'fixed') return;
+      var r = h.getBoundingClientRect();
+      if (!r.height || r.width < innerWidth / 2) return;
+      hb = Math.max(hb, (parseFloat(s.top) || 0) + r.height);
+    });
+    var top = hb + 24, z = t.currentCSSZoom || 1;
+    // sticky top is in the page's own (possibly zoomed) units, the header is measured on screen
+    t.style.setProperty('--stk', Math.round(top / z) + 'px');
+    t.classList.toggle('nostk', t.getBoundingClientRect().height + top + 16 > innerHeight);
+  }
+  fit();
+  addEventListener('resize', fit);
+  addEventListener('load', fit);
+  setTimeout(fit, 1200);
+})();
