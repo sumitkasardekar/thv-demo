@@ -16,10 +16,10 @@ module.exports = {
  stats: [["8 years", "Teaching children in Hubballi"], ["650+", "Children taught so far"], ["10", "Children per batch, max"], ["12", "Trained teachers"]],
  services: [
   ["Abacus and mental maths", "Eight levels, from counting beads to fast mental sums."],
-  ["Phonics and reading", "Sounds, blending and reading for ages 4 to 7."],
-  ["Handwriting", "Cursive and print writing in English and Kannada."],
   ["Drawing and craft", "Pencil, crayon, watercolour and clay work."],
   ["Chess club", "Beginner to tournament level, with practice games."],
+  ["Phonics and reading", "Sounds, blending and reading for ages 4 to 7."],
+  ["Handwriting", "Cursive and print writing in English and Kannada."],
   ["Holiday camps", "Summer and Dasara camps with a mix of activities."]
  ],
  segTitle: "Programmes",
