@@ -124,5 +124,89 @@
    "creator": "25 Cents FC",
    "page": "https://commons.wikimedia.org/wiki/File:Mustard_Farm_in_Uttar_Pradesh.jpg"
   }
+ ],
+ "tractors": [
+  {
+   "alt": "Birds in agriculture by Dr. Raju Kasambe DSCN8713 (1)",
+   "desc": "A tractor with a seed drill sowing a field, egrets following",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Dr. Raju Kasambe",
+   "page": "https://commons.wikimedia.org/wiki/File:Birds_in_agriculture_by_Dr._Raju_Kasambe_DSCN8713_(1).jpg"
+  },
+  {
+   "alt": "A Farmer Cultivating In Punjab",
+   "desc": "A tractor ploughing a field in Punjab",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Geet Arts",
+   "page": "https://commons.wikimedia.org/wiki/File:A_Farmer_Cultivating_In_Punjab.jpg"
+  },
+  {
+   "alt": "Along with a tractor",
+   "desc": "A tractor carrying cage wheels for wet field work",
+   "source": "wikimedia",
+   "license": "CC BY-SA 3.0",
+   "creator": "Bhaskaranaidu",
+   "page": "https://commons.wikimedia.org/wiki/File:Along_with_a_tractor.JPG"
+  },
+  {
+   "alt": "Birds in agriculture by Dr. Raju Kasambe DSCN8713 (3)",
+   "desc": "A tractor working a wide field in the morning haze",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Dr. Raju Kasambe",
+   "page": "https://commons.wikimedia.org/wiki/File:Birds_in_agriculture_by_Dr._Raju_Kasambe_DSCN8713_(3).jpg"
+  },
+  {
+   "alt": "Goa fields 32",
+   "desc": "Paddy fields with a tractor at work",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Fredericknoronha",
+   "page": "https://commons.wikimedia.org/wiki/File:Goa_fields_32.jpg"
+  }
+ ],
+ "evshowroom": [
+  {
+   "alt": "An Electrical Charging Station for Automobiles at IIT Kanpur's Kalyanpur Campus",
+   "desc": "A fast charger for electric cars",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Dr Vinamra",
+   "page": "https://commons.wikimedia.org/wiki/File:An_Electrical_Charging_Station_for_Automobiles_at_IIT_Kanpur%27s_Kalyanpur_Campus.jpg"
+  },
+  {
+   "alt": "Electrical Charging ports",
+   "desc": "Charging cables plugged into an EV charger",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Dr Vinamra",
+   "page": "https://commons.wikimedia.org/wiki/File:Electrical_Charging_ports.jpg"
+  },
+  {
+   "alt": "EV charging station, Bengaluru (2026)",
+   "desc": "A battery swapping station for electric scooters",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Gpkp",
+   "page": "https://commons.wikimedia.org/wiki/File:EV_charging_station,_Bengaluru_(2026).jpg"
+  },
+  {
+   "alt": "Electric car charging station in Begumpet, Hyderabad",
+   "desc": "Electric vehicle chargers under a covered bay beside a car park",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "iMahesh",
+   "page": "https://commons.wikimedia.org/wiki/File:Electric_car_charging_station_in_Begumpet,_Hyderabad.jpg"
+  },
+  {
+   "alt": "Touch Screen to control Smart metering of Electrical Charging into a Vehicle",
+   "desc": "Touch screen on an EV charger",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Dr Vinamra",
+   "page": "https://commons.wikimedia.org/wiki/File:Touch_Screen_to_control_Smart_metering_of_Electrical_Charging_into_a_Vehicle.jpg"
+  }
  ]
 }
