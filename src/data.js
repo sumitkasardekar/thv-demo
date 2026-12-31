@@ -268,3 +268,27 @@ module.exports.industries.push(
   { slug: 'association', name: 'Industry Association & Chamber', group: 'Events & Communities', sub: 'Networking' },
   { slug: 'eventtickets', name: 'Event Ticketing & Workshops', group: 'Events & Communities', sub: 'Events' }
 );
+// More industries the showroom was missing (owner feedback, 31 Dec 2026). Kirana is covered by grocery.
+module.exports.industries.push(
+  { slug: 'broker', name: 'Real Estate Agent & Broker', group: 'Property', sub: 'Build & sell' },
+  { slug: 'painting', name: 'Painting & Waterproofing Contractor', group: 'Property', sub: 'Build & sell' },
+  { slug: 'kitchens', name: 'Modular Kitchens & Wardrobes', group: 'Property', sub: 'Design' },
+  { slug: 'repair', name: 'Mobile & Laptop Repair', group: 'Services', sub: 'Repairs' },
+  { slug: 'hvac', name: 'HVAC & AC Installation', group: 'Services', sub: 'Repairs' },
+  { slug: 'corpgifts', name: 'Corporate Gifting', group: 'Services', sub: 'Business services' },
+  { slug: 'freight', name: 'Freight Forwarder & Customs Clearing', group: 'Services', sub: 'Transport & delivery' },
+  { slug: 'daycare', name: 'Day Care & Creche', group: 'Education', sub: 'Schools & colleges' },
+  { slug: 'robotics', name: 'Robotics & STEM Lab', group: 'Education', sub: 'Classes & coaching' },
+  { slug: 'seniorcare', name: 'Senior Care & Old Age Home', group: 'Healthcare', sub: 'Therapy & wellness' },
+  { slug: 'medequip', name: 'Medical Equipment Supplier', group: 'Healthcare', sub: 'Medical supplies' },
+  { slug: 'sportsacademy', name: 'Sports Academy (Cricket & Swimming)', group: 'Lifestyle', sub: 'Fitness & sport' },
+  { slug: 'funzone', name: 'Fun Zone, Gaming Cafe & Escape Room', group: 'Lifestyle', sub: 'Fun & games' },
+  { slug: 'venue', name: 'Party Plot & Wedding Venue', group: 'Food & Hospitality', sub: 'Stays & venues' },
+  { slug: 'footwear', name: 'Footwear Store', group: 'Retail', sub: 'Fashion & jewellery' },
+  { slug: 'distributor', name: 'Wholesale Distributor & Stockist', group: 'Industry & B2B', sub: 'Trading' },
+  { slug: 'uniforms', name: 'Uniform Manufacturer', group: 'Industry & B2B', sub: 'Textiles & consumer goods' },
+  { slug: 'firesafety', name: 'Fire Safety Equipment', group: 'Industry & B2B', sub: 'Safety & storage' },
+  { slug: 'warehouse', name: 'Warehousing & Cold Storage', group: 'Industry & B2B', sub: 'Safety & storage' },
+  { slug: 'recycling', name: 'Waste & E-waste Recycling', group: 'Industry & B2B', sub: 'Recycling' },
+  { slug: 'compliance', name: 'Company Registration & Compliance', group: 'Professional', sub: 'Finance & legal' }
+);
