@@ -167,13 +167,16 @@ sent.length = 0; _resetForTests();
 r = await post(await styleBody({ styleKey: '<script>', style: 'Hacked' }));
 ok(r.status === 200 && toInbox()[0] && !toVisitor()[0].body.html.includes('Hacked') && !toVisitor()[0].body.html.includes('<script>'), 'a style key not on the list is ignored and never reaches the customer copy');
 // Add-ons with a proposed price not yet approved (data.js proposed: 1): listed, no amount, price confirmed in the quotation.
-const FK = ADDONS.proposed.festival;
-let ca = checkAddons({ pendingKeys: ['festival', 'nope', '<b>', 'festival'] }, [['Growth plan', 34999, '']]);
+// All six were approved on 31 Dec 2026, so the built list is empty; the owner can un-approve one in the admin (approved: false).
+ok(Object.keys(ADDONS.proposed).length === 0, 'built list: no add-on is waiting for price approval');
+const FK = 'Festival and offer banner kit'; const PCFG = { proposed: { festival: FK, langpack: 'Language pack (whole website)' } };
+let ca = checkAddons({ pendingKeys: ['festival', 'nope', '<b>', 'festival'] }, [['Growth plan', 34999, '']], PCFG);
 ok(FK && ca.keys.join() === 'festival' && ca.names.join() === FK && ca.ok, 'only proposed add-on keys from the list are kept, once, with the name from the list');
-ca = checkAddons({ pendingKeys: 'festival' }, []);
+ca = checkAddons({ pendingKeys: 'festival' }, [], PCFG);
 ok(ca.keys.length === 0 && ca.ok, 'pendingKeys that is not a list is ignored');
-ca = checkAddons({ pendingKeys: ['festival'] }, [[FK, 2499, '']]);
+ca = checkAddons({ pendingKeys: ['festival'] }, [[FK, 2499, '']], PCFG);
 ok(!ca.ok && /no approved price yet/.test(ca.issues[0]), 'an amount shown for a proposed add-on is flagged');
+_resetPriceCache(); priceMock = { rows: [{ key: 'addon.festival', inr: null, usd: null, approved: false }, { key: 'addon.langpack', inr: null, usd: null, approved: false }], set: [] };
 sent.length = 0; _resetForTests();
 r = await post({ ...good(await makeToken(env, Date.now() - 10000)), pendingKeys: ['festival', 'langpack'], addons: [FK + ': price confirmed in your quotation'] });
 let pa = toInbox()[0], pc = toVisitor()[0];
@@ -182,12 +185,13 @@ ok(pc && pc.body.html.includes('is confirmed in your written quotation') && pc.b
 sent.length = 0; _resetForTests();
 r = await post({ ...good(await makeToken(env, Date.now() - 10000)), pendingKeys: ['festival'], items: [['Starter plan', 4999, ''], [FK, 2499, '']] });
 ok(r.status === 200 && /Add-on price check: CHECK/.test(toInbox()[0].body.text) && !toVisitor()[0].body.html.includes('CHECK'), 'an amount for a proposed add-on is flagged to THV only');
+priceMock = null; _resetPriceCache();
 
 // ---------------------------------------------------------------------------------------------------------------------
 // The owner's saved price changes (functions/api/price-rule.js livePrices, quote.js liveConfig and checkPlan).
 const nice = x => { const up = v => Math.floor(v + 0.5 + 1e-9); if (x < 20) return Math.max(1, up(x)); if (x < 1000) return up((x - 9) / 10) * 10 + 9; return up((x - 99) / 100) * 100 + 99; };
 _resetPriceCache(); priceCalls.length = 0;
-priceMock = { rows: [{ key: 'plan.growth', inr: 39999, usd: null, approved: null }, { key: 'kit.godigital', inr: 10999, usd: 349, approved: null }, { key: 'addon.festival', inr: null, usd: null, approved: true }, { key: 'style.premium.growth', inr: 8999, usd: null, approved: null }, { key: 'style.signature.growth', inr: null, usd: null, approved: false }], set: [{ rate: 90, multiplier: null }] };
+priceMock = { rows: [{ key: 'plan.growth', inr: 39999, usd: null, approved: null }, { key: 'kit.godigital', inr: 10999, usd: 349, approved: null }, { key: 'addon.festival', inr: null, usd: null, approved: true }, { key: 'addon.care', inr: null, usd: null, approved: false }, { key: 'style.premium.growth', inr: 8999, usd: null, approved: null }, { key: 'style.signature.growth', inr: null, usd: null, approved: false }], set: [{ rate: 90, multiplier: null }] };
 let lp = await livePrices();
 ok(lp.live && priceCalls.length === 2 && priceCalls.every(c => c[1] === PRICE_KEY) && priceCalls.map(c => c[0]).sort().join() === [PRICE_URLS.prices, PRICE_URLS.settings].sort().join(), 'livePrices reads the two tables with the publishable key');
 ok(lp.items['plan.growth'].inr === 39999 && lp.items['plan.growth'].usd === nice(39999 / 90 * 3), 'livePrices: changed rupee price with the changed rate');
@@ -198,9 +202,9 @@ ok(lp.items['addon.festival'].approved === true, 'livePrices: newly approved add
 await livePrices();
 ok(priceCalls.length === 2, 'livePrices: kept for a minute (no second read)');
 const LC = liveConfig(lp);
-ok(!('festival' in LC.addons.proposed) && 'care' in LC.addons.proposed, 'liveConfig: approved add-on is no longer pending, the others still are');
+ok(!('festival' in LC.addons.proposed) && 'care' in LC.addons.proposed, 'liveConfig: approved add-on is not pending, one the owner un-approved is');
 ok(checkAddons({ pendingKeys: ['festival'] }, [['Festival and offer banner kit', 2499, '']], LC.addons).ok, 'checkAddons: an amount for a newly approved add-on is accepted');
-ok(!checkAddons({}, [['Festival and offer banner kit', 2499, '']]).ok, 'checkAddons: the same amount with the built list is flagged');
+ok(!checkAddons({}, [['Festival and offer banner kit', 2499, '']], PCFG).ok && checkAddons({}, [['Festival and offer banner kit', 2499, '']]).ok, 'checkAddons: the amount is flagged only while the add-on is pending');
 let st2 = checkStyle({ styleKey: 'elegant', planKey: 'growth' }, 'INR', [['Growth plan', 39999, ''], ['Premium design (Elegant)', 8999, '']], LC.styles);
 ok(st2.ok && st2.expected === 8999, 'checkStyle: changed design charge accepted');
 st2 = checkStyle({ styleKey: 'elegant', planKey: 'growth' }, 'USD', [['Growth plan', 1, ''], ['Premium design (Elegant)', nice(8999 / 90 * 3), '']], LC.styles);
