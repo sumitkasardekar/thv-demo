@@ -4,13 +4,14 @@ module.exports = ({ D, esc, waLink, scene, sec, head2, cards }) => {
   const FAM = { 'Retail': 'shop', 'Healthcare': 'care', 'Food & Hospitality': 'menu', 'Property': 'estate', 'Professional': 'editorial', 'Education': 'campus', 'Lifestyle': 'studio', 'Industry & B2B': 'industrial', 'Services': 'service' };
   FAM['Online shops'] = 'shop'; // online-shop template, see src/shop.js
   Object.assign(FAM, { 'Technology & Startups': 'editorial', 'Creators & Personal Brands': 'studio', 'Media & Entertainment': 'studio', 'Travel & Tourism': 'menu', 'Agriculture': 'industrial', 'Automotive': 'shop' }); // new categories, 31 Dec 2026
+  FAM['Events & Communities'] = 'editorial'; // networking clubs, founder meetups, conferences; some samples pick another family in src/sig
   const pos = {};
   D.industries.forEach(x => { pos[x.group] = (pos[x.group] || 0); x._v = pos[x.group]++ % 2; });
   const meta = slug => D.industries.find(x => x.slug === slug) || { group: 'Services', _v: 0 };
   const famOf = I => (I.look && I.look.family) || FAM[meta(I.slug).group] || 'service';
   const grp = I => meta(I.slug).group;
   // Groups added in Dec 2026 borrow a family's layout but not its wording (no "Practice areas" or "members" for them).
-  const BORROWED = new Set(['Technology & Startups', 'Creators & Personal Brands', 'Media & Entertainment', 'Travel & Tourism', 'Agriculture', 'Automotive']);
+  const BORROWED = new Set(['Technology & Startups', 'Creators & Personal Brands', 'Media & Entertainment', 'Travel & Tourism', 'Agriculture', 'Automotive', 'Events & Communities']);
   // Only memberships say "members": gyms, yoga, martial arts, dance and similar.
   const MEMBERS = /gym|yoga|martial|dance|fitness|club|sports|swim|kidsactivity/;
   const native = (I, f) => FAM[grp(I)] === f && !BORROWED.has(grp(I));

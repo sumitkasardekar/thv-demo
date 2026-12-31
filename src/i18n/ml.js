@@ -36,7 +36,8 @@ module.exports = {
     'Media & Entertainment': 'മീഡിയയും വിനോദവും',
     'Travel & Tourism': 'യാത്രയും ടൂറിസവും',
     'Agriculture': 'കൃഷി',
-    'Automotive': 'വാഹനങ്ങളും ഓട്ടോമൊബൈലും'
+    'Automotive': 'വാഹനങ്ങളും ഓട്ടോമൊബൈലും',
+    'Events & Communities': 'ഇവന്റുകളും കമ്മ്യൂണിറ്റികളും'
   },
   // Short everyday word shown after the English industry name, only where it helps.
   gloss: {
