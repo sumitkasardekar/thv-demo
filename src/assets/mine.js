@@ -120,8 +120,27 @@ window.THV_MINE = 1;
   }
   // Called by demo.js each time it applies the visitor's details.
   // ---------- fonts: a heading and text pair from Google Fonts, loaded only when picked ----------
-  const FONTS = { elegant: ['Elegant', 'Playfair Display', 'Lato'], modern: ['Modern', 'Poppins', 'Poppins'], friendly: ['Friendly', 'Nunito', 'Nunito'],
-    classic: ['Traditional', 'Merriweather', 'Source Sans 3'], strong: ['Strong', 'Montserrat', 'Inter'], hindi: ['Hindi friendly', 'Mukta', 'Mukta'] };
+  // [name, heading font, text font, how it looks in plain words]. Keys: 3 to 10 lowercase letters (they travel in share links).
+  const FONTS = {
+    elegant: ['Elegant', 'Playfair Display', 'Lato', 'Classic and graceful, like a luxury magazine'],
+    luxury: ['Luxury', 'Cormorant Garamond', 'Lato', 'Thin and refined, for jewellery, fashion and hotels'],
+    royal: ['Royal', 'Cinzel', 'Lato', 'Carved capital letters, grand and traditional, for temples, heritage and weddings'],
+    classic: ['Traditional', 'Merriweather', 'Source Sans 3', 'Trustworthy and serious, like a newspaper'],
+    calm: ['Calm', 'Lora', 'Source Sans 3', 'Gentle and caring, for clinics, wellness and counselling'],
+    editorial: ['Editorial', 'DM Serif Display', 'DM Sans', 'Bold headlines with a magazine feel'],
+    modern: ['Modern', 'Poppins', 'Poppins', 'Clean and round, a modern startup look'],
+    geometric: ['Geometric', 'Outfit', 'Outfit', 'Fresh and simple shapes, for new-age brands'],
+    minimal: ['Minimal', 'Inter', 'Inter', 'Plain and neutral, lets your photos and content speak'],
+    corporate: ['Corporate', 'IBM Plex Sans', 'IBM Plex Sans', 'Formal and structured, for firms, factories and B2B'],
+    strong: ['Strong', 'Montserrat', 'Inter', 'Bold and confident, made for big headlines'],
+    sporty: ['Sporty', 'Oswald', 'Inter', 'Tall and energetic, for gyms, sports and events'],
+    tech: ['Tech', 'Space Grotesk', 'Inter', 'Sharp and futuristic, for tech, apps and startups'],
+    friendly: ['Friendly', 'Nunito', 'Nunito', 'Soft and rounded, warm and welcoming'],
+    gentle: ['Gentle', 'Quicksand', 'Quicksand', 'Light and rounded, calm and modern'],
+    stylish: ['Stylish', 'Josefin Sans', 'Lato', 'Light, airy and stylish, for salons and boutiques'],
+    playful: ['Playful', 'Baloo 2', 'Baloo 2', 'Fun and bubbly, for kids, food and parties'],
+    hindi: ['Hindi friendly', 'Mukta', 'Mukta', 'Clear and easy to read in English and Hindi']
+  };
   function applyFont(me) {
     const st = root.style, f = me && FONTS[me.font];
     if (!f) { st.removeProperty('--hf'); st.removeProperty('--mine-bf'); root.classList.remove('mine-f'); return; }
@@ -321,7 +340,7 @@ window.THV_MINE = 1;
 <label class="mcp"><input type="color" name="color2" value="${hexOk(me.color2) ? me.color2 : (hexOk(me.color) ? me.color : '#c89930')}"><span>Accent</span></label>
 <button type="button" class="mbtn ml" data-fromlogo disabled><i class="bi bi-magic" aria-hidden="true"></i> From my logo</button><button type="button" class="mbtn ml" data-orig>Sample colours</button></div>
 <p class="mmsg" data-cmsg role="status">${hexOk(me.color) ? 'Your colours are on. Text is kept easy to read.' : 'The sample colours are on. Pick yours or take them from your logo.'}</p></fieldset>
-<label class="mf">Font style<select name="font"><option value="">Sample font</option>${Object.keys(FONTS).map(k => `<option value="${k}"${me.font === k ? ' selected' : ''}>${FONTS[k][0]} (${FONTS[k][1]})</option>`).join('')}</select><small>Used for headings and text on your website.</small></label>
+<label class="mf">Font style<select name="font"><option value="">Sample font</option>${Object.keys(FONTS).map(k => `<option value="${k}"${me.font === k ? ' selected' : ''}>${FONTS[k][0]}: ${FONTS[k][3]}</option>`).join('')}</select><small>Each font's look is described in the list. Used for headings and text on your website.</small></label>
 <div class="mact"><button type="submit" class="mbtn mpri"><i class="bi bi-stars" aria-hidden="true"></i> See my future website</button></div>
 <div class="mget"><a class="mbtn mgold" data-get href="/pricing#quote" target="_blank" rel="noopener">I want this website <i class="bi bi-arrow-right" aria-hidden="true"></i></a><a class="mbtn mwa" data-getwa href="https://wa.me/${WA}" target="_blank" rel="noopener"><i class="bi bi-whatsapp" aria-hidden="true"></i> Ask THV on WhatsApp</a><p class="mfine">Opens THV's own enquiry form or WhatsApp with your industry, level, style and colours. Your contact details go only if you type and send them yourself.</p></div>
 <div class="mmore" data-more hidden><button type="button" class="mbtn ml" data-png><i class="bi bi-download" aria-hidden="true"></i> Download a picture</button><button type="button" class="mbtn ml" data-share><i class="bi bi-link-45deg" aria-hidden="true"></i> Copy share link</button>

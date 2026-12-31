@@ -311,7 +311,7 @@ function mySum(){const s=my&&my.querySelector('[data-mysum]');if(!s)return;const
  if(L){const i=new Image();i.src=L;i.alt='';s.append(i)}[m.color,m.color2].filter(Boolean).forEach(c=>{const d=document.createElement('b');d.style.background=c;s.append(d)});if(F){const f=document.createElement('em');f.textContent=F[0];s.append(f)}}
 if(my&&!M)my.hidden=true;
 if(my&&M){const q=x=>my.querySelector(x),c1=q('[data-c1]'),c2=q('[data-c2]'),fs=q('[data-font]'),lm=q('[data-lmsg]'),cm=q('[data-cmsg]');
- Object.keys(M.FONTS).forEach(k=>fs.append(new Option(M.FONTS[k][0]+' ('+M.FONTS[k][1]+')',k)));
+ Object.keys(M.FONTS).forEach(k=>fs.append(new Option(M.FONTS[k][0]+': '+M.FONTS[k][3],k)));
  const m0=raw();if(m0.color)c1.value=m0.color;if(m0.color2)c2.value=m0.color2;else if(m0.color)c2.value=m0.color;if(M.FONTS[m0.font])fs.value=m0.font;
  if(matchMedia('(min-width:601px)').matches||m0.color||m0.font||getLogo())my.open=true;
  const lp=()=>{const L=getLogo();const pv=q('[data-lprev]');pv.innerHTML='<i class="bi bi-image"></i>';if(L){const i=new Image();i.alt='';i.src=L;pv.replaceChildren(i)}q('[data-lrm]').hidden=!L;q('[data-lbl]').textContent=L?'Change logo':'Upload your logo'};
