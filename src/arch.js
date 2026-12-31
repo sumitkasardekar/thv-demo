@@ -59,7 +59,7 @@ ${lv !== 'basic' ? stats(I, 'stats chips') : ''}</div></section>`;
     const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], slots = ['10:00 am', '11:30 am', '4:00 pm', '6:30 pm'];
     return `<section class="hero h-care"><div class="wrap hgrid ${varOf(I) ? 'flip' : ''}">
 <div class="htext"><p class="kick"><i class="bi ${I.icon}"></i> ${esc(I.tagline)}</p><h1>${esc(I.brand)}</h1><p class="lead">${esc(I.intro)}</p>
-<ul class="badges"><li><i class="bi bi-shield-plus"></i>Qualified team</li><li><i class="bi bi-clock-history"></i>Short waiting time</li><li><i class="bi bi-geo-alt"></i>${esc(I.city)}</li></ul>${art.pulse()}</div>
+<ul class="badges"><li><i class="bi bi-shield-plus"></i>Qualified team</li><li><i class="bi bi-calendar-check"></i>Book by phone or WhatsApp</li><li><i class="bi bi-geo-alt"></i>${esc(I.city)}</li></ul>${art.pulse()}</div>
 <form class="appt" data-form novalidate><h2>${esc(I.cta)}</h2><label>For<select name="s">${opts(I)}</select></label>
 <fieldset><legend>Day</legend><div class="chips">${days.map((d, i) => `<label class="chip"><input type="radio" name="d" value="${d}"${i ? '' : ' checked'}><span>${d}</span></label>`).join('')}</div></fieldset>
 <fieldset><legend>Time</legend><div class="chips">${slots.map((d, i) => `<label class="chip"><input type="radio" name="t" value="${d}"${i ? '' : ' checked'}><span>${d}</span></label>`).join('')}</div></fieldset>
