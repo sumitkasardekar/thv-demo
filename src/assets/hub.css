@@ -790,3 +790,125 @@ span[data-usd][data-inr]{color:inherit;font:inherit;letter-spacing:inherit;displ
 .sum .est tr:not(.taxn) td:last-child{width:96px}
 .sumh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
 .est .taxn a{color:inherit;text-decoration:underline}
+
+/* ===== finder: sub-category, style tier note and "Make it yours" (logo, colours, font before Make it mine) ===== */
+.fwide{grid-column:1/-1}
+.finder select:disabled{opacity:.6;cursor:not-allowed}
+.fsty{grid-column:1/-1;display:flex;gap:8px;align-items:flex-start;margin:-6px 0 0!important;font-size:13px!important;line-height:1.45;color:var(--mut)!important;max-width:none!important}
+.fsty i{color:var(--g);margin-top:1px}
+.fmy{grid-column:1/-1;border:1.5px solid var(--line);border-radius:12px;background:var(--soft)}
+.fmy[hidden]{display:none}
+.fmy summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 14px;cursor:pointer;font-weight:700;font-size:15px;color:var(--tx)}
+.fmy summary::-webkit-details-marker{display:none}
+.fmy summary:focus-visible{outline:3px solid var(--g);outline-offset:2px;border-radius:10px}
+.fmyh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;min-width:0}.fmyh i{color:var(--g)}
+.fmyh small{font-weight:500;font-size:13px;color:var(--mut)}
+.fmys{margin-left:auto;display:flex;align-items:center;gap:5px;min-width:0}
+.fmys img{height:24px;max-width:56px;object-fit:contain;background:#fff;border-radius:5px;padding:2px;box-shadow:0 0 0 1px var(--line)}
+.fmys b{width:18px;height:18px;border-radius:50%;box-shadow:0 0 0 2px var(--card),0 0 0 3px var(--line)}
+.fmys em{font-style:normal;font-size:12px;font-weight:600;color:var(--mut);white-space:nowrap}
+.fmyc{flex:none;transition:transform .2s;color:var(--mut)}
+.fmy[open] .fmyc{transform:rotate(180deg)}
+.fmyb{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px;padding:4px 14px 14px;align-items:start}
+.fmlogo{display:grid;grid-template-columns:64px minmax(0,1fr);gap:6px 12px;align-items:center}
+.fmlogo .fmsg{grid-column:1/-1}
+.fmlp{width:64px;height:52px;border-radius:10px;background:#fff;display:grid;place-items:center;color:#8a94a6;font-size:22px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.fmlp img{max-width:56px;max-height:44px;object-fit:contain}
+.fmlr{display:flex;flex-wrap:wrap;gap:6px}
+.fmb{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--tx);font:600 14px "Plus Jakarta Sans",sans-serif;cursor:pointer;text-align:center}
+.fmb:hover{border-color:var(--tx)}
+.fmb.fml{border-style:dashed}
+.fmfile{position:relative;overflow:hidden;background:var(--n);border-color:var(--n);color:#fff}
+.fmfile:hover{border-color:var(--n);background:#16325a}
+.fmfile input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.fmfile:focus-within{outline:3px solid var(--g);outline-offset:2px}
+.fmcol{grid-column:1/-1;border:0;margin:0;padding:0;min-width:0}
+.fmcol legend,.ffont>span{font-size:13px;font-weight:700;color:var(--mut);padding:0;margin-bottom:6px}
+.fmcr{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fcp{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 12px 4px 4px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-weight:600;font-size:14px;color:var(--tx);cursor:pointer}
+.fcp small{font-weight:500;color:var(--mut)}
+.fcp input{width:34px;height:34px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer}
+.fcp input::-webkit-color-swatch-wrapper{padding:0}.fcp input::-webkit-color-swatch{border:2px solid var(--card);border-radius:50%;box-shadow:0 0 0 1px var(--line)}.fcp input::-moz-color-swatch{border:2px solid var(--card);border-radius:50%}
+.fcp:focus-within{outline:3px solid var(--g);outline-offset:2px}
+.fmsg{margin:0!important;font-size:12.5px!important;line-height:1.45;color:var(--mut)!important;max-width:none!important}
+.fmcol .fmsg{margin-top:6px!important}
+.ffont select{min-height:46px}
+@media (max-width:600px){.fmyb{grid-template-columns:1fr}.fmyh small{flex-basis:100%}}
+@media (prefers-reduced-motion:reduce){.fmyc{transition:none}}
+
+/* ===== What do I get at each level? (home page, under the finder) ===== */
+.lvc{padding:clamp(48px,6vw,88px) 0;background:linear-gradient(180deg,var(--soft),var(--page))}
+.lvch{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 28px;margin-bottom:clamp(20px,3vw,32px)}
+.lvch>div:first-child{flex:1 1 520px;min-width:0}
+.lvch h2{font-size:clamp(26px,3.2vw,40px);line-height:1.12;letter-spacing:-.01em;margin:0 0 10px;color:var(--tx)}
+.lvch h2 span{color:#8a6516}
+.lvch .lead{margin:0}
+.lvcv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,22px)}
+.lvcc{position:relative;display:flex;flex-direction:column;background:var(--card);border:1.5px solid var(--line);border-radius:16px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.lvcc.on{border-color:var(--tx);box-shadow:0 0 0 3px rgba(200,153,48,.35),0 24px 48px -28px rgba(11,31,58,.45)}
+.lvcc .tag{position:absolute;top:44px;left:12px;z-index:2;margin:0}
+.lvcc.on .tag{display:inline-block}
+.lvcb{display:flex;flex-direction:column;gap:6px;padding:16px 18px 18px;flex:1}
+.lvcb h3{margin:0;font-size:22px;color:var(--tx)}
+.lvcb .pr{margin:0;font-size:22px;font-weight:800;color:var(--tx)}.lvcb .pr small{font-size:13px;font-weight:600;color:var(--mut)}
+.lvcb .pg{margin:0;font-weight:700;color:var(--mut);font-size:14px}
+.lvxs{align-self:flex-start;margin:2px 0 0;font-size:12.5px;font-weight:700;color:#7a5300;background:#fdf3d8;border-radius:999px;padding:3px 10px}
+.lvxs[hidden]{display:none}
+.lvcx{list-style:none;margin:6px 0 4px;padding:0;display:grid;gap:6px}
+.lvcx li{display:flex;gap:6px;font-size:14.5px;line-height:1.4;color:var(--ink)}
+.lvcx i{color:var(--g);font-size:20px;line-height:1;flex:none}
+.lvcx[hidden]{display:none}
+.lvcbtn{margin-top:auto;padding-top:10px;display:grid;gap:6px}
+.lvcbtn .hb{white-space:normal;text-align:center}
+.lvcbtn .hb[aria-pressed=true]{background:var(--n);border-color:var(--n);color:#fff}
+.lvcbtn .lvas{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;font-weight:600;font-size:14px;color:var(--tx)}
+.lvsum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.4vw,18px);margin:clamp(20px,2.6vw,30px) 0}
+.lvsum[hidden]{display:none}
+.lvsum p{margin:0;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:10px;font-size:15px;line-height:1.5;color:var(--ink)}
+.lvsum p.on{border-left-color:var(--g);box-shadow:0 14px 30px -24px rgba(11,31,58,.5)}
+.lvsum b{color:var(--tx)}
+.lvtw{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:14px}
+.lvt{width:100%;min-width:0;border:0;border-radius:0;table-layout:auto;border-collapse:collapse;font-size:15px}
+.lvt[hidden]{display:none}
+.lvt th,.lvt td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+.lvt tbody tr:last-child>*{border-bottom:0}
+.lvt thead th{font-size:16px;font-weight:800;color:var(--tx);text-align:center;background:var(--card)}
+.lvt thead th:first-child,.lvt th[scope=row]{text-align:left}
+.lvt th[scope=row]{font-weight:600;color:var(--ink);width:40%;background:var(--card)}
+.lvt td{text-align:center;width:20%}
+.lvt tr[hidden]{display:none}
+.lvg th{background:var(--soft);font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);text-align:left;padding:8px 14px}
+.lvy{color:#15803d;font-size:18px}
+.lvn{color:#8f99a8;font-size:20px}
+.lvtx{font-weight:700;font-size:14px;color:var(--tx)}
+.lvnew{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:#fdf3d8;color:#7a5300;font-size:11.5px;font-weight:800;letter-spacing:.02em;text-transform:none;vertical-align:middle;white-space:nowrap}
+.lvnew.e{background:#e3e8ff;color:#2f3a8f}
+.lvg .lvnew{margin-left:0;font-size:12.5px;letter-spacing:.04em}
+.lvtw[data-lvon=basic] [data-c=basic],.lvtw[data-lvon=mid] [data-c=mid],.lvtw[data-lvon=enterprise] [data-c=enterprise]{background:rgba(200,153,48,.1)}
+.lvtw[data-lvon=basic] thead [data-c=basic],.lvtw[data-lvon=mid] thead [data-c=mid],.lvtw[data-lvon=enterprise] thead [data-c=enterprise]{background:var(--n);color:#fff}
+html[data-theme=dark] .lvy{color:#4ade80}
+html[data-theme=dark] .lvn{color:#7f8ea3}
+html[data-theme=dark] :is(.lvnew,.lvxs){background:#3b2f10;color:#f1dca8}
+html[data-theme=dark] .lvnew.e{background:#252a52;color:#c7d2fe}
+html[data-theme=dark] .lvch h2 span{color:var(--g2)}
+html[data-theme=dark] .lvtw[data-lvon] thead [data-c]{background:var(--card);color:var(--tx)}
+html[data-theme=dark] .lvtw[data-lvon=basic] thead [data-c=basic],html[data-theme=dark] .lvtw[data-lvon=mid] thead [data-c=mid],html[data-theme=dark] .lvtw[data-lvon=enterprise] thead [data-c=enterprise]{background:var(--g);color:var(--n)}
+html[data-theme=dark] .lvcbtn .hb[aria-pressed=true]{background:var(--g);border-color:var(--g);color:var(--n)}
+html[data-theme=dark] .fmfile{background:var(--g);border-color:var(--g);color:var(--n)}
+@media (max-width:900px){.lvsum{grid-template-columns:1fr}}
+@media (max-width:760px){
+ .lvcv{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:-20px;padding:4px 20px 10px;scrollbar-width:thin;overscroll-behavior-x:contain}
+ .lvcc{flex:0 0 min(84%,340px);scroll-snap-align:center}
+ .lvt{font-size:13px}
+ .lvt th,.lvt td{padding:8px 6px}
+ .lvt thead th{font-size:13px}
+ .lvt th[scope=row]{width:auto}
+ .lvt td{width:22%}
+ .lvtx{font-size:12px}
+ .lvt td .lvnew{display:block;width:fit-content;margin:3px auto 0;font-size:11px}
+ .lvg th{padding:8px 6px}
+}
+@media (prefers-reduced-motion:reduce){.lvcc{transition:none}}
+.finder .fas{grid-column:1/-1;font-size:14.5px!important;line-height:1.5;max-width:none!important}
+@media (max-width:600px){.fmys em{display:none}}
+@media (max-width:760px){.lvt th[scope=row]{font-size:13px;overflow-wrap:anywhere}.lvt thead th{padding:8px 4px}}

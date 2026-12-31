@@ -56,6 +56,51 @@ window.THV_MINE = 1;
   // A link opened from a share carries someone else's name: their logo is not ours to show.
   try { if (new URLSearchParams(location.search).has('me')) { LS.del(LOGO); } } catch (e) {}
 
+  // ---------- details passed in from the finder on the main site (www.theharsmitventures.com/websites) ----------
+  // Only these sites may pass a logo or details in: the main site, the demo site and a local test server.
+  // Nothing here is uploaded: the finder's page sends it to this page inside the visitor's own browser.
+  const okOrigin = o => o === location.origin || /^https:\/\/(www\.|demo\.)?theharsmitventures\.com$/.test(o) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(o);
+  const MAXLOGO = 700000;   // a data URL after readLogo shrinks the picture; anything bigger is not ours
+  const cleanMe = v => {
+    if (!v || typeof v !== 'object') return null;
+    const o = {}, n = String(v.name || '').replace(/[<>]/g, '').trim().slice(0, 40);
+    if (n) o.name = n; if (hexOk(v.color)) o.color = v.color; if (hexOk(v.color2)) o.color2 = v.color2; if (/^[a-z]{3,10}$/.test(v.font || '')) o.font = v.font;
+    return Object.keys(o).length ? o : null;
+  };
+  const logoIn = v => okLogo(v) && v.length < MAXLOGO;
+  const fromFinder = (() => { try { return /\/make-it-mine/.test(location.pathname) && new URLSearchParams(location.search).get('from') === 'finder'; } catch (e) { return false; } })();
+  addEventListener('message', e => {
+    const d = e.data;
+    if (!d || typeof d !== 'object' || !okOrigin(e.origin)) return;
+    // 1. the live preview on the finder: this sample shows the visitor's logo (name, colours, font and style go through demo.js)
+    if (d.thv === 1 && 'logo' in d && window.top !== window) {
+      if (logoIn(d.logo)) { memLogo = d.logo; LS.set(LOGO, d.logo); } else if (!d.logo) { memLogo = ''; LS.del(LOGO); }
+      if (ds.brand) extras();
+    }
+    // 2. a preview frame is asked to hand the details to the studio tab that is about to open. Same site, so the new tab reads
+    //    this storage: kept for 30 seconds at most, then deleted (the studio deletes it at once when it takes it).
+    if (d.thvHand === 1 && d.path === '/make-it-mine' && window.top !== window) {
+      try {
+        const m = cleanMe(d.me), L = logoIn(d.logo) ? d.logo : '';
+        if (m || L) { localStorage.setItem(HAND, JSON.stringify({ t: Date.now(), p: d.path, me: m ? JSON.stringify(m) : '', logo: L })); setTimeout(() => { try { localStorage.removeItem(HAND); } catch (x) {} }, 30000); }
+      } catch (x) {}
+    }
+    // 3. the studio opened by the finder asked its opener for the details; the finder answers once
+    if (d.thvHand === 1 && !d.path && fromFinder && e.source && e.source === window.opener) {
+      const m = cleanMe(d.me);
+      if (m) { const o = Object.assign(getRaw(), m); LS.set(KEY, JSON.stringify(o)); }
+      if (logoIn(d.logo)) { memLogo = d.logo; LS.set(LOGO, d.logo); }
+      if (m || logoIn(d.logo)) dispatchEvent(new Event('thv:hand'));
+    }
+  });
+  // The studio says "ready" to the finder that opened it, only on the allowed sites. No opener (closed, or the browser cut the
+  // link between the tabs): the studio simply works without the logo.
+  if (fromFinder && window.opener) {
+    let ref = ''; try { ref = new URL(document.referrer).origin; } catch (e) {}
+    [...new Set([ref, 'https://www.theharsmitventures.com', 'https://theharsmitventures.com', 'https://demo.theharsmitventures.com', location.origin])].filter(o => o && okOrigin(o))
+      .forEach(o => { try { window.opener.postMessage({ thvReady: 1 }, o); } catch (e) {} });
+  }
+
   // ---------- colour maths: every visitor colour is moved until text on it reads at 4.5:1 or better ----------
   const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
   const hex = a => '#' + a.map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
@@ -101,7 +146,7 @@ window.THV_MINE = 1;
   function readLogo(file) {
     return new Promise((ok, no) => {
       if (!file) return no('none');
-      if (!/^image\/(png|jpeg|svg\+xml)$/.test(file.type)) return no('Please choose a PNG, JPG or SVG file.');
+      if (!/^image\/(png|jpeg|svg\+xml|webp)$/.test(file.type)) return no('Please choose a PNG, JPG, SVG or WebP file.');
       if (file.size > 3 * 1024 * 1024) return no('That file is over 3 MB. Please choose a smaller logo.');
       const fr = new FileReader();
       fr.onerror = () => no('This file could not be read. Please try another one.');
@@ -146,7 +191,8 @@ window.THV_MINE = 1;
   const digits = p => { const d = String(p || '').replace(/\D/g, '').replace(/^(91|0)(?=\d{10}$)/, ''); return d.length === 10 ? '91' + d : ''; };
   const LVN = { basic: 'Essential', mid: 'Growth', enterprise: 'Enterprise' }, LVP = { basic: 'essential', mid: 'growth', enterprise: 'enterprise' };
   const lvOf = () => (document.body.className.match(/\blv-(basic|mid|enterprise)\b/) || [])[1] || 'mid';
-  const STN = { classic: 'Classic', modern: 'Modern', bold: 'Bold' };
+  // Style names come from data.js through the page: the studio and the finder set window.THV_STYLES, a sample has its style buttons.
+  const STN = new Proxy({}, { get: (o, k) => { if (typeof k !== 'string' || !/^[a-z]{3,12}$/.test(k)) return undefined; const S = window.THV_STYLES || {}; if (S[k]) return S[k].name || S[k]; const b = document.querySelector('.stsw [data-style="' + k + '"]'); return b ? b.textContent.trim() : k[0].toUpperCase() + k.slice(1); } });
   function extras() {
     const me = getMe(), logo = me ? getLogo() : '';
     document.querySelectorAll('.logo').forEach(a => {
@@ -178,7 +224,7 @@ window.THV_MINE = 1;
   const WA = '919712188122';
   function getLinks(ind, slug, lv, style) {
     const me = getMe();
-    const text = `Hi THV, I tried "Make it mine" on your sample websites. I would like a ${ind} website at the ${LVN[lv]} level in the ${STN[style] || 'Classic'} style.` + (me ? ` My business: ${me.name}.` : '') + (me && hexOk(me.color) ? ` My colours: ${me.color}${hexOk(me.color2) ? ' and ' + me.color2 : ''}.` : '');
+    const text = `Hi THV, I tried "Make it mine" on your sample websites. I would like a ${ind} website at the ${LVN[lv]} level in the ${STN[style || 'classic']} style.` + (me ? ` My business: ${me.name}.` : '') + (me && hexOk(me.color) ? ` My colours: ${me.color}${hexOk(me.color2) ? ' and ' + me.color2 : ''}.` : '');
     return { quote: `/pricing?plan=${LVP[lv]}&i=${encodeURIComponent(slug)}#quote`, wa: `https://wa.me/${WA}?text=${encodeURIComponent(text)}` };
   }
   async function picture(doc) {
@@ -269,7 +315,7 @@ window.THV_MINE = 1;
 <label class="mf">Tagline <small>(optional)</small><input name="tag" maxlength="60" placeholder="For example, Gentle care for the whole family" value="${e2(me.tag)}"></label>
 <div class="mrow"><label class="mf">City<input name="city" maxlength="30" autocomplete="address-level2" value="${e2(me.city)}"></label>
 <label class="mf">Phone or WhatsApp<input name="phone" type="tel" maxlength="16" autocomplete="tel" inputmode="tel" placeholder="98xxx xxxxx" value="${e2(me.phone)}"></label></div>
-<div class="mf mlogo"><span>Your logo <small>(PNG, JPG or SVG)</small></span><div class="mlrow"><span class="mlprev" data-lprev aria-hidden="true"><i class="bi bi-image"></i></span><label class="mbtn mfile"><input type="file" name="logo" accept="image/png,image/jpeg,image/svg+xml,.png,.jpg,.jpeg,.svg"><i class="bi bi-upload" aria-hidden="true"></i> <span data-lbl>Choose logo</span></label><button type="button" class="mbtn ml" data-lrm hidden>Remove</button></div><p class="mmsg" data-lmsg role="status"></p></div>
+<div class="mf mlogo"><span>Your logo <small>(PNG, JPG, SVG or WebP)</small></span><div class="mlrow"><span class="mlprev" data-lprev aria-hidden="true"><i class="bi bi-image"></i></span><label class="mbtn mfile"><input type="file" name="logo" accept="image/png,image/jpeg,image/svg+xml,image/webp,.png,.jpg,.jpeg,.svg,.webp"><i class="bi bi-upload" aria-hidden="true"></i> <span data-lbl>Choose logo</span></label><button type="button" class="mbtn ml" data-lrm hidden>Remove</button></div><p class="mmsg" data-lmsg role="status"></p></div>
 <fieldset class="mf mcol"><legend>Brand colours</legend><div class="mcrow">
 <label class="mcp"><input type="color" name="color" value="${hexOk(me.color) ? me.color : '#0b5394'}"><span>Main</span></label>
 <label class="mcp"><input type="color" name="color2" value="${hexOk(me.color2) ? me.color2 : (hexOk(me.color) ? me.color : '#c89930')}"><span>Accent</span></label>
@@ -344,7 +390,7 @@ window.THV_MINE = 1;
     return { form: f, links: L => { q('[data-get]').href = L.quote; q('[data-getwa]').href = L.wa; }, refresh: () => { lprev(); more(); } };
   }
 
-  window.THVMine = { hand, getMe, getLogo, apply, extras, form, reveal, picture, download, shareUrl, getLinks, palette, cr };
+  window.THVMine = { hand, getMe, getLogo, apply, extras, form, reveal, picture, download, shareUrl, getLinks, palette, cr, FONTS, readLogo, okLogo, okOrigin, cleanMe };
 
   // ---------- on a sample page: the "Make it mine" panel ----------
   if (ds.brand) {

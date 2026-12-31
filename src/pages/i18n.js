@@ -43,8 +43,9 @@ function hubPage(ctx, L) {
 <div><p class="kick">${tx(L.hero.kick(list.length, from))}</p><h1>${esc(L.hero.h1)}</h1><p class="hline">${esc(L.hero.line)}</p><p>${tx(L.hero.p(from))}</p>
 <div class="ibtns"><a class="hb wa2" href="${waLink(L.waMain)}" ${extA}><i class="bi bi-whatsapp"></i> ${esc(L.cta.wa)}</a><a class="hb line" href="#prices">${esc(L.hero.prices)}</a></div></div>
 <form class="finder ipick" data-ipick aria-label="${esc(L.pick.h)}"><p class="ipick-h">${esc(L.pick.h)}</p>
-<label class="fd"><span>${esc(L.pick.cat)}</span><select data-cat><option value="">${esc(L.pick.all)}</option>${groups.map(g => `<option value="${esc(g)}">${esc(t(L.groups, g, g))}</option>`).join('')}</select></label>
+<label class="fd"><span>${esc(L.pick.cat)}</span><select data-cat><option value="">${esc(L.pick.all)} (${list.length})</option>${groups.map(g => `<option value="${esc(g)}">${esc(t(L.groups, g, g))} (${list.filter(x => x.group === g).length})</option>`).join('')}</select></label>
 <label class="fd"><span>${esc(L.pick.ind)}</span><select data-ind>${opts}</select></label>
+<label class="fd"><span>${esc(L.pick.sty || 'Design style')}</span><select data-sty>${[...new Set(D.styles.map(x => x.tier))].map(tr => `<optgroup label="${esc((D.styleTiers[tr] || {}).name || tr)}">${D.styles.filter(x => x.tier === tr).map(x => `<option value="${x.key}">${esc(x.name)}</option>`).join('')}</optgroup>`).join('')}</select></label>
 <label class="fd"><span>${esc(L.pick.lvl)}</span><select data-lvl>${Object.keys(D.levels).map(l => `<option value="${l}">${lvName(l)}</option>`).join('')}</select></label>
 <a class="hb gold" data-go href="../${first}/basic/index.html">${esc(L.pick.go)} <i class="bi bi-box-arrow-up-right"></i></a>
 <p class="ipnote"><i class="bi bi-info-circle"></i> ${esc(L.pick.note)}</p>
@@ -117,11 +118,12 @@ ${U.taxBox(esc, undefined, UW)}
 
   const cta = `<section class="icta"><div class="w"><div class="ictab"><div><h2>${esc(L.cta.h)}</h2><p>${esc(L.cta.p)}</p></div><div class="ibtns"><a class="hb wa2" href="${waLink(L.waMain)}" ${extA}><i class="bi bi-whatsapp"></i> ${esc(L.cta.wa)}</a><a class="hb gold" href="../index.html#quote" hreflang="en">${esc(L.cta.quote)} <i class="bi bi-arrow-right"></i></a></div><p class="small">${tx(L.cta.quoteNote)} ${tx(L.foot)}</p></div></div></section>`;
 
-  const script = `<script>{const $=s=>document.querySelector(s),cat=$('[data-cat]'),ind=$('[data-ind]'),lvl=$('[data-lvl]'),go=$('[data-go]');
+  const script = `<script>{const $=s=>document.querySelector(s),cat=$('[data-cat]'),ind=$('[data-ind]'),lvl=$('[data-lvl]'),sty=$('[data-sty]'),go=$('[data-go]'),STK=${JSON.stringify(D.styles.map(x => x.key))};
 const all=[...ind.querySelectorAll('option')].map(o=>({v:o.value,t:o.textContent,g:o.parentNode.dataset.g,gl:o.parentNode.label}));
-function upd(){if(!ind.value)return;const LU={basic:'essential',mid:'growth',enterprise:'enterprise'};go.href='__SAMPLES__/'+ind.value+'/'+LU[lvl.value];document.querySelectorAll('[data-lvopen]').forEach(a=>a.href='__SAMPLES__/'+ind.value+'/'+(LU[a.dataset.lvopen]||a.dataset.lvopen))}
+function upd(){if(!ind.value)return;const LU={basic:'essential',mid:'growth',enterprise:'enterprise'},q='?style='+sty.value;try{localStorage.setItem('thvStyle',sty.value)}catch(e){}go.href='__SAMPLES__/'+ind.value+'/'+LU[lvl.value]+q;document.querySelectorAll('[data-lvopen]').forEach(a=>a.href='__SAMPLES__/'+ind.value+'/'+(LU[a.dataset.lvopen]||a.dataset.lvopen)+q)}
+try{const s0=localStorage.getItem('thvStyle');if(STK.includes(s0))sty.value=s0}catch(e){}
 function fill(){const g=cat.value,keep=ind.value;ind.innerHTML='';[...new Set(all.map(a=>a.g))].filter(x=>!g||x===g).forEach(x=>{const og=document.createElement('optgroup');og.label=all.find(a=>a.g===x).gl;og.dataset.g=x;all.filter(a=>a.g===x).forEach(a=>og.append(new Option(a.t,a.v)));ind.append(og)});if(all.some(a=>a.v===keep&&(!g||a.g===g)))ind.value=keep;upd()}
-cat.addEventListener('change',fill);ind.addEventListener('change',upd);lvl.addEventListener('change',upd);$('[data-ipick]').addEventListener('submit',e=>e.preventDefault());upd()}</script>`;
+cat.addEventListener('change',fill);ind.addEventListener('change',upd);lvl.addEventListener('change',upd);sty.addEventListener('change',upd);$('[data-ipick]').addEventListener('submit',e=>e.preventDefault());upd()}</script>`;
 
   const site = D.site.replace(/\/$/, '');
   const SEO = require('../websites-seo.js'), FAQ = SEO.faq(D, L.faq, true);

@@ -12,7 +12,10 @@ module.exports = function hubPages(ctx, ready) {
   const groups = [...new Set(D.industries.map(i => i.group))];
   const list = D.industries.filter(x => ready[x.slug]);
   const first = ready.appliances ? 'appliances' : list[0].slug;
-  const styleNote = { classic: 'Light and simple', modern: 'Colourful and rounded', bold: 'Dark and premium' };
+  // Design styles and their price tiers (data.js). While D.styleTiers.approved is false no style amount is shown anywhere.
+  const STYS = D.styles, TIERS = D.styleTiers, tierKeys = [...new Set(STYS.map(x => x.tier))];
+  const readyGroups = groups.filter(g => list.some(i => i.group === g));
+  const styleNote = Object.fromEntries(STYS.map(x => [x.key, x.note]));   // still used by the prices page below
   const planFor = { basic: 'essential', mid: 'growth', enterprise: 'enterprise' };
   const P = Object.fromEntries(D.plans.map(p => [p.key, p]));
   const small = D.plans.filter(p => p.group === 'small'), big = D.plans.filter(p => p.group === 'business');
@@ -40,7 +43,7 @@ ${require('./og.js').ogTags(esc, { title, desc, url: canonical })}
   const header = active => C.header({ active, talkHref: waLink('Hi THV, I want a website for my business.') });
 
   // ================= HOME =================
-  const opts = sel => groups.map(g => `<optgroup label="${esc(g)}">${list.filter(i => i.group === g).map(i => `<option value="${i.slug}"${i.slug === sel ? ' selected' : ''}>${esc(i.name)}</option>`).join('')}</optgroup>`).join('');
+  const opts = sel => readyGroups.map(g => `<optgroup label="${esc(g)}">${list.filter(i => i.group === g).map(i => `<option value="${i.slug}" data-sub="${esc(i.sub || 'Other')}"${i.slug === sel ? ' selected' : ''}>${esc(i.name)}</option>`).join('')}</optgroup>`).join('');
 
   const LU0 = { basic: 'essential', mid: 'growth', enterprise: 'enterprise' };
   const panels = list.map(x => {
@@ -135,48 +138,205 @@ ${require('./og.js').ogTags(esc, { title, desc, url: canonical })}
 <p class="ptzn">${U.tax('All prices plus 18% GST.', 's')} Hosting, domain and add-ons are priced separately on the prices page.</p>
 </div></section>`;
 
-  const homeScript = `<script>{
+  // ===== "What do I get at each level?": the same industry and style at Essential, Growth and Enterprise =====
+  // Owner feedback (31 Dec 2026): visitors could not see the difference between the levels. Every row is taken from the
+  // level lists in data.js (D.levels, D.shopLevels and the free owner dashboard add-on); a tick is a thing the level gives.
+  const LOFP = { essential: 'basic', growth: 'mid', enterprise: 'enterprise' };
+  const dashLv = LOFP[(AD.dash && AD.dash[6] && AD.dash[6].free) || 'growth'] || 'mid';
+  const pagesRow = { t: 'Pages', v: LV.map(l => D.levels[l].pages.replace(/ pages$/i, '')) };
+  const designRow = { t: 'Design', v: ['Clean and simple', 'Richer, illustrated', 'Premium, animated'] };
+  const SVC = [
+    { t: 'Home, about, services and contact pages', v: [1, 1, 1], s: 'home, about, services and contact pages' },
+    { t: 'Enquiry form, WhatsApp and tap-to-call', v: [1, 1, 1], s: 'an enquiry form, WhatsApp and tap-to-call' },
+    { t: 'Google Maps, Google setup and analytics', v: [1, 1, 1], s: 'Google Maps, Google setup and analytics' },
+    { t: 'Works on every phone', v: [1, 1, 1], s: 'a design that works on every phone' },
+    { t: 'Scroll animation and count-up numbers', v: [0, 1, 1], s: 'scroll animation' },
+    { t: 'Photo gallery', v: [0, 1, 1], s: 'a photo gallery' },
+    { t: 'Customer reviews', v: [0, 1, 1], s: 'customer reviews' },
+    { t: 'Enquiry section with a map', v: [0, 1, 1], s: 'an enquiry section with a map' },
+    { t: 'FAQ and blog', v: [0, 1, 1], s: 'FAQ and blog pages' },
+    { t: 'Industry or product pages', v: [0, 1, 1], s: 'industry or product pages' },
+    { t: 'Careers or offers page', v: [0, 1, 'With job openings'], s: 'a careers or offers page' },
+    { t: 'Full-screen moving photo hero', v: [0, 0, 1], s: 'a full-screen moving photo hero' },
+    { t: 'Catalogue with filters', v: [0, 0, 1], s: 'a catalogue with filters' },
+    { t: 'Sample quote calculator', v: [0, 0, 1], s: 'a sample quote calculator', calc: 1 },
+    { t: 'Printable brochure', v: [0, 0, 1], s: 'a printable brochure' },
+    { t: 'Client logo strip and review carousel', v: [0, 0, 1], s: 'a client logo strip' },
+    { t: 'Case studies', v: [0, 0, 1], s: 'case studies' },
+    { t: 'Branch locations and area pages', v: [0, 0, 1], s: 'branch locations and a page for each area you serve' }
+  ];
+  const SHOPR = [
+    { t: 'Home, about and contact pages', v: [1, 1, 1], s: 'home, about and contact pages' },
+    { t: 'Featured categories and products with prices', v: [1, 1, 1], s: 'featured categories and products with prices' },
+    { t: 'Order on WhatsApp on every product', v: [1, 1, 1], s: 'an Order on WhatsApp button on every product' },
+    { t: 'Google Maps, Google setup and analytics', v: [1, 1, 1], s: 'Google Maps, Google setup and analytics' },
+    { t: 'Works on every phone', v: [1, 1, 1], s: 'a design that works on every phone' },
+    { t: 'Shop page with category filter and sort', v: [0, 1, 1], s: 'a shop page with filter and sort' },
+    { t: 'Product quick view and demo cart', v: [0, 1, 1], s: 'product quick view and a demo cart' },
+    { t: 'Offers banner, reviews and photo gallery', v: [0, 1, 1], s: 'an offers banner, reviews and a photo gallery' },
+    { t: 'FAQ on shipping, returns and cash on delivery', v: [0, 1, 1], s: 'shipping and returns FAQ' },
+    { t: 'Blog and scroll animation', v: [0, 1, 1], s: 'a blog and scroll animation' },
+    { t: 'Product search, wishlist and recently viewed', v: [0, 0, 1], s: 'product search, wishlist and recently viewed' },
+    { t: 'Checkout demo with coupon and delivery estimate', v: [0, 0, 1], s: 'a checkout demo' },
+    { t: 'Bulk and gifting enquiry form', v: [0, 0, 1], s: 'a bulk and gifting enquiry form' },
+    { t: 'Full-screen moving photo hero', v: [0, 0, 1], s: 'a full-screen moving photo hero' },
+    { t: 'Case studies, locations and printable brochure', v: [0, 0, 1], s: 'case studies, locations and a printable brochure' }
+  ];
+  const EXTRA = [
+    { t: 'Owner dashboard', v: LV.map(l => LV.indexOf(l) >= LV.indexOf(dashLv) ? 'Free' : 'Add-on') },
+    { t: 'Chat assistant', v: ['Add-on', 'Add-on', 'Add-on, demo in sample'] },
+    { t: 'Language switch', v: ['Add-on', 'Add-on', 'Add-on, demo in sample'] }
+  ];
+  const firstOn = r => r.v.findIndex(Boolean);
+  const cell = (r, i) => {
+    const x = r.v[i], isNew = i > 0 && i === firstOn(r) && r.v[0] === 0 ? '<span class="lvnew">New</span>' : '';
+    if (x === 1) return `<td data-c="${LV[i]}"><i class="bi bi-check-circle-fill lvy" aria-hidden="true"></i><span class="vh">Included</span>${isNew}</td>`;
+    if (!x) return `<td data-c="${LV[i]}"><i class="bi bi-dash lvn" aria-hidden="true"></i><span class="vh">Not included</span></td>`;
+    return `<td data-c="${LV[i]}"><span class="lvtx">${esc(x)}</span>${isNew}</td>`;
+  };
+  const row = r => `<tr${r.calc ? ' data-calc' : ''}><th scope="row">${esc(r.t)}</th>${LV.map((l, i) => cell(r, i)).join('')}</tr>`;
+  const grp = (t, rows) => rows.length ? `<tr class="lvg"><th colspan="4" scope="colgroup">${t}</th></tr>${rows.map(row).join('')}` : '';
+  const join = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+  const lvTable = (rows, kind) => {
+    const every = rows.filter(r => r.v[0]), inMid = rows.filter(r => !r.v[0] && r.v[1]), inEnt = rows.filter(r => !r.v[0] && !r.v[1] && r.v[2]);
+    return `<table class="lvt" data-lvt="${kind}"${kind === 'shop' ? ' hidden' : ''}><caption class="vh">What each level includes</caption><thead><tr><th scope="col">What you get</th>${LV.map(l => `<th scope="col" data-c="${l}">${D.levels[l].name}</th>`).join('')}</tr></thead>
+<tbody>${grp('The basics', [pagesRow, designRow])}${grp('In every level', every)}${grp('<span class="lvnew">New in Growth</span>', inMid)}${grp('<span class="lvnew e">New in Enterprise</span>', inEnt)}${grp('Extras', EXTRA)}</tbody></table>`;
+  };
+  const lvSum = (rows, kind) => {
+    const S = r => r.s, every = rows.filter(r => r.v[0]).map(S), inMid = rows.filter(r => !r.v[0] && r.v[1]).map(S), inEnt = rows.filter(r => !r.v[0] && !r.v[1] && r.v[2]).map(S);
+    const no = inMid.slice(0, 3);
+    return `<div class="lvsum" data-lvsum="${kind}"${kind === 'svc' ? '' : ' hidden'}>
+<p data-c="basic"><b>${D.levels.basic.name}:</b> you get a clean, fast website (${D.levels.basic.pages.toLowerCase()}) with ${join(every)} only. No ${join(no.map(x => x.replace(/^(a|an) /, ''))).replace(/ and ([^,]+)$/, ' or $1')}.</p>
+<p data-c="mid"><b>${D.levels.mid.name}:</b> everything in ${D.levels.basic.name}, plus ${join(inMid)}. ${D.levels.mid.pages}.</p>
+<p data-c="enterprise"><b>${D.levels.enterprise.name}:</b> everything in ${D.levels.mid.name}, plus ${join(inEnt)}. ${D.levels.enterprise.pages}.</p></div>`;
+  };
+  const SVCNC = SVC.filter(r => !r.calc);
+  const lvCards = LV.map(l => {
+    const L = D.levels[l], pl = P[planFor[l]], call = (x, kind) => `<ul class="lvcx" data-lvcx="${kind}"${kind === 'shop' ? ' hidden' : ''}>${x.sample.slice(0, 3).map(t => `<li><i class="bi bi-arrow-right-short" aria-hidden="true"></i>${esc(t)}</li>`).join('')}</ul>`;
+    return `<article class="lvcc" data-lvc="${l}"><p class="tag">Your pick</p><div class="shot"><div class="tb3"><i></i><i></i><i></i><span data-lvcurl>${esc(L.name.toLowerCase())}</span></div><div class="vp" data-w="1280" data-h="800" data-lvthumb="${l}"></div></div>
+<div class="lvcb"><h3>${L.name}</h3><p class="pr">${m(pl.price, 'plan.' + pl.key)} <small>${U.tax('+ GST', 'i')}</small></p><p class="pg">${L.pages}</p><p class="lvxs" data-lvx="${l}"></p>${call(L, 'svc')}${call(D.shopLevels[l] || L, 'shop')}
+<div class="lvcbtn"><button type="button" class="hb ghost" data-lvpick="${l}" aria-pressed="false">Show ${L.name} in the preview</button><a class="lvas" data-lvcopen="${l}" href="/${first}/${LU0[l]}">Open this sample <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a></div></div></article>`;
+  }).join('');
+  const compare = `<section class="lvc" id="compare-levels" aria-labelledby="lvc-h"><div class="w">
+<div class="lvch"><div><p class="kick2">What do I get at each level?</p><h2 id="lvc-h">Essential, Growth or Enterprise for a <span data-lvcind>${esc((list.find(x => x.slug === first) || list[0]).name)}</span> website</h2><p class="lead">The same industry in the same <b data-lvcsty>${esc(STYS[0].name)}</b> style, at three levels. Here is exactly what changes as you go up.</p></div>${U.sw()}</div>
+<div class="lvcv" data-lvcards>${lvCards}</div>
+${lvSum(SVC, 'svc')}${lvSum(SVCNC, 'svcnc')}${lvSum(SHOPR, 'shop')}
+<div class="lvtw" data-lvon="mid">${lvTable(SVC, 'svc')}${lvTable(SHOPR, 'shop')}</div>
+<p class="rnote">Prices are fixed${U.tax(' and plus 18% GST', 'i')}, for the website only (hosting, domain and add-ons are separate). The level sets the pages and features; the design style sets the look. Starter plans from ${mSmall} use the ${D.levels.basic.name} design with fewer pages. Samples use made-up businesses.</p>
+</div></section>`;
+
+  // Data the finder script needs, all from data.js and the ready industries.
+  const HJ = o => JSON.stringify(o).replace(/</g, '\\u003c');
+  const STJ = Object.fromEntries(STYS.map(x => [x.key, { name: x.name, note: x.note, tier: x.tier }]));
+  const TJ = Object.fromEntries(tierKeys.map(t => [t, { name: (TIERS[t] || {}).name || t, blurb: (TIERS[t] || {}).blurb || '', x: (TIERS[t] || {}).extra || {}, u: Object.fromEntries(Object.entries((TIERS[t] || {}).extra || {}).map(([k, v]) => [k, ux(v, 'style.' + t + '.' + k)])) }]));
+  const homeData = { br: Object.fromEntries(list.map(x => [x.slug, ready[x.slug].brand])), shop: list.filter(x => ready[x.slug].shop).map(x => x.slug), nocalc: D.noPriceEstimate || [], approved: !!TIERS.approved, tiers: TJ, lvn: Object.fromEntries(LV.map(l => [l, D.levels[l].name])) };
+  const homeScript = `<script>window.THV_STYLES=${HJ(STJ)}</script><script src="/assets/mine.js"></script><script>{
 document.querySelectorAll('.mqp').forEach(b=>b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));b.closest('.marq').classList.toggle('paused',on);b.setAttribute('aria-label',on?'Play the moving list':'Pause the moving list');b.innerHTML='<i class="bi bi-'+(on?'play':'pause')+'-fill" aria-hidden="true"></i>'}));
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 // Old links to sections that moved to /pricing still land in the right place.
 const MOVED={'#quote':'#quote','#pricing':'','#kits':'#bundles','#details':'#details'};if(location.hash in MOVED)location.replace('/pricing'+MOVED[location.hash]);if(location.hash==='#roi')history.replaceState(null,'','#why');
-const cat=$('[data-cat]'),ind=$('[data-ind]'),sty=$('[data-sty]'),lvl=$('[data-lvl]'),go=$('[data-go]'),LU={basic:'essential',mid:'growth',enterprise:'enterprise'};
-const all=$$('[data-ind] option').map(o=>({v:o.value,t:o.textContent,g:o.parentNode.label}));
+const HD=${HJ(homeData)},STY=window.THV_STYLES||{},M=window.THVMine;
+const cat=$('[data-cat]'),sub=$('[data-sub]'),ind=$('[data-ind]'),sty=$('[data-sty]'),lvl=$('[data-lvl]'),go=$('[data-go]'),LU={basic:'essential',mid:'growth',enterprise:'enterprise'};
+const all=$$('[data-ind] option').map(o=>({v:o.value,t:o.textContent,g:o.parentNode.label,s:o.dataset.sub||'Other'}));
 let cur=ind.value;
 const smooth=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
-function fill(){const g=cat.value,keep=cur;ind.innerHTML='';[...new Set(all.map(a=>a.g))].filter(x=>!g||x===g).forEach(x=>{const og=document.createElement('optgroup');og.label=x;all.filter(a=>a.g===x).forEach(a=>og.append(new Option(a.t,a.v)));ind.append(og)});if([...ind.options].some(o=>o.value===keep))ind.value=keep;else{ind.selectedIndex=0;show(ind.value)}}
+const cnt=f=>all.filter(f).length;
+// Category, then sub-category, then industry. The sub-category list comes from the industries in the chosen category.
+function subs(){const g=cat.value,keep=sub.value;sub.innerHTML='';if(!g){sub.append(new Option('All sub-categories',''));sub.disabled=true;return}
+ sub.disabled=false;sub.append(new Option('All sub-categories ('+cnt(a=>a.g===g)+')',''));[...new Set(all.filter(a=>a.g===g).map(a=>a.s))].forEach(x=>sub.append(new Option(x+' ('+cnt(a=>a.g===g&&a.s===x)+')',x)));if([...sub.options].some(o=>o.value===keep))sub.value=keep}
+function fill(){const g=cat.value,sb=sub.value,keep=cur,pick=all.filter(a=>(!g||a.g===g)&&(!sb||a.s===sb));ind.innerHTML='';
+ [...new Set(pick.map(a=>g?a.s:a.g))].forEach(x=>{const og=document.createElement('optgroup');og.label=x;pick.filter(a=>(g?a.s:a.g)===x).forEach(a=>{const o=new Option(a.t,a.v);o.dataset.sub=a.s;og.append(o)});ind.append(og)});
+ if(pick.some(a=>a.v===keep))ind.value=keep;else if(pick.length){ind.selectedIndex=0;show(ind.value)}}
 function show(s,scroll){cur=s;ind.value=s;$$('.panel').forEach(p=>p.hidden=p.id!==s);sync();if(scroll)$('#samples').scrollIntoView({behavior:smooth()})}
 const ro=new ResizeObserver(es=>es.forEach(e=>fit(e.target)));
 function fit(b){b.style.setProperty('--k',b.clientWidth/+b.dataset.w)}
-// Samples may live on another domain, so the preview is told the style and name by postMessage, and links carry them.
+// Samples may live on another domain, so the preview is told the style, name, colours, font and logo by postMessage,
+// and links carry the name, colours and font (never the logo). Everything stays in this browser (sessionStorage).
 const SB='__SAMPLES__';
-function getMe(){try{const m=JSON.parse(sessionStorage.getItem('thvMe')||'null');return m&&m.name?m:null}catch(e){return null}}
-function paint(f){try{f.contentWindow.postMessage({thv:1,style:sty.value,me:getMe()},new URL(f.src,location.href).origin)}catch(e){}}
-const enc=o=>(o={name:o.name,color:o.color,color2:o.color2},btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\\+/g,'-').replace(/\\//g,'_').replace(/=+$/,''));
-// Make it mine studio: opens with the industry, level and style picked here, plus the business name if one was typed (never a phone or logo)
+const raw=()=>{try{return JSON.parse(sessionStorage.getItem('thvMe')||'null')||{}}catch(e){return {}}};
+function getMe(){const m=raw();return m.name?m:null}
+let memLogo='';
+const okL=v=>M?M.okLogo(v):/^data:image\\/(png|jpeg|svg\\+xml|webp);base64,[a-z0-9+/=]+$/i.test(v||'');
+function getLogo(){let v='';try{v=sessionStorage.getItem('thvMeLogo')||''}catch(e){}v=v||memLogo;return okL(v)?v:''}
+// No name typed but a logo, colour or font picked: the sample keeps its own brand name and shows the rest.
+function meFor(slug){const m=raw(),L=getLogo();if(m.name)return m;if(m.color||m.font||L)return Object.assign({},m,{name:HD.br[slug]||'Your business'});return null}
+const slugOf=f=>{try{return new URL(f.dataset.src||f.src,location.href).pathname.split('/')[1]}catch(e){return cur}};
+function paint(f){try{f.contentWindow.postMessage({thv:1,style:sty.value,me:meFor(slugOf(f)),logo:getLogo()},new URL(f.src,location.href).origin)}catch(e){}}
+const paintAll=()=>$$('iframe').forEach(paint);
+const enc=o=>(o={name:o.name,color:o.color,color2:o.color2,font:o.font},btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\\+/g,'-').replace(/\\//g,'_').replace(/=+$/,''));
+// Make it mine studio: opens with the industry, level and style picked here, plus the name, colours and font (never a phone or logo)
 function mineHref(a){const m=getMe(),i=a.dataset.mi||cur,l=LU[a.dataset.ml||lvl.value];a.href=a.href.split('?')[0]+'?i='+i+'&l='+l+'&s='+sty.value+(m?'&me='+enc(m):'')}
 ['click','auxclick','contextmenu'].forEach(t=>document.addEventListener(t,e=>{const a=e.target.closest&&e.target.closest('[data-mine]');if(a)mineHref(a)},true));
+// The logo cannot go in a link. Two ways it reaches the studio, both inside this browser only:
+//  1. the preview frame (the demo site, same site as the studio) keeps it for the new tab for 30 seconds at most;
+//  2. the studio tab says "ready" to this page and this page answers once, only to the studio's own address.
+function handOver(o){const m=Object.assign({},raw()),L=getLogo();if(!m.name&&!m.color&&!m.font&&!L)return null;return {thvHand:1,me:m,logo:L}}
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-mine]');if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+ const d=handOver();if(!d)return;let o;try{o=new URL(a.href,location.href).origin}catch(x){return}
+ const hf=$$('[data-hero] iframe').find(f=>{try{return new URL(f.src,location.href).origin===o}catch(x){return false}});
+ if(hf)try{hf.contentWindow.postMessage(Object.assign({path:'/make-it-mine'},d),o)}catch(x){}
+ const href=a.href+(a.href.includes('?')?'&':'?')+'from=finder',w=window.open(href,'_blank');if(!w)return;e.preventDefault();
+ const on=ev=>{if(ev.source!==w||ev.origin!==o||!ev.data||ev.data.thvReady!==1)return;removeEventListener('message',on);try{w.postMessage(handOver(),o)}catch(x){}};
+ addEventListener('message',on);setTimeout(()=>removeEventListener('message',on),60000)});
 function tag(a){try{const u=new URL(a.href,location.href);if(!/^\\/[a-z0-9-]+\\/(essential|growth|enterprise)(\\/|$)/.test(u.pathname))return;u.searchParams.set('style',sty.value);const m=getMe();if(m)u.searchParams.set('me',enc(m));else u.searchParams.delete('me');a.href=u.href}catch(e){}}
 ['click','auxclick','contextmenu'].forEach(t=>document.addEventListener(t,e=>{const a=e.target.closest&&e.target.closest('a[href]');if(a)tag(a)},true));
 // Previews below the top are made only when scrolled near (each one is a whole website), and fade in once loaded.
 const near='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){near.unobserve(e.target);frame(e.target,e.target.dataset.want,1)}}),{rootMargin:'400px 0px'}):null;
 function frame(b,src,now){let f=b.querySelector('iframe');if(!f&&!now&&near&&!b.hasAttribute('data-hero')){b.dataset.want=src;near.observe(b);fit(b);return}if(!f){f=document.createElement('iframe');f.tabIndex=-1;f.title='';f.setAttribute('aria-hidden','true');f.setAttribute('loading','lazy');f.style.width=b.dataset.w+'px';f.style.height=b.dataset.h+'px';f.style.opacity='0';f.style.transition='opacity .35s';f.addEventListener('load',()=>{f.style.opacity='1';paint(f)});b.append(f);ro.observe(b)}if(f.dataset.src!==src){f.dataset.src=src;f.style.opacity='0';f.src=src}fit(b)}
+// "What do I get at each level?": same industry and style, three levels side by side, the current level highlighted.
+const fmt=n=>window.THVCUR?window.THVCUR.fmt(n):'\\u20b9'+Math.round(n).toLocaleString('en-IN'),isU=()=>window.THVCUR&&window.THVCUR.cur==='usd',PK={basic:'essential',mid:'growth',enterprise:'enterprise'};
+function styleNote(l){const S=STY[sty.value]||{},T=HD.tiers[S.tier]||{};if(S.tier==='standard'||!T.x)return {t:(T.name||'Standard design')+': '+(T.blurb||'Included in the plan price.'),x:''};
+ const X=isU()?T.u[PK[l]]:T.x[PK[l]];if(HD.approved&&X)return {t:T.name+': + '+fmt(X)+' on '+HD.lvn[l]+'. '+T.blurb,x:'+ '+fmt(X)+' for '+T.name};
+ return {t:T.name+': Premium and Animated designs have a design charge, confirmed in your quotation.',x:T.name+': design charge in your quotation'}}
+function compare(){const box=$('#compare-levels');if(!box)return;const l=lvl.value,o=ind.options[ind.selectedIndex],sh=HD.shop.includes(cur),nc=HD.nocalc.includes(cur),S=STY[sty.value]||{};
+ box.querySelector('[data-lvcind]').textContent=o?o.textContent:'';box.querySelector('[data-lvcsty]').textContent=S.name||sty.value;
+ box.querySelectorAll('[data-lvt]').forEach(t=>t.hidden=t.dataset.lvt!==(sh?'shop':'svc'));box.querySelectorAll('[data-calc]').forEach(r=>r.hidden=nc);
+ box.querySelectorAll('[data-lvsum]').forEach(t=>t.hidden=t.dataset.lvsum!==(sh?'shop':nc?'svcnc':'svc'));box.querySelectorAll('[data-lvcx]').forEach(t=>t.hidden=t.dataset.lvcx!==(sh?'shop':'svc'));
+ box.querySelector('.lvtw').dataset.lvon=l;box.querySelectorAll('.lvsum p').forEach(p=>p.classList.toggle('on',p.dataset.c===l));
+ const host=(document.getElementById(cur)||document).querySelector('.shot span');
+ box.querySelectorAll('[data-lvc]').forEach(c=>{const k=c.dataset.lvc;c.classList.toggle('on',k===l);c.querySelector('[data-lvpick]').setAttribute('aria-pressed',String(k===l));c.querySelector('[data-lvcopen]').href=SB+'/'+cur+'/'+LU[k];if(host)c.querySelector('[data-lvcurl]').textContent=host.textContent;
+  const x=styleNote(k).x,xs=c.querySelector('[data-lvx]');xs.textContent=x;xs.hidden=!x;frame(c.querySelector('[data-lvthumb]'),SB+'/'+cur+'/'+LU[k])})}
+$$('[data-lvpick]').forEach(b=>b.addEventListener('click',()=>{lvl.value=b.dataset.lvpick;sync();const st=$('.stage');if(st&&st.getBoundingClientRect().bottom<0)$('.intro').scrollIntoView({behavior:smooth()})}));
+document.addEventListener('thv:cur',()=>{noteSty();compare()});
+function noteSty(){const n=$('[data-stynote] span');if(n)n.textContent=styleNote(lvl.value).t}
 function sync(){const p=document.getElementById(cur),l=lvl.value;$$('[data-hero]').forEach(b=>frame(b,SB+'/'+cur+'/'+LU[l]));const u=$('[data-url]');if(u)u.textContent=p.querySelector('.shot span').textContent;p.querySelectorAll('.vp[data-src]').forEach(b=>frame(b,b.dataset.src));
- p.querySelectorAll('.lv').forEach(c=>c.classList.toggle('on',c.dataset.lv===l));go.href=p.querySelector('[data-open="'+l+'"]').getAttribute('href')}
-// Your business name in the live preview: stored only in this browser, read by the sample pages.
-(function(){const mn=$('[data-myname]');if(!mn)return;let me=null;try{me=JSON.parse(sessionStorage.getItem('thvMe')||'null')}catch(e){}if(me&&me.name)mn.value=me.name;let t;
- mn.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(()=>{let m={};try{m=JSON.parse(sessionStorage.getItem('thvMe')||'{}')||{}}catch(e){}const v=mn.value.trim().slice(0,40);
-  try{if(v){m.name=v;sessionStorage.setItem('thvMe',JSON.stringify(m))}else sessionStorage.removeItem('thvMe')}catch(e){}
-  $$('iframe').forEach(paint)},350)})})();
-function setSty(v){sty.value=v;try{localStorage.setItem('thvStyle',v)}catch(e){}$$('iframe').forEach(paint)}
-cat.addEventListener('change',fill);
+ p.querySelectorAll('.lv').forEach(c=>c.classList.toggle('on',c.dataset.lv===l));go.href=p.querySelector('[data-open="'+l+'"]').getAttribute('href');noteSty();compare()}
+// Your name, logo, colours and font in the live preview: kept only in this browser, read by the sample pages.
+function save(patch){const m=raw();Object.keys(patch).forEach(k=>{if(patch[k])m[k]=patch[k];else delete m[k]});try{if(Object.keys(m).length)sessionStorage.setItem('thvMe',JSON.stringify(m));else sessionStorage.removeItem('thvMe')}catch(e){}mySum();paintAll()}
+(function(){const mn=$('[data-myname]');if(!mn)return;const me=raw();if(me.name)mn.value=me.name;let t;
+ mn.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(()=>save({name:mn.value.replace(/[<>]/g,'').trim().slice(0,40)}),350)})})();
+// Make it yours: logo, colours and font, before Make it mine. Reuses the studio's logo reader, fonts and colour checks (assets/mine.js).
+const my=$('[data-my]');
+function mySum(){const s=my&&my.querySelector('[data-mysum]');if(!s)return;const m=raw(),L=getLogo(),F=M&&M.FONTS[m.font];s.innerHTML='';
+ if(L){const i=new Image();i.src=L;i.alt='';s.append(i)}[m.color,m.color2].filter(Boolean).forEach(c=>{const d=document.createElement('b');d.style.background=c;s.append(d)});if(F){const f=document.createElement('em');f.textContent=F[0];s.append(f)}}
+if(my&&!M)my.hidden=true;
+if(my&&M){const q=x=>my.querySelector(x),c1=q('[data-c1]'),c2=q('[data-c2]'),fs=q('[data-font]'),lm=q('[data-lmsg]'),cm=q('[data-cmsg]');
+ Object.keys(M.FONTS).forEach(k=>fs.append(new Option(M.FONTS[k][0]+' ('+M.FONTS[k][1]+')',k)));
+ const m0=raw();if(m0.color)c1.value=m0.color;if(m0.color2)c2.value=m0.color2;else if(m0.color)c2.value=m0.color;if(M.FONTS[m0.font])fs.value=m0.font;
+ if(matchMedia('(min-width:601px)').matches||m0.color||m0.font||getLogo())my.open=true;
+ const lp=()=>{const L=getLogo();const pv=q('[data-lprev]');pv.innerHTML='<i class="bi bi-image"></i>';if(L){const i=new Image();i.alt='';i.src=L;pv.replaceChildren(i)}q('[data-lrm]').hidden=!L;q('[data-lbl]').textContent=L?'Change logo':'Upload your logo'};
+ const cmsg=()=>{const m=raw();if(!m.color){cm.textContent='The sample colours are on.';return}const P=M.palette(m.color,m.color2||'');cm.textContent=P.moved?'Your colours are on. We made them a little deeper so text stays easy to read.':'Your colours are on. Text stays easy to read.'};
+ let t;const col=()=>{clearTimeout(t);t=setTimeout(()=>{const m=raw();save({color:c1.value,color2:m.color2||c2.dataset.set?c2.value:''});cmsg()},120)};
+ c1.addEventListener('input',col);c2.addEventListener('input',()=>{c2.dataset.set=1;col()});
+ q('[data-creset]').addEventListener('click',()=>{delete c2.dataset.set;save({color:'',color2:''});cmsg()});
+ fs.addEventListener('change',()=>save({font:M.FONTS[fs.value]?fs.value:''}));
+ q('[data-logo]').addEventListener('change',async e=>{const file=e.target.files&&e.target.files[0];if(!file)return;lm.textContent='Reading your logo in this browser...';
+  try{const r=await M.readLogo(file);memLogo=r.src;let kept=true;try{sessionStorage.setItem('thvMeLogo',r.src)}catch(x){kept=false}
+   const m=raw(),cs=r.colours;if(cs&&!m.color){c1.value=cs[0];c2.value=cs[1];c2.dataset.set=1;save({color:cs[0],color2:cs[1]});cmsg()}else save({});
+   lm.textContent=(kept?'Logo added. It stays on your device until you close this page.':'Logo added for now. It goes when you close this page.')+(cs&&!m.color?' Colours taken from your logo.':'');lp()}
+  catch(err){lm.textContent=typeof err==='string'&&err!=='none'?err:'This file could not be read. Please try another one.'}e.target.value=''});
+ q('[data-lrm]').addEventListener('click',()=>{memLogo='';try{sessionStorage.removeItem('thvMeLogo')}catch(x){}lm.textContent='Logo removed.';lp();save({})});
+ lp();cmsg();mySum()}
+function setSty(v){sty.value=v;try{localStorage.setItem('thvStyle',v)}catch(e){}paintAll();noteSty();compare()}
+cat.addEventListener('change',()=>{subs();fill()});
+sub.addEventListener('change',fill);
 ind.addEventListener('change',()=>{history.replaceState(null,'','#'+ind.value);show(ind.value)});
 sty.addEventListener('change',()=>setSty(sty.value));
 lvl.addEventListener('change',sync);
 $('[data-finder]').addEventListener('submit',e=>e.preventDefault());
-let st='classic';try{st=localStorage.getItem('thvStyle')||'classic'}catch(e){}
+let st=Object.keys(STY)[0]||'classic';try{st=localStorage.getItem('thvStyle')||st}catch(e){}
 const lv=new URLSearchParams(location.search).get('level'),LK={essential:'basic',growth:'mid'};if(['basic','mid','enterprise','essential','growth'].includes(lv))lvl.value=LK[lv]||lv;
-setSty(['classic','modern','bold'].includes(st)?st:'classic');
+sty.value=STY[st]?st:Object.keys(STY)[0];
 const h=location.hash.slice(1);if(h&&document.getElementById(h)&&document.getElementById(h).classList.contains('panel'))show(h,true);else sync();
 }</script>`;
 
@@ -186,23 +346,32 @@ const h=location.hash.slice(1);if(h&&document.getElementById(h)&&document.getEle
   const home = head('Websites made for your business · The Harsmit Ventures', `Websites made for your business, not generated. Live samples for ${list.length} industries and fixed prices from ${inr(fromSmall)} plus GST, shown upfront.`, site + '/', SEO.jsonld(D, { url: SEO.WWW + '/websites', items: FAQ })) + `<body>
 ${header('')}
 <main>
-<section class="intro"><div class="w ig"><div><p class="kick">${list.length} industries · 3 design styles · from ${mSmall}</p><h1>Made for your business. <em>Not generated.</em></h1><p class="hline">Your words, your photos, your business. Written, designed and checked by people.</p><p>The Harsmit Ventures (THV) builds websites for small and growing businesses across India, from shops and clinics to schools and factories. Fixed prices from ${mSmall}${U.tax(' plus GST', 'i')}. Pick your industry and open a live sample.</p></div>
+<section class="intro"><div class="w ig"><div><p class="kick">${list.length} industries · ${STYS.length} design styles · from ${mSmall}</p><h1>Made for your business. <em>Not generated.</em></h1><p class="hline">Your words, your photos, your business. Written, designed and checked by people.</p><p>The Harsmit Ventures (THV) builds websites for small and growing businesses across India, from shops and clinics to schools and factories. Fixed prices from ${mSmall}${U.tax(' plus GST', 'i')}. Pick your industry and open a live sample.</p></div>
 <form class="finder" data-finder aria-label="Find a sample website">
-<label class="fd"><span>Category</span><select data-cat><option value="">All categories</option>${groups.map(g => `<option>${esc(g)}</option>`).join('')}</select></label>
-<label class="fd"><span>Industry</span><select data-ind>${opts(first)}</select></label>
-<label class="fd"><span>Design style</span><select data-sty>${STY.map(([k, n]) => `<option value="${k}">${n} (${styleNote[k]})</option>`).join('')}</select></label>
+<label class="fd"><span>Category</span><select data-cat><option value="">All categories (${list.length})</option>${readyGroups.map(g => `<option value="${esc(g)}">${esc(g)} (${list.filter(i => i.group === g).length})</option>`).join('')}</select></label>
+<label class="fd"><span>Sub-category</span><select data-sub disabled><option value="">All sub-categories</option></select></label>
+<label class="fd fwide"><span>Industry</span><select data-ind>${opts(first)}</select></label>
+<label class="fd"><span>Design style</span><select data-sty>${tierKeys.map(t => `<optgroup label="${esc(TIERS[t] ? TIERS[t].name : t)}">${STYS.filter(x => x.tier === t).map(x => `<option value="${x.key}">${esc(x.name)} (${esc(x.note)})</option>`).join('')}</optgroup>`).join('')}</select></label>
 <label class="fd"><span>Level</span><select data-lvl>${LV.map(l => `<option value="${l}"${l === 'mid' ? ' selected' : ''}>${D.levels[l].name} (${D.levels[l].pages.toLowerCase()})</option>`).join('')}</select></label>
+<p class="fsty" data-stynote><i class="bi bi-palette" aria-hidden="true"></i><span>${esc(TIERS.standard.name)}: ${esc(TIERS.standard.blurb)}</span></p>
 <label class="fd fme"><span>Your business name <small>(optional, to see the sample with your name)</small></span><input data-myname maxlength="40" autocomplete="organization" placeholder="For example, Patil Dental Care"></label>
+<details class="fmy" data-my><summary><span class="fmyh"><i class="bi bi-brush" aria-hidden="true"></i> Make it yours <small>Logo, colours and font</small></span><span class="fmys" data-mysum aria-hidden="true"></span><i class="bi bi-chevron-down fmyc" aria-hidden="true"></i></summary>
+<div class="fmyb">
+<div class="fmlogo"><span class="fmlp" data-lprev aria-hidden="true"><i class="bi bi-image"></i></span><div class="fmlr"><label class="fmb fmfile"><input type="file" data-logo accept="image/png,image/jpeg,image/svg+xml,image/webp,.png,.jpg,.jpeg,.svg,.webp"><i class="bi bi-upload" aria-hidden="true"></i> <span data-lbl>Upload your logo</span></label><button type="button" class="fmb fml" data-lrm hidden>Remove</button></div><p class="fmsg" data-lmsg role="status">PNG, JPG, SVG or WebP, up to 3 MB. It stays on your device.</p></div>
+<label class="fd ffont"><span>Font</span><select data-font><option value="">Sample font</option></select></label>
+<fieldset class="fmcol"><legend>Brand colours</legend><div class="fmcr"><label class="fcp"><input type="color" data-c1 value="#0b5394"><span>Main</span></label><label class="fcp"><input type="color" data-c2 value="#c89930"><span>Second <small>(optional)</small></span></label><button type="button" class="fmb fml" data-creset>Sample colours</button></div><p class="fmsg" data-cmsg role="status">The sample colours are on.</p></fieldset>
+</div></details>
 <div class="fbtn"><a class="hb gold" data-mine href="/make-it-mine"><i class="bi bi-stars"></i> Make it mine</a><a class="hb line" href="/pricing">See prices</a></div>
-<p class="fas">See your name, logo, colours and font on the sample, on a phone, tablet or laptop. Or <a data-go href="/${first}/mid">open the sample as it is <i class="bi bi-box-arrow-up-right"></i></a></p>
+<p class="fas">Make it mine opens the studio with your name, logo, colours and font, on a phone, tablet or laptop. Or <a data-go href="/${first}/mid">open the sample as it is <i class="bi bi-box-arrow-up-right"></i></a></p>
 </form></div>
 <div class="w stage" aria-hidden="true"><div class="laptop"><div class="lbar"><i></i><i></i><i></i><span data-url></span></div><div class="vp" data-w="1440" data-h="900" data-hero></div></div><div class="lbase"></div>
 <div class="phone"><div class="vp" data-w="390" data-h="844" data-hero></div></div>
 <p class="hfl f1"><i class="bi bi-tag-fill"></i> Fixed price from ${mSmall}</p><p class="hfl f2"><i class="bi bi-lightning-charge-fill"></i> Starter plans live in 7 days</p><p class="hfl f3"><i class="bi bi-phone-fill"></i> Works on every phone</p></div>
-<p class="w stagecap">Live preview of the sample you picked above. Change the industry, style or level and it updates. All samples use made-up businesses; your website is designed for you and can differ.</p>
+<p class="w stagecap">Live preview of the sample you picked above. Change the industry, style, level, name, logo, colours or font and it updates. All samples use made-up businesses; your website is designed for you and can differ.</p>
 <section class="prom" aria-label="Our promise"><div class="w"><ul class="promu"><li><i class="bi bi-brush" aria-hidden="true"></i><b>Hand-crafted, no AI-template feel</b></li><li><i class="bi bi-shield-check" aria-hidden="true"></i><b>Secure by default</b></li><li><i class="bi bi-phone" aria-hidden="true"></i><b>Easy on every phone</b></li><li><i class="bi bi-tag" aria-hidden="true"></i><b>One fixed price${U.only('inr', ', GST upfront')}</b></li><li><i class="bi bi-key" aria-hidden="true"></i><b>Your domain, in your name</b></li></ul>
 <p class="promc"><a href="/compare">Developer vs AI app builder vs THV: see how we compare <i class="bi bi-arrow-right" aria-hidden="true"></i></a><a href="/guides">Free guides: Google Maps, WhatsApp, reviews <i class="bi bi-arrow-right" aria-hidden="true"></i></a></p></div></section>
 </section>
+${compare}
 ${made}
 <div class="marq" role="group" aria-label="Industries with sample websites"><div>${[...list, ...list].map((x, i) => `<span${i >= list.length ? ' aria-hidden="true"' : ''}><i class="bi ${ready[x.slug].icon}" aria-hidden="true"></i>${esc(x.name)}</span>`).join('')}</div><button type="button" class="mqp" aria-pressed="false" aria-label="Pause the moving list"><i class="bi bi-pause-fill" aria-hidden="true"></i></button></div>
 <div class="w" id="samples">${panels}</div>
