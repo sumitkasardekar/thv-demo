@@ -1,14 +1,40 @@
 {
   const root = document.documentElement;
   // design style switcher (kept for this viewer only)
+  // Every style in D.styles is a <button data-style> in the THV bar picker (build.js stylePicker).
   const btns = [...document.querySelectorAll('[data-style]')].filter(b => b.tagName === 'BUTTON');
-  const mark = () => btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.style === root.dataset.style)));
+  const stName = document.querySelector('[data-stname]'), stCur = document.querySelector('[data-stcur]'), stPop = document.querySelector('[data-stpop]');
+  const mark = () => {
+    btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.style === root.dataset.style)));
+    const on = btns.find(b => b.dataset.style === root.dataset.style);
+    if (stName && on) stName.textContent = on.textContent;
+    if (window.thvStyleFont) window.thvStyleFont(root.dataset.style);
+  };
+  window.thvStyleMark = mark;
+  const popClose = (focus) => { if (!stPop || stPop.hidden) return; stPop.hidden = true; stCur.setAttribute('aria-expanded', 'false'); if (focus) stCur.focus(); };
   btns.forEach(b => b.addEventListener('click', () => {
     root.dataset.style = b.dataset.style;
     try { localStorage.setItem('thvStyle', b.dataset.style); } catch (e) {}
-    mark();
+    mark(); popClose(true);
   }));
   mark();
+  if (stCur && stPop) {
+    const place = () => {
+      const r = stCur.getBoundingClientRect(), w = stPop.offsetWidth;
+      stPop.style.top = Math.round(r.bottom + 8) + 'px';
+      stPop.style.left = Math.round(Math.max(8, Math.min(r.left, innerWidth - w - 8))) + 'px';
+    };
+    stCur.addEventListener('click', () => {
+      if (!stPop.hidden) return popClose();
+      stPop.hidden = false; stCur.setAttribute('aria-expanded', 'true'); place();
+      (stPop.querySelector('[aria-pressed=true]') || stPop.querySelector('button')).focus();
+    });
+    addEventListener('resize', () => { if (!stPop.hidden) place(); });
+    addEventListener('scroll', () => { if (!stPop.hidden) place(); }, { passive: true });
+    document.querySelector('.tb') && document.querySelector('.tb').addEventListener('scroll', () => { if (!stPop.hidden) place(); }, { passive: true });
+    document.addEventListener('click', e => { if (!stPop.hidden && !e.target.closest('.stsw')) popClose(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !stPop.hidden) popClose(true); });
+  }
 
   // mobile menu
   const burger = document.querySelector('[data-burger]'), nav = document.querySelector('[data-nav]');
@@ -199,7 +225,7 @@ new MutationObserver(fit).observe(document.documentElement,{attributes:true,attr
   addEventListener('message', e => {
     const d = e.data;
     if (!okOrigin(e.origin) || !d || d.thv !== 1) return;
-    if (/^(classic|modern|bold)$/.test(d.style || '')) { root.dataset.style = d.style; document.querySelectorAll('.stsw [data-style]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.style === d.style))); }
+    if (d.style && [...document.querySelectorAll('.stsw [data-style]')].some(b => b.dataset.style === d.style)) { root.dataset.style = d.style; if (window.thvStyleMark) window.thvStyleMark(); }
     if ('me' in d) { store(d.me); if (window.thvApplyMe) window.thvApplyMe(); }
   });
   if (ds.brand) {
@@ -302,10 +328,9 @@ new MutationObserver(fit).observe(document.documentElement,{attributes:true,attr
     try { if (sessionStorage.getItem('thvDisc') === 'x') d.hidden = true; } catch (e) {}
     d.querySelector('[data-discx]').addEventListener('click', () => { d.hidden = true; try { sessionStorage.setItem('thvDisc', 'x'); } catch (e) {} });
   }
-  const NOTE = { classic: 'Classic: light pages, simple lines and square corners.', modern: 'Modern: rounded shapes, soft shadows and colour bands.', bold: 'Bold: dark background, large type and glowing buttons.' };
   const tip = document.createElement('div'); tip.className = 'stip'; tip.setAttribute('role', 'status'); tip.hidden = true; document.body.append(tip);
   let tt;
-  document.querySelectorAll('.stsw [data-style]').forEach(x => x.addEventListener('click', () => { tip.textContent = NOTE[x.dataset.style] || ''; tip.hidden = false; clearTimeout(tt); tt = setTimeout(() => { tip.hidden = true; }, 3200); }));
+  document.querySelectorAll('.stsw [data-style]').forEach(x => x.addEventListener('click', () => { tip.textContent = x.textContent + ': ' + (x.dataset.note || '') + '.'; tip.hidden = false; clearTimeout(tt); tt = setTimeout(() => { tip.hidden = true; }, 3200); }));
 }
 
 // Enterprise photo hero: header sits see-through over the photo until the page scrolls
@@ -419,3 +444,63 @@ document.querySelectorAll('.mqp').forEach(b => b.addEventListener('click', () =>
   b.setAttribute('aria-label', on ? 'Play the moving list' : 'Pause the moving list');
   b.innerHTML = '<i class="bi bi-' + (on ? 'play' : 'pause') + '-fill" aria-hidden="true"></i>';
 }));
+
+// ---------- Animated design style (data-style=motion): scroll progress, reveal on every section, counters, stat strip ----------
+// Runs only while the motion style is on; everything is skipped when the visitor prefers reduced motion.
+(function(){
+  const root = document.documentElement, reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  let on = false, io = null, bar = null, strip = null, onScroll = null;
+  const main = document.querySelector('main');
+  const numRx = /^(\D{0,2})([\d,]+(?:\.\d+)?)(.*)$/;
+  function count(el) {
+    if (el.dataset.mvc || el.matches('[data-n]') || el.querySelector('[data-n]')) return; el.dataset.mvc = '1';
+    const t0txt = el.textContent, m = t0txt.trim().match(numRx);
+    if (!m) return;
+    const raw = m[2].replace(/,/g, ''), end = parseFloat(raw), dec = (raw.split('.')[1] || '').length, comma = m[2].includes(',');
+    if (!isFinite(end) || end === 0) return;
+    const start = /^(19|20)\d\d$/.test(raw) ? end - 30 : 0, t0 = performance.now(), dur = 1400;
+    const fmt = v => { const s = v.toFixed(dec); return comma ? Number(s).toLocaleString('en-IN', { minimumFractionDigits: dec, maximumFractionDigits: dec }) : s; };
+    const tick = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = m[1] + fmt(start + (end - start) * e) + m[3]; if (k < 1 && on) requestAnimationFrame(tick); else el.textContent = t0txt; };
+    requestAnimationFrame(tick);
+  }
+  function start() {
+    if (on || reduce.matches || !main) return; on = true;
+    bar = document.createElement('div'); bar.className = 'mvbar'; bar.setAttribute('aria-hidden', 'true'); document.body.append(bar);
+    onScroll = () => { const h = document.documentElement; bar.style.setProperty('--mvp', String(Math.min(1, scrollY / Math.max(1, h.scrollHeight - innerHeight)))); };
+    addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    // stat strip after the hero: hero stats, or the first service names
+    const hero = main.querySelector('.hero'), stats = [...document.querySelectorAll('.hero .stats>div')];
+    const items = stats.length ? stats.map(d => { const b = d.querySelector('b'), sp = d.querySelector('span'); return [b ? b.textContent : '', sp ? sp.textContent : '']; })
+      : [...main.querySelectorAll('.card h3, .mcard b, .mcard h3, .phcard h3, .ctit h3, .spc h3')].slice(0, 6).map(h => ['', h.textContent]);
+    if (hero && items.length) {
+      strip = document.createElement('div'); strip.className = 'mvstrip'; strip.setAttribute('aria-hidden', 'true');
+      const one = items.map(([b, t]) => '<span>' + (b ? '<b></b>' : '') + '<em></em></span>').join('');
+      strip.innerHTML = '<div class="mvt">' + one + one + '</div><button type="button" class="mqp" aria-label="Pause moving strip" tabindex="-1"><i class="bi bi-pause-fill"></i></button>';
+      strip.querySelectorAll('.mvt>span').forEach((s, i) => { const [b, t] = items[i % items.length]; if (s.querySelector('b')) s.querySelector('b').textContent = b; s.querySelector('em').textContent = t; s.querySelector('em').style.fontStyle = 'normal'; });
+      const p = strip.querySelector('.mqp'); p.addEventListener('click', () => { const x = strip.classList.toggle('paused'); p.innerHTML = '<i class="bi bi-' + (x ? 'play' : 'pause') + '-fill"></i>'; });
+      hero.after(strip);
+    }
+    // reveal every section and card that has no reveal of its own; count numbers up as they come into view
+    const els = [...main.querySelectorAll(':scope>section:not(.hero), :scope>div:not(.hero):not(.mvstrip), .sh, .card, .phcard, .ctit, .more-c, .phabout>*, .faq>details, .steps>li, .galg figure')].filter(e => !e.classList.contains('rv') && !e.closest('.hero'));
+    els.forEach((e, i) => { e.classList.add('mvr'); if (!e.style.getPropertyValue('--d')) e.style.setProperty('--d', (i % 4) * 70 + 'ms'); });
+    const nums = [...document.querySelectorAll('.stats b, .bstats b, .phfloat b')];
+    if ('IntersectionObserver' in window) {
+      io = new IntersectionObserver(es => es.forEach(x => { if (!x.isIntersecting) return; const t = x.target; io.unobserve(t); if (t.classList.contains('mvr')) t.classList.add('in'); else count(t); }), { threshold: .12 });
+      els.forEach(e => { if (e.getBoundingClientRect().top < innerHeight) e.classList.add('in'); else io.observe(e); });
+      nums.forEach(n => io.observe(n));
+    } else els.forEach(e => e.classList.add('in'));
+    document.querySelectorAll('.rv').forEach(e => { if (e.getBoundingClientRect().top < innerHeight) e.classList.add('in'); });
+  }
+  function stop() {
+    if (!on) return; on = false;
+    if (io) io.disconnect(); io = null;
+    if (onScroll) removeEventListener('scroll', onScroll);
+    if (bar) bar.remove(); if (strip) strip.remove(); bar = strip = null;
+    document.querySelectorAll('.mvr').forEach(e => e.classList.remove('mvr', 'in'));
+    document.querySelectorAll('[data-mvc]').forEach(e => delete e.dataset.mvc);
+  }
+  const sync = () => (root.dataset.style === 'motion' && !reduce.matches) ? start() : stop();
+  sync();
+  new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-style'] });
+  if (reduce.addEventListener) reduce.addEventListener('change', sync);
+})();
