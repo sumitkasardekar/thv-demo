@@ -111,8 +111,9 @@ ${U.taxBox(esc, undefined, UW)}
     return `<li class="iad"><span class="iaic" aria-hidden="true"><i class="bi ${ic}"></i></span><div><h4>${esc(T[0])}</h4><p>${esc(T[1])}</p>${note ? `<p class="inote"><i class="bi bi-info-circle"></i> ${noteHtml}</p>` : ''}${o.min && P[o.min] ? `<p class="ineed">${esc(L.addons.min(P[o.min].name))}</p>` : ''}</div><p class="iap">${esc(addonPrice(a))}</p></li>`;
   };
   const seen = new Set();
-  const grouped = D.addonGroups.map(([g, keys]) => { keys.forEach(k => seen.add(k)); return [t(L.addons.groups, g, g), keys.filter(k => AD[k]).map(k => AD[k])]; });
-  const rest = D.addons.filter(a => !seen.has(a[0]));
+  const grouped = D.addonGroups.map(([g, keys]) => { keys.forEach(k => seen.add(k)); return [t(L.addons.groups, g, g), keys.filter(k => AD[k] && !(AD[k][6] || {}).proposed).map(k => AD[k])]; });
+  // Add-ons with a proposed price (data.js `proposed: 1`) are left out of translated pages until the price is approved.
+  const rest = D.addons.filter(a => !seen.has(a[0]) && !(a[6] || {}).proposed);
   if (rest.length) grouped.push(['+', rest]);
   const addons = `<section class="iadds" id="addons"><div class="w"><h2>${esc(L.addons.h)}</h2><p class="lead">${tx(L.addons.lead)}</p><div class="iagrid">${grouped.map(([g, arr]) => `<div class="iag"><h3>${esc(g)}</h3><ul>${arr.map(addonRow).join('')}</ul></div>`).join('')}</div></div></section>`;
 

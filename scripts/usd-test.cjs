@@ -59,6 +59,17 @@ const SC = U.styleConfig();
 ok(SC.approved === !!D.styleTiers.approved && SC.styles.elegant.tier === 'premium' && SC.tiers.signature.usd.growth === U.styleUsd('signature', 'growth') && SC.kits.schoolkit === 'essential', 'email config: styles, tiers in both currencies, bundle plans');
 ok(U.serverConfig().includes('export const STYLES = ') && U.serverConfig().includes('"approved":' + !!D.styleTiers.approved), 'usd-config.js carries the styles and the approved switch');
 
+// New add-ons with a proposed price (data.js `proposed: 1`, 31 Dec 2026): in the USD table marked not yet approved,
+// and listed for the quote API in usd-config.js.
+const PA = U.proposedAddons();
+ok(['festival', 'greviews', 'catalogue', 'waorder', 'care', 'langpack'].every(k => PA[k]), 'proposed add-ons: festival, Google reviews, catalogue, WhatsApp order, care plan, language pack');
+ok(Object.keys(PA).every(k => T.some(r => r.key === 'addon.' + k && /not yet approved/.test(r.unit))), 'proposed add-ons are in the USD table, marked not yet approved');
+ok(U.serverConfig().includes('export const ADDONS = ') && U.serverConfig().includes('"festival":"Festival and offer banner kit"'), 'usd-config.js lists the proposed add-ons');
+ok(D.addonGroups.flatMap(g => g[1]).filter(k => PA[k]).length === Object.keys(PA).length, 'every proposed add-on is in an add-on group');
+// The switch shows an India flag and a US flag (inline SVG, hidden from screen readers) next to the labels.
+const swH = U.sw();
+ok((swH.match(/<svg class="flg"[^>]*aria-hidden="true"/g) || []).length === 2 && swH.includes('</svg>₹ INR') && swH.includes('</svg>$ USD'), 'switch: two decorative SVG flags before ₹ INR and $ USD');
+
 // The browser script and the email settings.
 const js = U.clientJs();
 ok(/Asia\\\/\(Kolkata\|Calcutta\)/.test(js) && js.includes("get('cur')") && js.includes('thvCur') && js.includes(JSON.stringify(D.usd.taxNote)), 'cur.js: ?cur=, saved choice, India time zone and the tax note');
