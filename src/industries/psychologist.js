@@ -38,10 +38,10 @@ module.exports = {
   ["They helped our family talk to each other again after a difficult year.", "Parent, Thrissur"]
  ],
  faqs: [
+  ["What if I need help urgently?", "We are not an emergency service. If you or someone else is in danger, call 112, go to the nearest hospital, or call Tele MANAS on 14416, which is free and open all day and night."],
   ["Is what I say kept private?", "Yes. What you share stays between you and your psychologist. The only exception is if someone's safety is at serious risk, and we explain this in the first session."],
   ["How many sessions will I need?", "It is different for everyone. Some people come for a few sessions, others for longer. We review together and you decide."],
-  ["Do you prescribe medicines?", "No. Psychologists and counsellors do not prescribe medicine. If medicine may help, we suggest seeing a psychiatrist and can share names."],
-  ["What if I need help urgently?", "We are not an emergency service. If you or someone else is in danger, call 112, go to the nearest hospital, or call Tele MANAS on 14416, which is free and open all day and night."]
+  ["Do you prescribe medicines?", "No. Psychologists and counsellors do not prescribe medicine. If medicine may help, we suggest seeing a psychiatrist and can share names."]
  ],
  extraTitle: "Sessions & fees", extraPage: "fees",
  jobs: [
