@@ -102,7 +102,9 @@ module.exports = ctx => {
     studyabroad: ['crmlite', 'waauto', 'bot', 'gbp', 'reviews'], pharmacy: ['wa', 'waauto', 'pay', 'gbp', 'reviews'], grocery: ['wa', 'shop', 'pay', 'waauto', 'gbp']
   };
   ADD_GROUP['Online shops'] = ['shop', 'pay', 'wa', 'waauto', 'reviews'];
-  Object.assign(ADD_SLUG, { shopsarees: ['shop', 'pay', 'wa', 'lang', 'reviews'], shopspices: ['shop', 'pay', 'wa', 'waauto', 'bill'], shophandicraft: ['shop', 'pay', 'wa', 'lang', 'seo'], shopkids: ['shop', 'pay', 'wa', 'waauto', 'reviews'] });
+  Object.assign(ADD_SLUG, { shopsarees: ['shop', 'pay', 'wa', 'lang', 'reviews'], shopspices: ['shop', 'pay', 'wa', 'waauto', 'bill'], shophandicraft: ['shop', 'pay', 'wa', 'lang', 'seo'], shopkids: ['shop', 'pay', 'wa', 'waauto', 'reviews'],
+    shopbeauty: ['shop', 'pay', 'wa', 'reviews', 'seo'], shopgadgets: ['shop', 'pay', 'wa', 'waauto', 'reviews'], shophome: ['shop', 'pay', 'wa', 'lang', 'reviews'],
+    shopjewellery: ['shop', 'pay', 'wa', 'lang', 'reviews'], shopbooks: ['shop', 'pay', 'wa', 'seo', 'reviews'], shoppet: ['shop', 'pay', 'wa', 'waauto', 'reviews'], shopfashion: ['shop', 'pay', 'wa', 'lang', 'reviews'] });
   // Why each add-on helps, written for the people who visit that kind of business.
   const WHY = {
     pay: w => `Let ${w} pay advances, fees or orders by UPI or card on your website.`,

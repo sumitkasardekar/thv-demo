@@ -11,6 +11,8 @@ module.exports = ({ D, esc, waLink, scene, sec, head2, cards }) => {
   const grp = I => meta(I.slug).group;
   // Groups added in Dec 2026 borrow a family's layout but not its wording (no "Practice areas" or "members" for them).
   const BORROWED = new Set(['Technology & Startups', 'Creators & Personal Brands', 'Media & Entertainment', 'Travel & Tourism', 'Agriculture', 'Automotive']);
+  // Only memberships say "members": gyms, yoga, martial arts, dance and similar.
+  const MEMBERS = /gym|yoga|martial|dance|fitness|club|sports|swim|kidsactivity/;
   const native = (I, f) => FAM[grp(I)] === f && !BORROWED.has(grp(I));
   const statStrip = I => `<div class="astrip"><div class="wrap">${I.stats.slice(0, 3).map(([n, l]) => `<span><b>${esc(n)}</b> ${esc(l.toLowerCase())}</span>`).join('')}</div></div>`;
   const varOf = I => (I.look && I.look.v !== undefined) ? I.look.v : meta(I.slug)._v;
@@ -146,7 +148,7 @@ ${lv !== 'basic' ? stats(I) : ''}</div>${scene(I, lv)}</div></section>`;
       return `<figure class="card quote ${rv(i)}"><blockquote>“${esc(q)}”</blockquote><figcaption>${esc(w)}</figcaption></figure>`;
     };
     const wrapCls = car ? 'carousel' : ({ menu: 'qstack', studio: 'qstack', editorial: 'qcols', estate: 'qcols', industrial: 'qcols' }[f] || 'grid');
-    const head = f === 'menu' || f === 'studio' ? `<div class="sh rv center"><h2>What guests say</h2></div>`.replace('guests', f === 'studio' ? (native(I, 'studio') ? 'members' : 'clients') : grp(I) !== 'Food & Hospitality' ? 'customers' : 'guests') : head2('What customers say');
+    const head = f === 'menu' || f === 'studio' ? `<div class="sh rv center"><h2>What guests say</h2></div>`.replace('guests', f === 'studio' ? (native(I, 'studio') && MEMBERS.test(I.slug) ? 'members' : 'clients') : grp(I) !== 'Food & Hospitality' ? 'customers' : 'guests') : head2('What customers say');
     return sec(f === 'studio' ? 'dark' : '', head + `<div class="${wrapCls}" ${car ? 'data-car' : ''}>${I.reviews.map(item).join('')}</div>${car ? '<div class="carbtn"><button type="button" data-prev aria-label="Previous review"><i class="bi bi-arrow-left"></i></button><button type="button" data-next aria-label="Next review"><i class="bi bi-arrow-right"></i></button></div>' : ''}<p class="note">Sample reviews for this demo website.</p>`);
   };
 

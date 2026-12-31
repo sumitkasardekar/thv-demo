@@ -77,7 +77,7 @@ ${S.results.map(([t, d], i) => `<div class="qres" data-res="${i}" hidden><p clas
     const S = I.sig; if (!S || !W[S.type]) return '';
     const id = 'sg-' + I.slug;
     const inner = SPLIT[S.type] ? `<div class="sigsplit">${head(S)}${W[S.type](S, id)}</div>` : head(S, 'wide') + W[S.type](S, id);
-    return `<section class="band sig sigsec-${S.type}" id="try"><div class="wrap">${inner}${note(S)}</div></section>` + extra(I);
+    return `<section class="band sig sigsec-${S.type}" id="try"><div class="wrap">${inner}${S.type === 'gallery' && !S.note ? '' : note(S)}</div></section>` + extra(I);
   };
   return { section, decorate, MOTIFS: Object.keys(MOTIFS), DIVS: Object.keys(DIV) };
 };
