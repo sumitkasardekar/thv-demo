@@ -250,5 +250,89 @@
    "creator": "Anna.Massini",
    "page": "https://commons.wikimedia.org/wiki/File:Effetto_acqua_su_vetro_ad_autolavaggio.jpg"
   }
+ ],
+ "foodtruck": [
+  {
+   "alt": "Camiòn de comida MG 4548",
+   "desc": "A brightly painted food truck parked by the road in the evening",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Rjcastillo",
+   "page": "https://commons.wikimedia.org/wiki/File:Cami%C3%B2n_de_comida_MG_4548.jpg"
+  },
+  {
+   "alt": "Dedo's Food Truck (19395967668)",
+   "desc": "Fries and a grilled wrap in a paper tray",
+   "source": "wikimedia",
+   "license": "CC BY-SA 2.0",
+   "creator": "Mack Male from Edmonton, AB, Canada",
+   "page": "https://commons.wikimedia.org/wiki/File:Dedo%27s_Food_Truck_(19395967668).jpg"
+  },
+  {
+   "alt": "Dedo's Food Truck (19397362299)",
+   "desc": "A takeaway tray of salad and grilled bites held in hand",
+   "source": "wikimedia",
+   "license": "CC BY-SA 2.0",
+   "creator": "Mack Male from Edmonton, AB, Canada",
+   "page": "https://commons.wikimedia.org/wiki/File:Dedo%27s_Food_Truck_(19397362299).jpg"
+  },
+  {
+   "alt": "A fast",
+   "desc": "A food truck with pictures of noodles and dumplings on its side",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "GATETE Pacifique",
+   "page": "https://commons.wikimedia.org/wiki/File:A_fast.jpg"
+  },
+  {
+   "alt": "Austin Texas food truck 2",
+   "desc": "A food truck lit up at night",
+   "source": "wikimedia",
+   "license": "cc0",
+   "creator": "Kurtkaiser",
+   "page": "https://commons.wikimedia.org/wiki/File:Austin_Texas_food_truck_2.jpg"
+  }
+ ],
+ "cosmetics": [
+  {
+   "alt": "Perfumes at Grand Bazaar, Istanbul",
+   "desc": "Glass attar and perfume oil bottles on a lit counter",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Slyronit",
+   "page": "https://commons.wikimedia.org/wiki/File:Perfumes_at_Grand_Bazaar,_Istanbul.jpg"
+  },
+  {
+   "alt": "Parfumerie",
+   "desc": "Shelves of perfume bottles in a fragrance shop",
+   "source": "wikimedia",
+   "license": "CC BY 2.0",
+   "creator": "ilonatermors",
+   "page": "https://commons.wikimedia.org/wiki/File:Parfumerie.jpg"
+  },
+  {
+   "alt": "Perfume bottles at a store in Ooty",
+   "desc": "Shelves of perfume and attar bottles in a store",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Krishna Chaitanya Velaga",
+   "page": "https://commons.wikimedia.org/wiki/File:Perfume_bottles_at_a_store_in_Ooty.jpg"
+  },
+  {
+   "alt": "Souq in the Medina of Tunis 01",
+   "desc": "Rows of perfume oil bottles at a market stall",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Kritzolina",
+   "page": "https://commons.wikimedia.org/wiki/File:Souq_in_the_Medina_of_Tunis_01.jpg"
+  },
+  {
+   "alt": "Perfume 02",
+   "desc": "Shelves of body sprays and beauty products",
+   "source": "wikimedia",
+   "license": "CC BY-SA 4.0",
+   "creator": "Anasskoko",
+   "page": "https://commons.wikimedia.org/wiki/File:Perfume_02.jpg"
+  }
  ]
 }
