@@ -431,13 +431,13 @@ ${U.script}${homeScript}</body></html>`;
   // Design styles and their price tier (data.js styles / styleTiers). The level (pages and features) is the same in every
   // style; a premium or animated style adds the tier's design charge for the chosen plan. While styleTiers.approved is
   // false no amount is shown or added anywhere: the style and tier are shown and the charge is "confirmed in your quotation".
-  const ST = D.styleTiers, STON = !!ST.approved, TIERS = Object.keys(ST).filter(k => k !== 'approved');
+  const ST = D.styleTiers, STON = !!ST.approved, PTIERS = Object.keys(ST).filter(k => k !== 'approved');
   const SBY = Object.fromEntries(D.styles.map(s => [s.key, s]));
   const styleX = (t, pk) => (ST[t].extra || {})[pk] || 0;
   const styleU = (t, pk) => styleX(t, pk) ? ux(styleX(t, pk), 'style.' + t + '.' + pk) : 0;
-  const styleOpts = TIERS.map(t => `<optgroup label="${esc(ST[t].name)}${t === 'standard' ? ' (included)' : ''}">${D.styles.filter(s => s.tier === t).map(s => `<option value="${s.key}">${esc(s.name)} (${esc(s.note)})</option>`).join('')}</optgroup>`).join('');
+  const styleOpts = PTIERS.map(t => `<optgroup label="${esc(ST[t].name)}${t === 'standard' ? ' (included)' : ''}">${D.styles.filter(s => s.tier === t).map(s => `<option value="${s.key}">${esc(s.name)} (${esc(s.note)})</option>`).join('')}</optgroup>`).join('');
   const SJS = JSON.stringify({ on: STON, s: Object.fromEntries(D.styles.map(s => [s.key, { n: s.name, t: s.tier }])),
-    t: Object.fromEntries(TIERS.map(t => [t, { n: ST[t].name, b: ST[t].blurb, x: Object.fromEntries(D.plans.map(p => [p.key, styleX(t, p.key)])), u: Object.fromEntries(D.plans.map(p => [p.key, styleU(t, p.key)])) }])) });
+    t: Object.fromEntries(PTIERS.map(t => [t, { n: ST[t].name, b: ST[t].blurb, x: Object.fromEntries(D.plans.map(p => [p.key, styleX(t, p.key)])), u: Object.fromEntries(D.plans.map(p => [p.key, styleU(t, p.key)])) }])) });
   const styleCard = t => {
     const T = ST[t], paid = t !== 'standard', sm = Math.min(...small.map(p => styleX(t, p.key)).filter(Boolean));
     const amounts = !paid ? `<p class="bdp"><span>Design charge</span><b>Included</b></p><p>In every plan price</p>`
@@ -449,7 +449,7 @@ ${U.script}${homeScript}</body></html>`;
   };
   const stylesHtml = `<section class="pps" id="styles" aria-labelledby="styles-h"><div class="w">
 <div class="ppsh"><div><h2 id="styles-h">Design styles and price</h2><p>Every plan comes in any design style. The pages and features stay the same; only the look changes. A premium or animated style takes more design time, so it adds a design charge to the plan price.${STON ? '' : ' The exact charge for your plan is confirmed in your written quotation.'}</p></div>${STON ? U.sw() : ''}</div>
-<div class="bdgrid">${TIERS.map(styleCard).join('')}</div>
+<div class="bdgrid">${PTIERS.map(styleCard).join('')}</div>
 <p class="ppn">Tap a style name to see it on a sample website. Choose your style in the quote below.</p>
 </div></section>`;
 
