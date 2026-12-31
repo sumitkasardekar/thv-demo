@@ -3,6 +3,7 @@
 module.exports = ({ D, esc, waLink, scene, sec, head2, cards }) => {
   const FAM = { 'Retail': 'shop', 'Healthcare': 'care', 'Food & Hospitality': 'menu', 'Property': 'estate', 'Professional': 'editorial', 'Education': 'campus', 'Lifestyle': 'studio', 'Industry & B2B': 'industrial', 'Services': 'service' };
   FAM['Online shops'] = 'shop'; // online-shop template, see src/shop.js
+  Object.assign(FAM, { 'Technology & Startups': 'editorial', 'Creators & Personal Brands': 'studio', 'Media & Entertainment': 'studio', 'Travel & Tourism': 'menu', 'Agriculture': 'industrial', 'Automotive': 'shop' }); // new categories, 31 Dec 2026
   const pos = {};
   D.industries.forEach(x => { pos[x.group] = (pos[x.group] || 0); x._v = pos[x.group]++ % 2; });
   const meta = slug => D.industries.find(x => x.slug === slug) || { group: 'Services', _v: 0 };

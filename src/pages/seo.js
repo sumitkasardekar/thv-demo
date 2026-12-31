@@ -54,6 +54,17 @@ module.exports = ctx => {
     logistics: ['essential', 'growth'], security: ['essential', 'growth'], autodealer: ['starterpro', 'essential']
   };
   PLAN_GROUP['Online shops'] = ['starterpro', 'essential'];
+  // New categories (owner feedback, 31 Dec 2026).
+  Object.assign(WHO, { 'Technology & Startups': 'users and buyers', 'Creators & Personal Brands': 'fans, clients and brands', 'Media & Entertainment': 'viewers and clients', 'Travel & Tourism': 'travellers', 'Agriculture': 'buyers and farmers', 'Automotive': 'drivers and buyers' });
+  Object.assign(GROUP_LINE, {
+    'Technology & Startups': 'Users and investors judge a product by its website first. A clear site explains what you make, shows it working and turns visitors into sign-ups or demo requests.',
+    'Creators & Personal Brands': 'Brands, clients and fans search your name before they reach out. Your own website shows your work, your story and how to book or collaborate, in one place you own.',
+    'Media & Entertainment': 'Clients and audiences want to see your work, dates and how to book. A website puts your showreel, events and enquiry form a tap away.',
+    'Travel & Tourism': 'Travellers compare trips, prices and reviews before they book. A website shows your packages clearly and takes enquiries on WhatsApp.',
+    'Agriculture': 'Buyers, dealers and farmers look for products, prices and contact details online. A simple website lists what you grow or sell and brings enquiries straight to you.',
+    'Automotive': 'Buyers check models, prices, offers and service slots online first. A website shows your range and books test drives and services in a tap.'
+  });
+  Object.assign(PLAN_GROUP, { 'Technology & Startups': ['essential', 'growth'], 'Creators & Personal Brands': ['starterplus', 'starterpro'], 'Media & Entertainment': ['starterpro', 'essential'], 'Travel & Tourism': ['starterpro', 'essential'], 'Agriculture': ['starterplus', 'starterpro'], 'Automotive': ['starterpro', 'essential'] });
   // Relevant ready-made kit per industry.
   const KIT = {
     clinic: 'clinickit', dental: 'clinickit', diagnostics: 'clinickit', physio: 'clinickit', ayurveda: 'clinickit', skinclinic: 'clinickit', petcare: 'clinickit', homecare: 'clinickit', ivf: 'clinickit', eyehospital: 'clinickit',
