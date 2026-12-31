@@ -54,16 +54,19 @@ module.exports = {
     { key: 'motion', name: 'Animated', note: 'Moving hero, scroll effects and motion', tier: 'signature', icon: 'bi-magic' },
     { key: 'tech', name: 'Tech', note: 'Dark glass, glow and gradients', tier: 'signature', icon: 'bi-cpu' }
   ],
-  // Design charge per tier, in rupees plus GST, added once to the plan price. PROPOSED, NOT YET APPROVED BY THE OWNER:
+  // Design charge per tier, in rupees plus GST, added once to the plan price. PROPOSED, NOT YET APPROVED BY THE OWNER.
+  // Market check (31 Dec 2026): custom design adds 30 to 50% over a template; an animated site costs about Rs 25,000 to
+  // Rs 75,000 with a freelancer and Rs 60,000 to Rs 2,50,000+ with an agency. These charges keep THV at roughly half the
+  // usual custom-design markup, so plan + style stays below a freelancer's custom price and far below an agency's.
   // keep `approved: false` until Sumit says yes to these amounts; while false, the finders show the style but say
   // "design charge confirmed in your quotation" instead of an amount, and the quote builder adds no charge.
   styleTiers: {
     approved: false,
     standard: { name: 'Standard design', blurb: 'Included in the plan price.', extra: {} },
     premium: { name: 'Premium design', blurb: 'Custom type, finer details and more design time on every page.',
-      extra: { starter: 2000, starterplus: 2500, starterpro: 3000, essential: 5000, growth: 10000, enterprise: 15000 } },
+      extra: { starter: 1499, starterplus: 1999, starterpro: 2499, essential: 3999, growth: 7999, enterprise: 11999 } },
     signature: { name: 'Animated design', blurb: 'Motion design, moving hero and scroll effects, built and tested on every screen.',
-      extra: { starter: 4000, starterplus: 5000, starterpro: 6000, essential: 10000, growth: 20000, enterprise: 30000 } }
+      extra: { starter: 2999, starterplus: 3999, starterpro: 4999, essential: 7999, growth: 14999, enterprise: 24999 } }
   },
   // Fixed prices, in rupees, plus 18% GST. Not negotiable. `sample` is the sample level that shows the design.
   plans: [
