@@ -186,7 +186,7 @@ ${D.plans.map(p => `<div class="s-pr${p.key === recKey ? ' s-rec' : ''}" role="r
   function costOf(I) {
     const g = groupOf(I.slug), who = WHO[g] || 'customers';
     const [recKey, altKey] = recOf(I), rec = plan(recKey), alt = plan(altKey);
-    const adds = ADD_SLUG[I.slug] || ADD_GROUP[g] || [];
+    const adds = ADD_SLUG[I.slug] || ADD_GROUP[g] || ['gbp', 'reviews', 'wa'];
     const an = `${art(I.name)} ${I.name}`, PG = pagesFor(I);
     const s1 = `${cap(an)} website usually costs ${P$(rec)} plus 18% GST with our ${rec.name} plan, a one-time price for making the website.`;
     const s2 = `That covers ${lc(rec.pages)}, ${rec.rounds} round${rec.rounds > 1 ? 's' : ''} of changes and a design that works on every phone, ${readyIn(rec)}. The domain, hosting and yearly maintenance are extra.`;

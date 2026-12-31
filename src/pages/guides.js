@@ -26,7 +26,7 @@ module.exports = ctx => {
         body: `<section class="gl-hero"><div class="w"><p class="gl-bc"><a href="${base(L)}">${esc(U.index)}</a></p><p class="kick"><i class="bi ${g.icon}" aria-hidden="true"></i> ${esc(U.kick)}</p><h1>${esc(g.title)}</h1><p class="lead">${esc(g.intro)}</p><p class="gl-time"><i class="bi bi-clock" aria-hidden="true"></i> <b>${esc(U.time)}:</b> ${esc(g.time)}</p>${langSw(g.slug)}</div></section>
 <section class="gl-sec"><div class="w gl-two"><div><h2>${esc(U.steps)}</h2><ol class="gl-steps">${g.steps.map(([n, t]) => `<li><h3>${esc(n)}</h3><p>${esc(t)}</p></li>`).join('')}</ol></div>
 <aside class="gl-side"><div class="gl-box ok"><h2><i class="bi bi-lightbulb" aria-hidden="true"></i> ${esc(U.tips)}</h2><ul>${g.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div><div class="gl-box no"><h2><i class="bi bi-exclamation-triangle" aria-hidden="true"></i> ${esc(U.donts)}</h2><ul>${g.donts.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div><p class="small">${esc(U.note)}</p></aside></div>
-<div class="w">${help(g)}<h2 class="gl-more">${esc(U.other)}</h2><div class="gl-grid">${G.guides.filter(x => x !== g).map(card).join('')}</div></div></section>` }) });
+<div class="w">${help(g)}<h2 class="gl-more">${esc(U.other)}</h2><div class="gl-grid">${G.guides.filter(x => x !== g).map(x => card(x)).join('')}</div></div></section>` }) });
     }
   }
   return out;

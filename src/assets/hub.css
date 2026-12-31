@@ -673,7 +673,7 @@ html[data-theme=dark] :is(.pg,.kick2,.need,.adgh,.grow .gs,.bdlab,.s-eyb,.iad .i
 html[data-theme=dark] :is(.kworth,.kworth b,.bdsave,.ad .free,.ad.isfree .ap,.ad .inkit,.sv-free,.feat i,.ok,.pcfeat i,.fndr li i,.howpay2 i){color:#7ddca6!important}
 html[data-theme=dark] .m-b{color:#14213a}
 /* guide tips box: body text, not green */
-.gl-box.ok,.gl-box.no{color:var(--ink)}
+.gl-box.ok,.gl-box.no{color:var(--ink);font-size:16px}
 /* ---------- Not generated: hero line, "What you get", side by side, "How we build" (home and language pages) ---------- */
 .intro .ig p.hline{color:inherit;font-weight:700;font-size:clamp(18px,1.8vw,21px);max-width:46ch}
 .made,.mhow{padding:clamp(40px,5vw,64px) 0;background:var(--soft);border-block:1px solid var(--line)}

@@ -166,3 +166,17 @@ html[data-style=bold] .qres h3{color:var(--a)}
 @media (max-width:600px){.sig-photos .ggrid{grid-auto-rows:190px}}
 @media (min-width:1101px){.ebar.q4{grid-template-columns:1.3fr .9fr 1fr 1fr auto}}
 @media (min-width:601px) and (max-width:1100px){.ebar.q4{grid-template-columns:1fr 1fr}.ebar.q4 .btn{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){.tline li{opacity:1;transform:none}}
+
+/* side-by-side compare tables stack on phones: one card per row, each option labelled, instead of a squeezed table that scrolls sideways */
+@media (max-width:600px){
+.sig-cmp thead{display:none}
+.sig-cmp table,.sig-cmp tbody,.sig-cmp tr,.sig-cmp th,.sig-cmp td{display:block}
+.sig-cmp tr{border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:4px 14px 6px;margin-bottom:10px}
+.sig-cmp tbody th{border:0;padding:10px 0 4px;font:700 15px var(--hf),sans-serif;color:var(--fg)}
+.sig-cmp td{display:flex;justify-content:space-between;align-items:center;gap:14px;border:0;border-top:1px solid var(--line);padding:8px 0;text-align:right}
+.sig-cmp td::before{content:attr(data-l);font-size:13px;font-weight:600;color:var(--mut);text-align:left}
+.sig-cmp td.hot{background:none}
+.sig-cmp td.hot::before{color:var(--p)}
+.cmpwrap{overflow:visible}
+}

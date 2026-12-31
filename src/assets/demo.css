@@ -92,8 +92,8 @@ input,select,textarea{font:16px Inter,sans-serif;padding:11px 12px;border:1px so
 /* sections */
 .sh{max-width:680px;margin-bottom:36px}
 .sh p{color:var(--mut)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:18px}
-.grid.three{grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:18px}
+.grid.three{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:var(--sh);transition:border-color .2s,transform .2s}
 .lv-basic .card{box-shadow:none}
 .card>i{font-size:24px;color:var(--p);display:block;margin-bottom:14px}
@@ -111,6 +111,13 @@ html[data-style=bold] .card>i{color:var(--a)}
 .steps p{color:var(--mut)}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,64px);align-items:start}
 .faq{max-width:820px;display:grid;gap:10px}
+/* Common questions: heading and an "ask us" note beside the questions on wide screens (no empty half page) */
+.faqw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr);gap:clamp(24px,5vw,72px);align-items:start}
+.faqw>.sh{margin-bottom:0;position:sticky;top:96px}
+.faqw>.sh .btn{margin-top:6px}
+.faqw .faq{max-width:none}
+.faq.mid{margin-inline:auto}
+@media (max-width:860px){.faqw{grid-template-columns:1fr;gap:0}.faqw>.sh{position:static;margin-bottom:28px}}
 details{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:0 20px}
 summary{cursor:pointer;font-weight:600;padding:18px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
 summary::after{content:"+";font-size:22px;line-height:1;color:var(--p)}

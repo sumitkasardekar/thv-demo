@@ -56,7 +56,7 @@ html[data-style=bold] .mapart .m0{fill:#1a212c}html[data-style=bold] .mapart .m2
 .lg.s1 b{background:var(--a);border-radius:8px}.lg.s2 b{background:var(--ink);border-radius:4px 14px}.lg.s3 b{background:color-mix(in srgb,var(--p) 60%,var(--a))}
 html[data-style=bold] .lg.s2 b{background:#3a4556}
 .logos .note{margin:0;padding-bottom:10px;text-align:center}
-@media (prefers-reduced-motion:reduce){.lgmarq div{flex-wrap:wrap;justify-content:center;width:auto;padding:0 16px;gap:10px}.lgmarq [aria-hidden=true]{display:none}}
+@media (prefers-reduced-motion:reduce){.lgmarq div{flex-wrap:wrap;justify-content:center;width:auto;padding:0 16px;gap:10px}.lgmarq .lg[aria-hidden=true]{display:none}}
 
 /* ---------- Enterprise: catalogue with filters ---------- */
 .ctf{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:10px}
