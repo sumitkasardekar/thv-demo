@@ -1108,3 +1108,5 @@ a.hxr:hover{border-color:var(--tx);transform:translateY(-1px)}
 @media (prefers-reduced-motion:reduce){.hxr,a.hxr:hover{transition:none;transform:none}}
 .hxl{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .hxr .hxt{font-size:16px;line-height:1.3;margin-bottom:2px}
+/* Home hero: the finder is tall, so the text starts at the top beside it and stays in view while the finder scrolls (no empty band above or below the heading). */
+@media (min-width:1000px){.intro{overflow:clip}.intro .ig{align-items:start}.intro .ig>div:first-child{position:sticky;top:clamp(96px,12vh,140px);padding-top:8px}}
