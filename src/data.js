@@ -75,7 +75,7 @@ module.exports = {
       features: ['A design from our sample library in your colours', 'Works on every phone', 'WhatsApp, call and enquiry buttons', 'Google Maps and opening hours', 'You send the text and photos, we set them up', '1 round of changes'] },
     { key: 'starterplus', group: 'small', name: 'Starter Plus', price: 7499, pages: 'Up to 8 pages', days: '7 working days', rounds: 2, sample: 'basic', host: 2499, amc: 4999, tag: 'Recommended',
       best: 'Restaurants, clinics, boutiques and local services',
-      features: ['Everything in Starter', 'Any of the 3 design styles', 'Menu, price list or gallery page', 'We write the text for your home page', 'Basic Google search setup', '2 rounds of changes'] },
+      features: ['Everything in Starter', 'Any of the 6 standard design styles', 'Menu, price list or gallery page', 'We write the text for your home page', 'Basic Google search setup', '2 rounds of changes'] },
     { key: 'starterpro', group: 'small', name: 'Starter Pro', price: 9999, pages: 'Up to 12 pages', days: '10 working days', rounds: 3, sample: 'basic', host: 2499, amc: 4999,
       best: 'Small businesses with more services or 2 branches',
       features: ['Everything in Starter Plus', 'We write the text for every page', 'Scroll animation', 'Offers, FAQ and reviews sections', 'Google Analytics set up', '3 rounds of changes'] },
