@@ -44,6 +44,21 @@ const AD = Object.fromEntries(D.addons.map(a => [a[0], a]));
 const au = (k, pl) => AD[k][4] === 'plan' ? U.price(P[pl][k], `plan.${pl}.${k}`) : U.price(AD[k][4], 'addon.' + k);
 for (const k of D.kits) { const worth = plan(k.plan) + k.adds.reduce((t, a) => t + au(a, k.plan), 0), price = U.price(k.price, 'kit.' + k.key); ok(price < worth, `${k.name}: $${price} is less than $${worth} bought separately`); }
 
+// Design charges per style tier and plan (data.js styleTiers): keys style.<tier>.<plan>, in the table and the email config.
+const tiers = U.styleTiers().map(([t]) => t);
+ok(tiers.includes('standard') && tiers.includes('premium') && tiers.includes('signature') && !tiers.includes('approved'), 'style tiers: standard, premium, signature');
+ok(D.styles.every(s => tiers.includes(s.tier)), 'every design style points to a tier');
+const sRows = T.filter(r => r.group === 'Design');
+eq(sRows.length, tiers.reduce((n, t) => n + D.plans.filter(p => U.styleExtra(t, p.key)).length, 0), 'one Design row per tier and plan with a charge');
+ok(sRows.every(r => /^style\.(premium|signature)\.[a-z]+$/.test(r.key) && r.usd === U.price(r.inr, r.key)), 'design rows use style.<tier>.<plan> keys and the normal rounding');
+eq(U.styleExtra('standard', 'growth'), 0, 'standard design adds nothing');
+eq(U.styleUsd('premium', 'growth'), U.price(D.styleTiers.premium.extra.growth, 'style.premium.growth'), 'styleUsd matches the table');
+ok(U.styleUsd('premium', 'growth', Object.assign({}, D.usd, { overrides: { 'style.premium.growth': 300 } })) === 300, 'a style override in data.js wins');
+for (const p of D.plans) ok(U.styleExtra('premium', p.key) < U.styleExtra('signature', p.key), `${p.name}: animated design costs more than premium`);
+const SC = U.styleConfig();
+ok(SC.approved === !!D.styleTiers.approved && SC.styles.elegant.tier === 'premium' && SC.tiers.signature.usd.growth === U.styleUsd('signature', 'growth') && SC.kits.schoolkit === 'essential', 'email config: styles, tiers in both currencies, bundle plans');
+ok(U.serverConfig().includes('export const STYLES = ') && U.serverConfig().includes('"approved":' + !!D.styleTiers.approved), 'usd-config.js carries the styles and the approved switch');
+
 // The browser script and the email settings.
 const js = U.clientJs();
 ok(/Asia\\\/\(Kolkata\|Calcutta\)/.test(js) && js.includes("get('cur')") && js.includes('thvCur') && js.includes(JSON.stringify(D.usd.taxNote)), 'cur.js: ?cur=, saved choice, India time zone and the tax note');

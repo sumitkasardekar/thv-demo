@@ -144,6 +144,11 @@ function tx(esc, text, skip) {
   return alt(esc(t), esc(u) + tax('', u ? 'sp' : ''));
 }
 
+// The price tiers of the design styles, without the `approved` switch.
+const styleTiers = () => Object.entries(D.styleTiers || {}).filter(([k]) => k !== 'approved');
+// The design charge for a style tier on a plan, in rupees and in dollars (0 for the standard tier).
+const styleExtra = (tier, plan) => ((D.styleTiers[tier] || {}).extra || {})[plan] || 0;
+const styleUsd = (tier, plan, cfg = C) => styleExtra(tier, plan) ? price(styleExtra(tier, plan), 'style.' + tier + '.' + plan, cfg) : 0;
 // Every USD price, for the table in the report and `node src/usd.js`.
 function table(cfg = C) {
   const out = [];
@@ -153,6 +158,9 @@ function table(cfg = C) {
   for (const p of D.plans) for (const f of ['host', 'amc']) { const id = f + p[f]; if (seen.has(id)) continue; seen.add(id); add('Yearly', (f === 'host' ? 'Hosting and SSL' : 'Yearly maintenance') + ' (' + p.group + ' plans)', p[f], 'plan.' + p.key + '.' + f, 'a year'); }
   for (const a of D.addons) { const [k, , n, , pr, unit, o = {}] = a; if (typeof pr !== 'number') continue; add('Add-on', n, pr, 'addon.' + k, (o.from ? 'from, ' : '') + (o.setup ? 'setup' : unit)); if (o.yr) add('Add-on', n + ' yearly charge', o.yr, 'addon.' + k + '.yr', 'a year'); }
   for (const k of D.kits) add('Bundle', k.name, k.price, 'kit.' + k.key, 'one-time');
+  // Design charge per style tier and plan (data.js styleTiers): listed even while the amounts await approval, so the
+  // dollar prices are ready the day styleTiers.approved is set to true.
+  for (const [t, T] of styleTiers()) for (const p of D.plans) { const x = (T.extra || {})[p.key]; if (x) add('Design', T.name + ', ' + p.name, x, 'style.' + t + '.' + p.key, D.styleTiers.approved ? 'one-time' : 'one-time, not yet approved'); }
   const CP = crmPlans();
   for (const p of CP.PLANS) { add('CRM', 'CRM ' + p.name, p.flat, 'crm.' + p.key + '.flat', 'a month, billed yearly'); add('CRM', 'CRM ' + p.name + ' extra user', p.extra, 'crm.' + p.key + '.extra', 'a user a month, billed yearly'); add('CRM', 'CRM ' + p.name + ' setup', p.setup, 'crm.' + p.key + '.setup', p.setupFrom ? 'from, one-time' : 'one-time'); }
   CP.ADDONS.forEach((a, i) => add('CRM add-on', a[1], a[3], 'crmaddon.' + i, a[4]));
@@ -162,11 +170,18 @@ function table(cfg = C) {
 
 // The quote emails (functions/api/quote-mail.js) run on Vercel and Cloudflare without src/, so the wording they need
 // is copied into functions/api/usd-config.js by build.js.
+// STYLES lets the quote API check the design style and its charge: style key -> tier, and per tier and plan the charge
+// in rupees (inr) and dollars (usd). `approved` mirrors data.js styleTiers.approved: while false no charge is expected.
+const styleConfig = (cfg = C) => ({ approved: !!D.styleTiers.approved, styles: Object.fromEntries(D.styles.map(s => [s.key, { name: s.name, tier: s.tier }])),
+  tiers: Object.fromEntries(styleTiers().map(([t, T]) => [t, { name: T.name, inr: Object.fromEntries(D.plans.map(p => [p.key, styleExtra(t, p.key)])), usd: Object.fromEntries(D.plans.map(p => [p.key, styleUsd(t, p.key, cfg)])) }])),
+  kits: Object.fromEntries(D.kits.map(k => [k.key, k.plan])), plans: Object.fromEntries(D.plans.map(p => [p.key, p.name])) });
 const serverConfig = (cfg = C) => `// Written by src/build.js from the usd settings in src/data.js. Change it there, then run node src/build.js.
 export const USD = ${JSON.stringify({ taxNote: taxShort(cfg), taxDisclaimer: cfg.taxDisclaimer, taxDisclaimerLine: cfg.taxDisclaimerLine, gstExportReady: !!cfg.gstExportReady })};
+// Design styles and their charges (data.js styles and styleTiers), for the check in quote.js.
+export const STYLES = ${JSON.stringify(styleConfig(cfg))};
 `;
 
-module.exports = { NOTE_KEY, cfg: C, EN, words, metaNote, mk, tk, plain, usdText, unmark, usdify, tx, taxShort, taxBox, TAXURL, note, nice, raw, round, price, fmtUsd, fmtInr, m, tax, alt, only, sw, script, clientJs, table, serverConfig };
+module.exports = { styleTiers, styleExtra, styleUsd, styleConfig, NOTE_KEY, cfg: C, EN, words, metaNote, mk, tk, plain, usdText, unmark, usdify, tx, taxShort, taxBox, TAXURL, note, nice, raw, round, price, fmtUsd, fmtInr, m, tax, alt, only, sw, script, clientJs, table, serverConfig };
 
 if (require.main === module) {
   console.log(`USD at rate ${C.rate} x ${C.multiplier}`);

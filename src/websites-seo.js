@@ -120,6 +120,8 @@ ${small.map(plan).join('\n')}
 Business plans (the three sample levels):
 ${big.map(plan).join('\n')}
 
+${designStyles(D, inr)}
+
 Hosting with SSL is ${inr(small[0].host)} a year on small business plans and ${inr(big[0].host)} a year on business plans. Payment terms: 70% advance to start and 30% before the website goes live.
 
 ## How we build your website
@@ -149,6 +151,17 @@ ${langs.map(l => `- [${l.en} (${l.name})](${WWW}/websites/${l.code})`).join('\n'
 - Email: ${D.thvEmail}
 - Website: ${WWW}
 `;
+}
+
+// Design styles by price tier (data.js styles / styleTiers). Amounts only once the owner approves them.
+function designStyles(D, inr) {
+  const T = D.styleTiers, tiers = Object.keys(T).filter(k => k !== 'approved');
+  const biz = D.plans.filter(p => p.group === 'business');
+  return 'Design styles: every plan comes in any design style; the pages and features stay the same.\n' + tiers.map(t => {
+    const names = D.styles.filter(s => s.tier === t).map(s => s.name).join(', ');
+    const charge = t === 'standard' ? 'included in the plan price' : T.approved ? 'adds ' + biz.map(p => inr(T[t].extra[p.key]) + ' on ' + p.name).join(', ') + ' (plus 18% GST)' : 'design charge confirmed in your quotation';
+    return '- ' + T[t].name + ' (' + names + '): ' + charge + '.';
+  }).join('\n');
 }
 
 module.exports = { WWW, faq, faqSection, jsonld, llms, EN_FAQ };

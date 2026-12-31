@@ -1,8 +1,8 @@
 // Offline test for the quote API handler (functions/api/quote.js, used by api/quote.js on Vercel).
 // No network: Resend is replaced by a stub that records what would be sent. Run: node scripts/quote-test.mjs
-import { onRequestGet, onRequestPost, makeToken, checkToken, normPhone, normIntlPhone, cleanCurrency, MIN_AGE_MS, MAX_AGE_MS, _resetForTests, CUSTOMER_PER_DAY } from '../functions/api/quote.js';
+import { onRequestGet, onRequestPost, checkStyle, makeToken, checkToken, normPhone, normIntlPhone, cleanCurrency, MIN_AGE_MS, MAX_AGE_MS, _resetForTests, CUSTOMER_PER_DAY } from '../functions/api/quote.js';
 import { plain } from '../functions/api/quote-mail.js';
-import { USD } from '../functions/api/usd-config.js';
+import { USD, STYLES } from '../functions/api/usd-config.js';
 const toInbox = () => sent.filter(e => e.body.to.join() === 'inbox@example.test');
 const toVisitor = () => sent.filter(e => e.body.to.join() !== 'inbox@example.test');
 
@@ -127,6 +127,40 @@ ok(r.status === 200 && toInbox()[0] && !/\(USD\)/.test(toInbox()[0].body.subject
 sent.length = 0; _resetForTests();
 r = await post({ ...good(await makeToken(env, Date.now() - 10000)), items: [['Starter Plus plan', 7499, '']], totals: { sub: 7499, gst: 1350, total: 8849, year: 0 } });
 ok(toInbox()[0] && toInbox()[0].body.html.includes('GST 18%') && toInbox()[0].body.html.includes('₹8,849') && !toInbox()[0].body.html.includes(USD.taxNote), 'rupee email keeps the GST line and rupee amounts');
+// Design styles and their charge (data.js styles / styleTiers, 31 Dec 2026). Works in both states of styleTiers.approved.
+const ON = { ...STYLES, approved: true }, OFF = { ...STYLES, approved: false };
+const gi = (name, amt) => [[name, amt, '']];
+ok(checkStyle({ styleKey: 'nope' }, 'INR', [], ON) === null && checkStyle({}, 'INR', [], ON) === null, 'unknown or missing style key is ignored');
+let cs = checkStyle({ styleKey: 'classic', styleTier: 'standard', planKey: 'growth' }, 'INR', [], ON);
+ok(cs && cs.tier === 'standard' && !cs.paid && cs.expected === 0 && cs.ok, 'standard style: no design charge, nothing to check');
+const gP = STYLES.tiers.premium.inr.growth, gPu = STYLES.tiers.premium.usd.growth, eA = STYLES.tiers.signature.inr.essential;
+cs = checkStyle({ styleKey: 'elegant', styleTier: 'premium', planKey: 'growth' }, 'INR', gi('Premium design (Elegant)', gP), ON);
+ok(cs && cs.tier === 'premium' && cs.expected === gP && cs.ok, `approved: Elegant on Growth expects ₹${gP} and the form line matches`);
+cs = checkStyle({ styleKey: 'elegant', styleTier: 'premium', planKey: 'growth' }, 'USD', gi('Premium design (Elegant)', gPu), ON);
+ok(cs && cs.expected === gPu && cs.ok, `approved: the same in dollars expects $${gPu}`);
+cs = checkStyle({ styleKey: 'elegant', styleTier: 'premium', planKey: 'growth' }, 'INR', gi('Premium design (Elegant)', 1), ON);
+ok(cs && !cs.ok && /showed 1, the price list says/.test(cs.issues.join()), 'approved: a changed design charge is flagged');
+cs = checkStyle({ styleKey: 'motion', styleTier: 'standard', planKey: 'starter', kitKey: 'schoolkit' }, 'INR', gi('Animated design (Animated)', eA), ON);
+ok(cs && cs.tier === 'signature' && cs.plan === 'essential' && cs.expected === eA && cs.issues.length === 1 && /tier "standard"/.test(cs.issues[0]), 'tier comes from the list, not the form; a bundle uses its own plan (School Kit = Essential)');
+cs = checkStyle({ styleKey: 'tech', planKey: 'growth' }, 'INR', [], OFF);
+ok(cs && cs.paid && cs.expected === 0 && cs.ok, 'not approved: a premium or animated style expects no charge');
+cs = checkStyle({ styleKey: 'tech', planKey: 'growth' }, 'INR', gi('Animated design (Tech)', 20000), OFF);
+ok(cs && !cs.ok, 'not approved: a design charge sent anyway is flagged');
+const styleBody = async (extra = {}) => ({ ...good(await makeToken(env, Date.now() - 10000)), style: 'Elegant (Premium design)', styleKey: 'elegant', styleTier: 'premium', planKey: 'growth', level: 'Growth (₹34,999)',
+  items: STYLES.approved ? [['Growth plan', 34999, ''], ['Premium design (Elegant)', gP, '']] : [['Growth plan', 34999, '']], ...extra });
+sent.length = 0; _resetForTests();
+r = await post(await styleBody());
+let sa = toInbox()[0], sc = toVisitor()[0];
+ok(r.status === 200 && sa && /Design style: Elegant \(Premium design\)/.test(sa.body.text) && !/Design charge check/.test(sa.body.text), `style request (approved = ${STYLES.approved}): THV email names the style and tier, no check warning`);
+ok(STYLES.approved ? sa.body.text.includes('Design charge Rs ' + gP.toLocaleString('en-IN')) && sa.body.html.includes('₹' + gP.toLocaleString('en-IN')) : /confirm it in the quotation/.test(sa.body.text), STYLES.approved ? 'approved: THV email shows the design charge from the price list' : 'not approved: THV email says to confirm the charge in the quotation');
+ok(sc && sc.body.html.includes('Elegant (Premium design)') && (STYLES.approved ? sc.body.html.includes('Premium design (Elegant)') : sc.body.html.includes('confirmed in your written quotation') && /confirmed in your written quotation/.test(sc.body.text)), 'customer copy names the style' + (STYLES.approved ? ' and has the design line' : ' and says the charge is confirmed in the quotation'));
+sent.length = 0; _resetForTests();
+r = await post(await styleBody({ items: [['Growth plan', 34999, ''], ['Premium design (Elegant)', 5, '']] }));
+sa = toInbox()[0]; sc = toVisitor()[0];
+ok(r.status === 200 && sa && /Design charge check: CHECK/.test(sa.body.text) && sa.body.html.includes('Design charge check.') && !sc.body.html.includes('CHECK'), 'a wrong design charge is flagged to THV only, the visitor still gets their copy');
+sent.length = 0; _resetForTests();
+r = await post(await styleBody({ styleKey: '<script>', style: 'Hacked' }));
+ok(r.status === 200 && toInbox()[0] && !toVisitor()[0].body.html.includes('Hacked') && !toVisitor()[0].body.html.includes('<script>'), 'a style key not on the list is ignored and never reaches the customer copy');
 // Rendered emails for a visual check (written only when asked): QUOTE_MAIL_OUT=/path node scripts/quote-test.mjs
 if (process.env.QUOTE_MAIL_OUT && ua && uc) { const fs = await import('node:fs'); fs.writeFileSync(process.env.QUOTE_MAIL_OUT + '/usd-mail-admin.html', ua.body.html); fs.writeFileSync(process.env.QUOTE_MAIL_OUT + '/usd-mail-customer.html', uc.body.html); }
 console.log(`\n${pass} passed, ${fail} failed`);

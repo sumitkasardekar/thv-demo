@@ -259,6 +259,30 @@ ${U.script}${homeScript}</body></html>`;
 <p class="small"><b>Which one?</b> Only prices, photos and timings: CMS Edit. Posts every month: CMS Publish. Many products, branches or editors: CMS Catalogue.</p></div>
 </div></div></section>`;
   const planRadio = p => `<label><input type="radio" name="plan" value="${p.key}"${p.key === defaultPlan ? ' checked' : ''}><span><b>${p.name}</b><small>${p.pages}</small><em>${m(p.price, 'plan.' + p.key)}</em></span></label>`;
+  // Design styles and their price tier (data.js styles / styleTiers). The level (pages and features) is the same in every
+  // style; a premium or animated style adds the tier's design charge for the chosen plan. While styleTiers.approved is
+  // false no amount is shown or added anywhere: the style and tier are shown and the charge is "confirmed in your quotation".
+  const ST = D.styleTiers, STON = !!ST.approved, TIERS = Object.keys(ST).filter(k => k !== 'approved');
+  const SBY = Object.fromEntries(D.styles.map(s => [s.key, s]));
+  const styleX = (t, pk) => (ST[t].extra || {})[pk] || 0;
+  const styleU = (t, pk) => styleX(t, pk) ? ux(styleX(t, pk), 'style.' + t + '.' + pk) : 0;
+  const styleOpts = TIERS.map(t => `<optgroup label="${esc(ST[t].name)}${t === 'standard' ? ' (included)' : ''}">${D.styles.filter(s => s.tier === t).map(s => `<option value="${s.key}">${esc(s.name)} (${esc(s.note)})</option>`).join('')}</optgroup>`).join('');
+  const SJS = JSON.stringify({ on: STON, s: Object.fromEntries(D.styles.map(s => [s.key, { n: s.name, t: s.tier }])),
+    t: Object.fromEntries(TIERS.map(t => [t, { n: ST[t].name, b: ST[t].blurb, x: Object.fromEntries(D.plans.map(p => [p.key, styleX(t, p.key)])), u: Object.fromEntries(D.plans.map(p => [p.key, styleU(t, p.key)])) }])) });
+  const styleCard = t => {
+    const T = ST[t], paid = t !== 'standard', sm = Math.min(...small.map(p => styleX(t, p.key)).filter(Boolean));
+    const amounts = !paid ? `<p class="bdp"><span>Design charge</span><b>Included</b></p><p>In every plan price</p>`
+      : STON ? big.map(p => `<p><span>${p.name} · ${p.pages.toLowerCase()}</span><b>+ ${m(styleX(t, p.key), 'style.' + t + '.' + p.key)}</b></p>`).join('') + (sm ? `<p><span>Small business plans</span><b>from + ${m(sm, styleU(t, small.find(p => styleX(t, p.key) === sm).key))}</b></p>` : '')
+        : `<p class="bdp"><span>Design charge</span><b class="stq">Confirmed in your quotation</b></p>`;
+    return `<article class="bd sttier" data-tier="${t}"><div class="bdh"><span class="bdi"><i class="bi ${paid ? (t === 'premium' ? 'bi-gem' : 'bi-magic') : 'bi-check2-square'}" aria-hidden="true"></i></span><div><h3>${esc(T.name)}</h3><p>${esc(T.blurb)}</p></div></div>
+<p class="bdlab">Styles</p><ul class="bdlist">${D.styles.filter(s => s.tier === t).map(s => `<li><span><a href="/restaurant/growth?style=${s.key}" ${ext}>${esc(s.name)}</a> <small>${esc(s.note)}</small></span></li>`).join('')}</ul>
+<div class="bdtot">${amounts}</div>${paid && STON ? `<p class="ppn stn">${U.tax('Plus 18% GST, added once to the plan price.', 's')}</p>` : ''}</article>`;
+  };
+  const stylesHtml = `<section class="pps" id="styles" aria-labelledby="styles-h"><div class="w">
+<div class="ppsh"><div><h2 id="styles-h">Design styles and price</h2><p>Every plan comes in any design style. The pages and features stay the same; only the look changes. A premium or animated style takes more design time, so it adds a design charge to the plan price.${STON ? '' : ' The exact charge for your plan is confirmed in your written quotation.'}</p></div>${STON ? U.sw() : ''}</div>
+<div class="bdgrid">${TIERS.map(styleCard).join('')}</div>
+<p class="ppn">Tap a style name to see it on a sample website. Choose your style in the quote below.</p>
+</div></section>`;
 
   const steps = {
     small: [['Day 1', 'Call, plan and 70% advance', 'bi-telephone'], ['Day 2', 'You send text and photos', 'bi-images'], ['Days 3 to 5', 'Design and build', 'bi-brush'], ['Day 6', 'Your review and changes', 'bi-chat-square-text'], ['Day 7', 'Final payment and go live', 'bi-rocket-takeoff']],
@@ -320,7 +344,7 @@ ${QS.map(([k, q, opts], i) => `<fieldset class="fndq" data-qs="${k}"${i ? ' hidd
 
   const pricingScript = `<script>{
 const API='/api/quote',$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const PL=${PJS},AD=${AJS},KT=${KJS},IN=${IJS},TL=${JSON.stringify(steps)},TERMS=${JSON.stringify(D.terms)},TERMS_USD=${JSON.stringify(TERMS_USD)},TAXTERMS=${JSON.stringify(TAXTERMS)},CO=${JSON.stringify(company)};
+const PL=${PJS},AD=${AJS},KT=${KJS},IN=${IJS},SS=${SJS},TL=${JSON.stringify(steps)},TERMS=${JSON.stringify(D.terms)},TERMS_USD=${JSON.stringify(TERMS_USD)},TAXTERMS=${JSON.stringify(TAXTERMS)},CO=${JSON.stringify(company)};
 // Currency (assets/cur.js): every amount below is in the chosen currency. USD: no GST, the tax note instead.
 const CUR=window.THVCUR||{cur:'inr',note:''},isU=()=>CUR.cur==='usd',NOTE=CUR.note||'',NOTEH=()=>CUR.noteHtml?CUR.noteHtml():E(NOTE),GSTR=()=>isU()?0:0.18;
 const pp=(P,f)=>isU()?P.u[f||'price']:P[f||'price'],ap=a=>isU()?a.u:a.price,ayr=a=>isU()?a.uyr:a.yr,kp=K=>isU()?K.u:K.price,anote=a=>isU()?a.unote:a.note;
@@ -341,17 +365,24 @@ function setKit(k,quiet){const prev=kit?KT[kit].adds:[];kit=k;
  if(k)setPlan(KT[k].plan,true);else if(!quiet)sync()}
 function indName(){return ind.value&&IN[ind.value]?IN[ind.value][3]:'Not chosen yet'}
 function styName(){return sty.options[sty.selectedIndex].text.replace(/ \\(.*/,'')}
+// The chosen style's tier: its design charge for the plan (or the bundle's plan) when approved; else only a note.
+function styT(){const s=SS.s[sty.value]||{t:'standard'};return s.t}
+function styAmt(){const t=styT();return t==='standard'?0:isU()?SS.t[t].u[plan]:SS.t[t].x[plan]}
+function styLabel(){return SS.t[styT()].n+' ('+styName()+')'}
+function styNote(){const t=styT();return t!=='standard'&&!SS.on?'Design charge for '+SS.t[t].n+': confirmed in your quotation':''}
+function styShown(){const t=styT();return styName()+(t==='standard'?'':' ('+SS.t[t].n+')')}
 function sync(){
- $('[data-s-ind]').textContent=indName();$('[data-s-sty]').textContent=styName();
+ $('[data-s-ind]').textContent=indName();$('[data-s-sty]').textContent=styShown();
  const P=PL[plan],K=kit?KT[kit]:null;let once=K?kp(K):pp(P),year=0,from=false;const notes=new Set();
  lines=[K?[K.n+' ('+P.n+' plan + '+K.adds.map(x=>AD[x].n).join(', ')+')',kp(K),'']:[P.n+' plan',pp(P),'']];
+ const sa=SS.on?styAmt():0;if(sa){once+=sa;lines.push([styLabel(),sa,'',''])}
  $$('[data-add]:checked').forEach(c=>{const k=c.value,a=AD[k];if(K&&K.adds.includes(k))return;const q=Math.max(1,Math.min(60,parseInt(c.closest('[data-ad]').querySelector('[data-qty]')?.value||'1',10)||1));
   const free=a.free&&P.i>=PL[a.free].i,unit=free?0:a.price==='plan'?pp(P,k):ap(a),amt=a.unit==='per page'?unit*q:unit;
   if(a.unit==='per year')year+=amt;else once+=amt;if(a.from)from=true;if(anote(a))notes.add(anote(a));
   lines.push([a.n+(a.unit==='per page'?' ('+q+(q>1?' pages':' page')+')':'')+(free?' (free with '+P.n+')':'')+(a.yr?' setup':''),amt,a.unit==='per year'?'yearly':'',k]);
   if(a.yr&&!free){year+=ayr(a);lines.push([a.n+' logins, backups and updates',ayr(a),'yearly',k])}});
  const sub=once+year,gst=Math.round(sub*GSTR());
- $('[data-est]').innerHTML=lines.map(([n,a,t])=>'<tr><td>'+E(n)+(t?' <small>'+t+'</small>':'')+'</td><td>'+inr(a)+'</td></tr>').join('')+
+ $('[data-est]').innerHTML=lines.map(([n,a,t])=>'<tr><td>'+E(n)+(t?' <small>'+t+'</small>':'')+'</td><td>'+inr(a)+'</td></tr>').join('')+(styNote()?'<tr class="stnote"><td colspan="2">'+E(styNote())+'</td></tr>':'')+
   '<tr class="sub"><td>Subtotal</td><td>'+inr(sub)+'</td></tr>'+(isU()?'<tr class="taxn"><td colspan="2">'+NOTEH()+'</td></tr>':'<tr><td>GST 18%</td><td>'+inr(gst)+'</td></tr>')+'<tr class="tot"><td>'+(year?'Total, first year':'Total')+'</td><td>'+inr(sub+gst)+'</td></tr>'+
   (year?'<tr class="ren"><td>Renews each year from year 2</td><td>'+inr(withTax(year))+'</td></tr>':'');
  $('[data-estnote]').textContent=[from?'Prices marked "from" are starting prices; the final cost is confirmed in writing.':'',...notes,'Advance to start: '+inr((sub+gst)*0.7)+' (70%).'].filter(Boolean).join(' ');
@@ -384,19 +415,20 @@ function proposal(){
  const P=PL[plan],K=kit?KT[kit]:null,v=new Date(now.getTime()+15*864e5),fd=o=>o.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
  const who=f.business||'Your business',sub2=[f.name,f.city].filter(Boolean).join(', ');
  const row=(a,b,c)=>'<tr'+(c?' class="'+c+'"':'')+'><td>'+a+'</td><td>'+b+'</td></tr>';
- const U$=isU(),price=lines.map(([n,a,t])=>row(E(n)+(t?' <small>billed yearly</small>':''),inr(a))).join('')+row('Subtotal',inr(EST.sub),'sub')+(U$?row(E(NOTE),''):row('GST at 18%',inr(EST.gst)))+row(EST.year?'Total for the first year':'Total',inr(EST.total)+(U$?' <small>USD</small>':''),'tot');
+ const U$=isU(),price=lines.map(([n,a,t])=>row(E(n)+(t?' <small>billed yearly</small>':''),inr(a))).join('')+(styNote()?row(E(styNote()),'','pqsn'):'')+row('Subtotal',inr(EST.sub),'sub')+(U$?row(E(NOTE),''):row('GST at 18%',inr(EST.gst)))+row(EST.year?'Total for the first year':'Total',inr(EST.total)+(U$?' <small>USD</small>':''),'tot');
  const adv=Math.round(EST.total*0.7),bal=EST.total-adv;
  const sched=row('<b>1. Advance to start</b><small>70%, paid when you accept this proposal</small>',inr(adv))+row('<b>2. Before go-live</b><small>30%, the website goes live after full payment</small>',inr(bal))+(EST.year?row('<b>From year 2, every year</b><small>Renewal of yearly items'+(U$?'':', with GST')+'</small>',inr(withTax(EST.year))):'');
  const seenK={},inc=['<li><b>'+E(P.n)+' plan</b><span>'+E(P.f.join('. '))+'.</span></li>'];
  // One line per add-on: a CMS has a setup line and a yearly line in the price table, but is listed once here with both amounts.
- lines.slice(1).forEach(l=>{const k=l[3];if(seenK[k])return;seenK[k]=1;const a=AD[k],two=lines.filter(x=>x[3]===k);
+ lines.slice(1).forEach(l=>{const k=l[3];if(!k||seenK[k])return;seenK[k]=1;const a=AD[k],two=lines.filter(x=>x[3]===k);
   const amt=two.length>1?' <small>('+two.map(x=>inr(x[1])+(x[2]?' a year':' setup')).join(', then ')+')</small>':'';inc.push('<li><b>'+E(a.n)+amt+'</b><span>'+E(a.d)+'</span></li>')});
+ if(styT()!=='standard')inc.push('<li><b>'+E(styLabel())+(SS.on?'':' <small>(charge confirmed in your quotation)</small>')+'</b><span>'+E(SS.t[styT()].b)+' The pages and features are the same as in every style.</span></li>');
  if(K)K.adds.forEach(k=>inc.push('<li><b>'+E(AD[k].n)+' <small>(in your bundle)</small></b><span>'+E(AD[k].d)+'</span></li>'));
  const t=TL[plan==='starterpro'?'pro':P.g==='small'?'small':'business'];
  const chosen=k=>lines.some(l=>l[3]===k)||(K&&K.adds.indexOf(k)>-1);const dq=(f.domainOwned||'');
  const notIn=[];if(!chosen('host'))notIn.push('Hosting and SSL, '+inr(pp(P,'host'))+' a year (not needed if you already have hosting)');if(!chosen('domain')&&!/^Yes/.test(dq))notIn.push('Domain name, from '+inr(ap(AD.domain))+' a year (not needed if you already own one)');
 
- const glance=[['Plan',P.n+(K?' ('+K.n+')':'')],['Pages',P.pages],['Ready in',P.days],['Design style',styName()],['Business type',indName()],[EST.year?'First-year total':'Total',inr(EST.total)+(U$?' USD':' with GST')]];
+ const glance=[['Plan',P.n+(K?' ('+K.n+')':'')],['Pages',P.pages],['Ready in',P.days],['Design style',styShown()],['Business type',indName()],[EST.year?'First-year total':'Total',inr(EST.total)+(U$?' USD':' with GST')]];
  $('[data-printq] [data-pqbody]').innerHTML=
  '<div class="pqmeta"><div><span>Proposal no.</span><b>'+REF+'</b></div><div><span>Date</span><b>'+fd(now)+'</b></div><div><span>Valid until</span><b>'+fd(v)+'</b></div></div>'+
  '<section class="pqcover"><p class="pqk">Website proposal</p><h1>A new website for '+E(who)+'</h1>'+(sub2?'<p class="pqfor">Prepared for '+E(sub2)+'</p>':'')+'<p class="pqby">Prepared by The Harsmit Ventures, Ahmedabad</p></section>'+
@@ -430,7 +462,7 @@ qf.addEventListener('submit',async e=>{e.preventDefault();qerr.hidden=true;qf.qu
  if(!mob(f.phone)&&!intl(f.phone))return bad(isU()?'Please enter your phone number with the country code, starting with +.':'Please enter a 10-digit mobile number.',qf.elements.phone);
  if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(f.email))return bad('Please check your email address.',qf.elements.email);
  if(!f.consent)return bad('Please tick the box to agree to how we use your details.',qf.elements.consent);
- Object.assign(f,{currency:EST.cur,items:lines.map(([n,a,t])=>[n,a,t]),totals:{sub:EST.sub,gst:EST.gst,total:EST.total,year:EST.year},intent:f.intent==='accept'?'accept':'call',quoteLink:quoteLink(),industry:indName(),style:styName(),ref:REF,level:kit?KT[kit].n+' ('+inr(kp(KT[kit]))+') on '+PL[plan].n:PL[plan].n+' ('+inr(pp(PL[plan]))+')',addons:lines.slice(1).map(([n,a,t])=>n+': '+inr(a)+(t?' '+t:'')),estimate:[...$$('[data-est] tr')].slice(lines.length).map(r=>r.cells[1]?r.cells[0].textContent+': '+r.cells[1].textContent:r.cells[0].textContent).join('; '),page:location.href.split('#')[0],consent:f.consent==='yes',marketing:f.marketing==='yes',noticeVersion:'${L.updated}'});
+ Object.assign(f,{currency:EST.cur,items:lines.map(([n,a,t])=>[n,a,t]),totals:{sub:EST.sub,gst:EST.gst,total:EST.total,year:EST.year},intent:f.intent==='accept'?'accept':'call',quoteLink:quoteLink(),industry:indName(),style:styShown(),styleKey:sty.value,styleTier:styT(),planKey:plan,kitKey:kit,designCharge:SS.on?styAmt():0,ref:REF,level:kit?KT[kit].n+' ('+inr(kp(KT[kit]))+') on '+PL[plan].n:PL[plan].n+' ('+inr(pp(PL[plan]))+')',addons:lines.slice(1).map(([n,a,t])=>n+': '+inr(a)+(t?' '+t:'')),estimate:[...$$('[data-est] tr')].slice(lines.length).map(r=>r.cells[1]?r.cells[0].textContent+': '+r.cells[1].textContent:r.cells[0].textContent).join('; '),page:location.href.split('#')[0],consent:f.consent==='yes',marketing:f.marketing==='yes',noticeVersion:'${L.updated}'});
  qbtn.disabled=true;qbtn.textContent='Sending...';
  try{if(!qtok||Date.now()-qtokAt>9e6)await getTok();const w=qtokAt+3300-Date.now();if(w>0)await new Promise(r=>setTimeout(r,w));f.token=qtok;
   const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(f)});const j=await r.json().catch(()=>({}));
@@ -476,7 +508,7 @@ function applyQuote(k,p,adds,qty){setKit('',true);$$('[data-add]').forEach(c=>{i
 function quoteLink(){const u=new URL(location.origin+location.pathname);u.searchParams.set(kit?'kit':'plan',kit||plan);
  const ad=lines.slice(1).map(l=>l[3]).filter(Boolean);if(ad.length)u.searchParams.set('add',ad.join(','));
  const q=$$('[data-qty]').map(i=>{const k=i.closest('[data-ad]').dataset.ad;return ad.includes(k)&&+i.value>1?k+':'+(+i.value):''}).filter(Boolean);if(q.length)u.searchParams.set('q',q.join(','));
- if(ind.value)u.searchParams.set('i',ind.value);if(isU())u.searchParams.set('cur','usd');return u.toString()+'#quote'}
+ if(ind.value)u.searchParams.set('i',ind.value);if(sty.value!=='classic')u.searchParams.set('style',sty.value);if(isU())u.searchParams.set('cur','usd');return u.toString()+'#quote'}
 document.addEventListener('click',e=>{
  if(e.target.closest('[data-share]')){const t='My website quote from The Harsmit Ventures: '+lines.map(l=>l[0]).join(', ')+'. Total '+inr(EST.total)+(isU()?' (USD). ':' with GST. ')+'See it here: '+quoteLink();window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener');track('quote_shared',{via:'whatsapp'})}
  const cp=e.target.closest('[data-copy]');if(cp){const l=quoteLink(),done=()=>{cp.innerHTML='<i class="bi bi-check2"></i> Link copied';setTimeout(()=>cp.innerHTML='<i class="bi bi-link-45deg"></i> Copy link',2200)};
@@ -488,7 +520,7 @@ $$('[name=intent]').forEach(r=>r.addEventListener('change',()=>{const acc=$('[na
 document.addEventListener('thv:cur',()=>{phPh();if(kit)setKit(kit);else setPlan(plan)});
 const Q=new URLSearchParams(location.search);
 if(Q.get('i')&&IN[Q.get('i')])ind.value=Q.get('i');
-let st='classic';try{st=localStorage.getItem('thvStyle')||'classic'}catch(e){}sty.value=['classic','modern','bold'].includes(st)?st:'classic';
+let st='classic';try{st=localStorage.getItem('thvStyle')||'classic'}catch(e){}if(SS.s[Q.get('style')])st=Q.get('style');sty.value=SS.s[st]?st:'classic';
 const qp=Q.get('plan'),qk=Q.get('kit');
 const qa=(Q.get('add')||'').split(',').filter(a=>AD[a]),qq={};(Q.get('q')||'').split(',').forEach(x=>{const [a,n]=x.split(':');if(AD[a])qq[a]=n});
 if(qa.length||Object.keys(qq).length)applyQuote(KT[qk]?qk:'',qp,qa,qq);else if(qk&&KT[qk])setKit(qk);else setPlan(PL[qp]?qp:plan);
@@ -526,6 +558,8 @@ ${finderHtml}
 <p class="ppn">Bundles do not include hosting or a domain. ${U.tax('All prices plus 18% GST.', 's')}</p>
 </div></section>
 
+${stylesHtml}
+
 ${cmsHtml}
 
 <section class="pps taxs" aria-label="Taxes"><div class="w">${U.taxBox(esc)}</div></section>
@@ -542,7 +576,7 @@ ${cmsHtml}
 <label class="fd"><span>Email *</span><input name="email" type="email" autocomplete="email" required maxlength="120"></label>
 <label class="fd"><span>City *</span><input name="city" autocomplete="address-level2" required maxlength="60"></label>
 <label class="fd"><span>Your type of business</span><select data-ind><option value="">Choose your business type</option>${opts('')}</select></label>
-<label class="fd"><span>Design style</span><select data-sty>${STY.map(([k, n]) => `<option value="${k}">${n} (${styleNote[k]})</option>`).join('')}</select></label>
+<label class="fd"><span>Design style</span><select data-sty>${styleOpts}</select></label>
 <label class="fd"><span>Do you have a website now?</span><select name="current"><option>No, this will be our first</option><option>Yes, we want a new one</option><option>Yes, we want to improve it</option></select></label>
 <label class="fd"><span>Do you own a domain name?</span><select name="domainOwned"><option>Not sure</option><option>Yes, we already have one</option><option>No, we need one</option></select></label>
 <div class="fd full slots"><span id="slotl">Book a call slot (optional)</span><div class="sday" role="radiogroup" aria-labelledby="slotl" data-days></div><div class="stime" role="radiogroup" aria-label="Call time" data-times></div><input type="hidden" name="callTime" value="Any time" data-slot><p class="small" data-slotmsg>No slot picked: we will call you at a convenient time. Calls are Monday to Saturday, 10 am to 7 pm IST.</p></div>

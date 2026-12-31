@@ -64,7 +64,7 @@ function quoteTable(items, totals, cur) {
 const details = rows => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${rows.filter(([, v]) => v).map(([k, v]) =>
   `<tr><td valign="top" style="padding:8px 12px 8px 0;border-bottom:1px solid ${LINE};${FONT};font-size:13px;color:${MUT};white-space:nowrap">${esc(k)}</td><td style="padding:8px 0;border-bottom:1px solid ${LINE};${FONT};font-size:14px;color:${INK};white-space:pre-wrap">${esc(v)}</td></tr>`).join('')}</table>`;
 
-// q: { accept, name, business, digits, email, city, industry, style, level, ref, items, totals, link, current,
+// q: { accept, name, business, digits, email, city, industry, style, styleCheck, styleName, styleNote, level, ref, items, totals, link, current,
 //      domainOwned, callTime, notes, consentLine, marketing, page, when, thvPhone, thvWa, thvEmail }
 export function adminMail(q) {
   const badge = q.accept
@@ -79,8 +79,9 @@ export function adminMail(q) {
 ${q.accept ? `<p style="margin:14px 0 0;${FONT};font-size:14px;color:${GREEN};font-weight:bold">Next: call to confirm, then send the 70% advance request.</p>` : `<p style="margin:14px 0 0;${FONT};font-size:14px;color:${INK}">Next: call within 2 working hours on working days${q.callTime ? ', in the slot they asked for: ' + esc(q.callTime) : ''}.</p>`}`) +
     (U ? section(`<p style="margin:0;background:#eef3fb;border-radius:10px;padding:10px 14px;${FONT};font-size:14px;color:${NAVY}"><b>Client outside India.</b> Prices are in US dollars, billed yearly where a charge repeats. ${esc(USD.taxNote)}</p>`, '0 28px 12px') : '') +
     section(tiles([['Plan', q.level || 'Not chosen'], [U ? 'Total (USD)' : 'Total with GST', q.totals ? money(q.totals.total, q.currency) : '-'], ['Industry', q.industry || 'Not chosen']]), '0 28px 8px') +
+    (q.styleCheck ? section(`<p style="margin:0;background:#fdecea;border-radius:10px;padding:10px 14px;${FONT};font-size:14px;color:#8a1c12"><b>Design charge check.</b> ${esc(q.styleCheck)}</p>`, '0 28px 12px') : '') +
     (q.items.length ? section(h('Their quote') + quoteTable(q.items, q.totals, q.currency) + (q.link ? `<p style="margin:14px 0 0">${btn(q.link, 'Open their quote')}</p>` : '')) : '') +
-    section(h('Contact and details') + details([['Name', q.name], ['Business', q.business], ['Mobile', shown], ['Email', q.email], ['City', q.city], ['Design style', q.style], ['Current website', q.current], ['Domain', q.domainOwned], ['Call slot', q.callTime]])) +
+    section(h('Contact and details') + details([['Name', q.name], ['Business', q.business], ['Mobile', shown], ['Email', q.email], ['City', q.city], ['Design style', q.style], ['Design charge check', q.styleCheck], ['Current website', q.current], ['Domain', q.domainOwned], ['Call slot', q.callTime]])) +
     (q.notes ? section(h('Their notes') + `<div style="background:${SOFT};border-left:4px solid ${GOLD};border-radius:8px;padding:12px 14px;${FONT};font-size:14px;color:${INK};white-space:pre-wrap">${esc(q.notes)}</div>`) : '');
   const foot = `${esc(q.consentLine)}<br>Offers and updates: ${q.marketing ? 'yes, opted in' : 'no, do not send offers'}.<br>Sent from ${esc(q.page || 'the website prices page')}. Replying to this email answers ${esc(q.name)} directly.`;
   return frame(`${q.accept ? 'Proposal accepted' : 'New quote'}: ${q.business}, ${q.level || ''}`, body, foot);
@@ -99,6 +100,7 @@ export function customerMail(q) {
 <p style="margin:10px 0 0;${FONT};font-size:15px;line-height:1.6;color:${INK}">Hello ${esc(name)}, thank you for choosing The Harsmit Ventures${biz ? ' for ' + esc(biz) : ''}. Here is a copy of the quote you built, for your records.</p>`) +
     section(tiles([['Proposal number', q.ref || '-'], ['Plan', q.level || 'Not chosen'], [U ? 'Total (USD)' : 'Total with GST', q.totals ? money(q.totals.total, q.currency) : '-']]), '0 28px 8px') +
     (q.items.length ? section(h('Your quote') + quoteTable(q.items, q.totals, q.currency) + `<p style="margin:12px 0 0;${FONT};font-size:12px;color:${MUT}">${U ? `Prices are in US dollars, fixed and the same for every international client. ${esc(USD.taxNote)}` : 'Prices are fixed and the same for every customer.'} Your written quotation confirms the final scope.</p>`) : '') +
+    (q.styleName ? section(`<p style="margin:0;${FONT};font-size:14px;line-height:1.6;color:${INK}"><b>Design style:</b> ${esc(q.styleName)}.${q.styleNote ? ' ' + esc(q.styleNote) : ''}</p>`, '0 28px 16px') : '') +
     section(h('What happens next') + stepHtml) +
     section(`${q.link ? btn(q.link, 'Open your quote again') : ''}${btn(q.thvWa, 'WhatsApp us', '#1f7a4a')}`, '0 28px 24px');
   // Dollar quotes carry the full tax note (src/data.js usd.taxDisclaimer, copied into usd-config.js by build.js).

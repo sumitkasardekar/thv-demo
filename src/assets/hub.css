@@ -790,3 +790,15 @@ span[data-usd][data-inr]{color:inherit;font:inherit;letter-spacing:inherit;displ
 .sum .est tr:not(.taxn) td:last-child{width:96px}
 .sumh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
 .est .taxn a{color:inherit;text-decoration:underline}
+
+/* ===== Pricing: design styles and price (styleTiers), and the design charge note in the estimate. Pricing agent block. ===== */
+.sttier .bdlist li span{display:block}
+.sttier .bdlist a{color:var(--tx);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.sttier .bdlist small{display:block;margin:2px 0 0 26px;font-size:13px;color:var(--mut)}
+.sttier .bdtot b{color:var(--tx);white-space:nowrap}
+.sttier .bdp b.stq{font-size:16px;white-space:normal;text-align:right}
+.sttier .stn{margin:0}
+.sttier .bdtot{margin-top:auto}.sttier .bdtot span{flex:0 0 auto}
+@media (pointer:coarse){.sttier .bdlist li{padding:12px 0}.sttier .bdlist a{display:inline-block;min-height:24px}}
+.est .stnote td{padding-left:0!important;font-size:13px;color:var(--mut)!important;font-weight:600;text-align:left!important;white-space:normal!important;line-height:1.45}
+/* ===== end pricing block ===== */
