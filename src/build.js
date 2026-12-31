@@ -152,8 +152,8 @@ function body(I, lv, k) {
       return pageHead('Services', I.tagline) + A.services(I, lv, svc, true) + (lv === 'basic' ? '' : faqSec(I, 4, 'alt')) + ctaBand(I);
     case 'segments':
       return pageHead(I.segTitle) + A.segments(I, true) + ctaBand(I);
-    case 'extra':
-      return pageHead(I.extraTitle) + sec('', `<div class="list">${I.jobs.map(([t, w, x], i) => `<div class="row rv" style="--d:${i * 50}ms"><div><h3>${esc(t)}</h3><p>${esc(w)}</p></div><span class="tag">${esc(x)}</span><a class="btn sm" href="${waLink(`Hi ${I.short}, I am interested in: ${t}`)}" target="_blank" rel="noopener">Ask on WhatsApp</a></div>`).join('')}</div>`) + ctaBand(I);
+    case 'extra': // I.jobCta (optional): button text on each row, e.g. 'Book a seat' for event and community samples
+      return pageHead(I.extraTitle) + sec('', `<div class="list">${I.jobs.map(([t, w, x], i) => `<div class="row rv" style="--d:${i * 50}ms"><div><h3>${esc(t)}</h3><p>${esc(w)}</p></div><span class="tag">${esc(x)}</span><a class="btn sm" href="${waLink(I.jobCta ? `Hi ${I.short}, I would like to book: ${t}` : `Hi ${I.short}, I am interested in: ${t}`)}" target="_blank" rel="noopener">${esc(I.jobCta || 'Ask on WhatsApp')}</a></div>`).join('')}</div>`) + ctaBand(I);
     case 'faq':
       return pageHead('Frequently asked questions') + sec('', faq(I, 9).replace('class="faq"', 'class="faq mid"')) + ctaBand(I);
     case 'blog':

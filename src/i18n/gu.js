@@ -36,7 +36,8 @@ module.exports = {
     'Media & Entertainment': 'મીડિયા અને મનોરંજન',
     'Travel & Tourism': 'ટ્રાવેલ અને પ્રવાસન',
     'Agriculture': 'ખેતી',
-    'Automotive': 'વાહનો અને ઓટોમોબાઇલ'
+    'Automotive': 'વાહનો અને ઓટોમોબાઇલ',
+    'Events & Communities': 'ઇવેન્ટ અને કમ્યુનિટી'
   },
   gloss: {
     shopsarees: 'સાડી, ઓનલાઇન', shopspices: 'મસાલા, ઓનલાઇન', shophandicraft: 'હસ્તકલા, ઓનલાઇન', shopkids: 'બાળકોની વસ્તુઓ, ઓનલાઇન',
